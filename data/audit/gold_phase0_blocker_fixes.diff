@@ -1,0 +1,258 @@
+--- /tmp/phase0_backup/gold_quality_rules.md	2026-11-18 17:39:47.455692886 +0700
++++ docs/gold_quality_rules.md	2026-11-18 17:49:45.467675436 +0700
+@@ -15,7 +15,9 @@
+ 
+ > **D1 (master wilayah), D2 (bentuk backlog), D3 (grain supply latest), dan D4 (anomali Samarinda)
+ > berstatus PROPOSED.** Aturan yang diturunkan dari keempat keputusan tersebut **tidak boleh
+-> dieksekusi** sebelum ada persetujuan manusia eksplisit.
++> dieksekusi** sebelum ada persetujuan manusia eksplisit — **sesuai fase pemakaiannya**: aturan
++> turunan D1 dieksekusi pada **Fase 1** (dimensi) setelah D1 (P1–P4) disetujui; aturan turunan D4
++> pada **Fase 2**; D2 pada **Fase 3**; D3 pada **Fase 4**. D2/D3/D4 **bukan** syarat Fase 1.
+ > Sumber angka: `data/audit/gold_design/silver_schema_freeze.{json,md}`,
+ > `docs/silver_backlog_remediation_report.md`, `docs/gold_open_decisions.md`.
+ 
+@@ -253,7 +255,7 @@
+ 
+ | ID | Severity | Aturan | Nilai terverifikasi |
+ |---|---|---|---|
+-| V-64 | ERROR | Kunci unik `(period_type, period_key)` | 35 triwulan + 78 bulan + 3 tahun |
++| V-64 | ERROR | Kunci unik `(period_type, period_key)` | 35 triwulan + 78 bulan + 4 tahun (2019, 2023, 2025, 2026) = **117** |
+ | V-65 | ERROR | `period_index` baru harus dimulai dari 1 **per `period_type`**; `period_index` Silver (mulai 8073) tidak boleh dipakai apa adanya | Silver min 8073 |
+ | V-66 | ERROR | Tabel fact BPS annual **tidak boleh** punya kolom `period_key` triwulan; wajib `observation_year` + `observation_period_type='annual'` | 3 tabel |
+ 
+@@ -323,7 +325,8 @@
+ ## 17. Urutan Pemeriksaan Build (gate)
+ 
+ **Status gerbang: PROPOSED — belum dieksekusi.** Belum ada tabel Gold yang dibuat; gerbang ini
+-hanya sah dijalankan setelah D1–D4 disetujui manusia dan `data/raw`/`data/silver` tetap utuh.
++hanya sah dijalankan setelah keputusan yang relevan dengan fase berjalan disetujui manusia
++(Fase 1: D1; Fase 2: D1+D4; Fase 3: D1+D2; Fase 4: D1+D3) dan `data/raw`/`data/silver` tetap utuh.
+ 
+ ```
+ 1. G-01..G-05  ( identitas, null, kode karangan, duplikasi dim_geo, fan-out )  → FAIL = STOP
+@@ -338,6 +341,8 @@
+ 7. Pelaporan WARNING                                                             → lanjut + artefak
+ ```
+ 
+-**Blokir sebelum build:** D1, D2, D3, D4 (**PROPOSED**), serta V-78, V-84, V-89 (**OPEN**).
++**Blokir sebelum build:** per fase — Fase 1: D1 (**PROPOSED**, butir P1–P4) + **D1-f** (PK
++`dim_geo`, **OPEN**); Fase 2: D4; Fase 3: D2; Fase 4: D3. V-78, V-84, V-89 (**OPEN**) tetap
++menghalangi sesuai cakupannya.
+ Tinjauan manusia 2026-11-18: `docs/gold_human_decision_review.md` (D1–D4 **tetap PROPOSED**;
+ item terbuka tambahan D1-e, D3-f, D3-g).
+--- /tmp/phase0_backup/gold_implementation_plan.md	2026-11-18 17:39:47.455692886 +0700
++++ docs/gold_implementation_plan.md	2026-11-18 17:56:51.687662998 +0700
+@@ -49,18 +49,34 @@
+ 
+ ### 1.3 Aturan mulai
+ 
+-> **Implementasi Gold baru boleh dimulai setelah manusia menyetujui D1, D2, D3, dan D4.**
+-> Sampai saat itu dokumen ini hanya rencana; tidak ada tabel Gold yang boleh dibuat.
++> **Gate implementasi bersifat per fase.**
++>
++> - **Fase 1 — dimensi** (`dim_geo`, `dim_wilayah_successor`, `dim_period`): boleh dimulai
++>   setelah **manusia menyetujui D1 (butir P1–P4)**, blocker readiness Phase 0 yang relevan
++>   untuk Fase 1 selesai, dan kontrak dimensi sudah cukup jelas untuk diimplementasikan tanpa
++>   menebak aturan.
++> - **Fase 2 — harga** (`gold_price_index`, `gold_price_growth`): boleh dimulai setelah
++>   **D1** disetujui (dimensi) dan **D4** disetujui (flag anomali pertumbuhan).
++> - **Fase 3 — backlog & kondisi** (`gold_housing_backlog`, `gold_housing_condition`,
++>   `gold_socioeconomic`): boleh dimulai setelah **D1** disetujui (dimensi) dan **D2**
++>   disetujui (bentuk tabel backlog).
++> - **Fase 4 — supply Tapera** (tabel `gold_supply_*`): boleh dimulai setelah **D1** disetujui
++>   (dimensi) dan **D3** disetujui (grain & kunci supply, termasuk D3-f/D3-g untuk tabel event).
++>
++> **D2, D3, dan D4 bukan syarat Phase 1** — keputusan tersebut baru dipakai pada fase
++> masing-masing. Sampai persetujuan yang relevan diberikan, dokumen ini hanya rencana; tidak ada
++> tabel Gold yang boleh dibuat. Status D1–D4 tetap **PROPOSED** sampai manusia menandatanganinya;
++> dokumen ini tidak menaikkan status apa pun.
+ 
+ ### 1.4 Keputusan yang memblokir implementasi
+ 
+-| Blokir | Keputusan | Yang tertahan |
+-|---|---|---|
+-| YA | **D1** master wilayah + `dim_wilayah_successor` | Kontrak `dim_geo`, `dim_wilayah_successor`, `gold_housing_backlog`, `gold_geography_exceptions`. 8 baris backlog tanpa kode untuk 2 wilayah (Pasangkayu, Kepulauan Tanimbar). |
+-| YA | **D2** bentuk tabel backlog | Kontrak `gold_housing_backlog` (`backlog_type`, `coverage_denominator`, `coverage_note`, perlakuan 21 baris wilayah tanpa nilai sumber). |
+-| YA | **D3** grain `gold_supply_*_latest` | Kontrak `gold_supply_project_latest` dan seluruh tabel supply turunan. |
+-| YA | **D4** anomali Samarinda 2022Q3 | Kontrak `gold_price_growth` (4 kolom QC/anomali) dan aturan kualitas forecasting. |
+-| TIDAK (opsional) | D3b SUP-002/SUP-003, D4b ambang validator, D-3 kode kecamatan, D-6/D-7/D-11/D-12/D-13/D-14 |tidak memengaruhi build inti; hanya memengaruhi pelaporan dan derivasi turunan. |
++| Blokir | Keputusan | Fase yang tertahan | Yang tertahan |
++|---|---|---|---|
++| YA | **D1** master wilayah + `dim_wilayah_successor` | **Fase 1** (dan lanjutan semua fase, karena dipakai dimensi) | Kontrak `dim_geo`, `dim_wilayah_successor`, `gold_housing_backlog`, `gold_geography_exceptions`. 8 baris backlog tanpa kode untuk 2 wilayah (Pasangkayu, Kepulauan Tanimbar). |
++| YA | **D2** bentuk tabel backlog | **Fase 3** | Kontrak `gold_housing_backlog` (`backlog_type`, `coverage_denominator`, `coverage_note`, perlakuan 21 baris wilayah tanpa nilai sumber). |
++| YA | **D3** grain `gold_supply_*_latest` | **Fase 4** | Kontrak `gold_supply_project_latest` dan seluruh tabel supply turunan. |
++| YA | **D4** anomali Samarinda 2022Q3 | **Fase 2** | Kontrak `gold_price_growth` (4 kolom QC/anomali) dan aturan kualitas forecasting. |
++| TIDAK (opsional) | D3b SUP-002/SUP-003, D4b ambang validator, D-3 kode kecamatan, D-6/D-7/D-11/D-12/D-13/D-14 | tidak memblokir fase mana pun | tidak memengaruhi build inti; hanya memengaruhi pelaporan dan derivasi turunan. |
+ 
+ > Catatan: beberapa sub-item D-6, D-7, D-11–D-14 tetap **PROPOSED** meski D2/D3/D4 disetujui; pada titik itu hanya **sub-item** yang tidak berlabel APPROVED yang tetap ditunda.
+ 
+@@ -904,7 +920,7 @@
+ |---|---|
+ | Sumber Silver | `dimensions/dim_geography` (3.235) + `dim_province` (38) + `dim_regency` (514) + `dim_district` (2.682) |
+ | Grain | satu baris per `(geography_level, geography_code)` bila kode ada; per `(geography_level, geography_name_key)` bila kode NULL |
+-| Primary key | `geo_key` + `(geography_level, geography_code)` / `(geography_level, geography_name_key)` |
++| Primary key | **Belum dapat ditetapkan tegas — menunggu keputusan manusia (D1-f, OPEN).** Kunci yang tertulis sebelumnya (`geo_key` + `(geography_level, geography_code)` / `(geography_level, geography_name_key)`) **tidak unik**: baris tanpa kode (2.682 district) menghasilkan **91 grup duplikat** pada `(geography_level, geography_name_key)` — misalnya "Tanjung" ×3, "Tebing Tinggi" ×3, "Martapura" ×2 (Silver `dimensions/dim_geography`, normalisasi §3.13). Yang terbukti unik: `(geography_level, geography_code)` **0 duplikat** (553 baris berkode) dan (`parent_geography_code`, `geography_name` mentah) **2.682 / 2.682 unik**; Silver `dimensions/dim_district` juga `(regency_code, district_name)` **2.682 / 2.682 unik**. Kandidat-kandidat itu memakai **nama mentah**, bukan `geography_name_key`, sehingga **berbeda dari grain di kontrak** — memilihannya berarti mengubah grain dan butuh persetujuan manusia. **Sampai D1-f diputuskan, `dim_geo` tidak boleh dibangun.** |
+ | Foreign key | `parent_geography_code` → `dim_geo.geography_code` (self-referential) |
+ | Status | PROPOSED |
+ 
+@@ -968,7 +984,7 @@
+ |---|---|
+ | Sumber Silver | **Tidak ada tabel Silver.** Diturunkan dari bukti D1 (`docs/gold_open_decisions.md` §1.4, B1–B13) |
+ | Grain | satu baris per `(nama_baru, nama_lama)` |
+-| Primary key | `successor_key` + `(nama_baru, nama_lama)` |
++| Primary key | `successor_key` + `(nama_baru, nama_lama)` — **kunci bisnis sudah tegas**: 29 baris (3 kandidat/metadata + 26 `ganti_kode` D1-e) Unique pada `(nama_baru, nama_lama)` (T-WS-02 duplikat = 0; pada 26 baris D1-e `nama_baru` = `nama_lama`, nama tetap berbeda satu sama lain). Kolom surrogate `successor_key` **wajib deterministik atas grain** — pola `price_index_key` (§3.1); rumus penurunannya belum ditulis → item OPEN kecil. |
+ | Foreign key | `kode_lama` → `dim_geo.geography_code` (level regency) — **hanya sebagai rujukan**, tidak pernah dipakai untuk join fact |
+ | Status | **PROPOSED** (masuk Gold sebagai tabel baru adalah salah satu butir yang menunggu persetujuan — D1(b)) |
+ 
+@@ -1017,10 +1033,10 @@
+ | T-WS-03 | `kode_lama` ada di `dim_geo` | 3 dari 3 |
+ | T-WS-04 | `join_eligible=true` pada baris tabel ini | **0 baris** (tabel ini metadata, bukan tabel join) |
+ | T-WS-05 | Baris `jenis_perubahan='ganti_kode'` | 26 (D1-e) |
+-| T-WS-04 | `kode_lama` NULL | 0 |
+-| T-WS-05 | `cakupan_tidak_terdefinisi` | true pada 3 baris |
+ | T-WS-06 | Baris dengan kode wilayah baru (kode yang tidak ada di `dim_geo`) | 0 |
+ | T-WS-07 | Tabel tidak boleh berisi kolom fact (tidak ada kolom nilai/measure) | 0 kolom measure |
++| T-WS-08 | `kode_lama` NULL | 0 |
++| T-WS-09 | `cakupan_tidak_terdefinisi` | true pada 3 baris |
+ 
+ ---
+ 
+@@ -1032,7 +1048,7 @@
+ |---|---|
+ | Sumber Silver | `dimensions/dim_period` (35) + turunan dari `bp_tapera.fact_supply_event.bulan` + `bps.*.observation_year` |
+ | Grain | satu baris per `(period_type, period_key)` |
+-| Primary key | `period_key_id` + `(period_type, period_key)` |
++| Primary key | `period_key_id` + `(period_type, period_key)` — **kunci bisnis sudah tegas**: `(period_type, period_key)` unik untuk **117** baris (35 triwulan + 78 bulan + 4 tahun; Silver `dimensions/dim_period` 35 `period` distinct, Tapera `bulan` 78 distinct, BPS `observation_year` 4 distinct; T-PER-02 duplikat = 0). Kolom surrogate `period_key_id` **wajib deterministik atas grain** agar stabil antar refresh — pola yang sama dipakai `price_index_key` (§3.1); **rumus penurunannya belum ditulis** → item OPEN kecil (tidak memengaruhi validitas data, hanya reproducibility). |
+ | Foreign key | — |
+ | Status | PROPOSED |
+ 
+@@ -1075,17 +1091,17 @@
+ 
+ | # | Langkah | Prasyarat | Verifikasi wajib sebelum lanjut |
+ |---|---|---|---|
+-| 0 | **Persetujuan manusia D1–D4** | Tidak ada | Checklist persetujuan §8 tertandatangani lengkap; status D1–D4 berubah dari PROPOSED menjadi APPROVED |
+-| 1 | `dim_geo` | Langkah 0 | T-GEO-01…T-GEO-10; G-05; V-58…V-63 |
+-| 2 | `dim_wilayah_successor` | Langkah 0 (D1 disetujui) + `dim_geo` | T-WS-01…T-WS-07 |
+-| 3 | `dim_period` | Langkah 0 | T-PER-01…T-PER-06; V-64…V-66 |
+-| 4 | `gold_price_index` | `dim_geo`, `dim_period` | T-PI-01…T-PI-12; V-01…V-06 |
+-| 5 | `gold_price_growth` | `dim_geo`, `dim_period`, langkah 4 | T-PG-01…T-PG-11; V-07…V-12; D4 |
+-| 6 | `gold_housing_backlog` | `dim_geo`, `dim_wilayah_successor` | T-HB-01…T-HB-17; V-13…V-19 |
+-| 7 | `gold_housing_condition` | `dim_geo` | T-HC-01…T-HC-12; V-20…V-25 |
+-| 8 | `gold_socioeconomic` | `dim_geo` | T-SO-01…T-SO-10; V-26…V-31 |
+-| 9 | `gold_supply_project_event` | `dim_geo`, `dim_period` | T-SE-01…T-SE-13; V-32…V-39 |
+-| 10 | `gold_supply_project_latest` | Langkah 0 (D3 disetujui), `dim_geo`, `dim_period` | T-SPL-01…T-SPL-12 |
++| 0 | **Persetujuan manusia (per fase)** | Tidak ada | **Fase 1 (langkah 1–3):** D1 butir P1–P4 ditandatangani manusia + blocker readiness Phase 0 yang relevan selesai. **Fase 2 (langkah 4–5):** D4 disetujui. **Fase 3 (langkah 6–8):** D2 disetujui. **Fase 4 (langkah 9–14):** D3 disetujui (termasuk D3-f & D3-g untuk tabel event). Status keputusan **hanya** berubah oleh manusia (PROPOSED → APPROVED). |
++| 1 | `dim_geo` | Langkah 0 (**D1 disetujui**) | T-GEO-01…T-GEO-10; G-05; V-58…V-63 |
++| 2 | `dim_wilayah_successor` | Langkah 0 (**D1 disetujui**) + `dim_geo` | T-WS-01…T-WS-09 |
++| 3 | `dim_period` | Langkah 0 (**D1 disetujui**) | T-PER-01…T-PER-06; V-64…V-66 |
++| 4 | `gold_price_index` | `dim_geo`, `dim_period`, Langkah 0 (D1) | T-PI-01…T-PI-12; V-01…V-06 |
++| 5 | `gold_price_growth` | `dim_geo`, `dim_period`, langkah 4, Langkah 0 (**D4 disetujui**) | T-PG-01…T-PG-11; V-07…V-12; D4 |
++| 6 | `gold_housing_backlog` | `dim_geo`, `dim_wilayah_successor`, Langkah 0 (**D2 disetujui**) | T-HB-01…T-HB-17; V-13…V-19 |
++| 7 | `gold_housing_condition` | `dim_geo`, Langkah 0 (D1) | T-HC-01…T-HC-12; V-20…V-25 |
++| 8 | `gold_socioeconomic` | `dim_geo`, Langkah 0 (D1) | T-SO-01…T-SO-10; V-26…V-31 |
++| 9 | `gold_supply_project_event` | `dim_geo`, `dim_period`, Langkah 0 (**D3 disetujui**, D3-f/D3-g) | T-SE-01…T-SE-13; V-32…V-39 |
++| 10 | `gold_supply_project_latest` | Langkah 0 (**D3 disetujui**), `dim_geo`, `dim_period` | T-SPL-01…T-SPL-12 |
+ | 11 | `gold_supply_province_monthly` | Langkah 9 | T-SPM-01…T-SPM-09; V-40…V-43 |
+ | 12 | `gold_supply_province_latest` | `dim_geo`, `dim_period`, langkah 10 | T-SPL2-01…T-SPL2-09 |
+ | 13 | `gold_supply_regency_latest` | `dim_geo`, `dim_period`, langkah 10 | T-SRL-01…T-SRL-10 |
+--- /tmp/phase0_backup/gold_data_contracts.md	2026-11-18 17:39:47.455692886 +0700
++++ docs/gold_data_contracts.md	2026-11-18 17:56:24.575663789 +0700
+@@ -588,6 +588,7 @@
+ |---|---|
+ | **Source Silver** | `dimensions/dim_geography` + `dim_province` + `dim_regency` + `dim_district` |
+ | **Grain** | satu baris per (level, `geography_code`) bila kode ada; per (level, `geography_name_norm`) bila tidak |
++| **Primary key** | **Belum dapat ditetapkan tegas — menunggu keputusan manusia (D1-f, OPEN).** Kunci yang tertulis sebelumnya (`geo_key` + (level, `geography_code`) / (level, `geography_name_key`)) **tidak unik**: 2.682 baris tanpa kode menghasilkan **91 grup duplikat** pada (level, `geography_name_key`). Bukti kandidat yang unik: (level, `geography_code`) 0 duplikat (553 baris berkode); (`parent_geography_code`, `geography_name` (mentah)) 2.682/2.682 unik; Silver `dimensions/dim_district` (`regency_code`, `district_name`) 2.682/2.682 unik — tetapi kandidat itu memakai **nama mentah**, jadi berbeda dari grain di kontrak, dan memilihannya berarti mengubah grain. Referensi: `docs/gold_implementation_plan.md` §3.13; `docs/gold_implementation_readiness_report.md` §5. |
+ | **Dimensions** | `geography_level`, `geography_code`, `geography_name`, `geography_name_norm`, `geography_name_key` (kunci normalisasi), `parent_geography_code`, `parent_geography_name`, `province_code`, `province_name`, `geography_status` |
+ | **Measures** | `is_official_code` (bool), `join_eligible` (bool), `validation_status` (string) |
+ | **Join** | — |
+@@ -624,7 +625,7 @@
+ |---|---|
+ | **Source** | bukti BPS Statistics Table snapshot 2026-11-05 (`vervar[].label`) + `docs/gold_open_decisions.md` §1.2 (B1–B13) |
+ | **Grain** | satu baris per **nama wilayah baru** (grain = nama, bukan kode) |
+-| **Business key** | `nama_baru` (primary key tabel) |
++| **Business key** | PK = `successor_key` (surrogate) + (`nama_baru`, `nama_lama`) — `docs/gold_implementation_plan.md` §3.14. **Kunci bisnis sudah tegas**: `nama_baru` unik pada 29 baris (3 kandidat/metadata + 26 D1-e; 29 distinct), dan (`nama_baru`, `nama_lama`) unik 29/29. |
+ | **Dimensions** | `nama_baru`, `nama_lama`, `kode_lama`, `jenis_perubahan` (`ganti_nama_gabungan_tanpa_kode_terpisah` \| `ganti_nama_metadata_saja` \| `ganti_kode` \| `label_pemendekan`), `confidence` (`rendah` \| `sedang` \| `tinggi`) |
+ | **Measures** | `bukti_sumber` (string), `cakupan_tidak_terdefinisi` (boolean), `status_terpetakan` (string), `join_eligible` (boolean), `dampak_join` (string) |
+ | **Join** | ke `dim_geo` **hanya lewat nama** — tidak pernah lewat `kode_lama` sebagai kunci join. `join_eligible=false` untuk kandidat (Pasangkayu, Kepulauan Tanimbar) dan untuk 26 entri Papua (`ganti_kode`) |
+@@ -675,6 +676,7 @@
+ |---|---|
+ | **Source Silver** | `dimensions/dim_period` + turunan dari Tapera (`bulan_ym`) dan BPS (`observation_year`) |
+ | **Grain** | satu baris per (`period_type`, `period_key`) |
++| **Primary key** | `period_key_id` (surrogate) + (`period_type`, `period_key`) — **kunci bisnis sudah tegas**: unik untuk **117** baris = 35 triwulan (`dimensions/dim_period`, 35 `period` distinct) + 78 bulan (Tapera `bulan` 2020-06 … 2026-11) + 4 tahun (BPS `observation_year` 2019, 2023, 2025, 2026). Referensi: `docs/gold_implementation_plan.md` §3.15; T-PER-01/T-PER-02; V-64. |
+ | **Dimensions** | `period_type` (`quarter` \| `month` \| `annual`), `period_key` (`2026Q3` \| `2026-10` \| `2026`), `year`, `quarter`, `month`, `period_label`, `period_index` |
+ | **Measures** | `is_period_end` (bool) |
+ | **Known limitations** | Silver `dim_period` hanya triwulan 2018Q1–2026Q3 (35 baris) dengan `period_index` mulai 8073 (bukan 1) — Gold **wajib** menyediakan `period_index` baru yang dimulai dari 1 per `period_type` agar bisa diurutkan |
+--- /tmp/phase0_backup/gold_layer_design.md	2026-11-18 17:39:47.455692886 +0700
++++ docs/gold_layer_design.md	2026-11-18 17:49:26.535675988 +0700
+@@ -78,7 +78,10 @@
+ | **D4** | Anomali Samarinda (`qoq` 2022Q3 + `yoy` 2023Q2) | **PROPOSED** | Nilai asli dipertahankan (tanpa rescale/imputasi/penghapusan); **16 baris** Samarinda diberi `anomaly_flag='anomaly_rebase_2002_2018'`, `qc_flag='anomaly_rebase_2002_2018'`, `is_forecasting_eligible=false`; 16 baris dikecualikan dari fitur forecasting | `docs/gold_open_decisions.md` §4.1–§4.6; `docs/gold_pre_freeze_audit.md` §4; `data/raw/bank_indonesia/bi_shpr_metadata_2022.pdf` §5.4 |
+ 
+ **D1–D4 = PROPOSED.** Semuanya diajukan sebagai usulan berbasis bukti; **belum ada persetujuan
+-manusia**. Build Gold tidak boleh dimulai sebelum persetujuan eksplisit.
++manusia**. Build Gold **berlaku per fase**: Fase 1 (dimensi) boleh dimulai setelah manusia
++menyetujui **D1** (P1–P4); Fase 2 (harga) butuh **D4**; Fase 3 (backlog & kondisi) butuh **D2**;
++Fase 4 (supply Tapera) butuh **D3**. D2/D3/D4 **bukan** syarat Fase 1. Rincian gate:
++`docs/gold_implementation_plan.md` §1.3 dan §4.
+ 
+ ### 0b.2 Angka final backlog (level dan satuan dibedakan)
+ 
+@@ -579,7 +582,8 @@
+ 
+ Urutannya penting karena fact Gold tidak boleh dibangun sebelum `dim_geo` siap.
+ Langkah yang ditandai **PROPOSED** (1b, 5 sebagian, 8b) **tidak boleh dieksekusi** sebelum ada
+-persetujuan manusia atas D1–D4 (§0b.1).
++persetujuan manusia atas keputusan yang **relevan dengan fase langkah tersebut** (§0b.1): Fase 1
++butuh **D1**, Fase 2 butuh **D1 + D4**, Fase 3 butuh **D1 + D2**, Fase 4 butuh **D1 + D3**.
+ 
+ | Langkah | Keluaran | Prasyarat | Pemeriksaan yang dijalankan |
+ |---|---|---|---|
+--- /tmp/phase0_backup/gold_human_decision_review.md	2026-11-18 17:39:47.455692886 +0700
++++ docs/gold_human_decision_review.md	2026-11-18 17:50:15.811674550 +0700
+@@ -296,6 +296,7 @@
+ | D-10 | BPS IHPP | tidak masuk Silver/Gold v1 (limitasi terdokumentasi) |
+ | D1-c | Bukti cakupan kode 7605 & 8101 | tidak ada dokumen resmi |
+ | D1-e | Cakupan 26 entri Papua | metadata dulu atau rekodifikasi saat Silver dibangun ulang |
++| **D1-f** | **Primary key `dim_geo` untuk baris tanpa kode** | kunci di kontrak `(level, `geography_name_key`)` **tidak unik** — 91 grup duplikat pada 2.682 baris district. Kandidat yang terbukti unik memakai nama mentah → berarti mengubah grain, butuh keputusan manusia |
+ | D3-f | Ordinal baris sumber untuk PK | butuh keputusan manusia: Gold boleh baca-ulang raw saat build |
+ | D3-g | Kosakata `metric_basis` | 2 opsi: normalisasi Gold vs pertahankan literal Silver |
+ 
+@@ -304,7 +305,9 @@
+ ## 6. Daftar keputusan yang membutuhkan persetujuan manusia
+ 
+ Setiap butir di bawah **tidak** boleh dieksekusi (dibuat tabel Gold, dedup baris, mapping
+-wilayah) sebelum manusia mencentang.
++wilayah) sebelum manusia mencentang. **Gerbang berlaku per fase:** P1–P4 + P16 membuka **Fase 1**
++(dimensi); P12–P14 membuka **Fase 2** (harga); P5–P6 membuka **Fase 3** (backlog & kondisi);
++P7–P11 membuka **Fase 4** (supply Tapera). D2/D3/D4 **tidak** menjadi syarat Fase 1.
+ 
+ - [ ] **P1** D1 — master wilayah v1 tetap master historis; `dim_wilayah_successor` tetap
+      (metadata, bukan tabel join).
+@@ -326,6 +329,10 @@
+       Samarinda.
+ - [ ] **P15** D2/D3/D4 — **D2** satu-satunya yang boleh dinaikkan ke APPROVED lebih dulu; D1,
+       D3, D4 tetap PROPOSED sampai P1–P4, P7–P11, P12–P14 disetujui.
++- [ ] **P16** D1-f — primary key `dim_geo` untuk 2.682 baris tanpa kode (district): kunci
++      kontrak `(level, `geography_name_key`)` menghasilkan **91 grup duplikat**; pilih kunci yang
++      sah (butuh perubahan grain) atau tetapkan lain. **Sampai ini diputuskan `dim_geo` tidak
++      boleh dibangun.** Bukti: `docs/gold_implementation_readiness_report.md` §5.
+ 
+ ---
+ 
+--- /tmp/phase0_backup/gold_open_decisions.md	2026-11-18 17:39:47.455692886 +0700
++++ docs/gold_open_decisions.md	2026-11-18 17:50:28.283674186 +0700
+@@ -199,6 +199,15 @@
+       master), atau (b) batasi D1 eksplisit ke ganti-nama dan buka item terpisah untuk rekodifikasi
+       Papua? (Kode baru di BPS 2026-11-05 tidak punya baris data, dan seluruh Silver memakai kode
+       master v1 secara konsisten → dampak saat ini nol.)
++- [ ] **D1-f (baru, dari readiness Phase 0, 2026-11-18)**: primary key `dim_geo` untuk 2.682 baris
++      tanpa kode (district). Kunci di kontrak `(geography_level, `geography_name_key`)` **tidak unik**:
++      **91 grup duplikat** (mis. "Tanjung" ×3, "Tebing Tinggi" ×3). Kandidat yang terbukti unik —
++      (`parent_geography_code`, `geography_name` mentah) dan Silver `dimensions/dim_district`
++      (`regency_code`, `district_name`), keduanya 2.682/2.682 — memakai **nama mentah**, sehingga
++      **mengubah grain** dari `geography_name_key`. Opsi: (a) ubah grain ke nama mentah + kode induk;
++      (b) pertahankan grain dan tetapkan PK lain (mis. baris dengan urutan stabil + surrogate);
++      (c) karantina district tanpa kode (tidak masuk `dim_geo`). **Sampai diputuskan `dim_geo` tidak
++      boleh dibangun.** Bukti: `docs/gold_implementation_readiness_report.md` §5.
+ 
+ ### 1.6 Dampak ke desain Gold & pipeline
+ 

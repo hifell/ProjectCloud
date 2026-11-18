@@ -1,0 +1,10 @@
+# Dependency runtime (verified 2026-11-18)
+
+# Wajib: membaca Gold Parquet, validator, kamus data, API lokal
+pandas==2.3.3
+pyarrow==24.0.0
+numpy==2.5.4
+
+# Opsional: hanya bila ingin menjalankan pipeline Silver/Gold penuh (butuh JDK 17
+# dan jar Delta di libs/). Anggota 2 tidak perlu ini untuk mulai bekerja.
+pyspark==3.4.4

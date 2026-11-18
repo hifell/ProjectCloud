@@ -1,0 +1,68 @@
+run_id,started_at_utc,stage,status,seconds,detail
+20261118T164255Z,2026-11-18T16:42:55+00:00,raw,OK,0.72,checked=33 ok=33 mismatch=0 missing=0
+20261118T164255Z,2026-11-18T16:42:55+00:00,silver,OK,120.3,tabel=18 berubah_vs_sebelumnya=0
+20261118T164255Z,2026-11-18T16:42:55+00:00,gold,OK,0.0,SKIP: Silver tidak berubah dan artefak Gold ada (gunakan --force untuk rebuild)
+20261118T164255Z,2026-11-18T16:42:55+00:00,validate,OK,1.58,PASS=120 WARN=4 FAIL=0
+20261118T164255Z,2026-11-18T16:42:55+00:00,finger,OK,0.02,"10 tabel, identik_dengan_run_sebelumnya=False"
+20261118T164515Z,2026-11-18T16:45:15+00:00,raw,OK,0.75,checked=33 ok=33 mismatch=0 missing=0
+20261118T164515Z,2026-11-18T16:45:15+00:00,silver,OK,167.76,tabel=18 berubah_vs_sebelumnya=0 first_run=False
+20261118T164515Z,2026-11-18T16:45:15+00:00,gold,OK,145.07,"build_gold selesai, 10 file parquet"
+20261118T164515Z,2026-11-18T16:45:15+00:00,validate,OK,2.84,PASS=120 WARN=4 FAIL=0
+20261118T164515Z,2026-11-18T16:45:15+00:00,finger,OK,0.04,"10 tabel, identik_dengan_run_sebelumnya=False"
+20261118T165032Z,2026-11-18T16:50:32+00:00,raw,OK,1.06,checked=33 ok=33 mismatch=0 missing=0
+20261118T165032Z,2026-11-18T16:50:32+00:00,silver,OK,0.28,"file=420 combined=b665096448cc4da5 berubah=0 ditambah=420 dihapus=18 first_run=False format_changed=True [] ['bank_indonesia/fact_price_growth/.part-00000-b26468b1-cec0-4243-b88c-57dc289ab52b-c000.snappy.parquet.crc', 'bank_indonesia/fact_price_growth/.part-00000-c3376e07-1953-48f6-8a5f-6c82982138d8-c000.snappy.parquet.crc', 'bank_indonesia/fact_price_growth/.part-00001-85316937-fa7e-4f71-8fdc-068034c51b7c-c000.snappy.parquet.crc'] ['bank_indonesia/fact_price_index', 'bank_indonesia/fact_price_g"
+20261118T165150Z,2026-11-18T16:51:50+00:00,raw,OK,1.13,checked=33 ok=33 mismatch=0 missing=0
+20261118T165150Z,2026-11-18T16:51:50+00:00,silver,OK,0.27,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T165032Z,2026-11-18T16:50:32+00:00,gold,FAILED,101.23,build_gold.py exit=1
+20261118T165216Z,2026-11-18T16:52:16+00:00,raw,OK,1.0,checked=33 ok=33 mismatch=0 missing=0
+20261118T165216Z,2026-11-18T16:52:16+00:00,silver,OK,0.18,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T165216Z,2026-11-18T16:52:16+00:00,gold,OK,0.0,SKIP: Silver tidak berubah dan artefak Gold ada (gunakan --force untuk rebuild)
+20261118T165216Z,2026-11-18T16:52:16+00:00,validate,OK,1.74,PASS=120 WARN=4 FAIL=0
+20261118T165216Z,2026-11-18T16:52:16+00:00,finger,OK,0.04,"10 tabel, identik_dengan_run_sebelumnya=True"
+20261118T165540Z,2026-11-18T16:55:40+00:00,raw,OK,0.77,checked=33 ok=33 mismatch=0 missing=0
+20261118T165540Z,2026-11-18T16:55:40+00:00,silver,OK,0.15,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T165540Z,2026-11-18T16:55:40+00:00,gold,OK,134.01,"build_gold selesai, 10 file parquet"
+20261118T165540Z,2026-11-18T16:55:40+00:00,validate,OK,2.1,PASS=120 WARN=4 FAIL=0
+20261118T165540Z,2026-11-18T16:55:40+00:00,finger,OK,0.07,"10 tabel, identik_dengan_run_sebelumnya=False"
+20261118T170758Z,2026-11-18T17:07:58+00:00,raw,OK,0.76,checked=33 ok=33 mismatch=0 missing=0
+20261118T170758Z,2026-11-18T17:07:58+00:00,silver,OK,0.2,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T170758Z,2026-11-18T17:07:58+00:00,gold,OK,127.3,"build_gold selesai, 10 file parquet"
+20261118T170758Z,2026-11-18T17:07:58+00:00,validate,OK,2.27,PASS=120 WARN=4 FAIL=0
+20261118T170758Z,2026-11-18T17:07:58+00:00,finger,ERROR,3.3,TypeError: unhashable type: 'dict'
+20261118T171012Z,2026-11-18T17:10:12+00:00,raw,OK,0.71,checked=33 ok=33 mismatch=0 missing=0
+20261118T171012Z,2026-11-18T17:10:12+00:00,silver,OK,0.16,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T171012Z,2026-11-18T17:10:12+00:00,gold,OK,106.99,"build_gold selesai, 10 file parquet"
+20261118T171012Z,2026-11-18T17:10:12+00:00,validate,OK,2.06,PASS=120 WARN=4 FAIL=0
+20261118T171012Z,2026-11-18T17:10:12+00:00,finger,ERROR,3.37,TypeError: unhashable type: 'dict'
+20261118T171207Z,2026-11-18T17:12:07+00:00,raw,OK,0.69,checked=33 ok=33 mismatch=0 missing=0
+20261118T171207Z,2026-11-18T17:12:07+00:00,silver,OK,0.15,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T171207Z,2026-11-18T17:12:07+00:00,gold,OK,0.0,SKIP: Silver tidak berubah dan artefak Gold ada (gunakan --force untuk rebuild)
+20261118T171207Z,2026-11-18T17:12:07+00:00,validate,OK,1.74,PASS=120 WARN=4 FAIL=0
+20261118T171207Z,2026-11-18T17:12:07+00:00,finger,ERROR,3.65,TypeError: unhashable type: 'dict'
+20261118T171248Z,2026-11-18T17:12:48+00:00,finger,ERROR,2.64,TypeError: unhashable type: 'dict'
+20261118T171325Z,2026-11-18T17:13:25+00:00,finger,OK,2.53,"10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan)"
+20261118T171333Z,2026-11-18T17:13:33+00:00,raw,OK,0.78,checked=33 ok=33 mismatch=0 missing=0
+20261118T171333Z,2026-11-18T17:13:33+00:00,silver,OK,0.13,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T171333Z,2026-11-18T17:13:33+00:00,gold,OK,109.95,"build_gold selesai, 10 file parquet"
+20261118T171333Z,2026-11-18T17:13:33+00:00,validate,OK,1.93,PASS=120 WARN=4 FAIL=0
+20261118T171333Z,2026-11-18T17:13:33+00:00,finger,OK,2.72,"10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan)"
+20261118T171530Z,2026-11-18T17:15:30+00:00,raw,OK,0.92,checked=33 ok=33 mismatch=0 missing=0
+20261118T171530Z,2026-11-18T17:15:30+00:00,silver,OK,0.16,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T171530Z,2026-11-18T17:15:30+00:00,gold,OK,111.35,"build_gold selesai, 10 file parquet"
+20261118T171530Z,2026-11-18T17:15:30+00:00,validate,OK,1.91,PASS=120 WARN=4 FAIL=0
+20261118T171530Z,2026-11-18T17:15:30+00:00,finger,OK,3.67,"10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan)"
+20261118T171729Z,2026-11-18T17:17:29+00:00,raw,OK,0.76,checked=33 ok=33 mismatch=0 missing=0
+20261118T171729Z,2026-11-18T17:17:29+00:00,silver,OK,0.39,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T171729Z,2026-11-18T17:17:29+00:00,gold,OK,0.0,SKIP: Silver tidak berubah dan artefak Gold ada (gunakan --force untuk rebuild)
+20261118T171729Z,2026-11-18T17:17:29+00:00,validate,OK,2.07,PASS=120 WARN=4 FAIL=0
+20261118T171729Z,2026-11-18T17:17:29+00:00,finger,OK,2.85,"10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan)"
+20261118T172720Z,2026-11-18T17:27:20+00:00,raw,OK,0.68,checked=33 ok=33 mismatch=0 missing=0
+20261118T172720Z,2026-11-18T17:27:20+00:00,silver,OK,0.22,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T172720Z,2026-11-18T17:27:20+00:00,gold,OK,90.19,"build_gold selesai, 10 file parquet"
+20261118T172720Z,2026-11-18T17:27:20+00:00,validate,OK,1.79,PASS=124 WARN=4 FAIL=0
+20261118T172720Z,2026-11-18T17:27:20+00:00,finger,OK,3.17,"10 tabel, identik_dengan_run_sebelumnya=False (banding konten stabil, kolom waktu build dikecualikan)"
+20261118T173737Z,2026-11-18T17:37:37+00:00,raw,OK,0.67,checked=33 ok=33 mismatch=0 missing=0
+20261118T173737Z,2026-11-18T17:37:37+00:00,silver,OK,0.18,file=420 combined=b665096448cc4da5 berubah=0 ditambah=0 dihapus=0 first_run=False format_changed=False
+20261118T173737Z,2026-11-18T17:37:37+00:00,gold,OK,83.25,"build_gold selesai, 10 file parquet"
+20261118T173737Z,2026-11-18T17:37:37+00:00,validate,OK,1.85,PASS=124 WARN=4 FAIL=0
+20261118T173737Z,2026-11-18T17:37:37+00:00,finger,OK,3.13,"10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan)"

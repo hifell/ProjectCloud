@@ -1,0 +1,72 @@
+{
+  "built_at_utc": "2026-11-18T15:25:00+00:00",
+  "sources": {
+    "province_and_regency_codes": "BPS Statistics Table (kode wilayah BPS)",
+    "district_names": "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)"
+  },
+  "reference_year": {
+    "bps": 2025,
+    "tapera": 2026
+  },
+  "mapping_algorithm": {
+    "name": "CACM (Code-Anchored Candidate Matching)",
+    "module": "scripts/_geography_cacm.py",
+    "code_registry": "BPS master v1 (514 kabupaten/kota, 38 provinsi)",
+    "alias_source": "payload BPS 2026-11-05 (hanya untuk kode yang ada di registry)",
+    "rules": [
+      "kode hanya dari registry master v1; tidak ada kode yang ditebak",
+      "tipe KAB/KOTA adalah bagian dari kunci pencocokan",
+      "kandidat ambigu ditolak (tidak ada last-wins)",
+      "kandidat lintas provinsi ditolak",
+      "nama gabungan payload 'X / Y' tidak dipaksa menjadi kode"
+    ],
+    "registry_codes": 514,
+    "payload_aliases_used": 514,
+    "payload_codes_excluded_outside_registry": 65,
+    "type_conflicts": [
+      {
+        "code": "6302",
+        "master_label": "Kota Baru",
+        "master_type": "KOTA",
+        "payload_label": "Kotabaru",
+        "payload_type": "KAB",
+        "resolution": "master_alias_dropped_payload_alias_used"
+      }
+    ],
+    "pending_combined_names": {
+      "1206": "Toba",
+      "7605": "Pasangkayu",
+      "8101": "Kepulauan Tanimbar"
+    },
+    "district_status_counts": {
+      "name_matched_no_official_code": 2678,
+      "unmatched_code": 4
+    },
+    "district_match_tier_counts": {
+      "1.0": 2603,
+      "3.0": 69,
+      "2.0": 6
+    }
+  },
+  "counts": {
+    "dim_province": 38,
+    "dim_regency": 514,
+    "dim_district": 2682,
+    "dim_geography": 3235,
+    "district_with_regency": 2678,
+    "district_without_regency": 4,
+    "regency_without_province": 0
+  },
+  "raw_checksums": {
+    "checked": 33,
+    "ok": 33,
+    "mismatch": [],
+    "missing": [],
+    "extra": []
+  },
+  "limitations": [
+    "Kode kecamatan resmi tidak tersedia di lingkungan ini (host Kemendagri dan kodewilayah.bps.go.id tidak resolve); dim_district geography_code sengaja NULL.",
+    "Nama wilayah BPS mengikuti ejaan BPS; Tapera memakai nama dengan prefiks KAB/KOTA.",
+    "Tiga wilayah (Toba, Pasangkayu, Kepulauan Tanimbar) tidak punya kode BPS terpisah pada snapshot sumber; barisnya tetap NULL dengan alasan tercatat."
+  ]
+}

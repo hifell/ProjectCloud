@@ -1,0 +1,2176 @@
+{
+  "generated_at_utc": "2026-11-18T06:21:41+00:00",
+  "silver_root": "/home/thufail/ProjectCloud/data/silver",
+  "tables": {
+    "bank_indonesia/fact_price_index": {
+      "rows": 2680,
+      "columns": [
+        {
+          "name": "level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area_label_variant",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area_label_source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area_label_source_en",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "building_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "index_value",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "geography_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_match_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "matched_official_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "vintage",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "base_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "index_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "market_segment",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area_source_note",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "qc_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "qc_note",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "area_label_variant": 2680,
+        "area_label_source_en": 2608,
+        "geography_code": 256,
+        "matched_official_name": 128
+      },
+      "categorical_top": {
+        "level": {
+          "city": 2432,
+          "national": 248
+        },
+        "area": {
+          "NASIONAL": 248,
+          "BALIKPAPAN": 128,
+          "BANDUNG": 128,
+          "BANDAR LAMPUNG": 128,
+          "BANJARMASIN": 128,
+          "BATAM": 128,
+          "GABUNGAN 18 KOTA": 128,
+          "DENPASAR": 128
+        },
+        "building_type": {
+          "BESAR": 670,
+          "KECIL": 670,
+          "MENENGAH": 670,
+          "TOTAL": 670
+        },
+        "geography_match_status": {
+          "matched": 2424,
+          "non_geographic_aggregate": 128,
+          "ambiguous_multi_region": 128
+        },
+        "geography_level": {
+          "regency": 2176,
+          "national": 248,
+          "aggregate_group": 128,
+          "city": 128
+        },
+        "source_institution": {
+          "Bank Indonesia": 2680
+        },
+        "index_type": {
+          "IHPR_Primer": 2680
+        },
+        "qc_flag": {
+          "ok": 2263,
+          "carried_forward": 417
+        }
+      }
+    },
+    "bank_indonesia/fact_price_growth": {
+      "rows": 4864,
+      "columns": [
+        {
+          "name": "area",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "building_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "growth_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area_label_variant",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area_label_source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "area_label_source_en",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_match_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "matched_official_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "vintage",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "base_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "growth_value_pct",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "area_source_note",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "qc_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "qc_note",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "area_label_variant": 4608,
+        "area_label_source_en": 4864,
+        "geography_code": 512,
+        "matched_official_name": 256
+      },
+      "categorical_top": {
+        "area": {
+          "BALIKPAPAN": 256,
+          "BANDAR LAMPUNG": 256,
+          "BANDUNG": 256,
+          "BANJARMASIN": 256,
+          "BATAM": 256,
+          "DENPASAR": 256,
+          "GABUNGAN 18 KOTA": 256,
+          "JABODEBEK-BANTEN": 256
+        },
+        "building_type": {
+          "BESAR": 1216,
+          "KECIL": 1216,
+          "MENENGAH": 1216,
+          "TOTAL": 1216
+        },
+        "growth_type": {
+          "qoq": 2432,
+          "yoy": 2432
+        },
+        "geography_match_status": {
+          "matched": 4352,
+          "non_geographic_aggregate": 256,
+          "ambiguous_multi_region": 256
+        },
+        "geography_level": {
+          "regency": 4352,
+          "aggregate_group": 256,
+          "city": 256
+        },
+        "source_institution": {
+          "Bank Indonesia": 4864
+        },
+        "qc_flag": {
+          "ok": 4680,
+          "carried_forward": 184
+        }
+      }
+    },
+    "bps/fact_housing_backlog": {
+      "rows": 2212,
+      "columns": [
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_name_source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_name_occurrence",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "matched_official_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_match_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "candidate_codes",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "qc_flag",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "backlog_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "observation_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "value_pct",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "households_thousand",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "value_pct_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "households_thousand_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "unit_pct",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "unit_households",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "extraction_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_page",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "source_line",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "source_text",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "indicator_definition",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_publication",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_table",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "frequency",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "geography_code": 36,
+        "matched_official_name": 36,
+        "candidate_codes": 2184,
+        "value_pct": 36,
+        "households_thousand": 36
+      },
+      "categorical_top": {
+        "geography_level": {
+          "regency": 2056,
+          "province": 152,
+          "national": 4
+        },
+        "geography_match_status": {
+          "matched": 2176,
+          "ambiguous_truncated_name": 28,
+          "unmatched": 8
+        },
+        "qc_flag": {
+          "ok": 2148,
+          "source_value_missing": 36,
+          "ambiguous_truncated_source_name": 28
+        },
+        "backlog_type": {
+          "backlog_1": 1106,
+          "backlog_2": 1106
+        },
+        "source_institution": {
+          "BPS": 2212
+        },
+        "frequency": {
+          "tahunan": 2212
+        }
+      }
+    },
+    "bps/fact_housing_condition": {
+      "rows": 1148,
+      "columns": [
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "matched_official_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_match_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_geography_key",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "indicator_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "indicator_subcategory",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "indicator_definition",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "observation_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_publication",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_table",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "frequency",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "geography_code": 3,
+        "matched_official_name": 3
+      },
+      "categorical_top": {
+        "geography_level": {
+          "regency": 1028,
+          "province": 114,
+          "national": 3,
+          "settlement_type": 3
+        },
+        "geography_match_status": {
+          "matched": 1145,
+          "not_geographic": 3
+        },
+        "indicator_code": {
+          "hunian_layak": 553,
+          "luas_lantai_ge7_2": 514,
+          "sanitasi_layak": 39,
+          "status_kepemilikan_milik_sendiri": 39,
+          "air_minum_layak": 3
+        },
+        "indicator_subcategory": {
+          "": 1145,
+          "Perkotaan": 1,
+          "Perdesaan": 1,
+          "Perkotaan + Perdesaan": 1
+        },
+        "unit": {
+          "persen": 1148
+        },
+        "source_institution": {
+          "BPS": 1148
+        },
+        "frequency": {
+          "tahunan": 1148
+        }
+      }
+    },
+    "bps/fact_socioeconomic": {
+      "rows": 623,
+      "columns": [
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "matched_official_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_match_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_geography_key",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "indicator_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "indicator_subcategory",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "subcategory_source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "indicator_definition",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "observation_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "value",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_publication",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_table",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "frequency",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {},
+      "categorical_top": {
+        "geography_level": {
+          "regency": 514,
+          "province": 106,
+          "national": 3
+        },
+        "geography_match_status": {
+          "matched": 623
+        },
+        "indicator_code": {
+          "pengeluaran_per_kapita": 553,
+          "proporsi_milik_dan_sewa": 70
+        },
+        "indicator_subcategory": {
+          "": 553,
+          "Milik Sendiri": 35,
+          "Sewa/Kontrak": 35
+        },
+        "unit": {
+          "ribu rupiah/orang/tahun": 553,
+          "persen": 70
+        },
+        "source_institution": {
+          "BPS": 623
+        },
+        "frequency": {
+          "tahunan": 623
+        }
+      }
+    },
+    "bp_tapera/fact_supply_event": {
+      "rows": 274825,
+      "columns": [
+        {
+          "name": "perumahan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "pengembang",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "asosiasi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "provinsi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "kabupaten",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "kecamatan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "regency_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_mapping_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tipe_rumah",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "bulan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "bulan_source_date",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Kavling",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Ready",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Tersedia",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_units_recorded",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "duplicate_grain_flag",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "event_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "data_nature",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class_note",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_stock_snapshot",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "asosiasi": 2108,
+        "regency_code": 284
+      },
+      "categorical_top": {
+        "geography_mapping_status": {
+          "matched": 274541,
+          "unmatched": 284
+        },
+        "tipe_rumah": {
+          "tapak": 271697,
+          "susun": 3128
+        },
+        "duplicate_grain_flag": {
+          "False": 274746,
+          "True": 79
+        },
+        "data_nature": {
+          "status_change_record": 274825
+        },
+        "metric_class": {
+          "administrative_status_record": 274825
+        },
+        "is_stock_snapshot": {
+          "False": 274825
+        }
+      }
+    },
+    "bp_tapera/fact_supply_project_latest": {
+      "rows": 34470,
+      "columns": [
+        {
+          "name": "perumahan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "pengembang",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "asosiasi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "provinsi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "kabupaten",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "kecamatan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "regency_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_mapping_status",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tipe_rumah",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "bulan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "bulan_source_date",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Kavling",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Ready",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Tersedia",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "total_units_recorded",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "duplicate_grain_flag",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "event_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "state_as_of",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_file",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "data_nature",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class_note",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_stock_snapshot",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "asosiasi": 475,
+        "regency_code": 34
+      },
+      "categorical_top": {
+        "geography_mapping_status": {
+          "matched": 34436,
+          "unmatched": 34
+        },
+        "tipe_rumah": {
+          "tapak": 34139,
+          "susun": 331
+        },
+        "duplicate_grain_flag": {
+          "False": 34466,
+          "True": 4
+        },
+        "data_nature": {
+          "latest_recorded_state": 34470
+        },
+        "metric_class": {
+          "administrative_status_record": 34470
+        },
+        "is_stock_snapshot": {
+          "False": 34470
+        }
+      }
+    },
+    "bp_tapera/fact_supply_province_latest_state": {
+      "rows": 287,
+      "columns": [
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "provinsi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tipe_rumah",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "state_year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Kavling",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Ready",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Tersedia",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "projects",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "state_as_of",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_basis",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_stock_snapshot",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {},
+      "categorical_top": {
+        "tipe_rumah": {
+          "tapak": 248,
+          "susun": 39
+        },
+        "state_year": {
+          "2024": 46,
+          "2026": 46,
+          "2025": 43,
+          "2022": 42,
+          "2021": 40,
+          "2023": 37,
+          "2020": 33
+        },
+        "metric_basis": {
+          "latest_recorded_state": 287
+        },
+        "metric_class": {
+          "administrative_status_record": 287
+        },
+        "is_stock_snapshot": {
+          "False": 287
+        }
+      }
+    },
+    "bp_tapera/fact_supply_regency_latest_state": {
+      "rows": 2014,
+      "columns": [
+        {
+          "name": "regency_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "kabupaten",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tipe_rumah",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "state_year",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Kavling",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Ready",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Tersedia",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "projects",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "state_as_of",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_basis",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_stock_snapshot",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {},
+      "categorical_top": {
+        "tipe_rumah": {
+          "tapak": 1921,
+          "susun": 93
+        },
+        "state_year": {
+          "2026": 444,
+          "2024": 413,
+          "2025": 377,
+          "2021": 273,
+          "2022": 189,
+          "2020": 162,
+          "2023": 156
+        },
+        "metric_basis": {
+          "latest_recorded_state": 2014
+        },
+        "metric_class": {
+          "administrative_status_record": 2014
+        },
+        "is_stock_snapshot": {
+          "False": 2014
+        }
+      }
+    },
+    "bp_tapera/fact_supply_developer_latest_state": {
+      "rows": 15096,
+      "columns": [
+        {
+          "name": "pengembang",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "asosiasi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "provinsi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tipe_rumah",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Kavling",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Ready",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Subsidi-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Tersedia",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "Komersil-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "projects",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "state_as_of",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_basis",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_stock_snapshot",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "asosiasi": 312
+      },
+      "categorical_top": {
+        "tipe_rumah": {
+          "tapak": 14844,
+          "susun": 252
+        },
+        "metric_basis": {
+          "latest_recorded_state": 15096
+        },
+        "metric_class": {
+          "administrative_status_record": 15096
+        },
+        "is_stock_snapshot": {
+          "False": 15096
+        }
+      }
+    },
+    "bp_tapera/fact_supply_province_monthly_events": {
+      "rows": 3238,
+      "columns": [
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "provinsi",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "bulan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tipe_rumah",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Kavling",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Ready",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Tersedia",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_records",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "projects",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "metric_basis",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_stock_snapshot",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {},
+      "categorical_top": {
+        "tipe_rumah": {
+          "tapak": 2773,
+          "susun": 465
+        },
+        "metric_basis": {
+          "event_sum_not_stock": 3238
+        },
+        "metric_class": {
+          "administrative_status_record": 3238
+        },
+        "is_stock_snapshot": {
+          "False": 3238
+        }
+      }
+    },
+    "bp_tapera/fact_supply_type_monthly_events": {
+      "rows": 147,
+      "columns": [
+        {
+          "name": "tipe_rumah",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "bulan",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Kavling",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Ready",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Subsidi-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Pembangunan",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Dibooking",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Tersedia",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_Komersil-Terjual",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "event_records",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "projects",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "metric_basis",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "metric_class",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_stock_snapshot",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "retrieved_at_utc",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {},
+      "categorical_top": {
+        "tipe_rumah": {
+          "tapak": 78,
+          "susun": 69
+        },
+        "metric_basis": {
+          "event_sum_not_stock": 147
+        },
+        "metric_class": {
+          "administrative_status_record": 147
+        },
+        "is_stock_snapshot": {
+          "False": 147
+        }
+      }
+    },
+    "dimensions/dim_geography": {
+      "rows": 3235,
+      "columns": [
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "parent_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "parent_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_from",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_to",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "reference_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "validation_status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "geography_code": 2682,
+        "parent_code": 160,
+        "parent_name": 39,
+        "valid_to": 3235
+      },
+      "categorical_top": {
+        "geography_level": {
+          "district": 2682,
+          "regency": 514,
+          "province": 38,
+          "national": 1
+        },
+        "reference_year": {
+          "2026": 2682,
+          "2025": 553
+        },
+        "validation_status": {
+          "name_matched_no_official_code": 2561,
+          "verified": 553,
+          "unmatched_code": 121
+        }
+      }
+    },
+    "dimensions/dim_province": {
+      "rows": 38,
+      "columns": [
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "province_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_from",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_to",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "reference_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "validation_status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "valid_to": 38
+      },
+      "categorical_top": {
+        "geography_level": {
+          "province": 38
+        },
+        "reference_year": {
+          "2025": 38
+        },
+        "validation_status": {
+          "verified": 38
+        }
+      }
+    },
+    "dimensions/dim_regency": {
+      "rows": 514,
+      "columns": [
+        {
+          "name": "regency_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "regency_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_from",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_to",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "reference_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "validation_status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "valid_to": 514
+      },
+      "categorical_top": {
+        "geography_level": {
+          "regency": 514
+        },
+        "reference_year": {
+          "2025": 514
+        },
+        "validation_status": {
+          "verified": 514
+        }
+      }
+    },
+    "dimensions/dim_district": {
+      "rows": 2682,
+      "columns": [
+        {
+          "name": "district_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "district_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "regency_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "regency_name_tapera",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "province_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "province_name_tapera",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "geography_level",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_from",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "valid_to",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "reference_year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "validation_status",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "district_code": 2682,
+        "regency_code": 121,
+        "province_code": 73,
+        "valid_to": 2682
+      },
+      "categorical_top": {
+        "geography_level": {
+          "district": 2682
+        },
+        "reference_year": {
+          "2026": 2682
+        },
+        "validation_status": {
+          "name_matched_no_official_code": 2561,
+          "unmatched_code": 121
+        }
+      }
+    },
+    "dimensions/dim_period": {
+      "rows": 35,
+      "columns": [
+        {
+          "name": "period",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "year",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "quarter",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "quarter_label",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "period_index",
+          "type": "bigint",
+          "nullable": true
+        },
+        {
+          "name": "is_quarter_end",
+          "type": "boolean",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {},
+      "categorical_top": {
+        "source_institution": {
+          "Bank Indonesia": 35
+        }
+      }
+    },
+    "dimensions/dim_property_type": {
+      "rows": 4,
+      "columns": [
+        {
+          "name": "building_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "building_type_label",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "min_building_area_sqm",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "max_building_area_sqm",
+          "type": "double",
+          "nullable": true
+        },
+        {
+          "name": "definition_source",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "source_institution",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "null_counts": {
+        "min_building_area_sqm": 1,
+        "max_building_area_sqm": 2
+      },
+      "categorical_top": {
+        "building_type": {
+          "KECIL": 1,
+          "MENENGAH": 1,
+          "TOTAL": 1,
+          "BESAR": 1
+        },
+        "source_institution": {
+          "Bank Indonesia": 4
+        }
+      }
+    }
+  }
+}

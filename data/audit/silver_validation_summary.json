@@ -1,0 +1,2197 @@
+{
+  "generated_at_utc": "2026-11-18T15:39:19+00:00",
+  "pass": 227,
+  "warning": 11,
+  "error": 0,
+  "by_status": {
+    "LOLOS_VALIDASI": 189,
+    "BERHASIL_DIBANGUN": 18,
+    "BERHASIL_DIBACA_KEMBALI": 18,
+    "LOLOS_DENGAN_CATATAN": 13
+  },
+  "checks": [
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 2680 baris x 23 kolom",
+      "value": 2680
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (23 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['period', 'area', 'building_type', 'vintage']",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "null_values",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "null pada kolom: {'geography_code': '256 (wilayah tidak terpetakan, sesuai status mapping)', 'area_label_variant': 2680}",
+      "value": 2680
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "referential_geography",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode geografi tidak ada di dim_geography",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "referential_period",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 periode tidak ada di dim_period",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "referential_property_type",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 tipe properti tidak ada di dim_property_type",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 4864 baris x 20 kolom",
+      "value": 4864
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (20 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['period', 'area', 'building_type', 'growth_type', 'vintage']",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "null_values",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "null pada kolom: {'geography_code': '512 (wilayah tidak terpetakan, sesuai status mapping)', 'area_label_variant': 4608}",
+      "value": 4608
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "referential_geography",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode geografi tidak ada di dim_geography",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "referential_period",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 periode tidak ada di dim_period",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "referential_property_type",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 tipe properti tidak ada di dim_property_type",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 2212 baris x 28 kolom",
+      "value": 2212
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (28 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['geography_level', 'geography_name', 'backlog_type', 'observation_year', 'geography_name_occurrence']",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "null_values",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "null pada kolom: {'geography_code': '36 (wilayah tidak terpetakan, sesuai status mapping)'}",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "referential_geography",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode geografi tidak ada di dim_geography",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 1148 baris x 17 kolom",
+      "value": 1148
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (17 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['geography_level', 'geography_name', 'indicator_code', 'indicator_subcategory', 'observation_year']",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "null_values",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "null pada kolom: {'geography_code': '3 (wilayah tidak terpetakan, sesuai status mapping)'}",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "referential_geography",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode geografi tidak ada di dim_geography",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 623 baris x 18 kolom",
+      "value": 623
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (18 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['geography_level', 'geography_name', 'indicator_code', 'indicator_subcategory', 'observation_year']",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "referential_geography",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode geografi tidak ada di dim_geography",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 274825 baris x 32 kolom",
+      "value": 274825
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (32 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "duplicate_key",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "3 grup duplikat pada key ['event_id']",
+      "value": 3
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "null_values",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "null pada kolom: {'regency_code': 284}",
+      "value": 284
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "no_stock_snapshot_claim",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris menandai diri sebagai snapshot stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "data_nature_declared",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "data_nature: ['status_change_record']",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 34470 baris x 34 kolom",
+      "value": 34470
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (34 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['perumahan', 'pengembang', 'tipe_rumah']",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "no_stock_snapshot_claim",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris menandai diri sebagai snapshot stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "data_nature_declared",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "data_nature: ['latest_recorded_state']",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 287 baris x 21 kolom",
+      "value": 287
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (21 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "metric_basis_present",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "metric_basis: ['latest_recorded_state'], null=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "latest_state_not_labelled_stock",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel latest_recorded_state tidak diberi label stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "no_stock_snapshot_claim",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris menandai diri sebagai snapshot stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 2014 baris x 22 kolom",
+      "value": 2014
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (22 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "metric_basis_present",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "metric_basis: ['latest_recorded_state'], null=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "latest_state_not_labelled_stock",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel latest_recorded_state tidak diberi label stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "no_stock_snapshot_claim",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris menandai diri sebagai snapshot stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 15096 baris x 21 kolom",
+      "value": 15096
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (21 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "metric_basis_present",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "metric_basis: ['latest_recorded_state'], null=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "latest_state_not_labelled_stock",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel latest_recorded_state tidak diberi label stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "no_stock_snapshot_claim",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris menandai diri sebagai snapshot stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 3238 baris x 21 kolom",
+      "value": 3238
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (21 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "metric_basis_present",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "metric_basis: ['event_sum_not_stock'], null=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "no_stock_snapshot_claim",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris menandai diri sebagai snapshot stok",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 147 baris x 19 kolom",
+      "value": 147
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (19 kolom)",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "metric_basis_present",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "metric_basis: ['event_sum_not_stock'], null=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "no_stock_snapshot_claim",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris menandai diri sebagai snapshot stok",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 38 baris x 8 kolom",
+      "value": 38
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (8 kolom)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['province_code']",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 514 baris x 9 kolom",
+      "value": 514
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (9 kolom)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['regency_code']",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 2682 baris x 12 kolom",
+      "value": 2682
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (12 kolom)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "district_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "district_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "regency_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "province_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['district_name', 'regency_code']",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "null_values",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "null pada kolom: {'regency_code': 4}",
+      "value": 4
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 3235 baris x 10 kolom",
+      "value": 3235
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (10 kolom)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "geography_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "code_column_is_string",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "parent_code: semua nilai string (tipe string)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "code_without_dot_zero",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "parent_code: tidak ada kode '.0'",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['geography_level', 'geography_name', 'parent_code']",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "null_values",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "null pada kolom: {'geography_code': 2682}",
+      "value": 2682
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "referential_geography",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode geografi tidak ada di dim_geography",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 35 baris x 7 kolom",
+      "value": 35
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (7 kolom)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['period']",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "referential_period",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 periode tidak ada di dim_period",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "table_built",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBANGUN",
+      "detail": "tabel terbangun: 4 baris x 6 kolom",
+      "value": 4
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "schema",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "schema lengkap (6 kolom)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "no_stringified_null_or_pickle",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada stringified-null ('<NA>', 'nan', 'None'), artefak pickle, atau serialisasi java.util.GregorianCalendar di kolom string",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "duplicate_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 grup duplikat pada key ['building_type']",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "null_values",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada null pada kolom kunci",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "referential_property_type",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 tipe properti tidak ada di dim_property_type",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "bulan_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "bulan: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "bulan_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "bulan: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "state_as_of_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "state_as_of: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "state_as_of_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "state_as_of: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "state_as_of_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "state_as_of: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "state_as_of_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "state_as_of: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "bulan_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "bulan: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "bulan_valid_month_format",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "bulan: null=0, nilai di luar format 'YYYY-MM'=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "event_id_matches_bulan",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: bulan pada event_id berbeda dari kolom bulan",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "geography_level_from_source_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: geography_level tidak cocok dengan kode_mentah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "geography_code_from_source_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: geography_code tidak cocok dengan kode_mentah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "source_key_code_resolvable",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris dengan kode wilayah sumber di luar master geografi",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "geography_level_from_source_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: geography_level tidak cocok dengan kode_mentah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "geography_code_from_source_key",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: geography_code tidak cocok dengan kode_mentah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "source_key_code_resolvable",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris dengan kode wilayah sumber di luar master geografi",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "quarantined_rows_have_no_code",
+      "severity": "PASS",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "28 baris karantina (label sumber terpotong); 0 di antaranya punya kode wilayah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "source_label_repair_traced",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris dengan label sumber diperbaiki; teks mentah disimpan di geography_name_source",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "matched_official_name_holds_a_name",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: matched_official_name berisi status, bukan nama wilayah",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "matched_official_name_holds_a_name",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: matched_official_name berisi status, bukan nama wilayah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "matched_official_name_holds_a_name",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: matched_official_name berisi status, bukan nama wilayah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "matched_official_name_holds_a_name",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: matched_official_name berisi status, bukan nama wilayah",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "matched_official_name_holds_a_name",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: matched_official_name berisi status, bukan nama wilayah",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "composite_aggregate_not_mapped_to_code",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "128 baris agregat 'GABUNGAN 18 KOTA'; 0 di antaranya punya kode wilayah",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "no_fragmented_area_labels",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris dengan label area terpecah (fragmen label baris sumber)",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "national_aggregate_code",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "kode agregat nasional pada area NASIONAL: ['99']",
+      "value": 1
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "composite_aggregate_not_mapped_to_code",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "256 baris agregat 'GABUNGAN 18 KOTA'; 0 di antaranya punya kode wilayah",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "no_fragmented_area_labels",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris dengan label area terpecah (fragmen label baris sumber)",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "national_aggregate_code",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tidak ada area NASIONAL di tabel ini (indeks nasional hanya di fact_price_index)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "dimension_unique_code",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode duplikat",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "dimension_unique_name",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 nama duplikat (nama boleh berulang, kode tidak)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "dimension_unique_code",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kode duplikat",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "dimension_unique_name",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 nama duplikat (nama boleh berulang, kode tidak)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "dimension_unique_code",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 kombinasi (level, kode) duplikat",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "parent_code_matches_province",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris: prefix parent_code tidak sama dengan province_code",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "province_code_resolved",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris tanpa province_code",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "parent_code_exists_in_dim_regency",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris dengan parent_code yang tidak ada di dim_regency",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "unresolved_rows_have_reason",
+      "severity": "PASS",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "4 baris tanpa kode wilayah; 0 di antaranya tanpa status 'unmatched_code' (alasan rinci ada di data/audit/geography_mapping_audit.csv)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "composite_key_unique",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 duplikat (regency_code, district_name)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "district_parent_matches_dim_district",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "0 baris district di dim_geography dengan parent_code != regency_code di dim_district",
+      "value": 0
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KAB_BANDUNG",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KAB BANDUNG -> ['3204'] (harapan 3204)",
+      "value": 1
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KOTA_BANDUNG",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KOTA BANDUNG -> ['3273'] (harapan 3273)",
+      "value": 1
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KAB_SOLOK",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KAB SOLOK -> ['1303'] (harapan 1303)",
+      "value": 1
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KOTA_BANJAR",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KOTA BANJAR -> ['3279'] (harapan 3279)",
+      "value": 1
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KAB_SERANG",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KAB SERANG -> ['3604'] (harapan 3604)",
+      "value": 1
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KAB_CIREBON",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KAB CIREBON -> ['3209'] (harapan 3209)",
+      "value": 1
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KAB_BOGOR",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KAB BOGOR -> ['3201'] (harapan 3201)",
+      "value": 1
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_regression_KAB_KOTABARU",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KAB KOTABARU -> ['6302'] (harapan 6302)",
+      "value": 1
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=2680, kolom=23",
+      "value": 2680
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=4864, kolom=20",
+      "value": 4864
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=2212, kolom=28",
+      "value": 2212
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=1148, kolom=17",
+      "value": 1148
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=623, kolom=18",
+      "value": 623
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=274825, kolom=32",
+      "value": 274825
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=34470, kolom=34",
+      "value": 34470
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=287, kolom=21",
+      "value": 287
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=2014, kolom=22",
+      "value": 2014
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=15096, kolom=21",
+      "value": 15096
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=3238, kolom=21",
+      "value": 3238
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=147, kolom=19",
+      "value": 147
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=38, kolom=8",
+      "value": 38
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=514, kolom=9",
+      "value": 514
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=2682, kolom=12",
+      "value": 2682
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=3235, kolom=10",
+      "value": 3235
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=35, kolom=7",
+      "value": 35
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "delta_read_back_new_session",
+      "severity": "PASS",
+      "status": "BERHASIL_DIBACA_KEMBALI",
+      "detail": "format=delta, baris=4, kolom=6",
+      "value": 4
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "jumlah baris sumber vs Silver: sumber=2680, silver=2680, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "jumlah baris sumber vs Silver: sumber=4864, silver=4864, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "nilai indeks & tahun observasi tidak berubah saat transformasi: sumber=2680 baris (2 vintage), silver=2680 baris, index_value identik, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "source_to_silver_reconciliation",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "cakupan wilayah kab/kota (tabel BPS 514 vs ekstraksi PDF): sumber=514, silver=509, selisih=9",
+      "value": 9
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tahun observasi (tidak diubah jadi triwulanan): sumber=2025;2026, silver=2025;2026, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "total rekaman status unit (indikator administratif, bukan stok): sumber=3390013, silver=3390013, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "source_to_silver_reconciliation",
+      "severity": "WARNING",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "inflasi jumlah bila dijumlahkan lintas bulan (indikasi double counting): sumber=1.0, silver=1.735, selisih=0.735",
+      "value": 0.735
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "source_to_silver_reconciliation",
+      "severity": "WARNING",
+      "status": "LOLOS_VALIDASI",
+      "detail": "label area unik (fragmen TABEL 3 digabung ke satu seri): sumber=21, silver=19, selisih=-2",
+      "value": -2
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "baris pertumbuhan (tidak ada baris hilang saat konsolidasi label): sumber=4864, silver=4864, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "kode geografi agregat 'GABUNGAN 18 KOTA' (sebelumnya '99', kini NULL): sumber=99 (salah semantik), silver=NULL, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "baris per level geografis (level dari kode_mentah, bukan tebakan nama): sumber=national=3;province=106;regency=514, silver=national=3;province=106;regency=514, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_DENGAN_CATATAN",
+      "detail": "baris karantina (label sumber terpotong, tanpa kode wilayah): sumber=28, silver=28, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "source_to_silver_reconciliation",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "baris dengan label sumber diperbaiki ('NA NA'), teks mentah disimpan: sumber=0, silver=0, selisih=0",
+      "value": 0
+    },
+    {
+      "table": "data/raw",
+      "check": "raw_checksum_integrity",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "dicek=33, cocok=33, mismatch=[], hilang=[]",
+      "value": 33
+    },
+    {
+      "table": "dimensions/mapping_tapera_geography",
+      "check": "kotabaru_maps_to_6302",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "KAB KOTABARU -> 6302 (harapan 6302)",
+      "value": 0
+    },
+    {
+      "table": "dimensions/mapping_tapera_geography",
+      "check": "tapera_district_unmatched_count",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "4 baris district Tapera tanpa parent terpetakan (harapan 4: Toba x2, Pasangkayu, Kepulauan Tanimbar)",
+      "value": 4
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "mapping_audit_has_reason",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "2682 baris audit pemetaan; 0 tanpa alasan",
+      "value": 0
+    }
+  ],
+  "reconciliation": [
+    {
+      "dataset": "bank_indonesia/fact_price_index",
+      "measure": "jumlah baris sumber vs Silver",
+      "source_value": 2680,
+      "silver_value": 2680,
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bank_indonesia/fact_price_growth",
+      "measure": "jumlah baris sumber vs Silver",
+      "source_value": 4864,
+      "silver_value": 4864,
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bank_indonesia/fact_price_index",
+      "measure": "nilai indeks & tahun observasi tidak berubah saat transformasi",
+      "source_value": "2680 baris (2 vintage)",
+      "silver_value": "2680 baris, index_value identik",
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bps/fact_housing_backlog",
+      "measure": "cakupan wilayah kab/kota (tabel BPS 514 vs ekstraksi PDF)",
+      "source_value": 514,
+      "silver_value": 509,
+      "delta": 9,
+      "status": "LOLOS_DENGAN_CATATAN"
+    },
+    {
+      "dataset": "bps/fact_housing_backlog",
+      "measure": "tahun observasi (tidak diubah jadi triwulanan)",
+      "source_value": "2025;2026",
+      "silver_value": "2025;2026",
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bp_tapera/fact_supply_event",
+      "measure": "total rekaman status unit (indikator administratif, bukan stok)",
+      "source_value": 3390013,
+      "silver_value": 3390013,
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bp_tapera/fact_supply_province_monthly_events",
+      "measure": "inflasi jumlah bila dijumlahkan lintas bulan (indikasi double counting)",
+      "source_value": 1.0,
+      "silver_value": 1.735,
+      "delta": 0.735,
+      "status": "LOLOS_DENGAN_CATATAN"
+    },
+    {
+      "dataset": "bank_indonesia/fact_price_growth",
+      "measure": "label area unik (fragmen TABEL 3 digabung ke satu seri)",
+      "source_value": 21,
+      "silver_value": 19,
+      "delta": -2,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bank_indonesia/fact_price_growth",
+      "measure": "baris pertumbuhan (tidak ada baris hilang saat konsolidasi label)",
+      "source_value": 4864,
+      "silver_value": 4864,
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bank_indonesia/fact_price_index",
+      "measure": "kode geografi agregat 'GABUNGAN 18 KOTA' (sebelumnya '99', kini NULL)",
+      "source_value": "99 (salah semantik)",
+      "silver_value": "NULL",
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bps/fact_socioeconomic",
+      "measure": "baris per level geografis (level dari kode_mentah, bukan tebakan nama)",
+      "source_value": "national=3;province=106;regency=514",
+      "silver_value": "national=3;province=106;regency=514",
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    },
+    {
+      "dataset": "bps/fact_housing_backlog",
+      "measure": "baris karantina (label sumber terpotong, tanpa kode wilayah)",
+      "source_value": 28,
+      "silver_value": 28,
+      "delta": 0,
+      "status": "LOLOS_DENGAN_CATATAN"
+    },
+    {
+      "dataset": "bps/fact_housing_backlog",
+      "measure": "baris dengan label sumber diperbaiki ('NA NA'), teks mentah disimpan",
+      "source_value": 0,
+      "silver_value": 0,
+      "delta": 0,
+      "status": "LOLOS_VALIDASI"
+    }
+  ],
+  "delta_readback": [
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 2680,
+      "columns": 23,
+      "schema": "level, area, area_label_variant, area_label_source, area_label_source_en, building_type, period, index_value, geography_code, geography_match_status, matched_official_name, geography_level, vintage, source_file, source_institution, source_dataset, base_year, index_type, market_segment, area_source_n",
+      "sample": "[{\"level\": \"city\", \"area\": \"BALIKPAPAN\", \"area_label_variant\": null, \"area_label_source\": \"BALIKPAPAN\", \"area_label_source_en\": null, \"building_type\": \"BESAR\", \"period\": \"2022Q2\", \"index_value\": 97.4425557891818, \"geography_code\": \"6471\", \"geography_match_status\": \"matched\", \"matched_official_name\":"
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 4864,
+      "columns": 20,
+      "schema": "area, building_type, period, growth_type, area_label_variant, area_label_source, area_label_source_en, geography_code, geography_match_status, matched_official_name, geography_level, vintage, source_file, source_institution, source_dataset, base_year, growth_value_pct, area_source_note, qc_flag, qc_",
+      "sample": "[{\"area\": \"GABUNGAN 18 KOTA\", \"building_type\": \"MENENGAH\", \"period\": \"2023Q2\", \"growth_type\": \"qoq\", \"area_label_variant\": \"GABUNGAN 16 KOTA (TERMASUK JABODEBEK DAN BANTEN)\", \"area_label_source\": \"GABUNGAN 16 KOTA (TERMASUK JABODEBEK DAN BANTEN)\", \"area_label_source_en\": null, \"geography_code\": null"
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 2212,
+      "columns": 28,
+      "schema": "geography_level, geography_code, geography_name, geography_name_source, geography_name_occurrence, matched_official_name, geography_match_status, candidate_codes, qc_flag, backlog_type, observation_year, value_pct, households_thousand, value_pct_status, households_thousand_status, unit_pct, unit_hou",
+      "sample": "[{\"geography_level\": \"regency\", \"geography_code\": \"3511\", \"geography_name\": \"Kab. Bondowoso\", \"geography_name_source\": \"Kab. Bondowoso\", \"geography_name_occurrence\": 1, \"matched_official_name\": \"Bondowoso\", \"geography_match_status\": \"matched\", \"candidate_codes\": null, \"qc_flag\": \"ok\", \"backlog_type\""
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 1148,
+      "columns": 17,
+      "schema": "geography_level, geography_code, geography_name, matched_official_name, geography_match_status, source_geography_key, indicator_code, indicator_subcategory, indicator_definition, observation_year, value, unit, source_institution, source_publication, source_table, frequency, retrieved_at_utc",
+      "sample": "[{\"geography_level\": \"regency\", \"geography_code\": \"5317\", \"geography_name\": \"Sumba Barat Daya\", \"matched_official_name\": \"Sumba Barat Daya\", \"geography_match_status\": \"matched\", \"source_geography_key\": \"5317283101250\", \"indicator_code\": \"luas_lantai_ge7_2\", \"indicator_subcategory\": \"\", \"indicator_de"
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 623,
+      "columns": 18,
+      "schema": "geography_level, geography_code, geography_name, matched_official_name, geography_match_status, source_geography_key, indicator_code, indicator_subcategory, subcategory_source, indicator_definition, observation_year, value, unit, source_institution, source_publication, source_table, frequency, retri",
+      "sample": "[{\"geography_level\": \"regency\", \"geography_code\": \"7471\", \"geography_name\": \"Kota Kendari\", \"matched_official_name\": \"Kota Kendari\", \"geography_match_status\": \"matched\", \"source_geography_key\": \"747141601260\", \"indicator_code\": \"pengeluaran_per_kapita\", \"indicator_subcategory\": \"\", \"subcategory_sour"
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 274825,
+      "columns": 32,
+      "schema": "perumahan, pengembang, asosiasi, provinsi, kabupaten, kecamatan, province_code, regency_code, geography_mapping_status, tipe_rumah, bulan, bulan_source_date, Subsidi-Kavling, Subsidi-Pembangunan, Subsidi-Dibooking, Subsidi-Ready, Subsidi-Terjual, Komersil, Komersil-Pembangunan, Komersil-Dibooking, K",
+      "sample": "[{\"perumahan\": \"GRIYA LAPANG MINIMALIS\", \"pengembang\": \"PETRA MEGA CITRA\", \"asosiasi\": \"IKADERI\", \"provinsi\": \"ACEH\", \"kabupaten\": \"KAB ACEH BARAT\", \"kecamatan\": \"Johan Pahlawan\", \"province_code\": \"11\", \"regency_code\": \"1107\", \"geography_mapping_status\": \"matched\", \"tipe_rumah\": \"tapak\", \"bulan\": \"2"
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 34470,
+      "columns": 34,
+      "schema": "perumahan, pengembang, asosiasi, provinsi, kabupaten, kecamatan, province_code, regency_code, geography_mapping_status, tipe_rumah, bulan, bulan_source_date, Subsidi-Kavling, Subsidi-Pembangunan, Subsidi-Dibooking, Subsidi-Ready, Subsidi-Terjual, Komersil, Komersil-Pembangunan, Komersil-Dibooking, K",
+      "sample": "[{\"perumahan\": \"G-Land Padalarang Estate\", \"pengembang\": \"PT GRAHA ADICIPTA NUGRAHA\", \"asosiasi\": \"REI\", \"provinsi\": \"JAWA BARAT\", \"kabupaten\": \"KAB BANDUNG BARAT\", \"kecamatan\": \"Padalarang\", \"province_code\": \"32\", \"regency_code\": \"3217\", \"geography_mapping_status\": \"matched\", \"tipe_rumah\": \"tapak\","
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 287,
+      "columns": 21,
+      "schema": "province_code, provinsi, tipe_rumah, state_year, Subsidi-Kavling, Subsidi-Pembangunan, Subsidi-Dibooking, Subsidi-Ready, Subsidi-Terjual, Komersil, Komersil-Pembangunan, Komersil-Dibooking, Komersil-Tersedia, Komersil-Terjual, projects, state_as_of, metric_basis, metric_class, is_stock_snapshot, sou",
+      "sample": "[{\"province_code\": \"11\", \"provinsi\": \"ACEH\", \"tipe_rumah\": \"tapak\", \"state_year\": 2020, \"Subsidi-Kavling\": 98.0, \"Subsidi-Pembangunan\": 0.0, \"Subsidi-Dibooking\": 0.0, \"Subsidi-Ready\": 0.0, \"Subsidi-Terjual\": 222.0, \"Komersil\": 7.0, \"Komersil-Pembangunan\": 0.0, \"Komersil-Dibooking\": 0.0, \"Komersil-Te"
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 2014,
+      "columns": 22,
+      "schema": "regency_code, kabupaten, province_code, tipe_rumah, state_year, Subsidi-Kavling, Subsidi-Pembangunan, Subsidi-Dibooking, Subsidi-Ready, Subsidi-Terjual, Komersil, Komersil-Pembangunan, Komersil-Dibooking, Komersil-Tersedia, Komersil-Terjual, projects, state_as_of, metric_basis, metric_class, is_stoc",
+      "sample": "[{\"regency_code\": \"1102\", \"kabupaten\": \"KAB ACEH SINGKIL\", \"province_code\": \"11\", \"tipe_rumah\": \"tapak\", \"state_year\": 2025, \"Subsidi-Kavling\": 7.0, \"Subsidi-Pembangunan\": 0.0, \"Subsidi-Dibooking\": 0.0, \"Subsidi-Ready\": 7.0, \"Subsidi-Terjual\": 128.0, \"Komersil\": 0.0, \"Komersil-Pembangunan\": 0.0, \"Ko"
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 15096,
+      "columns": 21,
+      "schema": "pengembang, asosiasi, provinsi, tipe_rumah, Subsidi-Kavling, Subsidi-Pembangunan, Subsidi-Dibooking, Subsidi-Ready, Subsidi-Terjual, Komersil, Komersil-Pembangunan, Komersil-Dibooking, Komersil-Tersedia, Komersil-Terjual, projects, state_as_of, metric_basis, metric_class, is_stock_snapshot, source_d",
+      "sample": "[{\"pengembang\": \"238 MANDIRI GROUP\", \"asosiasi\": \"REI\", \"provinsi\": \"KEPULAUAN BANGKA BELITUNG\", \"tipe_rumah\": \"tapak\", \"Subsidi-Kavling\": 6.0, \"Subsidi-Pembangunan\": 0.0, \"Subsidi-Dibooking\": 1.0, \"Subsidi-Ready\": 0.0, \"Subsidi-Terjual\": 87.0, \"Komersil\": 0.0, \"Komersil-Pembangunan\": 0.0, \"Komersil"
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 3238,
+      "columns": 21,
+      "schema": "province_code, provinsi, bulan, tipe_rumah, event_Subsidi-Kavling, event_Subsidi-Pembangunan, event_Subsidi-Dibooking, event_Subsidi-Ready, event_Subsidi-Terjual, event_Komersil, event_Komersil-Pembangunan, event_Komersil-Dibooking, event_Komersil-Tersedia, event_Komersil-Terjual, event_records, pro",
+      "sample": "[{\"province_code\": \"32\", \"provinsi\": \"JAWA BARAT\", \"bulan\": \"2025-06\", \"tipe_rumah\": \"tapak\", \"event_Subsidi-Kavling\": 2252.0, \"event_Subsidi-Pembangunan\": 14.0, \"event_Subsidi-Dibooking\": 12.0, \"event_Subsidi-Ready\": 100.0, \"event_Subsidi-Terjual\": 4981.0, \"event_Komersil\": 770.0, \"event_Komersil-P"
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 147,
+      "columns": 19,
+      "schema": "tipe_rumah, bulan, event_Subsidi-Kavling, event_Subsidi-Pembangunan, event_Subsidi-Dibooking, event_Subsidi-Ready, event_Subsidi-Terjual, event_Komersil, event_Komersil-Pembangunan, event_Komersil-Dibooking, event_Komersil-Tersedia, event_Komersil-Terjual, event_records, projects, metric_basis, metr",
+      "sample": "[{\"tipe_rumah\": \"tapak\", \"bulan\": \"2025-05\", \"event_Subsidi-Kavling\": 9441.0, \"event_Subsidi-Pembangunan\": 83.0, \"event_Subsidi-Dibooking\": 87.0, \"event_Subsidi-Ready\": 781.0, \"event_Subsidi-Terjual\": 15520.0, \"event_Komersil\": 3593.0, \"event_Komersil-Pembangunan\": 31.0, \"event_Komersil-Dibooking\": "
+    },
+    {
+      "table": "dimensions/dim_province",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 38,
+      "columns": 8,
+      "schema": "province_code, province_name, geography_level, valid_from, valid_to, source, reference_year, validation_status",
+      "sample": "[{\"province_code\": \"74\", \"province_name\": \"SULAWESI TENGGARA\", \"geography_level\": \"province\", \"valid_from\": \"2025-01-01\", \"valid_to\": null, \"source\": \"BPS Statistics Table (kode wilayah BPS)\", \"reference_year\": 2025, \"validation_status\": \"verified\"}, {\"province_code\": \"75\", \"province_name\": \"GORONTA"
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 514,
+      "columns": 9,
+      "schema": "regency_code, regency_name, province_code, geography_level, valid_from, valid_to, source, reference_year, validation_status",
+      "sample": "[{\"regency_code\": \"7174\", \"regency_name\": \"Kota Kotamobagu\", \"province_code\": \"71\", \"geography_level\": \"regency\", \"valid_from\": \"2025-01-01\", \"valid_to\": null, \"source\": \"BPS Statistics Table (kode wilayah BPS)\", \"reference_year\": 2025, \"validation_status\": \"verified\"}, {\"regency_code\": \"7201\", \"reg"
+    },
+    {
+      "table": "dimensions/dim_district",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 2682,
+      "columns": 12,
+      "schema": "district_code, district_name, regency_code, regency_name_tapera, province_code, province_name_tapera, geography_level, valid_from, valid_to, source, reference_year, validation_status",
+      "sample": "[{\"district_code\": null, \"district_name\": \"Karang Ploso\", \"regency_code\": \"3507\", \"regency_name_tapera\": \"KAB MALANG\", \"province_code\": \"35\", \"province_name_tapera\": \"JAWA TIMUR\", \"geography_level\": \"district\", \"valid_from\": \"2026-01-01\", \"valid_to\": null, \"source\": \"BP Tapera SUP-001 (nama kecamata"
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 3235,
+      "columns": 10,
+      "schema": "geography_level, geography_code, geography_name, parent_code, parent_name, valid_from, valid_to, source, reference_year, validation_status",
+      "sample": "[{\"geography_level\": \"district\", \"geography_code\": null, \"geography_name\": \"Janapria\", \"parent_code\": \"5202\", \"parent_name\": \"KAB LOMBOK TENGAH\", \"valid_from\": \"2026-01-01\", \"valid_to\": null, \"source\": \"BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)\", \"reference_year"
+    },
+    {
+      "table": "dimensions/dim_period",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 35,
+      "columns": 7,
+      "schema": "period, year, quarter, quarter_label, period_index, is_quarter_end, source_institution",
+      "sample": "[{\"period\": \"2018Q1\", \"year\": 2018, \"quarter\": 1, \"quarter_label\": \"Q1\", \"period_index\": 8073, \"is_quarter_end\": false, \"source_institution\": \"Bank Indonesia\"}, {\"period\": \"2018Q2\", \"year\": 2018, \"quarter\": 2, \"quarter_label\": \"Q2\", \"period_index\": 8074, \"is_quarter_end\": false, \"source_institution\""
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "read_back": "OK",
+      "format_detected": "delta",
+      "rows": 4,
+      "columns": 6,
+      "schema": "building_type, building_type_label, min_building_area_sqm, max_building_area_sqm, definition_source, source_institution",
+      "sample": "[{\"building_type\": \"KECIL\", \"building_type_label\": \"Rumah tipe kecil/sederhana\", \"min_building_area_sqm\": 0.0, \"max_building_area_sqm\": 36.0, \"definition_source\": \"Metadata SHPR BPS/BI \\u00a72.2 (luas bangunan)\", \"source_institution\": \"Bank Indonesia\"}, {\"building_type\": \"TOTAL\", \"building_type_labe"
+    }
+  ],
+  "mapping_audit": {
+    "rows": 4149,
+    "province_matched": 115,
+    "regency_matched": 1415,
+    "district_name_matched_no_code": 2567,
+    "no_official_code": 2567,
+    "ambiguous": 4,
+    "unmatched": 10
+  }
+}

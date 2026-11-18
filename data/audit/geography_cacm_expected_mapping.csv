@@ -1,0 +1,458 @@
+provinsi,kabupaten,province_code,province_method,code,status,reason,tier,alias,alias_origin,candidates
+ACEH,KAB ACEH BARAT,11,tier1:master_v1,1107,matched,tier1:master_v1,1.0,Aceh Barat,master_v1,1107
+ACEH,KAB ACEH BARAT DAYA,11,tier1:master_v1,1112,matched,tier1:master_v1,1.0,Aceh Barat Daya,master_v1,1112
+ACEH,KAB ACEH BESAR,11,tier1:master_v1,1108,matched,tier1:master_v1,1.0,Aceh Besar,master_v1,1108
+ACEH,KAB ACEH JAYA,11,tier1:master_v1,1116,matched,tier1:master_v1,1.0,Aceh Jaya,master_v1,1116
+ACEH,KAB ACEH SELATAN,11,tier1:master_v1,1103,matched,tier1:master_v1,1.0,Aceh Selatan,master_v1,1103
+ACEH,KAB ACEH SINGKIL,11,tier1:master_v1,1102,matched,tier1:master_v1,1.0,Aceh Singkil,master_v1,1102
+ACEH,KAB ACEH TAMIANG,11,tier1:master_v1,1114,matched,tier1:master_v1,1.0,Aceh Tamiang,master_v1,1114
+ACEH,KAB ACEH TENGAH,11,tier1:master_v1,1106,matched,tier1:master_v1,1.0,Aceh Tengah,master_v1,1106
+ACEH,KAB ACEH TENGGARA,11,tier1:master_v1,1104,matched,tier1:master_v1,1.0,Aceh Tenggara,master_v1,1104
+ACEH,KAB ACEH TIMUR,11,tier1:master_v1,1105,matched,tier1:master_v1,1.0,Aceh Timur,master_v1,1105
+ACEH,KAB ACEH UTARA,11,tier1:master_v1,1111,matched,tier1:master_v1,1.0,Aceh Utara,master_v1,1111
+ACEH,KAB BENER MERIAH,11,tier1:master_v1,1117,matched,tier1:master_v1,1.0,Bener Meriah,master_v1,1117
+ACEH,KAB BIREUEN,11,tier1:master_v1,1110,matched,tier1:master_v1,1.0,Bireuen,master_v1,1110
+ACEH,KAB GAYO LUES,11,tier1:master_v1,1113,matched,tier1:master_v1,1.0,Gayo Lues,master_v1,1113
+ACEH,KAB NAGAN RAYA,11,tier1:master_v1,1115,matched,tier1:master_v1,1.0,Nagan Raya,master_v1,1115
+ACEH,KAB PIDIE,11,tier1:master_v1,1109,matched,tier1:master_v1,1.0,Pidie,master_v1,1109
+ACEH,KAB PIDIE JAYA,11,tier1:master_v1,1118,matched,tier1:master_v1,1.0,Pidie Jaya,master_v1,1118
+ACEH,KOTA BANDA ACEH,11,tier1:master_v1,1171,matched,tier1:master_v1,1.0,Kota Banda Aceh,master_v1,1171
+ACEH,KOTA LANGSA,11,tier1:master_v1,1173,matched,tier1:master_v1,1.0,Kota Langsa,master_v1,1173
+ACEH,KOTA LHOKSEUMAWE,11,tier1:master_v1,1174,matched,tier1:master_v1,1.0,Kota Lhokseumawe,master_v1,1174
+ACEH,KOTA SUBULUSSALAM,11,tier1:master_v1,1175,matched,tier1:master_v1,1.0,Kota Subulussalam,master_v1,1175
+BALI,KAB BADUNG,51,tier1:master_v1,5103,matched,tier1:master_v1,1.0,Badung,master_v1,5103
+BALI,KAB BANGLI,51,tier1:master_v1,5106,matched,tier1:master_v1,1.0,Bangli,master_v1,5106
+BALI,KAB BULELENG,51,tier1:master_v1,5108,matched,tier1:master_v1,1.0,Buleleng,master_v1,5108
+BALI,KAB GIANYAR,51,tier1:master_v1,5104,matched,tier1:master_v1,1.0,Gianyar,master_v1,5104
+BALI,KAB JEMBRANA,51,tier1:master_v1,5101,matched,tier1:master_v1,1.0,Jembrana,master_v1,5101
+BALI,KAB KARANGASEM,51,tier1:master_v1,5107,matched,tier1:master_v1,1.0,Karangasem,master_v1,5107
+BALI,KAB KLUNGKUNG,51,tier1:master_v1,5105,matched,tier1:master_v1,1.0,Klungkung,master_v1,5105
+BALI,KAB TABANAN,51,tier1:master_v1,5102,matched,tier1:master_v1,1.0,Tabanan,master_v1,5102
+BALI,KOTA DENPASAR,51,tier1:master_v1,5171,matched,tier1:master_v1,1.0,Kota Denpasar,master_v1,5171
+BANTEN,KAB LEBAK,36,tier1:master_v1,3602,matched,tier1:master_v1,1.0,Lebak,master_v1,3602
+BANTEN,KAB PANDEGLANG,36,tier1:master_v1,3601,matched,tier1:master_v1,1.0,Pandeglang,master_v1,3601
+BANTEN,KAB SERANG,36,tier1:master_v1,3604,matched,tier1:master_v1,1.0,Serang,master_v1,3604
+BANTEN,KAB TANGERANG,36,tier1:master_v1,3603,matched,tier1:master_v1,1.0,Tangerang,master_v1,3603
+BANTEN,KOTA CILEGON,36,tier1:master_v1,3672,matched,tier1:master_v1,1.0,Kota Cilegon,master_v1,3672
+BANTEN,KOTA SERANG,36,tier1:master_v1,3673,matched,tier1:master_v1,1.0,Kota Serang,master_v1,3673
+BANTEN,KOTA TANGERANG,36,tier1:master_v1,3671,matched,tier1:master_v1,1.0,Kota Tangerang,master_v1,3671
+BANTEN,KOTA TANGERANG SELATAN,36,tier1:master_v1,3674,matched,tier1:master_v1,1.0,Kota Tangerang Selatan,master_v1,3674
+BENGKULU,KAB BENGKULU SELATAN,17,tier1:master_v1,1701,matched,tier1:master_v1,1.0,Bengkulu Selatan,master_v1,1701
+BENGKULU,KAB BENGKULU TENGAH,17,tier1:master_v1,1709,matched,tier1:master_v1,1.0,Bengkulu Tengah,master_v1,1709
+BENGKULU,KAB BENGKULU UTARA,17,tier1:master_v1,1703,matched,tier1:master_v1,1.0,Bengkulu Utara,master_v1,1703
+BENGKULU,KAB KAUR,17,tier1:master_v1,1704,matched,tier1:master_v1,1.0,Kaur,master_v1,1704
+BENGKULU,KAB KEPAHIANG,17,tier1:master_v1,1708,matched,tier1:master_v1,1.0,Kepahiang,master_v1,1708
+BENGKULU,KAB LEBONG,17,tier1:master_v1,1707,matched,tier1:master_v1,1.0,Lebong,master_v1,1707
+BENGKULU,KAB MUKO MUKO,17,tier1:master_v1,1706,matched,tier3:master_v1,3.0,Mukomuko,master_v1,1706
+BENGKULU,KAB REJANG LEBONG,17,tier1:master_v1,1702,matched,tier1:master_v1,1.0,Rejang Lebong,master_v1,1702
+BENGKULU,KAB SELUMA,17,tier1:master_v1,1705,matched,tier1:master_v1,1.0,Seluma,master_v1,1705
+BENGKULU,KOTA BENGKULU,17,tier1:master_v1,1771,matched,tier1:master_v1,1.0,Kota Bengkulu,master_v1,1771
+DAERAH ISTIMEWA YOGYAKARTA,KAB BANTUL,34,tier1:master_v1,3402,matched,tier1:master_v1,1.0,Bantul,master_v1,3402
+DAERAH ISTIMEWA YOGYAKARTA,KAB GUNUNGKIDUL,34,tier1:master_v1,3403,matched,tier3:master_v1,3.0,Gunung Kidul,master_v1,3403
+DAERAH ISTIMEWA YOGYAKARTA,KAB KULON PROGO,34,tier1:master_v1,3401,matched,tier1:master_v1,1.0,Kulon Progo,master_v1,3401
+DAERAH ISTIMEWA YOGYAKARTA,KAB SLEMAN,34,tier1:master_v1,3404,matched,tier1:master_v1,1.0,Sleman,master_v1,3404
+DAERAH ISTIMEWA YOGYAKARTA,KOTA YOGYAKARTA,34,tier1:master_v1,3471,matched,tier1:master_v1,1.0,Kota Yogyakarta,master_v1,3471
+DKI JAKARTA,KOTA ADM JAKARTA BARAT,31,tier1:master_v1,3174,matched,tier1:master_v1,1.0,Kota Jakarta Barat,master_v1,3174
+DKI JAKARTA,KOTA ADM JAKARTA PUSAT,31,tier1:master_v1,3173,matched,tier1:master_v1,1.0,Kota Jakarta Pusat,master_v1,3173
+DKI JAKARTA,KOTA ADM JAKARTA SELATAN,31,tier1:master_v1,3171,matched,tier1:master_v1,1.0,Kota Jakarta Selatan,master_v1,3171
+DKI JAKARTA,KOTA ADM JAKARTA TIMUR,31,tier1:master_v1,3172,matched,tier1:master_v1,1.0,Kota Jakarta Timur,master_v1,3172
+DKI JAKARTA,KOTA ADM JAKARTA UTARA,31,tier1:master_v1,3175,matched,tier1:master_v1,1.0,Kota Jakarta Utara,master_v1,3175
+GORONTALO,KAB BOALEMO,75,tier1:master_v1,7501,matched,tier1:master_v1,1.0,Boalemo,master_v1,7501
+GORONTALO,KAB BONE BOLANGO,75,tier1:master_v1,7504,matched,tier1:master_v1,1.0,Bone Bolango,master_v1,7504
+GORONTALO,KAB GORONTALO,75,tier1:master_v1,7502,matched,tier1:master_v1,1.0,Gorontalo,master_v1,7502
+GORONTALO,KAB GORONTALO UTARA,75,tier1:master_v1,7505,matched,tier1:master_v1,1.0,Gorontalo Utara,master_v1,7505
+GORONTALO,KAB POHUWATO,75,tier1:master_v1,7503,matched,tier1:master_v1,1.0,Pohuwato,master_v1,7503
+GORONTALO,KOTA GORONTALO,75,tier1:master_v1,7571,matched,tier1:master_v1,1.0,Kota Gorontalo,master_v1,7571
+JAMBI,KAB BATANGHARI,15,tier1:master_v1,1504,matched,tier3:master_v1,3.0,Batang Hari,master_v1,1504
+JAMBI,KAB BUNGO,15,tier1:master_v1,1509,matched,tier1:master_v1,1.0,Bungo,master_v1,1509
+JAMBI,KAB KERINCI,15,tier1:master_v1,1501,matched,tier1:master_v1,1.0,Kerinci,master_v1,1501
+JAMBI,KAB MERANGIN,15,tier1:master_v1,1502,matched,tier1:master_v1,1.0,Merangin,master_v1,1502
+JAMBI,KAB MUARO JAMBI,15,tier1:master_v1,1505,matched,tier1:master_v1,1.0,Muaro Jambi,master_v1,1505
+JAMBI,KAB SAROLANGUN,15,tier1:master_v1,1503,matched,tier1:master_v1,1.0,Sarolangun,master_v1,1503
+JAMBI,KAB TANJUNG JABUNG BARAT,15,tier1:master_v1,1507,matched,tier1:master_v1,1.0,Tanjung Jabung Barat,master_v1,1507
+JAMBI,KAB TANJUNG JABUNG TIMUR,15,tier1:master_v1,1506,matched,tier1:master_v1,1.0,Tanjung Jabung Timur,master_v1,1506
+JAMBI,KAB TEBO,15,tier1:master_v1,1508,matched,tier1:master_v1,1.0,Tebo,master_v1,1508
+JAMBI,KOTA JAMBI,15,tier1:master_v1,1571,matched,tier1:master_v1,1.0,Kota Jambi,master_v1,1571
+JAWA BARAT,KAB BANDUNG,32,tier1:master_v1,3204,matched,tier1:master_v1,1.0,Bandung,master_v1,3204
+JAWA BARAT,KAB BANDUNG BARAT,32,tier1:master_v1,3217,matched,tier1:master_v1,1.0,Bandung Barat,master_v1,3217
+JAWA BARAT,KAB BEKASI,32,tier1:master_v1,3216,matched,tier1:master_v1,1.0,Bekasi,master_v1,3216
+JAWA BARAT,KAB BOGOR,32,tier1:master_v1,3201,matched,tier1:master_v1,1.0,Bogor,master_v1,3201
+JAWA BARAT,KAB CIAMIS,32,tier1:master_v1,3207,matched,tier1:master_v1,1.0,Ciamis,master_v1,3207
+JAWA BARAT,KAB CIANJUR,32,tier1:master_v1,3203,matched,tier1:master_v1,1.0,Cianjur,master_v1,3203
+JAWA BARAT,KAB CIREBON,32,tier1:master_v1,3209,matched,tier1:master_v1,1.0,Cirebon,master_v1,3209
+JAWA BARAT,KAB GARUT,32,tier1:master_v1,3205,matched,tier1:master_v1,1.0,Garut,master_v1,3205
+JAWA BARAT,KAB INDRAMAYU,32,tier1:master_v1,3212,matched,tier1:master_v1,1.0,Indramayu,master_v1,3212
+JAWA BARAT,KAB KARAWANG,32,tier1:master_v1,3215,matched,tier1:master_v1,1.0,Karawang,master_v1,3215
+JAWA BARAT,KAB KUNINGAN,32,tier1:master_v1,3208,matched,tier1:master_v1,1.0,Kuningan,master_v1,3208
+JAWA BARAT,KAB MAJALENGKA,32,tier1:master_v1,3210,matched,tier1:master_v1,1.0,Majalengka,master_v1,3210
+JAWA BARAT,KAB PANGANDARAN,32,tier1:master_v1,3218,matched,tier1:master_v1,1.0,Pangandaran,master_v1,3218
+JAWA BARAT,KAB PURWAKARTA,32,tier1:master_v1,3214,matched,tier1:master_v1,1.0,Purwakarta,master_v1,3214
+JAWA BARAT,KAB SUBANG,32,tier1:master_v1,3213,matched,tier1:master_v1,1.0,Subang,master_v1,3213
+JAWA BARAT,KAB SUKABUMI,32,tier1:master_v1,3202,matched,tier1:master_v1,1.0,Sukabumi,master_v1,3202
+JAWA BARAT,KAB SUMEDANG,32,tier1:master_v1,3211,matched,tier1:master_v1,1.0,Sumedang,master_v1,3211
+JAWA BARAT,KAB TASIKMALAYA,32,tier1:master_v1,3206,matched,tier1:master_v1,1.0,Tasikmalaya,master_v1,3206
+JAWA BARAT,KOTA BANDUNG,32,tier1:master_v1,3273,matched,tier1:master_v1,1.0,Kota Bandung,master_v1,3273
+JAWA BARAT,KOTA BANJAR,32,tier1:master_v1,3279,matched,tier1:master_v1,1.0,Kota Banjar,master_v1,3279
+JAWA BARAT,KOTA BEKASI,32,tier1:master_v1,3275,matched,tier1:master_v1,1.0,Kota Bekasi,master_v1,3275
+JAWA BARAT,KOTA BOGOR,32,tier1:master_v1,3271,matched,tier1:master_v1,1.0,Kota Bogor,master_v1,3271
+JAWA BARAT,KOTA CIMAHI,32,tier1:master_v1,3277,matched,tier1:master_v1,1.0,Kota Cimahi,master_v1,3277
+JAWA BARAT,KOTA CIREBON,32,tier1:master_v1,3274,matched,tier1:master_v1,1.0,Kota Cirebon,master_v1,3274
+JAWA BARAT,KOTA DEPOK,32,tier1:master_v1,3276,matched,tier1:master_v1,1.0,Kota Depok,master_v1,3276
+JAWA BARAT,KOTA SUKABUMI,32,tier1:master_v1,3272,matched,tier1:master_v1,1.0,Kota Sukabumi,master_v1,3272
+JAWA BARAT,KOTA TASIKMALAYA,32,tier1:master_v1,3278,matched,tier1:master_v1,1.0,Kota Tasikmalaya,master_v1,3278
+JAWA TENGAH,KAB BANJARNEGARA,33,tier1:master_v1,3304,matched,tier1:master_v1,1.0,Banjarnegara,master_v1,3304
+JAWA TENGAH,KAB BANYUMAS,33,tier1:master_v1,3302,matched,tier1:master_v1,1.0,Banyumas,master_v1,3302
+JAWA TENGAH,KAB BATANG,33,tier1:master_v1,3325,matched,tier1:master_v1,1.0,Batang,master_v1,3325
+JAWA TENGAH,KAB BLORA,33,tier1:master_v1,3316,matched,tier1:master_v1,1.0,Blora,master_v1,3316
+JAWA TENGAH,KAB BOYOLALI,33,tier1:master_v1,3309,matched,tier1:master_v1,1.0,Boyolali,master_v1,3309
+JAWA TENGAH,KAB BREBES,33,tier1:master_v1,3329,matched,tier1:master_v1,1.0,Brebes,master_v1,3329
+JAWA TENGAH,KAB CILACAP,33,tier1:master_v1,3301,matched,tier1:master_v1,1.0,Cilacap,master_v1,3301
+JAWA TENGAH,KAB DEMAK,33,tier1:master_v1,3321,matched,tier1:master_v1,1.0,Demak,master_v1,3321
+JAWA TENGAH,KAB GROBOGAN,33,tier1:master_v1,3315,matched,tier1:master_v1,1.0,Grobogan,master_v1,3315
+JAWA TENGAH,KAB JEPARA,33,tier1:master_v1,3320,matched,tier1:master_v1,1.0,Jepara,master_v1,3320
+JAWA TENGAH,KAB KARANGANYAR,33,tier1:master_v1,3313,matched,tier1:master_v1,1.0,Karanganyar,master_v1,3313
+JAWA TENGAH,KAB KEBUMEN,33,tier1:master_v1,3305,matched,tier1:master_v1,1.0,Kebumen,master_v1,3305
+JAWA TENGAH,KAB KENDAL,33,tier1:master_v1,3324,matched,tier1:master_v1,1.0,Kendal,master_v1,3324
+JAWA TENGAH,KAB KLATEN,33,tier1:master_v1,3310,matched,tier1:master_v1,1.0,Klaten,master_v1,3310
+JAWA TENGAH,KAB KUDUS,33,tier1:master_v1,3319,matched,tier1:master_v1,1.0,Kudus,master_v1,3319
+JAWA TENGAH,KAB MAGELANG,33,tier1:master_v1,3308,matched,tier1:master_v1,1.0,Magelang,master_v1,3308
+JAWA TENGAH,KAB PATI,33,tier1:master_v1,3318,matched,tier1:master_v1,1.0,Pati,master_v1,3318
+JAWA TENGAH,KAB PEKALONGAN,33,tier1:master_v1,3326,matched,tier1:master_v1,1.0,Pekalongan,master_v1,3326
+JAWA TENGAH,KAB PEMALANG,33,tier1:master_v1,3327,matched,tier1:master_v1,1.0,Pemalang,master_v1,3327
+JAWA TENGAH,KAB PURBALINGGA,33,tier1:master_v1,3303,matched,tier1:master_v1,1.0,Purbalingga,master_v1,3303
+JAWA TENGAH,KAB PURWOREJO,33,tier1:master_v1,3306,matched,tier1:master_v1,1.0,Purworejo,master_v1,3306
+JAWA TENGAH,KAB REMBANG,33,tier1:master_v1,3317,matched,tier1:master_v1,1.0,Rembang,master_v1,3317
+JAWA TENGAH,KAB SEMARANG,33,tier1:master_v1,3322,matched,tier1:master_v1,1.0,Semarang,master_v1,3322
+JAWA TENGAH,KAB SRAGEN,33,tier1:master_v1,3314,matched,tier1:master_v1,1.0,Sragen,master_v1,3314
+JAWA TENGAH,KAB SUKOHARJO,33,tier1:master_v1,3311,matched,tier1:master_v1,1.0,Sukoharjo,master_v1,3311
+JAWA TENGAH,KAB TEGAL,33,tier1:master_v1,3328,matched,tier1:master_v1,1.0,Tegal,master_v1,3328
+JAWA TENGAH,KAB TEMANGGUNG,33,tier1:master_v1,3323,matched,tier1:master_v1,1.0,Temanggung,master_v1,3323
+JAWA TENGAH,KAB WONOGIRI,33,tier1:master_v1,3312,matched,tier1:master_v1,1.0,Wonogiri,master_v1,3312
+JAWA TENGAH,KAB WONOSOBO,33,tier1:master_v1,3307,matched,tier1:master_v1,1.0,Wonosobo,master_v1,3307
+JAWA TENGAH,KOTA MAGELANG,33,tier1:master_v1,3371,matched,tier1:master_v1,1.0,Kota Magelang,master_v1,3371
+JAWA TENGAH,KOTA PEKALONGAN,33,tier1:master_v1,3375,matched,tier1:master_v1,1.0,Kota Pekalongan,master_v1,3375
+JAWA TENGAH,KOTA SALATIGA,33,tier1:master_v1,3373,matched,tier1:master_v1,1.0,Kota Salatiga,master_v1,3373
+JAWA TENGAH,KOTA SEMARANG,33,tier1:master_v1,3374,matched,tier1:master_v1,1.0,Kota Semarang,master_v1,3374
+JAWA TENGAH,KOTA TEGAL,33,tier1:master_v1,3376,matched,tier1:master_v1,1.0,Kota Tegal,master_v1,3376
+JAWA TIMUR,KAB BANGKALAN,35,tier1:master_v1,3526,matched,tier1:master_v1,1.0,Bangkalan,master_v1,3526
+JAWA TIMUR,KAB BANYUWANGI,35,tier1:master_v1,3510,matched,tier1:master_v1,1.0,Banyuwangi,master_v1,3510
+JAWA TIMUR,KAB BLITAR,35,tier1:master_v1,3505,matched,tier1:master_v1,1.0,Blitar,master_v1,3505
+JAWA TIMUR,KAB BOJONEGORO,35,tier1:master_v1,3522,matched,tier1:master_v1,1.0,Bojonegoro,master_v1,3522
+JAWA TIMUR,KAB BONDOWOSO,35,tier1:master_v1,3511,matched,tier1:master_v1,1.0,Bondowoso,master_v1,3511
+JAWA TIMUR,KAB GRESIK,35,tier1:master_v1,3525,matched,tier1:master_v1,1.0,Gresik,master_v1,3525
+JAWA TIMUR,KAB JEMBER,35,tier1:master_v1,3509,matched,tier1:master_v1,1.0,Jember,master_v1,3509
+JAWA TIMUR,KAB JOMBANG,35,tier1:master_v1,3517,matched,tier1:master_v1,1.0,Jombang,master_v1,3517
+JAWA TIMUR,KAB KEDIRI,35,tier1:master_v1,3506,matched,tier1:master_v1,1.0,Kediri,master_v1,3506
+JAWA TIMUR,KAB LAMONGAN,35,tier1:master_v1,3524,matched,tier1:master_v1,1.0,Lamongan,master_v1,3524
+JAWA TIMUR,KAB LUMAJANG,35,tier1:master_v1,3508,matched,tier1:master_v1,1.0,Lumajang,master_v1,3508
+JAWA TIMUR,KAB MADIUN,35,tier1:master_v1,3519,matched,tier1:master_v1,1.0,Madiun,master_v1,3519
+JAWA TIMUR,KAB MAGETAN,35,tier1:master_v1,3520,matched,tier1:master_v1,1.0,Magetan,master_v1,3520
+JAWA TIMUR,KAB MALANG,35,tier1:master_v1,3507,matched,tier1:master_v1,1.0,Malang,master_v1,3507
+JAWA TIMUR,KAB MOJOKERTO,35,tier1:master_v1,3516,matched,tier1:master_v1,1.0,Mojokerto,master_v1,3516
+JAWA TIMUR,KAB NGANJUK,35,tier1:master_v1,3518,matched,tier1:master_v1,1.0,Nganjuk,master_v1,3518
+JAWA TIMUR,KAB NGAWI,35,tier1:master_v1,3521,matched,tier1:master_v1,1.0,Ngawi,master_v1,3521
+JAWA TIMUR,KAB PACITAN,35,tier1:master_v1,3501,matched,tier1:master_v1,1.0,Pacitan,master_v1,3501
+JAWA TIMUR,KAB PAMEKASAN,35,tier1:master_v1,3528,matched,tier1:master_v1,1.0,Pamekasan,master_v1,3528
+JAWA TIMUR,KAB PASURUAN,35,tier1:master_v1,3514,matched,tier1:master_v1,1.0,Pasuruan,master_v1,3514
+JAWA TIMUR,KAB PONOROGO,35,tier1:master_v1,3502,matched,tier1:master_v1,1.0,Ponorogo,master_v1,3502
+JAWA TIMUR,KAB PROBOLINGGO,35,tier1:master_v1,3513,matched,tier1:master_v1,1.0,Probolinggo,master_v1,3513
+JAWA TIMUR,KAB SAMPANG,35,tier1:master_v1,3527,matched,tier1:master_v1,1.0,Sampang,master_v1,3527
+JAWA TIMUR,KAB SIDOARJO,35,tier1:master_v1,3515,matched,tier1:master_v1,1.0,Sidoarjo,master_v1,3515
+JAWA TIMUR,KAB SITUBONDO,35,tier1:master_v1,3512,matched,tier1:master_v1,1.0,Situbondo,master_v1,3512
+JAWA TIMUR,KAB SUMENEP,35,tier1:master_v1,3529,matched,tier1:master_v1,1.0,Sumenep,master_v1,3529
+JAWA TIMUR,KAB TRENGGALEK,35,tier1:master_v1,3503,matched,tier1:master_v1,1.0,Trenggalek,master_v1,3503
+JAWA TIMUR,KAB TUBAN,35,tier1:master_v1,3523,matched,tier1:master_v1,1.0,Tuban,master_v1,3523
+JAWA TIMUR,KAB TULUNGAGUNG,35,tier1:master_v1,3504,matched,tier1:master_v1,1.0,Tulungagung,master_v1,3504
+JAWA TIMUR,KOTA BATU,35,tier1:master_v1,3579,matched,tier1:master_v1,1.0,Kota Batu,master_v1,3579
+JAWA TIMUR,KOTA BLITAR,35,tier1:master_v1,3572,matched,tier1:master_v1,1.0,Kota Blitar,master_v1,3572
+JAWA TIMUR,KOTA KEDIRI,35,tier1:master_v1,3571,matched,tier1:master_v1,1.0,Kota Kediri,master_v1,3571
+JAWA TIMUR,KOTA MADIUN,35,tier1:master_v1,3577,matched,tier1:master_v1,1.0,Kota Madiun,master_v1,3577
+JAWA TIMUR,KOTA MALANG,35,tier1:master_v1,3573,matched,tier1:master_v1,1.0,Kota Malang,master_v1,3573
+JAWA TIMUR,KOTA MOJOKERTO,35,tier1:master_v1,3576,matched,tier1:master_v1,1.0,Kota Mojokerto,master_v1,3576
+JAWA TIMUR,KOTA PASURUAN,35,tier1:master_v1,3575,matched,tier1:master_v1,1.0,Kota Pasuruan,master_v1,3575
+JAWA TIMUR,KOTA PROBOLINGGO,35,tier1:master_v1,3574,matched,tier1:master_v1,1.0,Kota Probolinggo,master_v1,3574
+JAWA TIMUR,KOTA SURABAYA,35,tier1:master_v1,3578,matched,tier1:master_v1,1.0,Kota Surabaya,master_v1,3578
+KALIMANTAN BARAT,KAB BENGKAYANG,61,tier1:master_v1,6102,matched,tier1:master_v1,1.0,Bengkayang,master_v1,6102
+KALIMANTAN BARAT,KAB KAPUAS HULU,61,tier1:master_v1,6108,matched,tier1:master_v1,1.0,Kapuas Hulu,master_v1,6108
+KALIMANTAN BARAT,KAB KAYONG UTARA,61,tier1:master_v1,6111,matched,tier1:master_v1,1.0,Kayong Utara,master_v1,6111
+KALIMANTAN BARAT,KAB KETAPANG,61,tier1:master_v1,6106,matched,tier1:master_v1,1.0,Ketapang,master_v1,6106
+KALIMANTAN BARAT,KAB KUBU RAYA,61,tier1:master_v1,6112,matched,tier1:master_v1,1.0,Kubu Raya,master_v1,6112
+KALIMANTAN BARAT,KAB LANDAK,61,tier1:master_v1,6103,matched,tier1:master_v1,1.0,Landak,master_v1,6103
+KALIMANTAN BARAT,KAB MELAWI,61,tier1:master_v1,6110,matched,tier1:master_v1,1.0,Melawi,master_v1,6110
+KALIMANTAN BARAT,KAB MEMPAWAH,61,tier1:master_v1,6104,matched,tier1:master_v1,1.0,Mempawah,master_v1,6104
+KALIMANTAN BARAT,KAB SAMBAS,61,tier1:master_v1,6101,matched,tier1:master_v1,1.0,Sambas,master_v1,6101
+KALIMANTAN BARAT,KAB SANGGAU,61,tier1:master_v1,6105,matched,tier1:master_v1,1.0,Sanggau,master_v1,6105
+KALIMANTAN BARAT,KAB SEKADAU,61,tier1:master_v1,6109,matched,tier1:master_v1,1.0,Sekadau,master_v1,6109
+KALIMANTAN BARAT,KAB SINTANG,61,tier1:master_v1,6107,matched,tier1:master_v1,1.0,Sintang,master_v1,6107
+KALIMANTAN BARAT,KOTA PONTIANAK,61,tier1:master_v1,6171,matched,tier1:master_v1,1.0,Kota Pontianak,master_v1,6171
+KALIMANTAN BARAT,KOTA SINGKAWANG,61,tier1:master_v1,6172,matched,tier1:master_v1,1.0,Kota Singkawang,master_v1,6172
+KALIMANTAN SELATAN,KAB BALANGAN,63,tier1:master_v1,6311,matched,tier1:master_v1,1.0,Balangan,master_v1,6311
+KALIMANTAN SELATAN,KAB BANJAR,63,tier1:master_v1,6303,matched,tier1:master_v1,1.0,Banjar,master_v1,6303
+KALIMANTAN SELATAN,KAB BARITO KUALA,63,tier1:master_v1,6304,matched,tier1:master_v1,1.0,Barito Kuala,master_v1,6304
+KALIMANTAN SELATAN,KAB HULU SUNGAI SELATAN,63,tier1:master_v1,6306,matched,tier1:master_v1,1.0,Hulu Sungai Selatan,master_v1,6306
+KALIMANTAN SELATAN,KAB HULU SUNGAI TENGAH,63,tier1:master_v1,6307,matched,tier1:master_v1,1.0,Hulu Sungai Tengah,master_v1,6307
+KALIMANTAN SELATAN,KAB HULU SUNGAI UTARA,63,tier1:master_v1,6308,matched,tier1:master_v1,1.0,Hulu Sungai Utara,master_v1,6308
+KALIMANTAN SELATAN,KAB KOTABARU,63,tier1:master_v1,6302,matched,tier1:payload:type_conflict_resolved_by_payload,1.0,Kotabaru,payload,6302
+KALIMANTAN SELATAN,KAB TABALONG,63,tier1:master_v1,6309,matched,tier1:master_v1,1.0,Tabalong,master_v1,6309
+KALIMANTAN SELATAN,KAB TANAH BUMBU,63,tier1:master_v1,6310,matched,tier1:master_v1,1.0,Tanah Bumbu,master_v1,6310
+KALIMANTAN SELATAN,KAB TANAH LAUT,63,tier1:master_v1,6301,matched,tier1:master_v1,1.0,Tanah Laut,master_v1,6301
+KALIMANTAN SELATAN,KAB TAPIN,63,tier1:master_v1,6305,matched,tier1:master_v1,1.0,Tapin,master_v1,6305
+KALIMANTAN SELATAN,KOTA BANJARBARU,63,tier1:master_v1,6372,matched,tier3:master_v1,3.0,Kota Banjar Baru,master_v1,6372
+KALIMANTAN SELATAN,KOTA BANJARMASIN,63,tier1:master_v1,6371,matched,tier1:master_v1,1.0,Kota Banjarmasin,master_v1,6371
+KALIMANTAN TENGAH,KAB BARITO SELATAN,62,tier1:master_v1,6204,matched,tier1:master_v1,1.0,Barito Selatan,master_v1,6204
+KALIMANTAN TENGAH,KAB BARITO TIMUR,62,tier1:master_v1,6212,matched,tier1:master_v1,1.0,Barito Timur,master_v1,6212
+KALIMANTAN TENGAH,KAB BARITO UTARA,62,tier1:master_v1,6205,matched,tier1:master_v1,1.0,Barito Utara,master_v1,6205
+KALIMANTAN TENGAH,KAB GUNUNG MAS,62,tier1:master_v1,6211,matched,tier1:master_v1,1.0,Gunung Mas,master_v1,6211
+KALIMANTAN TENGAH,KAB KAPUAS,62,tier1:master_v1,6203,matched,tier1:master_v1,1.0,Kapuas,master_v1,6203
+KALIMANTAN TENGAH,KAB KATINGAN,62,tier1:master_v1,6209,matched,tier1:master_v1,1.0,Katingan,master_v1,6209
+KALIMANTAN TENGAH,KAB KOTAWARINGIN BARAT,62,tier1:master_v1,6201,matched,tier1:master_v1,1.0,Kotawaringin Barat,master_v1,6201
+KALIMANTAN TENGAH,KAB KOTAWARINGIN TIMUR,62,tier1:master_v1,6202,matched,tier1:master_v1,1.0,Kotawaringin Timur,master_v1,6202
+KALIMANTAN TENGAH,KAB LAMANDAU,62,tier1:master_v1,6207,matched,tier1:master_v1,1.0,Lamandau,master_v1,6207
+KALIMANTAN TENGAH,KAB MURUNG RAYA,62,tier1:master_v1,6213,matched,tier1:master_v1,1.0,Murung Raya,master_v1,6213
+KALIMANTAN TENGAH,KAB PULANG PISAU,62,tier1:master_v1,6210,matched,tier1:master_v1,1.0,Pulang Pisau,master_v1,6210
+KALIMANTAN TENGAH,KAB SERUYAN,62,tier1:master_v1,6208,matched,tier1:master_v1,1.0,Seruyan,master_v1,6208
+KALIMANTAN TENGAH,KAB SUKAMARA,62,tier1:master_v1,6206,matched,tier1:master_v1,1.0,Sukamara,master_v1,6206
+KALIMANTAN TENGAH,KOTA PALANGKARAYA,62,tier1:master_v1,6271,matched,tier3:master_v1,3.0,Kota Palangka Raya,master_v1,6271
+KALIMANTAN TIMUR,KAB BERAU,64,tier1:master_v1,6405,matched,tier1:master_v1,1.0,Berau,master_v1,6405
+KALIMANTAN TIMUR,KAB KUTAI BARAT,64,tier1:master_v1,6402,matched,tier1:master_v1,1.0,Kutai Barat,master_v1,6402
+KALIMANTAN TIMUR,KAB KUTAI KARTANEGARA,64,tier1:master_v1,6403,matched,tier1:master_v1,1.0,Kutai Kartanegara,master_v1,6403
+KALIMANTAN TIMUR,KAB KUTAI TIMUR,64,tier1:master_v1,6404,matched,tier1:master_v1,1.0,Kutai Timur,master_v1,6404
+KALIMANTAN TIMUR,KAB MAHAKAM ULU,64,tier1:master_v1,6411,matched,tier1:master_v1,1.0,Mahakam Ulu,master_v1,6411
+KALIMANTAN TIMUR,KAB PASER,64,tier1:master_v1,6401,matched,tier1:master_v1,1.0,Paser,master_v1,6401
+KALIMANTAN TIMUR,KAB PENAJAM PASER UTARA,64,tier1:master_v1,6409,matched,tier1:master_v1,1.0,Penajam Paser Utara,master_v1,6409
+KALIMANTAN TIMUR,KOTA BALIKPAPAN,64,tier1:master_v1,6471,matched,tier1:master_v1,1.0,Kota Balikpapan,master_v1,6471
+KALIMANTAN TIMUR,KOTA BONTANG,64,tier1:master_v1,6474,matched,tier1:master_v1,1.0,Kota Bontang,master_v1,6474
+KALIMANTAN TIMUR,KOTA SAMARINDA,64,tier1:master_v1,6472,matched,tier1:master_v1,1.0,Kota Samarinda,master_v1,6472
+KALIMANTAN UTARA,KAB BULUNGAN,65,tier1:master_v1,6502,matched,tier1:master_v1,1.0,Bulungan,master_v1,6502
+KALIMANTAN UTARA,KAB MALINAU,65,tier1:master_v1,6501,matched,tier1:master_v1,1.0,Malinau,master_v1,6501
+KALIMANTAN UTARA,KAB NUNUKAN,65,tier1:master_v1,6504,matched,tier1:master_v1,1.0,Nunukan,master_v1,6504
+KALIMANTAN UTARA,KAB TANA TIDUNG,65,tier1:master_v1,6503,matched,tier1:master_v1,1.0,Tana Tidung,master_v1,6503
+KALIMANTAN UTARA,KOTA TARAKAN,65,tier1:master_v1,6571,matched,tier1:master_v1,1.0,Kota Tarakan,master_v1,6571
+KEPULAUAN BANGKA BELITUNG,KAB BANGKA,19,tier1:master_v1,1901,matched,tier1:master_v1,1.0,Bangka,master_v1,1901
+KEPULAUAN BANGKA BELITUNG,KAB BANGKA BARAT,19,tier1:master_v1,1903,matched,tier1:master_v1,1.0,Bangka Barat,master_v1,1903
+KEPULAUAN BANGKA BELITUNG,KAB BANGKA SELATAN,19,tier1:master_v1,1905,matched,tier1:master_v1,1.0,Bangka Selatan,master_v1,1905
+KEPULAUAN BANGKA BELITUNG,KAB BANGKA TENGAH,19,tier1:master_v1,1904,matched,tier1:master_v1,1.0,Bangka Tengah,master_v1,1904
+KEPULAUAN BANGKA BELITUNG,KAB BELITUNG,19,tier1:master_v1,1902,matched,tier1:master_v1,1.0,Belitung,master_v1,1902
+KEPULAUAN BANGKA BELITUNG,KAB BELITUNG TIMUR,19,tier1:master_v1,1906,matched,tier1:master_v1,1.0,Belitung Timur,master_v1,1906
+KEPULAUAN BANGKA BELITUNG,KOTA PANGKAL PINANG,19,tier1:master_v1,1971,matched,tier1:master_v1,1.0,Kota Pangkal Pinang,master_v1,1971
+KEPULAUAN RIAU,KAB BINTAN,21,tier1:master_v1,2102,matched,tier1:master_v1,1.0,Bintan,master_v1,2102
+KEPULAUAN RIAU,KAB KARIMUN,21,tier1:master_v1,2101,matched,tier1:master_v1,1.0,Karimun,master_v1,2101
+KEPULAUAN RIAU,KAB NATUNA,21,tier1:master_v1,2103,matched,tier1:master_v1,1.0,Natuna,master_v1,2103
+KEPULAUAN RIAU,KOTA BATAM,21,tier1:master_v1,2171,matched,tier1:master_v1,1.0,Kota Batam,master_v1,2171
+KEPULAUAN RIAU,KOTA TANJUNG PINANG,21,tier1:master_v1,2172,matched,tier1:master_v1,1.0,Kota Tanjung Pinang,master_v1,2172
+LAMPUNG,KAB LAMPUNG SELATAN,18,tier1:master_v1,1803,matched,tier1:master_v1,1.0,Lampung Selatan,master_v1,1803
+LAMPUNG,KAB LAMPUNG TENGAH,18,tier1:master_v1,1805,matched,tier1:master_v1,1.0,Lampung Tengah,master_v1,1805
+LAMPUNG,KAB LAMPUNG UTARA,18,tier1:master_v1,1806,matched,tier1:master_v1,1.0,Lampung Utara,master_v1,1806
+LAMPUNG,KAB PESAWARAN,18,tier1:master_v1,1809,matched,tier1:master_v1,1.0,Pesawaran,master_v1,1809
+LAMPUNG,KAB PESISIR BARAT,18,tier1:master_v1,1813,matched,tier1:master_v1,1.0,Pesisir Barat,master_v1,1813
+LAMPUNG,KAB PRINGSEWU,18,tier1:master_v1,1810,matched,tier1:master_v1,1.0,Pringsewu,master_v1,1810
+LAMPUNG,KAB TANGGAMUS,18,tier1:master_v1,1802,matched,tier1:master_v1,1.0,Tanggamus,master_v1,1802
+LAMPUNG,KAB TULANG BAWANG,18,tier1:master_v1,1808,matched,tier3:master_v1,3.0,Tulangbawang,master_v1,1808
+LAMPUNG,KAB TULANG BAWANG BARAT,18,tier1:master_v1,1812,matched,tier1:master_v1,1.0,Tulang Bawang Barat,master_v1,1812
+LAMPUNG,KAB WAY KANAN,18,tier1:master_v1,1807,matched,tier1:master_v1,1.0,Way Kanan,master_v1,1807
+LAMPUNG,KOTA BANDAR LAMPUNG,18,tier1:master_v1,1871,matched,tier1:master_v1,1.0,Kota Bandar Lampung,master_v1,1871
+LAMPUNG,KOTA METRO,18,tier1:master_v1,1872,matched,tier1:master_v1,1.0,Kota Metro,master_v1,1872
+MALUKU,KAB BURU,81,tier1:master_v1,8104,matched,tier1:master_v1,1.0,Buru,master_v1,8104
+MALUKU,KAB KEPULAUAN ARU,81,tier1:master_v1,8105,matched,tier1:master_v1,1.0,Kepulauan Aru,master_v1,8105
+MALUKU,KAB KEPULAUAN TANIMBAR,81,tier1:master_v1,,unresolved_no_code,no_candidate:KEPULAUAN TANIMBAR; pending_nama_di_payload: 'Kepulauan Tanimbar' digabung dalam payload BPS dengan kode 8101,,,,
+MALUKU,KAB MALUKU TENGAH,81,tier1:master_v1,8103,matched,tier1:master_v1,1.0,Maluku Tengah,master_v1,8103
+MALUKU,KAB SERAM BAGIAN BARAT,81,tier1:master_v1,8106,matched,tier1:master_v1,1.0,Seram Bagian Barat,master_v1,8106
+MALUKU,KAB SERAM BAGIAN TIMUR,81,tier1:master_v1,8107,matched,tier1:master_v1,1.0,Seram Bagian Timur,master_v1,8107
+MALUKU,KOTA AMBON,81,tier1:master_v1,8171,matched,tier1:master_v1,1.0,Kota Ambon,master_v1,8171
+MALUKU,KOTA TUAL,81,tier1:master_v1,8172,matched,tier1:master_v1,1.0,Kota Tual,master_v1,8172
+MALUKU UTARA,KAB HALMAHERA BARAT,82,tier1:master_v1,8201,matched,tier1:master_v1,1.0,Halmahera Barat,master_v1,8201
+MALUKU UTARA,KAB HALMAHERA TENGAH,82,tier1:master_v1,8202,matched,tier1:master_v1,1.0,Halmahera Tengah,master_v1,8202
+MALUKU UTARA,KAB HALMAHERA TIMUR,82,tier1:master_v1,8206,matched,tier1:master_v1,1.0,Halmahera Timur,master_v1,8206
+MALUKU UTARA,KAB HALMAHERA UTARA,82,tier1:master_v1,8205,matched,tier1:master_v1,1.0,Halmahera Utara,master_v1,8205
+MALUKU UTARA,KAB PULAU MOROTAI,82,tier1:master_v1,8207,matched,tier1:master_v1,1.0,Pulau Morotai,master_v1,8207
+MALUKU UTARA,KOTA TERNATE,82,tier1:master_v1,8271,matched,tier1:master_v1,1.0,Kota Ternate,master_v1,8271
+MALUKU UTARA,KOTA TIDORE KEPULAUAN,82,tier1:master_v1,8272,matched,tier1:master_v1,1.0,Kota Tidore Kepulauan,master_v1,8272
+NUSA TENGGARA BARAT,KAB BIMA,52,tier1:master_v1,5206,matched,tier1:master_v1,1.0,Bima,master_v1,5206
+NUSA TENGGARA BARAT,KAB DOMPU,52,tier1:master_v1,5205,matched,tier1:master_v1,1.0,Dompu,master_v1,5205
+NUSA TENGGARA BARAT,KAB LOMBOK BARAT,52,tier1:master_v1,5201,matched,tier1:master_v1,1.0,Lombok Barat,master_v1,5201
+NUSA TENGGARA BARAT,KAB LOMBOK TENGAH,52,tier1:master_v1,5202,matched,tier1:master_v1,1.0,Lombok Tengah,master_v1,5202
+NUSA TENGGARA BARAT,KAB LOMBOK TIMUR,52,tier1:master_v1,5203,matched,tier1:master_v1,1.0,Lombok Timur,master_v1,5203
+NUSA TENGGARA BARAT,KAB LOMBOK UTARA,52,tier1:master_v1,5208,matched,tier1:master_v1,1.0,Lombok Utara,master_v1,5208
+NUSA TENGGARA BARAT,KAB SUMBAWA,52,tier1:master_v1,5204,matched,tier1:master_v1,1.0,Sumbawa,master_v1,5204
+NUSA TENGGARA BARAT,KAB SUMBAWA BARAT,52,tier1:master_v1,5207,matched,tier1:master_v1,1.0,Sumbawa Barat,master_v1,5207
+NUSA TENGGARA BARAT,KOTA BIMA,52,tier1:master_v1,5272,matched,tier1:master_v1,1.0,Kota Bima,master_v1,5272
+NUSA TENGGARA BARAT,KOTA MATARAM,52,tier1:master_v1,5271,matched,tier1:master_v1,1.0,Kota Mataram,master_v1,5271
+NUSA TENGGARA TIMUR,KAB BELU,53,tier1:master_v1,5306,matched,tier1:master_v1,1.0,Belu,master_v1,5306
+NUSA TENGGARA TIMUR,KAB ENDE,53,tier1:master_v1,5311,matched,tier1:master_v1,1.0,Ende,master_v1,5311
+NUSA TENGGARA TIMUR,KAB FLORES TIMUR,53,tier1:master_v1,5309,matched,tier1:master_v1,1.0,Flores Timur,master_v1,5309
+NUSA TENGGARA TIMUR,KAB KUPANG,53,tier1:master_v1,5303,matched,tier1:master_v1,1.0,Kupang,master_v1,5303
+NUSA TENGGARA TIMUR,KAB LEMBATA,53,tier1:master_v1,5308,matched,tier1:master_v1,1.0,Lembata,master_v1,5308
+NUSA TENGGARA TIMUR,KAB MANGGARAI BARAT,53,tier1:master_v1,5315,matched,tier1:master_v1,1.0,Manggarai Barat,master_v1,5315
+NUSA TENGGARA TIMUR,KAB MANGGARAI TIMUR,53,tier1:master_v1,5319,matched,tier1:master_v1,1.0,Manggarai Timur,master_v1,5319
+NUSA TENGGARA TIMUR,KAB ROTE NDAO,53,tier1:master_v1,5314,matched,tier1:master_v1,1.0,Rote Ndao,master_v1,5314
+NUSA TENGGARA TIMUR,KAB SIKKA,53,tier1:master_v1,5310,matched,tier1:master_v1,1.0,Sikka,master_v1,5310
+NUSA TENGGARA TIMUR,KAB SUMBA BARAT,53,tier1:master_v1,5301,matched,tier1:master_v1,1.0,Sumba Barat,master_v1,5301
+NUSA TENGGARA TIMUR,KAB SUMBA BARAT DAYA,53,tier1:master_v1,5317,matched,tier1:master_v1,1.0,Sumba Barat Daya,master_v1,5317
+NUSA TENGGARA TIMUR,KAB SUMBA TENGAH,53,tier1:master_v1,5316,matched,tier1:master_v1,1.0,Sumba Tengah,master_v1,5316
+NUSA TENGGARA TIMUR,KAB SUMBA TIMUR,53,tier1:master_v1,5302,matched,tier1:master_v1,1.0,Sumba Timur,master_v1,5302
+NUSA TENGGARA TIMUR,KAB TIMOR TENGAH SELATAN,53,tier1:master_v1,5304,matched,tier1:master_v1,1.0,Timor Tengah Selatan,master_v1,5304
+NUSA TENGGARA TIMUR,KAB TIMOR TENGAH UTARA,53,tier1:master_v1,5305,matched,tier1:master_v1,1.0,Timor Tengah Utara,master_v1,5305
+NUSA TENGGARA TIMUR,KOTA KUPANG,53,tier1:master_v1,5371,matched,tier1:master_v1,1.0,Kota Kupang,master_v1,5371
+PAPUA,KAB BIAK NUMFOR,94,tier1:master_v1,9409,matched,tier1:master_v1,1.0,Biak Numfor,master_v1,9409
+PAPUA,KAB JAYAPURA,94,tier1:master_v1,9403,matched,tier1:master_v1,1.0,Jayapura,master_v1,9403
+PAPUA,KAB KEEROM,94,tier1:master_v1,9420,matched,tier1:master_v1,1.0,Keerom,master_v1,9420
+PAPUA,KAB SARMI,94,tier1:master_v1,9419,matched,tier1:master_v1,1.0,Sarmi,master_v1,9419
+PAPUA,KAB SUPIORI,94,tier1:master_v1,9427,matched,tier1:master_v1,1.0,Supiori,master_v1,9427
+PAPUA,KOTA JAYAPURA,94,tier1:master_v1,9471,matched,tier1:master_v1,1.0,Kota Jayapura,master_v1,9471
+PAPUA BARAT,KAB KAIMANA,91,tier1:master_v1,9102,matched,tier1:master_v1,1.0,Kaimana,master_v1,9102
+PAPUA BARAT,KAB MANOKWARI,91,tier1:master_v1,9105,matched,tier1:master_v1,1.0,Manokwari,master_v1,9105
+PAPUA BARAT,KAB MANOKWARI SELATAN,91,tier1:master_v1,9111,matched,tier1:master_v1,1.0,Manokwari Selatan,master_v1,9111
+PAPUA BARAT,KAB TELUK BINTUNI,91,tier1:master_v1,9104,matched,tier1:master_v1,1.0,Teluk Bintuni,master_v1,9104
+PAPUA BARAT DAYA,KAB RAJA AMPAT,92,tier1:master_v1,9201,matched,tier1:master_v1,1.0,Raja Ampat,master_v1,9201
+PAPUA BARAT DAYA,KAB SORONG,92,tier1:master_v1,9202,matched,tier1:master_v1,1.0,Sorong,master_v1,9202
+PAPUA BARAT DAYA,KAB SORONG SELATAN,92,tier1:master_v1,9203,matched,tier1:master_v1,1.0,Sorong Selatan,master_v1,9203
+PAPUA BARAT DAYA,KOTA SORONG,92,tier1:master_v1,9271,matched,tier1:master_v1,1.0,Kota Sorong,master_v1,9271
+PAPUA PEGUNUNGAN,KAB JAYAWIJAYA,97,tier1:master_v1,9702,matched,tier1:master_v1,1.0,Jayawijaya,master_v1,9702
+PAPUA SELATAN,KAB MERAUKE,95,tier1:master_v1,9501,matched,tier1:master_v1,1.0,Merauke,master_v1,9501
+PAPUA TENGAH,KAB MIMIKA,96,tier1:master_v1,9601,matched,tier1:master_v1,1.0,Mimika,master_v1,9601
+PAPUA TENGAH,KAB NABIRE,96,tier1:master_v1,9604,matched,tier1:master_v1,1.0,Nabire,master_v1,9604
+RIAU,KAB BENGKALIS,14,tier1:master_v1,1408,matched,tier1:master_v1,1.0,Bengkalis,master_v1,1408
+RIAU,KAB INDRAGIRI HILIR,14,tier1:master_v1,1403,matched,tier1:master_v1,1.0,Indragiri Hilir,master_v1,1403
+RIAU,KAB INDRAGIRI HULU,14,tier1:master_v1,1402,matched,tier1:master_v1,1.0,Indragiri Hulu,master_v1,1402
+RIAU,KAB KAMPAR,14,tier1:master_v1,1406,matched,tier1:master_v1,1.0,Kampar,master_v1,1406
+RIAU,KAB KEPULAUAN MERANTI,14,tier1:master_v1,1410,matched,tier1:master_v1,1.0,Kepulauan Meranti,master_v1,1410
+RIAU,KAB KUANTAN SINGINGI,14,tier1:master_v1,1401,matched,tier1:master_v1,1.0,Kuantan Singingi,master_v1,1401
+RIAU,KAB PELALAWAN,14,tier1:master_v1,1404,matched,tier1:master_v1,1.0,Pelalawan,master_v1,1404
+RIAU,KAB ROKAN HILIR,14,tier1:master_v1,1409,matched,tier1:master_v1,1.0,Rokan Hilir,master_v1,1409
+RIAU,KAB ROKAN HULU,14,tier1:master_v1,1407,matched,tier1:master_v1,1.0,Rokan Hulu,master_v1,1407
+RIAU,KAB SIAK,14,tier1:master_v1,1405,matched,tier1:master_v1,1.0,Siak,master_v1,1405
+RIAU,KOTA DUMAI,14,tier1:master_v1,1473,matched,tier1:master_v1,1.0,Kota Dumai,master_v1,1473
+RIAU,KOTA PEKANBARU,14,tier1:master_v1,1471,matched,tier1:master_v1,1.0,Kota Pekanbaru,master_v1,1471
+SULAWESI BARAT,KAB MAJENE,76,tier1:master_v1,7601,matched,tier1:master_v1,1.0,Majene,master_v1,7601
+SULAWESI BARAT,KAB MAMASA,76,tier1:master_v1,7603,matched,tier1:master_v1,1.0,Mamasa,master_v1,7603
+SULAWESI BARAT,KAB MAMUJU,76,tier1:master_v1,7604,matched,tier1:master_v1,1.0,Mamuju,master_v1,7604
+SULAWESI BARAT,KAB MAMUJU TENGAH,76,tier1:master_v1,7606,matched,tier1:master_v1,1.0,Mamuju Tengah,master_v1,7606
+SULAWESI BARAT,KAB PASANGKAYU,76,tier1:master_v1,,unresolved_no_code,no_candidate:PASANGKAYU; pending_nama_di_payload: 'Pasangkayu' digabung dalam payload BPS dengan kode 7605,,,,
+SULAWESI BARAT,KAB POLEWALI MANDAR,76,tier1:master_v1,7602,matched,tier1:master_v1,1.0,Polewali Mandar,master_v1,7602
+SULAWESI SELATAN,KAB BANTAENG,73,tier1:master_v1,7303,matched,tier1:master_v1,1.0,Bantaeng,master_v1,7303
+SULAWESI SELATAN,KAB BARRU,73,tier1:master_v1,7310,matched,tier1:master_v1,1.0,Barru,master_v1,7310
+SULAWESI SELATAN,KAB BONE,73,tier1:master_v1,7311,matched,tier1:master_v1,1.0,Bone,master_v1,7311
+SULAWESI SELATAN,KAB BULUKUMBA,73,tier1:master_v1,7302,matched,tier1:master_v1,1.0,Bulukumba,master_v1,7302
+SULAWESI SELATAN,KAB ENREKANG,73,tier1:master_v1,7316,matched,tier1:master_v1,1.0,Enrekang,master_v1,7316
+SULAWESI SELATAN,KAB GOWA,73,tier1:master_v1,7306,matched,tier1:master_v1,1.0,Gowa,master_v1,7306
+SULAWESI SELATAN,KAB JENEPONTO,73,tier1:master_v1,7304,matched,tier1:master_v1,1.0,Jeneponto,master_v1,7304
+SULAWESI SELATAN,KAB KEPULAUAN SELAYAR,73,tier1:master_v1,7301,matched,tier1:master_v1,1.0,Kepulauan Selayar,master_v1,7301
+SULAWESI SELATAN,KAB LUWU,73,tier1:master_v1,7317,matched,tier1:master_v1,1.0,Luwu,master_v1,7317
+SULAWESI SELATAN,KAB LUWU TIMUR,73,tier1:master_v1,7325,matched,tier1:master_v1,1.0,Luwu Timur,master_v1,7325
+SULAWESI SELATAN,KAB LUWU UTARA,73,tier1:master_v1,7322,matched,tier1:master_v1,1.0,Luwu Utara,master_v1,7322
+SULAWESI SELATAN,KAB MAROS,73,tier1:master_v1,7308,matched,tier1:master_v1,1.0,Maros,master_v1,7308
+SULAWESI SELATAN,KAB PANGKAJENE KEPULAUAN,73,tier1:master_v1,7309,matched,tier2:master_v1,2.0,Pangkajene dan Kepulauan,master_v1,7309
+SULAWESI SELATAN,KAB PINRANG,73,tier1:master_v1,7315,matched,tier1:master_v1,1.0,Pinrang,master_v1,7315
+SULAWESI SELATAN,KAB SIDENRENG RAPPANG,73,tier1:master_v1,7314,matched,tier1:master_v1,1.0,Sidenreng Rappang,master_v1,7314
+SULAWESI SELATAN,KAB SINJAI,73,tier1:master_v1,7307,matched,tier1:master_v1,1.0,Sinjai,master_v1,7307
+SULAWESI SELATAN,KAB SOPPENG,73,tier1:master_v1,7312,matched,tier1:master_v1,1.0,Soppeng,master_v1,7312
+SULAWESI SELATAN,KAB TAKALAR,73,tier1:master_v1,7305,matched,tier1:master_v1,1.0,Takalar,master_v1,7305
+SULAWESI SELATAN,KAB TORAJA UTARA,73,tier1:master_v1,7326,matched,tier1:master_v1,1.0,Toraja Utara,master_v1,7326
+SULAWESI SELATAN,KAB WAJO,73,tier1:master_v1,7313,matched,tier1:master_v1,1.0,Wajo,master_v1,7313
+SULAWESI SELATAN,KOTA MAKASSAR,73,tier1:master_v1,7371,matched,tier1:master_v1,1.0,Kota Makassar,master_v1,7371
+SULAWESI SELATAN,KOTA PALOPO,73,tier1:master_v1,7373,matched,tier1:master_v1,1.0,Kota Palopo,master_v1,7373
+SULAWESI SELATAN,KOTA PARE PARE,73,tier1:master_v1,7372,matched,tier3:master_v1,3.0,Kota Parepare,master_v1,7372
+SULAWESI TENGAH,KAB BANGGAI,72,tier1:master_v1,7202,matched,tier1:master_v1,1.0,Banggai,master_v1,7202
+SULAWESI TENGAH,KAB BANGGAI KEPULAUAN,72,tier1:master_v1,7201,matched,tier1:master_v1,1.0,Banggai Kepulauan,master_v1,7201
+SULAWESI TENGAH,KAB BUOL,72,tier1:master_v1,7207,matched,tier1:master_v1,1.0,Buol,master_v1,7207
+SULAWESI TENGAH,KAB DONGGALA,72,tier1:master_v1,7205,matched,tier1:master_v1,1.0,Donggala,master_v1,7205
+SULAWESI TENGAH,KAB MOROWALI,72,tier1:master_v1,7203,matched,tier1:master_v1,1.0,Morowali,master_v1,7203
+SULAWESI TENGAH,KAB MOROWALI UTARA,72,tier1:master_v1,7212,matched,tier1:master_v1,1.0,Morowali Utara,master_v1,7212
+SULAWESI TENGAH,KAB PARIGI MOUTONG,72,tier1:master_v1,7208,matched,tier1:master_v1,1.0,Parigi Moutong,master_v1,7208
+SULAWESI TENGAH,KAB POSO,72,tier1:master_v1,7204,matched,tier1:master_v1,1.0,Poso,master_v1,7204
+SULAWESI TENGAH,KAB SIGI,72,tier1:master_v1,7210,matched,tier1:master_v1,1.0,Sigi,master_v1,7210
+SULAWESI TENGAH,KAB TOJO UNA UNA,72,tier1:master_v1,7209,matched,tier1:master_v1,1.0,Tojo Una-Una,master_v1,7209
+SULAWESI TENGAH,KAB TOLI TOLI,72,tier1:master_v1,7206,matched,tier1:master_v1,1.0,Toli-Toli,master_v1,7206
+SULAWESI TENGAH,KOTA PALU,72,tier1:master_v1,7271,matched,tier1:master_v1,1.0,Kota Palu,master_v1,7271
+SULAWESI TENGGARA,KAB BOMBANA,74,tier1:master_v1,7406,matched,tier1:master_v1,1.0,Bombana,master_v1,7406
+SULAWESI TENGGARA,KAB BUTON,74,tier1:master_v1,7401,matched,tier1:master_v1,1.0,Buton,master_v1,7401
+SULAWESI TENGGARA,KAB BUTON SELATAN,74,tier1:master_v1,7415,matched,tier1:master_v1,1.0,Buton Selatan,master_v1,7415
+SULAWESI TENGGARA,KAB BUTON TENGAH,74,tier1:master_v1,7414,matched,tier1:master_v1,1.0,Buton Tengah,master_v1,7414
+SULAWESI TENGGARA,KAB BUTON UTARA,74,tier1:master_v1,7409,matched,tier1:master_v1,1.0,Buton Utara,master_v1,7409
+SULAWESI TENGGARA,KAB KOLAKA,74,tier1:master_v1,7404,matched,tier1:master_v1,1.0,Kolaka,master_v1,7404
+SULAWESI TENGGARA,KAB KOLAKA TIMUR,74,tier1:master_v1,7411,matched,tier1:master_v1,1.0,Kolaka Timur,master_v1,7411
+SULAWESI TENGGARA,KAB KOLAKA UTARA,74,tier1:master_v1,7408,matched,tier1:master_v1,1.0,Kolaka Utara,master_v1,7408
+SULAWESI TENGGARA,KAB KONAWE,74,tier1:master_v1,7403,matched,tier1:master_v1,1.0,Konawe,master_v1,7403
+SULAWESI TENGGARA,KAB KONAWE SELATAN,74,tier1:master_v1,7405,matched,tier1:master_v1,1.0,Konawe Selatan,master_v1,7405
+SULAWESI TENGGARA,KAB KONAWE UTARA,74,tier1:master_v1,7410,matched,tier1:master_v1,1.0,Konawe Utara,master_v1,7410
+SULAWESI TENGGARA,KAB MUNA,74,tier1:master_v1,7402,matched,tier1:master_v1,1.0,Muna,master_v1,7402
+SULAWESI TENGGARA,KAB MUNA BARAT,74,tier1:master_v1,7413,matched,tier1:master_v1,1.0,Muna Barat,master_v1,7413
+SULAWESI TENGGARA,KAB WAKATOBI,74,tier1:master_v1,7407,matched,tier1:master_v1,1.0,Wakatobi,master_v1,7407
+SULAWESI TENGGARA,KOTA BAU BAU,74,tier1:master_v1,7472,matched,tier3:master_v1,3.0,Kota Baubau,master_v1,7472
+SULAWESI TENGGARA,KOTA KENDARI,74,tier1:master_v1,7471,matched,tier1:master_v1,1.0,Kota Kendari,master_v1,7471
+SULAWESI UTARA,KAB BOLAANG MONGONDOW,71,tier1:master_v1,7101,matched,tier1:master_v1,1.0,Bolaang Mongondow,master_v1,7101
+SULAWESI UTARA,KAB BOLAANG MONGONDOW TIMUR,71,tier1:master_v1,7111,matched,tier1:master_v1,1.0,Bolaang Mongondow Timur,master_v1,7111
+SULAWESI UTARA,KAB BOLAANG MONGONDOW UTARA,71,tier1:master_v1,7107,matched,tier1:master_v1,1.0,Bolaang Mongondow Utara,master_v1,7107
+SULAWESI UTARA,KAB KEPULAUAN SANGIHE,71,tier1:master_v1,7103,matched,tier1:master_v1,1.0,Kepulauan Sangihe,master_v1,7103
+SULAWESI UTARA,KAB MINAHASA,71,tier1:master_v1,7102,matched,tier1:master_v1,1.0,Minahasa,master_v1,7102
+SULAWESI UTARA,KAB MINAHASA SELATAN,71,tier1:master_v1,7105,matched,tier1:master_v1,1.0,Minahasa Selatan,master_v1,7105
+SULAWESI UTARA,KAB MINAHASA TENGGARA,71,tier1:master_v1,7109,matched,tier1:master_v1,1.0,Minahasa Tenggara,master_v1,7109
+SULAWESI UTARA,KAB MINAHASA UTARA,71,tier1:master_v1,7106,matched,tier1:master_v1,1.0,Minahasa Utara,master_v1,7106
+SULAWESI UTARA,KOTA BITUNG,71,tier1:master_v1,7172,matched,tier1:master_v1,1.0,Kota Bitung,master_v1,7172
+SULAWESI UTARA,KOTA KOTAMOBAGU,71,tier1:master_v1,7174,matched,tier1:master_v1,1.0,Kota Kotamobagu,master_v1,7174
+SULAWESI UTARA,KOTA MANADO,71,tier1:master_v1,7171,matched,tier1:master_v1,1.0,Kota Manado,master_v1,7171
+SULAWESI UTARA,KOTA TOMOHON,71,tier1:master_v1,7173,matched,tier1:master_v1,1.0,Kota Tomohon,master_v1,7173
+SUMATERA BARAT,KAB AGAM,13,tier1:master_v1,1307,matched,tier1:master_v1,1.0,Agam,master_v1,1307
+SUMATERA BARAT,KAB DHARMASRAYA,13,tier1:master_v1,1311,matched,tier1:master_v1,1.0,Dharmasraya,master_v1,1311
+SUMATERA BARAT,KAB LIMA PULUH KOTA,13,tier1:master_v1,1308,matched,tier1:master_v1,1.0,Lima Puluh Kota,master_v1,1308
+SUMATERA BARAT,KAB PADANG PARIAMAN,13,tier1:master_v1,1306,matched,tier1:master_v1,1.0,Padang Pariaman,master_v1,1306
+SUMATERA BARAT,KAB PASAMAN,13,tier1:master_v1,1309,matched,tier1:master_v1,1.0,Pasaman,master_v1,1309
+SUMATERA BARAT,KAB PASAMAN BARAT,13,tier1:master_v1,1312,matched,tier1:master_v1,1.0,Pasaman Barat,master_v1,1312
+SUMATERA BARAT,KAB PESISIR SELATAN,13,tier1:master_v1,1302,matched,tier1:master_v1,1.0,Pesisir Selatan,master_v1,1302
+SUMATERA BARAT,KAB SIJUNJUNG,13,tier1:master_v1,1304,matched,tier1:master_v1,1.0,Sijunjung,master_v1,1304
+SUMATERA BARAT,KAB SOLOK,13,tier1:master_v1,1303,matched,tier1:master_v1,1.0,Solok,master_v1,1303
+SUMATERA BARAT,KAB SOLOK SELATAN,13,tier1:master_v1,1310,matched,tier1:master_v1,1.0,Solok Selatan,master_v1,1310
+SUMATERA BARAT,KAB TANAH DATAR,13,tier1:master_v1,1305,matched,tier1:master_v1,1.0,Tanah Datar,master_v1,1305
+SUMATERA BARAT,KOTA PADANG,13,tier1:master_v1,1371,matched,tier1:master_v1,1.0,Kota Padang,master_v1,1371
+SUMATERA BARAT,KOTA PADANG PANJANG,13,tier1:master_v1,1374,matched,tier1:master_v1,1.0,Kota Padang Panjang,master_v1,1374
+SUMATERA BARAT,KOTA PARIAMAN,13,tier1:master_v1,1377,matched,tier1:master_v1,1.0,Kota Pariaman,master_v1,1377
+SUMATERA BARAT,KOTA PAYAKUMBUH,13,tier1:master_v1,1376,matched,tier1:master_v1,1.0,Kota Payakumbuh,master_v1,1376
+SUMATERA BARAT,KOTA SAWAHLUNTO,13,tier1:master_v1,1373,matched,tier3:master_v1,3.0,Kota Sawah Lunto,master_v1,1373
+SUMATERA BARAT,KOTA SOLOK,13,tier1:master_v1,1372,matched,tier1:master_v1,1.0,Kota Solok,master_v1,1372
+SUMATERA SELATAN,KAB BANYUASIN,16,tier1:master_v1,1607,matched,tier3:master_v1,3.0,Banyu Asin,master_v1,1607
+SUMATERA SELATAN,KAB EMPAT LAWANG,16,tier1:master_v1,1611,matched,tier1:master_v1,1.0,Empat Lawang,master_v1,1611
+SUMATERA SELATAN,KAB LAHAT,16,tier1:master_v1,1604,matched,tier1:master_v1,1.0,Lahat,master_v1,1604
+SUMATERA SELATAN,KAB MUARA ENIM,16,tier1:master_v1,1603,matched,tier1:master_v1,1.0,Muara Enim,master_v1,1603
+SUMATERA SELATAN,KAB MUSI BANYUASIN,16,tier1:master_v1,1606,matched,tier1:master_v1,1.0,Musi Banyuasin,master_v1,1606
+SUMATERA SELATAN,KAB MUSI RAWAS,16,tier1:master_v1,1605,matched,tier1:master_v1,1.0,Musi Rawas,master_v1,1605
+SUMATERA SELATAN,KAB MUSI RAWAS UTARA,16,tier1:master_v1,1613,matched,tier1:master_v1,1.0,Musi Rawas Utara,master_v1,1613
+SUMATERA SELATAN,KAB OGAN ILIR,16,tier1:master_v1,1610,matched,tier1:master_v1,1.0,Ogan Ilir,master_v1,1610
+SUMATERA SELATAN,KAB OGAN KOMERING ILIR,16,tier1:master_v1,1602,matched,tier1:master_v1,1.0,Ogan Komering Ilir,master_v1,1602
+SUMATERA SELATAN,KAB OGAN KOMERING ULU,16,tier1:master_v1,1601,matched,tier1:master_v1,1.0,Ogan Komering Ulu,master_v1,1601
+SUMATERA SELATAN,KAB OGAN KOMERING ULU SELATAN,16,tier1:master_v1,1608,matched,tier1:master_v1,1.0,Ogan Komering Ulu Selatan,master_v1,1608
+SUMATERA SELATAN,KAB OGAN KOMERING ULU TIMUR,16,tier1:master_v1,1609,matched,tier1:master_v1,1.0,Ogan Komering Ulu Timur,master_v1,1609
+SUMATERA SELATAN,KAB PENUKAL ABAB LEMATANG ILIR,16,tier1:master_v1,1612,matched,tier1:master_v1,1.0,Penukal Abab Lematang Ilir,master_v1,1612
+SUMATERA SELATAN,KOTA LUBUK LINGGAU,16,tier1:master_v1,1674,matched,tier3:master_v1,3.0,Kota Lubuklinggau,master_v1,1674
+SUMATERA SELATAN,KOTA PAGAR ALAM,16,tier1:master_v1,1673,matched,tier1:master_v1,1.0,Kota Pagar Alam,master_v1,1673
+SUMATERA SELATAN,KOTA PALEMBANG,16,tier1:master_v1,1671,matched,tier1:master_v1,1.0,Kota Palembang,master_v1,1671
+SUMATERA SELATAN,KOTA PRABUMULIH,16,tier1:master_v1,1672,matched,tier1:master_v1,1.0,Kota Prabumulih,master_v1,1672
+SUMATERA UTARA,KAB ASAHAN,12,tier1:master_v1,1208,matched,tier1:master_v1,1.0,Asahan,master_v1,1208
+SUMATERA UTARA,KAB BATU BARA,12,tier1:master_v1,1219,matched,tier1:master_v1,1.0,Batu Bara,master_v1,1219
+SUMATERA UTARA,KAB DAIRI,12,tier1:master_v1,1210,matched,tier1:master_v1,1.0,Dairi,master_v1,1210
+SUMATERA UTARA,KAB DELI SERDANG,12,tier1:master_v1,1212,matched,tier1:master_v1,1.0,Deli Serdang,master_v1,1212
+SUMATERA UTARA,KAB HUMBANG HASUNDUTAN,12,tier1:master_v1,1215,matched,tier1:master_v1,1.0,Humbang Hasundutan,master_v1,1215
+SUMATERA UTARA,KAB KARO,12,tier1:master_v1,1211,matched,tier1:master_v1,1.0,Karo,master_v1,1211
+SUMATERA UTARA,KAB LABUHANBATU,12,tier1:master_v1,1207,matched,tier3:master_v1,3.0,Labuhan Batu,master_v1,1207
+SUMATERA UTARA,KAB LABUHANBATU SELATAN,12,tier1:master_v1,1222,matched,tier3:master_v1,3.0,Labuhan Batu Selatan,master_v1,1222
+SUMATERA UTARA,KAB LABUHANBATU UTARA,12,tier1:master_v1,1223,matched,tier3:master_v1,3.0,Labuhan Batu Utara,master_v1,1223
+SUMATERA UTARA,KAB LANGKAT,12,tier1:master_v1,1213,matched,tier1:master_v1,1.0,Langkat,master_v1,1213
+SUMATERA UTARA,KAB MANDAILING NATAL,12,tier1:master_v1,1202,matched,tier1:master_v1,1.0,Mandailing Natal,master_v1,1202
+SUMATERA UTARA,KAB NIAS,12,tier1:master_v1,1201,matched,tier1:master_v1,1.0,Nias,master_v1,1201
+SUMATERA UTARA,KAB NIAS SELATAN,12,tier1:master_v1,1214,matched,tier1:master_v1,1.0,Nias Selatan,master_v1,1214
+SUMATERA UTARA,KAB NIAS UTARA,12,tier1:master_v1,1224,matched,tier1:master_v1,1.0,Nias Utara,master_v1,1224
+SUMATERA UTARA,KAB PADANG LAWAS UTARA,12,tier1:master_v1,1220,matched,tier1:master_v1,1.0,Padang Lawas Utara,master_v1,1220
+SUMATERA UTARA,KAB PAKPAK BHARAT,12,tier1:master_v1,1216,matched,tier1:master_v1,1.0,Pakpak Bharat,master_v1,1216
+SUMATERA UTARA,KAB SERDANG BEDAGAI,12,tier1:master_v1,1218,matched,tier1:master_v1,1.0,Serdang Bedagai,master_v1,1218
+SUMATERA UTARA,KAB SIMALUNGUN,12,tier1:master_v1,1209,matched,tier1:master_v1,1.0,Simalungun,master_v1,1209
+SUMATERA UTARA,KAB TAPANULI SELATAN,12,tier1:master_v1,1203,matched,tier1:master_v1,1.0,Tapanuli Selatan,master_v1,1203
+SUMATERA UTARA,KAB TAPANULI TENGAH,12,tier1:master_v1,1204,matched,tier1:master_v1,1.0,Tapanuli Tengah,master_v1,1204
+SUMATERA UTARA,KAB TAPANULI UTARA,12,tier1:master_v1,1205,matched,tier1:master_v1,1.0,Tapanuli Utara,master_v1,1205
+SUMATERA UTARA,KAB TOBA,12,tier1:master_v1,,unresolved_no_code,no_candidate:TOBA; pending_nama_di_payload: 'Toba' digabung dalam payload BPS dengan kode 1206,,,,
+SUMATERA UTARA,KOTA BINJAI,12,tier1:master_v1,1276,matched,tier1:master_v1,1.0,Kota Binjai,master_v1,1276
+SUMATERA UTARA,KOTA GUNUNGSITOLI,12,tier1:master_v1,1278,matched,tier1:master_v1,1.0,Kota Gunungsitoli,master_v1,1278
+SUMATERA UTARA,KOTA MEDAN,12,tier1:master_v1,1275,matched,tier1:master_v1,1.0,Kota Medan,master_v1,1275
+SUMATERA UTARA,KOTA PADANGSIDIMPUAN,12,tier1:master_v1,1277,matched,tier1:master_v1,1.0,Kota Padangsidimpuan,master_v1,1277
+SUMATERA UTARA,KOTA PEMATANGSIANTAR,12,tier1:master_v1,1273,matched,tier3:master_v1,3.0,Kota Pematang Siantar,master_v1,1273
+SUMATERA UTARA,KOTA SIBOLGA,12,tier1:master_v1,1271,matched,tier1:master_v1,1.0,Kota Sibolga,master_v1,1271
+SUMATERA UTARA,KOTA TANJUNG BALAI,12,tier1:master_v1,1272,matched,tier1:master_v1,1.0,Kota Tanjung Balai,master_v1,1272
+SUMATERA UTARA,KOTA TEBING TINGGI,12,tier1:master_v1,1274,matched,tier1:master_v1,1.0,Kota Tebing Tinggi,master_v1,1274

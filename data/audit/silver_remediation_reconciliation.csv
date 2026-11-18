@@ -1,0 +1,48 @@
+table,issue_id,metric,before,after,delta,unit,status,note
+bp_tapera/fact_supply_event,A1,baris,274825,274825,0,baris,TIDAK BERUBAH,hanya kolom tanggal yang dipulihkan
+bp_tapera/fact_supply_event,A1,baris dengan nilai bulan berisi java.util.GregorianCalendar,274825,0,-274825,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_event,A1,baris dengan nilai bulan NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_project_latest,A1,baris,34470,34470,0,baris,TIDAK BERUBAH,hanya kolom tanggal yang dipulihkan
+bp_tapera/fact_supply_project_latest,A1,baris dengan nilai bulan berisi java.util.GregorianCalendar,34470,0,-34470,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_project_latest,A1,baris dengan nilai bulan NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_project_latest,A1,baris dengan nilai state_as_of berisi java.util.GregorianCalendar,0,0,0,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_project_latest,A1,baris dengan nilai state_as_of NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_province_latest_state,A1,baris,51,287,236,baris,TIDAK BERUBAH,hanya kolom tanggal yang dipulihkan
+bp_tapera/fact_supply_province_latest_state,A1,baris dengan nilai state_as_of berisi java.util.GregorianCalendar,51,0,-51,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_province_latest_state,A1,baris dengan nilai state_as_of NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_regency_latest_state,A1,baris,483,2014,1531,baris,TIDAK BERUBAH,hanya kolom tanggal yang dipulihkan
+bp_tapera/fact_supply_regency_latest_state,A1,baris dengan nilai state_as_of berisi java.util.GregorianCalendar,483,0,-483,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_regency_latest_state,A1,baris dengan nilai state_as_of NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_developer_latest_state,A1,baris,15096,15096,0,baris,TIDAK BERUBAH,hanya kolom tanggal yang dipulihkan
+bp_tapera/fact_supply_developer_latest_state,A1,baris dengan nilai state_as_of berisi java.util.GregorianCalendar,15096,0,-15096,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_developer_latest_state,A1,baris dengan nilai state_as_of NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_province_monthly_events,A1,baris,3238,3238,0,baris,TIDAK BERUBAH,hanya kolom tanggal yang dipulihkan
+bp_tapera/fact_supply_province_monthly_events,A1,baris dengan nilai bulan berisi java.util.GregorianCalendar,3238,0,-3238,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_province_monthly_events,A1,baris dengan nilai bulan NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_type_monthly_events,A1,baris,147,147,0,baris,TIDAK BERUBAH,hanya kolom tanggal yang dipulihkan
+bp_tapera/fact_supply_type_monthly_events,A1,baris dengan nilai bulan berisi java.util.GregorianCalendar,147,0,-147,baris,DIPERBAIKI,kolom ditulis ulang sebagai teks 'YYYY-MM'
+bp_tapera/fact_supply_type_monthly_events,A1,baris dengan nilai bulan NULL,0,0,0,baris,DIPERBAIKI,bulan sumber tak boleh hilang
+bp_tapera/fact_supply_event,A1,baris event_id tidak cocok dengan kolom bulan,0,0,0,baris,LOLOS_VALIDASI,event_id memuat YYYY-MM yang sama dengan kolom bulan
+bp_tapera/fact_supply_province_latest_state,A1,grup state_year,51,287,236,baris,DIPERBAIKI,state_year diturunkan dari teks bulan (bukan NULL)
+bp_tapera/fact_supply_regency_latest_state,A1,grup state_year,483,2014,1531,baris,DIPERBAIKI,state_year diturunkan dari teks bulan (bukan NULL)
+bp_tapera/fact_supply_developer_latest_state,A1,baris,15096,15096,0,baris,TIDAK BERUBAH,
+bps/fact_socioeconomic,A2,baris,623,623,0,baris,TIDAK BERUBAH,
+bps/fact_socioeconomic,A2,baris berlabel level 'province' yang sebenarnya kabupaten/kota,509,0,-509,baris,DIPERBAIKI,level & kode diturunkan dari kode_mentah; 514 baris kini level regency
+bps/fact_socioeconomic,A2,baris dengan geography_code NULL,524,0,-524,baris,DIPERBAIKI,514/514 kode kabupaten + 38/38 kode provinsi valid di master
+bps/fact_housing_condition,A2,baris,1148,1148,0,baris,TIDAK BERUBAH,
+bps/fact_housing_backlog,A2,baris,2162,2182,20,baris,BARIS BERTAMBAH,"20 baris pulih: baris berlabel terpotong tidak lagi ter-collapse oleh dedup kode NULL; baris karantina tetap ada di tabel, tidak dibuang"
+bps/fact_housing_backlog,A5,baris dengan label sumber diperbaiki ('NA NA'),0,12,12,baris,DIPERBAIKI,teks mentah disimpan di geography_name_source
+bps/fact_housing_backlog,A6,baris dikarantina (label sumber terpotong),0,28,28,baris,DIKARANTINA,2 label / 7 kandidat wilayah
+bps/fact_housing_backlog,A2,baris dengan geography_code terisi,2142,2146,4,baris,DIPERBAIKI,36 baris tanpa kode (28 karantina + 8 wilayah di luar master)
+bps/fact_housing_backlog,A2,kab/kota BPS hadir di ektraksi backlog,0,509,509,kab/kota,TERUKUR,cakupan 509/514; 9 tidak hadir
+bank_indonesia/fact_price_growth,A4,baris,4864,4864,0,baris,TIDAK BERUBAH,3 label terpecah digabung ke 1 seri; tidak ada baris hilang
+bank_indonesia/fact_price_growth,A4,label area unik,21,19,-2,label,DIPERBAIKI,"'(TERMASUK JABODEBEK', 'DAN BANTEN)', 'GABUNGAN 16 KOTA' -> 'GABUNGAN 18 KOTA'"
+bank_indonesia/fact_price_growth,A4,baris dengan label area terpecah,256,0,-256,baris,DIPERBAIKI,label baris sumber disimpan di area_label_variant / area_label_source
+bank_indonesia/fact_price_index,A3,baris,2680,2680,0,baris,TIDAK BERUBAH,
+bank_indonesia/fact_price_index,A3,kode geografi untuk 'GABUNGAN 18 KOTA',99,NULL,,kode,DIPERBAIKI,entitas non-geografis; geography_level=aggregate_group
+bank_indonesia/fact_price_index,A3,kode geografi untuk 'NASIONAL',NULL,99,,kode,DIPERBAIKI,"agregat nasional -> kode '99' (dim_geography, verified)"
+bank_indonesia/fact_price_index,A3,baris agregat 18 kota pada kode nasional '99',128,0,-128,baris,DIPERBAIKI,'Indonesia' tidak lagi berisi agregat 18 kota
+bank_indonesia/fact_price_index,A8,"baris dengan geography_match_status berisi nama, bukan status",7544,0,-7544,baris,DIPERBAIKI,urutan kolom geo_of() diperbaiki di build_silver_bi.py
+bank_indonesia/fact_price_growth,A8,"baris dengan geography_match_status berisi nama, bukan status",4864,0,-4864,baris,DIPERBAIKI,urutan kolom geo_of() diperbaiki di build_silver_bi.py
+bps/fact_housing_backlog,A8,kandidat wilayah pada baris karantina,5,7,2,kandidat,DIPERBAIKI,prefix_candidates() kini menyertakan nama persis: 3 kandidat OKU + 4 kandidat BM
+silver,ALL,pemeriksaan validasi Silver,,210 PASS / 11 WARNING / 0 ERROR,,pemeriksaan,LOLOS_VALIDASI,delta read-back di Spark session baru

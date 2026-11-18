@@ -1,0 +1,905 @@
+{
+  "generated_at_utc": "2026-11-18T17:39:03+00:00",
+  "total": 128,
+  "passed": 124,
+  "warnings": 4,
+  "failed": 0,
+  "results": [
+    {
+      "test": "T-GEO-01_rows",
+      "status": "PASS",
+      "detail": "baris dim_geo = 3235",
+      "expected": 3235,
+      "actual": 3235
+    },
+    {
+      "test": "T-GEO-01_levels",
+      "status": "PASS",
+      "detail": "distribusi level = {'district': 2682, 'regency': 514, 'province': 38, 'national': 1}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-02_code_unique",
+      "status": "PASS",
+      "detail": "duplikat (level, kode) = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-03_verified",
+      "status": "PASS",
+      "detail": "baris verified = 553",
+      "expected": 553,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-04_code_null",
+      "status": "PASS",
+      "detail": "geography_code NULL = 2682",
+      "expected": 2682,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-05_district_not_join",
+      "status": "PASS",
+      "detail": "district join_eligible = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-07_valid_to_null",
+      "status": "PASS",
+      "detail": "valid_to NULL = 3235",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-08_parent_null",
+      "status": "PASS",
+      "detail": "parent_geography_code NULL = 43 (38 provinsi + 1 national + 4 district tanpa parent)",
+      "expected": 43,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-09_reference_year",
+      "status": "PASS",
+      "detail": "reference_year distinct = [2025, 2026]",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-KEY-unique",
+      "status": "PASS",
+      "detail": "geo_key unik = True",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-KEY-notnull",
+      "status": "PASS",
+      "detail": "geo_key tanpa NULL",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-NORM-name_key",
+      "status": "PASS",
+      "detail": "geography_name_key = geography_name_norm",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-NULL-reason",
+      "status": "PASS",
+      "detail": "semua baris tanpa kode punya validation_status dan is_official_code=false",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-D1f-status",
+      "status": "WARNING",
+      "detail": "PK dim_geo masih provisional (D1-f belum ditandatangani manusia)",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-WS-01_core_rows",
+      "status": "PASS",
+      "detail": "baris inti (3 kandidat/metadata + 26 ganti_kode) = 29",
+      "expected": 29,
+      "actual": null
+    },
+    {
+      "test": "T-WS-01b_total_rows",
+      "status": "PASS",
+      "detail": "baris total (tambah 3 label_pemendekan) = 32",
+      "expected": 32,
+      "actual": null
+    },
+    {
+      "test": "T-WS-02_unique",
+      "status": "PASS",
+      "detail": "duplikat (nama_baru, nama_lama) = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-WS-03_kode_lama_in_dim_geo",
+      "status": "PASS",
+      "detail": "kode_lama tak ada di dim_geo = []",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-WS-04_no_join_eligible",
+      "status": "PASS",
+      "detail": "baris join_eligible=true = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-WS-05_ganti_kode",
+      "status": "PASS",
+      "detail": "baris ganti_kode = 26",
+      "expected": 26,
+      "actual": null
+    },
+    {
+      "test": "T-WS-06_no_new_code",
+      "status": "PASS",
+      "detail": "tidak ada kode wilayah baru",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-WS-08_kode_lama_notnull",
+      "status": "PASS",
+      "detail": "kode_lama tidak ada NULL",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-WS-09_cakupan",
+      "status": "PASS",
+      "detail": "cakupan_tidak_terdefinisi=true = 29 (3 kandidat/metadata + 26 Papua)",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-01_rows",
+      "status": "PASS",
+      "detail": "baris dim_period = 117",
+      "expected": 117,
+      "actual": null
+    },
+    {
+      "test": "T-PER-01_types",
+      "status": "PASS",
+      "detail": "distribusi period_type = {'month': 78, 'quarter': 35, 'annual': 4}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-02_unique",
+      "status": "PASS",
+      "detail": "duplikat (period_type, period_key) = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-03_index_start_1",
+      "status": "PASS",
+      "detail": "period_index min per type = {'annual': 1, 'month': 1, 'quarter': 1}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-04_index_unique",
+      "status": "PASS",
+      "detail": "period_index unik per period_type",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-04_unique_quarter",
+      "status": "PASS",
+      "detail": "period_index unik untuk quarter",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-04_unique_month",
+      "status": "PASS",
+      "detail": "period_index unik untuk month",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-04_unique_annual",
+      "status": "PASS",
+      "detail": "period_index unik untuk annual",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PER-06_institution",
+      "status": "PASS",
+      "detail": "source_institution quarter = ['Bank Indonesia']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-01_rows",
+      "status": "PASS",
+      "detail": "baris = 2680",
+      "expected": 2680,
+      "actual": null
+    },
+    {
+      "test": "T-PI-02_dup_key",
+      "status": "PASS",
+      "detail": "duplikat business key = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-03_value_null",
+      "status": "PASS",
+      "detail": "index_value NULL = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-04_value_positive",
+      "status": "PASS",
+      "detail": "index_value <= 0 = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-05_base_year",
+      "status": "PASS",
+      "detail": "base_year distinct = [2018]",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-06_vintage",
+      "status": "PASS",
+      "detail": "vintage distinct = ['2025Q3', '2026Q3']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-07_index_type",
+      "status": "PASS",
+      "detail": "index_type distinct = ['IHPR_Primer']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-09_gabungan_not_official",
+      "status": "PASS",
+      "detail": "GABUNGAN 18 KOTA baris=128 is_official_code=false semua",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-10_code_in_dim_geo",
+      "status": "PASS",
+      "detail": "kode asing = []",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-11_code_null",
+      "status": "PASS",
+      "detail": "geography_code NULL = 256",
+      "expected": 256,
+      "actual": null
+    },
+    {
+      "test": "T-PI-12_no_fanout",
+      "status": "PASS",
+      "detail": "join dim_geo: 2680 -> 2680 (selisih 0)",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-period_consistency",
+      "status": "PASS",
+      "detail": "year/quarter tidak cocok dim_period = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PI-metric_basis",
+      "status": "PASS",
+      "detail": "setiap baris punya metric_basis",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-01_rows",
+      "status": "PASS",
+      "detail": "baris = 4864",
+      "expected": 4864,
+      "actual": null
+    },
+    {
+      "test": "T-PG-02_dup_key",
+      "status": "PASS",
+      "detail": "duplikat business key = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-03_value_null",
+      "status": "PASS",
+      "detail": "growth_value_pct NULL = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-04_growth_type",
+      "status": "PASS",
+      "detail": "distribusi = {'yoy': 2432, 'qoq': 2432}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-05_anomaly_count",
+      "status": "PASS",
+      "detail": "baris terflag = 16",
+      "expected": 16,
+      "actual": null
+    },
+    {
+      "test": "T-PG-06_anomaly_samarinda",
+      "status": "PASS",
+      "detail": "anomali: area=['SAMARINDA'] period=['2022Q3', '2023Q2'] growth=['qoq', 'yoy']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-07_forecasting_flag",
+      "status": "PASS",
+      "detail": "is_forecasting_eligible=false = 16",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-08_nilai_utuh",
+      "status": "PASS",
+      "detail": "nilai pertumbuhan sumber tidak berubah (tanpa rescale/imputasi)",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-09_qc_reported",
+      "status": "PASS",
+      "detail": "qc_flag carried_forward = 184",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-10_code_null",
+      "status": "PASS",
+      "detail": "geography_code NULL = 512",
+      "expected": 512,
+      "actual": null
+    },
+    {
+      "test": "T-PG-10b_code_in_dim_geo",
+      "status": "PASS",
+      "detail": "kode asing = []",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-11_no_fanout",
+      "status": "PASS",
+      "detail": "join dim_geo: 4864 -> 4864",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-13_threshold",
+      "status": "PASS",
+      "detail": "baris |delta| >= 0,05 pp = 16 (harus = jumlah terflag 16)",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-14_both_growth_types_checked",
+      "status": "PASS",
+      "detail": "rekomputasi mencakup qoq dan yoy",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-PG-D4-status",
+      "status": "WARNING",
+      "detail": "D4 (anomaly rebase) masih PROPOSED - menunggu tanda tangan manusia",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-01_rows",
+      "status": "PASS",
+      "detail": "baris = 2212",
+      "expected": 2212,
+      "actual": null
+    },
+    {
+      "test": "T-HB-02_dup_key",
+      "status": "PASS",
+      "detail": "duplikat business key = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-03_backlog_type",
+      "status": "PASS",
+      "detail": "distribusi = {'backlog_2': 1106, 'backlog_1': 1106}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-04_coverage",
+      "status": "PASS",
+      "detail": "wilayah kab/kota per tipe (nama+occurrence) = {'backlog_1': 514, 'backlog_2': 514}; distinct nama saja = {'backlog_1': 509, 'backlog_2': 509} (5 label PDF terpotong Collapse ke 9 nama)",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-04b_same_set",
+      "status": "PASS",
+      "detail": "himpunan wilayah kedua tipe identik = {'backlog_1': 509, 'backlog_2': 509}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-05_value_null",
+      "status": "PASS",
+      "detail": "backlog_pct NULL = 36",
+      "expected": 36,
+      "actual": null
+    },
+    {
+      "test": "T-HB-06_hh_null",
+      "status": "PASS",
+      "detail": "backlog_households_thousand NULL = 36",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-07_qc_missing",
+      "status": "PASS",
+      "detail": "qc_flag source_value_missing = 36",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-08_missing_not_zero",
+      "status": "PASS",
+      "detail": "nilai hilang tidak pernah jadi 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-09_no_code",
+      "status": "PASS",
+      "detail": "baris tanpa geography_code = 36",
+      "expected": 36,
+      "actual": null
+    },
+    {
+      "test": "T-HB-10_status",
+      "status": "PASS",
+      "detail": "distribusi geography_status = {'mapped_official_code': 2176, 'unmapped_truncated_source_label': 28, 'unmapped_vintage_2026_renamed': 8}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-11_qc_truncated",
+      "status": "PASS",
+      "detail": "qc_flag ambiguous_truncated_source_name = 28",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-12_qc_ok",
+      "status": "PASS",
+      "detail": "qc_flag ok = 2148",
+      "expected": 2148,
+      "actual": null
+    },
+    {
+      "test": "T-HB-13_year",
+      "status": "PASS",
+      "detail": "observation_year distinct = [2025, 2026]",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-14_unit",
+      "status": "PASS",
+      "detail": "unit tidak ada NULL",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-15_cells",
+      "status": "PASS",
+      "detail": "sel kosong = 72",
+      "expected": 72,
+      "actual": null
+    },
+    {
+      "test": "T-HB-16_national",
+      "status": "PASS",
+      "detail": "baris national = 4",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-17_no_fanout",
+      "status": "PASS",
+      "detail": "join dim_geo: 2212 -> 2212",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-COVERAGE-sentence",
+      "status": "PASS",
+      "detail": "kalimat cakupan persis ada di semua coverage_note",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-backlog_type_label",
+      "status": "PASS",
+      "detail": "label backlog per tipe terisi",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HB-D2-status",
+      "status": "WARNING",
+      "detail": "D2 (kontrak backlog) masih PROPOSED",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-01_rows",
+      "status": "PASS",
+      "detail": "baris = 1148",
+      "expected": 1148,
+      "actual": null
+    },
+    {
+      "test": "T-HC-02_dup_key",
+      "status": "PASS",
+      "detail": "duplikat business key = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-03_value_null",
+      "status": "PASS",
+      "detail": "value NULL = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-04_unit",
+      "status": "PASS",
+      "detail": "unit distinct = ['persen']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-05_year",
+      "status": "PASS",
+      "detail": "observation_year distinct = [2019, 2025]",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-06_outlier",
+      "status": "PASS",
+      "detail": "baris 2019 = 3",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-07_settlement",
+      "status": "PASS",
+      "detail": "baris settlement_type = 3",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-08_code_null",
+      "status": "PASS",
+      "detail": "geography_code NULL = 3",
+      "expected": 3,
+      "actual": null
+    },
+    {
+      "test": "T-HC-09_indicator",
+      "status": "PASS",
+      "detail": "distribusi = {'hunian_layak': 553, 'luas_lantai_ge7_2': 514, 'status_kepemilikan_milik_sendiri': 39, 'sanitasi_layak': 39, 'air_minum_layak': 3}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-10_level",
+      "status": "PASS",
+      "detail": "distribusi = {'regency': 1028, 'province': 114, 'settlement_type': 3, 'national': 3}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-11_not_geographic",
+      "status": "PASS",
+      "detail": "baris not_geographic = 3",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-HC-12_no_fanout",
+      "status": "PASS",
+      "detail": "join dim_geo: 1148 -> 1148",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-01_rows",
+      "status": "PASS",
+      "detail": "baris = 623",
+      "expected": 623,
+      "actual": null
+    },
+    {
+      "test": "T-SO-02_dup_key",
+      "status": "PASS",
+      "detail": "duplikat business key (dengan subcategory) = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-03_dup_without_subcat",
+      "status": "PASS",
+      "detail": "duplikat tanpa subcategory = 35",
+      "expected": 35,
+      "actual": null
+    },
+    {
+      "test": "T-SO-04_value_null",
+      "status": "PASS",
+      "detail": "value NULL = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-05_per_capita",
+      "status": "PASS",
+      "detail": "pengeluaran_per_kapita = 553",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-06_ownership",
+      "status": "PASS",
+      "detail": "proporsi_milik_dan_sewa = 70",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-07_level",
+      "status": "PASS",
+      "detail": "distribusi level = {'regency': 514, 'province': 106, 'national': 3}",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-08_code_null",
+      "status": "PASS",
+      "detail": "geography_code NULL = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-09_match_status",
+      "status": "PASS",
+      "detail": "status pencocokan = ['matched']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-10_no_fanout",
+      "status": "PASS",
+      "detail": "join dim_geo: 623 -> 623",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SO-panel_id",
+      "status": "PASS",
+      "detail": "panel_id = ['per_capita_expenditure', 'ownership_share']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-01_rows",
+      "status": "PASS",
+      "detail": "baris = 34470",
+      "expected": 34470,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-02_distinct_names",
+      "status": "PASS",
+      "detail": "nama proyek distinct = 33870 (bukan 'proyek unik')",
+      "expected": 33870,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-03_state_pattern",
+      "status": "PASS",
+      "detail": "state_as_of pola YYYY-MM 100%",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-04_state_year",
+      "status": "PASS",
+      "detail": "state_year NULL = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-05_not_stock",
+      "status": "PASS",
+      "detail": "is_stock_snapshot=true = 0 baris",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-06_metric_basis",
+      "status": "PASS",
+      "detail": "metric_basis = ['latest_recorded_state_not_stock']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-07_regency_null",
+      "status": "PASS",
+      "detail": "regency_code NULL = 10 (9 Pasangkayu + 1 Kepulauan Tanimbar, keduanya unmatched di registry CACM)",
+      "expected": 10,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-08_asosiasi_null",
+      "status": "PASS",
+      "detail": "asosiasi NULL = 475",
+      "expected": 475,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-09_silver_flag",
+      "status": "PASS",
+      "detail": "flag Silver diteruskan",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-10_data_nature",
+      "status": "PASS",
+      "detail": "data_nature = ['latest_recorded_state']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-12_no_fanout",
+      "status": "PASS",
+      "detail": "join dim_geo via regency_code: 34470 -> 34470",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-13_multi_row_names",
+      "status": "PASS",
+      "detail": "nama proyek dengan >1 baris = 436",
+      "expected": 436,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-14_state_year_consistent",
+      "status": "PASS",
+      "detail": "state_year != year(state_as_of) = 0",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-key_unique",
+      "status": "PASS",
+      "detail": "surrogate key unik",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-duplicate_group_size",
+      "status": "PASS",
+      "detail": "duplicate_group_size terisi >= 1; semua baris dalam grup nama >1 ditandai duplikat",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-15_kotabaru_filled",
+      "status": "PASS",
+      "detail": "baris diisi dari registry CACM tervalidasi = 24",
+      "expected": 24,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-16_kotabaru_code",
+      "status": "PASS",
+      "detail": "semua baris terisi memakai kode 6302 (KAB KOTABARU)",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-17_kotabaru_joinable",
+      "status": "PASS",
+      "detail": "baris terisi flagged join_eligible + is_official_code",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-18_remaining_unmatched",
+      "status": "PASS",
+      "detail": "kabupaten tanpa kode tersisa = ['KAB KEPULAUAN TANIMBAR', 'KAB PASANGKAYU']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-SPL-D3-status",
+      "status": "WARNING",
+      "detail": "D3 (tabel proyek) + D3-g (kosakata metric_basis) masih PROPOSED",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GE-rows",
+      "status": "PASS",
+      "detail": "baris karantina = 13",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GE-types",
+      "status": "PASS",
+      "detail": "jenis pengecualian = ['aggregate_label_fragment', 'ambiguous_multi_region', 'known_source_anomaly', 'settlement_type_not_mappable', 'unmapped_truncated_source_label', 'unmapped_vintage_2026_renamed', 'unmatched_geography']",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GE-reason",
+      "status": "PASS",
+      "detail": "setiap pengecualian punya alasan",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GE-count",
+      "status": "PASS",
+      "detail": "total baris terdampak = 833",
+      "expected": null,
+      "actual": null
+    }
+  ]
+}

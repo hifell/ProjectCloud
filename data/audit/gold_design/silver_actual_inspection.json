@@ -1,0 +1,7232 @@
+{
+  "bank_indonesia/fact_price_index": {
+    "table": "bank_indonesia/fact_price_index",
+    "row_count": 2680,
+    "columns": [
+      {
+        "name": "level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "area",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "building_type",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "index_value",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "geography_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_match_status",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "matched_official_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "vintage",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_institution",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "base_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "index_type",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "market_segment",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "qc_flag",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "qc_note",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "level": {
+        "distinct": 2,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "area": {
+        "distinct": 20,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "building_type": {
+        "distinct": 4,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "period": {
+        "distinct": 35,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "index_value": {
+        "distinct": 1815,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "geography_code": {
+        "distinct": 18,
+        "non_null": 2304,
+        "nulls": 376
+      },
+      "geography_match_status": {
+        "distinct": 3,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "matched_official_name": {
+        "distinct": 18,
+        "non_null": 2304,
+        "nulls": 376
+      },
+      "vintage": {
+        "distinct": 2,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "source_file": {
+        "distinct": 2,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "source_institution": {
+        "distinct": 1,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "base_year": {
+        "distinct": 1,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "index_type": {
+        "distinct": 1,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "market_segment": {
+        "distinct": 1,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "qc_flag": {
+        "distinct": 2,
+        "non_null": 2680,
+        "nulls": 0
+      },
+      "qc_note": {
+        "distinct": 2,
+        "non_null": 2680,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "level": [
+        [
+          "city",
+          2432
+        ],
+        [
+          "national",
+          248
+        ]
+      ],
+      "area": [
+        [
+          "NASIONAL",
+          248
+        ],
+        [
+          "BANJARMASIN",
+          128
+        ],
+        [
+          "MAKASSAR",
+          128
+        ],
+        [
+          "MANADO",
+          128
+        ],
+        [
+          "BALIKPAPAN",
+          128
+        ],
+        [
+          "BANDAR LAMPUNG",
+          128
+        ],
+        [
+          "BATAM",
+          128
+        ],
+        [
+          "DENPASAR",
+          128
+        ],
+        [
+          "GABUNGAN 18 KOTA",
+          128
+        ],
+        [
+          "BANDUNG",
+          128
+        ],
+        [
+          "JABODEBEK-BANTEN",
+          128
+        ],
+        [
+          "MEDAN",
+          128
+        ],
+        [
+          "PADANG",
+          128
+        ],
+        [
+          "PALEMBANG",
+          128
+        ],
+        [
+          "YOGYAKARTA",
+          128
+        ],
+        [
+          "PEKANBARU",
+          128
+        ],
+        [
+          "PONTIANAK",
+          128
+        ],
+        [
+          "SAMARINDA",
+          128
+        ],
+        [
+          "SEMARANG",
+          128
+        ],
+        [
+          "SURABAYA",
+          128
+        ]
+      ],
+      "building_type": [
+        [
+          "TOTAL",
+          670
+        ],
+        [
+          "BESAR",
+          670
+        ],
+        [
+          "KECIL",
+          670
+        ],
+        [
+          "MENENGAH",
+          670
+        ]
+      ],
+      "geography_code": [
+        [
+          null,
+          376
+        ],
+        [
+          "5171",
+          128
+        ],
+        [
+          "6471",
+          128
+        ],
+        [
+          "1871",
+          128
+        ],
+        [
+          "3273",
+          128
+        ],
+        [
+          "7171",
+          128
+        ],
+        [
+          "2171",
+          128
+        ],
+        [
+          "99",
+          128
+        ],
+        [
+          "7371",
+          128
+        ],
+        [
+          "6371",
+          128
+        ],
+        [
+          "1275",
+          128
+        ],
+        [
+          "1671",
+          128
+        ],
+        [
+          "1371",
+          128
+        ],
+        [
+          "6472",
+          128
+        ],
+        [
+          "1471",
+          128
+        ],
+        [
+          "6171",
+          128
+        ],
+        [
+          "3374",
+          128
+        ],
+        [
+          "3578",
+          128
+        ],
+        [
+          "3471",
+          128
+        ]
+      ],
+      "geography_match_status": [
+        [
+          "matched",
+          2304
+        ],
+        [
+          "unmatched",
+          248
+        ],
+        [
+          "ambiguous_multi_region",
+          128
+        ]
+      ],
+      "matched_official_name": [
+        [
+          null,
+          376
+        ],
+        [
+          "Indonesia (agregat nasional)",
+          128
+        ],
+        [
+          "Kota Bandung",
+          128
+        ],
+        [
+          "Kota Banjarmasin",
+          128
+        ],
+        [
+          "Kota Batam",
+          128
+        ],
+        [
+          "Kota Balikpapan",
+          128
+        ],
+        [
+          "Kota Manado",
+          128
+        ],
+        [
+          "Kota Bandar Lampung",
+          128
+        ],
+        [
+          "Kota Denpasar",
+          128
+        ],
+        [
+          "Kota Makassar",
+          128
+        ],
+        [
+          "Kota Medan",
+          128
+        ],
+        [
+          "Kota Pekanbaru",
+          128
+        ],
+        [
+          "Kota Pontianak",
+          128
+        ],
+        [
+          "Kota Surabaya",
+          128
+        ],
+        [
+          "Kota Yogyakarta",
+          128
+        ],
+        [
+          "Kota Palembang",
+          128
+        ],
+        [
+          "Kota Samarinda",
+          128
+        ],
+        [
+          "Kota Padang",
+          128
+        ],
+        [
+          "Kota Semarang",
+          128
+        ]
+      ],
+      "vintage": [
+        [
+          "2026Q3",
+          1492
+        ],
+        [
+          "2025Q3",
+          1188
+        ]
+      ],
+      "source_file": [
+        [
+          "shpr_series_2026Q3.xlsx",
+          1492
+        ],
+        [
+          "shpr_series_2025Q3.xlsx",
+          1188
+        ]
+      ],
+      "qc_flag": [
+        [
+          "ok",
+          2263
+        ],
+        [
+          "carried_forward",
+          417
+        ]
+      ],
+      "qc_note": [
+        [
+          "",
+          2263
+        ],
+        [
+          "nilai identik dengan triwulan sebelumnya",
+          417
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "level": "national",
+        "area": "NASIONAL",
+        "building_type": "BESAR",
+        "period": "2026Q3",
+        "index_value": 108.5,
+        "geography_code": null,
+        "geography_match_status": "unmatched",
+        "matched_official_name": null,
+        "vintage": "2026Q3",
+        "source_file": "shpr_series_2026Q3.xlsx",
+        "source_institution": "Bank Indonesia",
+        "source_dataset": "SHPR Pasar Primer (IHPR Primer)",
+        "base_year": 2018,
+        "index_type": "IHPR_Primer",
+        "market_segment": "primer",
+        "retrieved_at_utc": "2026-11-16T13:56:45+00:00",
+        "qc_flag": "ok",
+        "qc_note": ""
+      },
+      {
+        "level": "national",
+        "area": "NASIONAL",
+        "building_type": "KECIL",
+        "period": "2019Q1",
+        "index_value": 101.41,
+        "geography_code": null,
+        "geography_match_status": "unmatched",
+        "matched_official_name": null,
+        "vintage": "2026Q3",
+        "source_file": "shpr_series_2026Q3.xlsx",
+        "source_institution": "Bank Indonesia",
+        "source_dataset": "SHPR Pasar Primer (IHPR Primer)",
+        "base_year": 2018,
+        "index_type": "IHPR_Primer",
+        "market_segment": "primer",
+        "retrieved_at_utc": "2026-11-16T13:56:45+00:00",
+        "qc_flag": "ok",
+        "qc_note": ""
+      },
+      {
+        "level": "national",
+        "area": "NASIONAL",
+        "building_type": "KECIL",
+        "period": "2019Q2",
+        "index_value": 102.01,
+        "geography_code": null,
+        "geography_match_status": "unmatched",
+        "matched_official_name": null,
+        "vintage": "2026Q3",
+        "source_file": "shpr_series_2026Q3.xlsx",
+        "source_institution": "Bank Indonesia",
+        "source_dataset": "SHPR Pasar Primer (IHPR Primer)",
+        "base_year": 2018,
+        "index_type": "IHPR_Primer",
+        "market_segment": "primer",
+        "retrieved_at_utc": "2026-11-16T13:56:45+00:00",
+        "qc_flag": "ok",
+        "qc_note": ""
+      }
+    ]
+  },
+  "bank_indonesia/fact_price_growth": {
+    "table": "bank_indonesia/fact_price_growth",
+    "row_count": 4864,
+    "columns": [
+      {
+        "name": "area",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "building_type",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "period",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "growth_type",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_match_status",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "matched_official_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "vintage",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_institution",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "base_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "growth_value_pct",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "qc_flag",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "qc_note",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "area": {
+        "distinct": 21,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "building_type": {
+        "distinct": 4,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "period": {
+        "distinct": 18,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "growth_type": {
+        "distinct": 2,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "geography_code": {
+        "distinct": 17,
+        "non_null": 4352,
+        "nulls": 512
+      },
+      "geography_match_status": {
+        "distinct": 3,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "matched_official_name": {
+        "distinct": 17,
+        "non_null": 4352,
+        "nulls": 512
+      },
+      "vintage": {
+        "distinct": 2,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "source_file": {
+        "distinct": 2,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "source_institution": {
+        "distinct": 1,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "base_year": {
+        "distinct": 1,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "growth_value_pct": {
+        "distinct": 2322,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "qc_flag": {
+        "distinct": 2,
+        "non_null": 4864,
+        "nulls": 0
+      },
+      "qc_note": {
+        "distinct": 2,
+        "non_null": 4864,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "area": [
+        [
+          "BANJARMASIN",
+          256
+        ],
+        [
+          "MAKASSAR",
+          256
+        ],
+        [
+          "MANADO",
+          256
+        ],
+        [
+          "BALIKPAPAN",
+          256
+        ],
+        [
+          "BANDAR LAMPUNG",
+          256
+        ],
+        [
+          "BATAM",
+          256
+        ],
+        [
+          "DENPASAR",
+          256
+        ],
+        [
+          "BANDUNG",
+          256
+        ],
+        [
+          "JABODEBEK-BANTEN",
+          256
+        ],
+        [
+          "PADANG",
+          256
+        ],
+        [
+          "PALEMBANG",
+          256
+        ],
+        [
+          "YOGYAKARTA",
+          256
+        ],
+        [
+          "PEKANBARU",
+          256
+        ],
+        [
+          "PONTIANAK",
+          256
+        ],
+        [
+          "SAMARINDA",
+          256
+        ],
+        [
+          "SEMARANG",
+          256
+        ],
+        [
+          "SURABAYA",
+          256
+        ],
+        [
+          "MEDAN",
+          256
+        ],
+        [
+          "DAN BANTEN)",
+          128
+        ],
+        [
+          "(TERMASUK JABODEBEK",
+          64
+        ],
+        [
+          "GABUNGAN 16 KOTA",
+          64
+        ]
+      ],
+      "building_type": [
+        [
+          "TOTAL",
+          1216
+        ],
+        [
+          "MENENGAH",
+          1216
+        ],
+        [
+          "BESAR",
+          1216
+        ],
+        [
+          "KECIL",
+          1216
+        ]
+      ],
+      "period": [
+        [
+          "2022Q2",
+          304
+        ],
+        [
+          "2022Q4",
+          304
+        ],
+        [
+          "2024Q4",
+          304
+        ],
+        [
+          "2025Q1",
+          304
+        ],
+        [
+          "2023Q1",
+          304
+        ],
+        [
+          "2023Q2",
+          304
+        ],
+        [
+          "2023Q3",
+          304
+        ],
+        [
+          "2023Q4",
+          304
+        ],
+        [
+          "2024Q1",
+          304
+        ],
+        [
+          "2024Q2",
+          304
+        ],
+        [
+          "2025Q3",
+          304
+        ],
+        [
+          "2024Q3",
+          304
+        ],
+        [
+          "2025Q2",
+          304
+        ],
+        [
+          "2022Q3",
+          304
+        ],
+        [
+          "2026Q1",
+          152
+        ],
+        [
+          "2026Q3",
+          152
+        ],
+        [
+          "2026Q2",
+          152
+        ],
+        [
+          "2025Q4",
+          152
+        ]
+      ],
+      "growth_type": [
+        [
+          "qoq",
+          2432
+        ],
+        [
+          "yoy",
+          2432
+        ]
+      ],
+      "geography_code": [
+        [
+          null,
+          512
+        ],
+        [
+          "5171",
+          256
+        ],
+        [
+          "6471",
+          256
+        ],
+        [
+          "1871",
+          256
+        ],
+        [
+          "3273",
+          256
+        ],
+        [
+          "7171",
+          256
+        ],
+        [
+          "2171",
+          256
+        ],
+        [
+          "7371",
+          256
+        ],
+        [
+          "6371",
+          256
+        ],
+        [
+          "1671",
+          256
+        ],
+        [
+          "1371",
+          256
+        ],
+        [
+          "6472",
+          256
+        ],
+        [
+          "1471",
+          256
+        ],
+        [
+          "6171",
+          256
+        ],
+        [
+          "1275",
+          256
+        ],
+        [
+          "3374",
+          256
+        ],
+        [
+          "3578",
+          256
+        ],
+        [
+          "3471",
+          256
+        ]
+      ],
+      "geography_match_status": [
+        [
+          "matched",
+          4352
+        ],
+        [
+          "unmatched",
+          256
+        ],
+        [
+          "ambiguous_multi_region",
+          256
+        ]
+      ],
+      "matched_official_name": [
+        [
+          null,
+          512
+        ],
+        [
+          "Kota Bandung",
+          256
+        ],
+        [
+          "Kota Banjarmasin",
+          256
+        ],
+        [
+          "Kota Batam",
+          256
+        ],
+        [
+          "Kota Balikpapan",
+          256
+        ],
+        [
+          "Kota Manado",
+          256
+        ],
+        [
+          "Kota Bandar Lampung",
+          256
+        ],
+        [
+          "Kota Denpasar",
+          256
+        ],
+        [
+          "Kota Makassar",
+          256
+        ],
+        [
+          "Kota Pekanbaru",
+          256
+        ],
+        [
+          "Kota Pontianak",
+          256
+        ],
+        [
+          "Kota Surabaya",
+          256
+        ],
+        [
+          "Kota Yogyakarta",
+          256
+        ],
+        [
+          "Kota Palembang",
+          256
+        ],
+        [
+          "Kota Samarinda",
+          256
+        ],
+        [
+          "Kota Padang",
+          256
+        ],
+        [
+          "Kota Semarang",
+          256
+        ],
+        [
+          "Kota Medan",
+          256
+        ]
+      ],
+      "vintage": [
+        [
+          "2026Q3",
+          2736
+        ],
+        [
+          "2025Q3",
+          2128
+        ]
+      ],
+      "source_file": [
+        [
+          "shpr_series_2026Q3.xlsx",
+          2736
+        ],
+        [
+          "shpr_series_2025Q3.xlsx",
+          2128
+        ]
+      ],
+      "qc_flag": [
+        [
+          "ok",
+          4680
+        ],
+        [
+          "carried_forward",
+          184
+        ]
+      ],
+      "qc_note": [
+        [
+          "",
+          4680
+        ],
+        [
+          "nilai identik dengan triwulan sebelumnya",
+          184
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "area": "MANADO",
+        "building_type": "BESAR",
+        "period": "2024Q2",
+        "growth_type": "qoq",
+        "geography_code": "7171",
+        "geography_match_status": "matched",
+        "matched_official_name": "Kota Manado",
+        "vintage": "2025Q3",
+        "source_file": "shpr_series_2025Q3.xlsx",
+        "source_institution": "Bank Indonesia",
+        "source_dataset": "SHPR Pasar Primer (IHPR Primer)",
+        "base_year": 2018,
+        "growth_value_pct": 0.0145326642234438,
+        "qc_flag": "ok",
+        "qc_note": ""
+      },
+      {
+        "area": "MANADO",
+        "building_type": "BESAR",
+        "period": "2024Q2",
+        "growth_type": "yoy",
+        "geography_code": "7171",
+        "geography_match_status": "matched",
+        "matched_official_name": "Kota Manado",
+        "vintage": "2025Q3",
+        "source_file": "shpr_series_2025Q3.xlsx",
+        "source_institution": "Bank Indonesia",
+        "source_dataset": "SHPR Pasar Primer (IHPR Primer)",
+        "base_year": 2018,
+        "growth_value_pct": -0.0629228828743944,
+        "qc_flag": "ok",
+        "qc_note": ""
+      },
+      {
+        "area": "MANADO",
+        "building_type": "BESAR",
+        "period": "2024Q3",
+        "growth_type": "qoq",
+        "geography_code": "7171",
+        "geography_match_status": "matched",
+        "matched_official_name": "Kota Manado",
+        "vintage": "2025Q3",
+        "source_file": "shpr_series_2025Q3.xlsx",
+        "source_institution": "Bank Indonesia",
+        "source_dataset": "SHPR Pasar Primer (IHPR Primer)",
+        "base_year": 2018,
+        "growth_value_pct": 0.0,
+        "qc_flag": "ok",
+        "qc_note": ""
+      }
+    ]
+  },
+  "bps/fact_housing_backlog": {
+    "table": "bps/fact_housing_backlog",
+    "row_count": 2162,
+    "columns": [
+      {
+        "name": "geography_level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "matched_official_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_match_status",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "backlog_type",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "observation_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "value_pct",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "households_thousand",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "unit_pct",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "unit_households",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "indicator_definition",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_institution",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_publication",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_table",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "frequency",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "geography_level": {
+        "distinct": 2,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "geography_code": {
+        "distinct": 546,
+        "non_null": 2142,
+        "nulls": 20
+      },
+      "geography_name": {
+        "distinct": 554,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "matched_official_name": {
+        "distinct": 546,
+        "non_null": 2142,
+        "nulls": 20
+      },
+      "geography_match_status": {
+        "distinct": 2,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "backlog_type": {
+        "distinct": 2,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "observation_year": {
+        "distinct": 2,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "value_pct": {
+        "distinct": 1663,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "households_thousand": {
+        "distinct": 1717,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "unit_pct": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "unit_households": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "indicator_definition": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "source_institution": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "source_publication": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "source_table": {
+        "distinct": 4,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "source_file": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "frequency": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 2162,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "geography_level": [
+        [
+          "regency",
+          2006
+        ],
+        [
+          "province",
+          156
+        ]
+      ],
+      "geography_match_status": [
+        [
+          "matched",
+          2142
+        ],
+        [
+          "unmatched",
+          20
+        ]
+      ],
+      "backlog_type": [
+        [
+          "backlog_2",
+          1096
+        ],
+        [
+          "backlog_1",
+          1066
+        ]
+      ],
+      "observation_year": [
+        [
+          2025,
+          1081
+        ],
+        [
+          2026,
+          1081
+        ]
+      ],
+      "source_table": [
+        [
+          "Tabel 2.4",
+          1018
+        ],
+        [
+          "Tabel 2.2",
+          988
+        ],
+        [
+          "Tabel 2.3",
+          78
+        ],
+        [
+          "Tabel 2.1",
+          78
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "geography_level": "regency",
+        "geography_code": "3308",
+        "geography_name": "Kab. Magelang",
+        "matched_official_name": "Magelang",
+        "geography_match_status": "matched",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "value_pct": 6.89,
+        "households_thousand": 24.8,
+        "unit_pct": "persen",
+        "unit_households": "ribu rumah tangga",
+        "indicator_definition": "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni",
+        "source_institution": "BPS",
+        "source_publication": "Statistik Perumahan 2026 (katalog 3303002)",
+        "source_table": "Tabel 2.2",
+        "source_file": "bps_statistik_perumah_2026.pdf",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      },
+      {
+        "geography_level": "regency",
+        "geography_code": "3308",
+        "geography_name": "Kab. Magelang",
+        "matched_official_name": "Magelang",
+        "geography_match_status": "matched",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "value_pct": 6.78,
+        "households_thousand": 24.65,
+        "unit_pct": "persen",
+        "unit_households": "ribu rumah tangga",
+        "indicator_definition": "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni",
+        "source_institution": "BPS",
+        "source_publication": "Statistik Perumahan 2026 (katalog 3303002)",
+        "source_table": "Tabel 2.2",
+        "source_file": "bps_statistik_perumah_2026.pdf",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      },
+      {
+        "geography_level": "regency",
+        "geography_code": "3309",
+        "geography_name": "Kab. Boyolali",
+        "matched_official_name": "Boyolali",
+        "geography_match_status": "matched",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "value_pct": 5.78,
+        "households_thousand": 16.23,
+        "unit_pct": "persen",
+        "unit_households": "ribu rumah tangga",
+        "indicator_definition": "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni",
+        "source_institution": "BPS",
+        "source_publication": "Statistik Perumahan 2026 (katalog 3303002)",
+        "source_table": "Tabel 2.2",
+        "source_file": "bps_statistik_perumah_2026.pdf",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      }
+    ]
+  },
+  "bps/fact_housing_condition": {
+    "table": "bps/fact_housing_condition",
+    "row_count": 1148,
+    "columns": [
+      {
+        "name": "geography_level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "matched_official_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_match_status",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "indicator_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "indicator_subcategory",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "indicator_definition",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "observation_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "value",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_institution",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_publication",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_table",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "frequency",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "geography_level": {
+        "distinct": 3,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "geography_code": {
+        "distinct": 99,
+        "non_null": 198,
+        "nulls": 950
+      },
+      "geography_name": {
+        "distinct": 556,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "matched_official_name": {
+        "distinct": 99,
+        "non_null": 198,
+        "nulls": 950
+      },
+      "geography_match_status": {
+        "distinct": 2,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "indicator_code": {
+        "distinct": 5,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "indicator_subcategory": {
+        "distinct": 4,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "indicator_definition": {
+        "distinct": 5,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "observation_year": {
+        "distinct": 2,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "value": {
+        "distinct": 985,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "unit": {
+        "distinct": 1,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "source_institution": {
+        "distinct": 1,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "source_publication": {
+        "distinct": 1,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "source_table": {
+        "distinct": 6,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "frequency": {
+        "distinct": 1,
+        "non_null": 1148,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 1148,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "geography_level": [
+        [
+          "regency",
+          1067
+        ],
+        [
+          "province",
+          78
+        ],
+        [
+          "settlement_type",
+          3
+        ]
+      ],
+      "geography_match_status": [
+        [
+          "unmatched",
+          950
+        ],
+        [
+          "matched",
+          198
+        ]
+      ],
+      "indicator_code": [
+        [
+          "hunian_layak",
+          553
+        ],
+        [
+          "luas_lantai_ge7_2",
+          514
+        ],
+        [
+          "status_kepemilikan_milik_sendiri",
+          39
+        ],
+        [
+          "sanitasi_layak",
+          39
+        ],
+        [
+          "air_minum_layak",
+          3
+        ]
+      ],
+      "indicator_subcategory": [
+        [
+          "",
+          1145
+        ],
+        [
+          "Perkotaan",
+          1
+        ],
+        [
+          "Perkotaan + Perdesaan",
+          1
+        ],
+        [
+          "Perdesaan",
+          1
+        ]
+      ],
+      "indicator_definition": [
+        [
+          "Persentase rumah tangga yang memiliki akses terhadap hunian yang layak",
+          553
+        ],
+        [
+          "Persentase rumah tangga dengan luas lantai per kapita >= 7,2 m2",
+          514
+        ],
+        [
+          "Persentase rumah tangga dengan status kepemilikan bangunan milik sendiri",
+          39
+        ],
+        [
+          "Persentase rumah tangga dengan akses layanan sanitasi layak",
+          39
+        ],
+        [
+          "Proporsi akses air minum layak dan berkelanjutan (40% bawah)",
+          3
+        ]
+      ],
+      "observation_year": [
+        [
+          2025,
+          1145
+        ],
+        [
+          2019,
+          3
+        ]
+      ],
+      "source_table": [
+        [
+          "luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota",
+          514
+        ],
+        [
+          "hunian_layak_per_kabupaten_kota_persen",
+          514
+        ],
+        [
+          "status_kepemilikan_bangunan_milik_sendiri_per_provinsi",
+          39
+        ],
+        [
+          "proporsi_akses_layanan_sanitasi_layak",
+          39
+        ],
+        [
+          "hunian_layak_per_provinsi_persen",
+          39
+        ],
+        [
+          "proporsi_akses_air_minum_layak_bersustainable_40_bawah",
+          3
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "geography_level": "regency",
+        "geography_code": "1174",
+        "geography_name": "Kota Lhokseumawe",
+        "matched_official_name": "Kota Lhokseumawe",
+        "geography_match_status": "matched",
+        "indicator_code": "luas_lantai_ge7_2",
+        "indicator_subcategory": "",
+        "indicator_definition": "Persentase rumah tangga dengan luas lantai per kapita >= 7,2 m2",
+        "observation_year": 2025,
+        "value": 90.06,
+        "unit": "persen",
+        "source_institution": "BPS",
+        "source_publication": "BPS Statistics Table",
+        "source_table": "luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      },
+      {
+        "geography_level": "regency",
+        "geography_code": "1175",
+        "geography_name": "Kota Subulussalam",
+        "matched_official_name": "Kota Subulussalam",
+        "geography_match_status": "matched",
+        "indicator_code": "luas_lantai_ge7_2",
+        "indicator_subcategory": "",
+        "indicator_definition": "Persentase rumah tangga dengan luas lantai per kapita >= 7,2 m2",
+        "observation_year": 2025,
+        "value": 93.12,
+        "unit": "persen",
+        "source_institution": "BPS",
+        "source_publication": "BPS Statistics Table",
+        "source_table": "luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      },
+      {
+        "geography_level": "regency",
+        "geography_code": null,
+        "geography_name": "Nias",
+        "matched_official_name": null,
+        "geography_match_status": "unmatched",
+        "indicator_code": "luas_lantai_ge7_2",
+        "indicator_subcategory": "",
+        "indicator_definition": "Persentase rumah tangga dengan luas lantai per kapita >= 7,2 m2",
+        "observation_year": 2025,
+        "value": 72.85,
+        "unit": "persen",
+        "source_institution": "BPS",
+        "source_publication": "BPS Statistics Table",
+        "source_table": "luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      }
+    ]
+  },
+  "bps/fact_socioeconomic": {
+    "table": "bps/fact_socioeconomic",
+    "row_count": 623,
+    "columns": [
+      {
+        "name": "geography_level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "matched_official_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_match_status",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "indicator_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "indicator_subcategory",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "subcategory_source",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "indicator_definition",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "observation_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "value",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "unit",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_institution",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_publication",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_table",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "frequency",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "geography_level": {
+        "distinct": 3,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "geography_code": {
+        "distinct": 99,
+        "non_null": 99,
+        "nulls": 524
+      },
+      "geography_name": {
+        "distinct": 553,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "matched_official_name": {
+        "distinct": 99,
+        "non_null": 99,
+        "nulls": 524
+      },
+      "geography_match_status": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "indicator_code": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "indicator_subcategory": {
+        "distinct": 3,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "subcategory_source": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "indicator_definition": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "observation_year": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "value": {
+        "distinct": 608,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "unit": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "source_institution": {
+        "distinct": 1,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "source_publication": {
+        "distinct": 1,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "source_table": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "frequency": {
+        "distinct": 1,
+        "non_null": 623,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 2,
+        "non_null": 623,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "geography_level": [
+        [
+          "province",
+          615
+        ],
+        [
+          "regency",
+          5
+        ],
+        [
+          "national",
+          3
+        ]
+      ],
+      "geography_match_status": [
+        [
+          "unmatched",
+          524
+        ],
+        [
+          "matched",
+          99
+        ]
+      ],
+      "indicator_code": [
+        [
+          "pengeluaran_per_kapita",
+          553
+        ],
+        [
+          "proporsi_milik_dan_sewa",
+          70
+        ]
+      ],
+      "indicator_subcategory": [
+        [
+          "",
+          553
+        ],
+        [
+          "Milik Sendiri",
+          35
+        ],
+        [
+          "Sewa/Kontrak",
+          35
+        ]
+      ],
+      "subcategory_source": [
+        [
+          "",
+          553
+        ],
+        [
+          "kode var dari kunci payload BPS; label mengikuti judul tabel resmi BPS",
+          70
+        ]
+      ],
+      "indicator_definition": [
+        [
+          "Pengeluaran per kapita (metode baru)",
+          553
+        ],
+        [
+          "Proporsi rumah tangga menurut status kepemilikan (milik sendiri / sewa kontrak)",
+          70
+        ]
+      ],
+      "observation_year": [
+        [
+          2026,
+          553
+        ],
+        [
+          2023,
+          70
+        ]
+      ],
+      "unit": [
+        [
+          "ribu rupiah/orang/tahun",
+          553
+        ],
+        [
+          "persen",
+          70
+        ]
+      ],
+      "source_table": [
+        [
+          "pengeluaran_per_kapita_disesuaikan_metode_baru",
+          553
+        ],
+        [
+          "proporsi_status_kepemilikan_milik_dan_sewa_kontrak_per_provinsi",
+          70
+        ]
+      ],
+      "retrieved_at_utc": [
+        [
+          "2026-11-16T13:57:58+00:00",
+          329
+        ],
+        [
+          "2026-11-16T13:57:57+00:00",
+          294
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "geography_level": "province",
+        "geography_code": null,
+        "geography_name": "ACEH",
+        "matched_official_name": null,
+        "geography_match_status": "unmatched",
+        "indicator_code": "pengeluaran_per_kapita",
+        "indicator_subcategory": "",
+        "subcategory_source": "",
+        "indicator_definition": "Pengeluaran per kapita (metode baru)",
+        "observation_year": 2026,
+        "value": 11414.0,
+        "unit": "ribu rupiah/orang/tahun",
+        "source_institution": "BPS",
+        "source_publication": "BPS Statistics Table",
+        "source_table": "pengeluaran_per_kapita_disesuaikan_metode_baru",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      },
+      {
+        "geography_level": "province",
+        "geography_code": null,
+        "geography_name": "Simeulue",
+        "matched_official_name": null,
+        "geography_match_status": "unmatched",
+        "indicator_code": "pengeluaran_per_kapita",
+        "indicator_subcategory": "",
+        "subcategory_source": "",
+        "indicator_definition": "Pengeluaran per kapita (metode baru)",
+        "observation_year": 2026,
+        "value": 8767.0,
+        "unit": "ribu rupiah/orang/tahun",
+        "source_institution": "BPS",
+        "source_publication": "BPS Statistics Table",
+        "source_table": "pengeluaran_per_kapita_disesuaikan_metode_baru",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      },
+      {
+        "geography_level": "province",
+        "geography_code": null,
+        "geography_name": "Aceh Singkil",
+        "matched_official_name": null,
+        "geography_match_status": "unmatched",
+        "indicator_code": "pengeluaran_per_kapita",
+        "indicator_subcategory": "",
+        "subcategory_source": "",
+        "indicator_definition": "Pengeluaran per kapita (metode baru)",
+        "observation_year": 2026,
+        "value": 10528.0,
+        "unit": "ribu rupiah/orang/tahun",
+        "source_institution": "BPS",
+        "source_publication": "BPS Statistics Table",
+        "source_table": "pengeluaran_per_kapita_disesuaikan_metode_baru",
+        "frequency": "tahunan",
+        "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+      }
+    ]
+  },
+  "bp_tapera/fact_supply_event": {
+    "table": "bp_tapera/fact_supply_event",
+    "row_count": 274825,
+    "columns": [
+      {
+        "name": "perumahan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "pengembang",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "asosiasi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "provinsi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "kabupaten",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "kecamatan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "regency_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_mapping_status",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "tipe_rumah",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "bulan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Kavling",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Ready",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Tersedia",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "total_units_recorded",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "duplicate_grain_flag",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "event_id",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "data_nature",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class_note",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "is_stock_snapshot",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "perumahan": {
+        "distinct": 33870,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "pengembang": {
+        "distinct": 14622,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "asosiasi": {
+        "distinct": 23,
+        "non_null": 272717,
+        "nulls": 2108
+      },
+      "provinsi": {
+        "distinct": 38,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "kabupaten": {
+        "distinct": 457,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "kecamatan": {
+        "distinct": 2571,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "province_code": {
+        "distinct": 37,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "regency_code": {
+        "distinct": 454,
+        "non_null": 274541,
+        "nulls": 284
+      },
+      "geography_mapping_status": {
+        "distinct": 2,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "tipe_rumah": {
+        "distinct": 2,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "bulan": {
+        "distinct": 78,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Subsidi-Kavling": {
+        "distinct": 438,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Subsidi-Pembangunan": {
+        "distinct": 60,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Subsidi-Dibooking": {
+        "distinct": 42,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Subsidi-Ready": {
+        "distinct": 108,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Subsidi-Terjual": {
+        "distinct": 585,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Komersil": {
+        "distinct": 319,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Komersil-Pembangunan": {
+        "distinct": 35,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Komersil-Dibooking": {
+        "distinct": 72,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Komersil-Tersedia": {
+        "distinct": 29,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "Komersil-Terjual": {
+        "distinct": 298,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "total_units_recorded": {
+        "distinct": 743,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "duplicate_grain_flag": {
+        "distinct": 2,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "event_id": {
+        "distinct": 274822,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "source_file": {
+        "distinct": 1,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "data_nature": {
+        "distinct": 1,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "metric_class": {
+        "distinct": 1,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "metric_class_note": {
+        "distinct": 1,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "is_stock_snapshot": {
+        "distinct": 1,
+        "non_null": 274825,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 274825,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "asosiasi": [
+        [
+          "REI",
+          128844
+        ],
+        [
+          "APERSI",
+          69585
+        ],
+        [
+          "HIMPERRA",
+          32368
+        ],
+        [
+          "APERNAS",
+          10211
+        ],
+        [
+          "PI",
+          8980
+        ],
+        [
+          "ASPRUMNAS",
+          6077
+        ],
+        [
+          "APPERNAS JAYA",
+          5987
+        ],
+        [
+          "AB",
+          2709
+        ],
+        [
+          null,
+          2108
+        ],
+        [
+          "PIN",
+          1533
+        ],
+        [
+          "PERUMNAS",
+          1244
+        ],
+        [
+          "DEPRINDO",
+          1069
+        ],
+        [
+          "ASPERI",
+          996
+        ],
+        [
+          "PERWIRANUSA",
+          774
+        ],
+        [
+          "APPERINDO",
+          754
+        ],
+        [
+          "IKADERI",
+          444
+        ],
+        [
+          "HIPNU",
+          360
+        ],
+        [
+          "APSI",
+          212
+        ],
+        [
+          "PARSINDO",
+          191
+        ],
+        [
+          "ASPPRIN",
+          184
+        ],
+        [
+          "AP2ERSI",
+          160
+        ],
+        [
+          "PERPESMA",
+          15
+        ],
+        [
+          "APEPPI",
+          15
+        ],
+        [
+          "ADPS",
+          5
+        ]
+      ],
+      "geography_mapping_status": [
+        [
+          "matched",
+          274541
+        ],
+        [
+          "unmatched",
+          284
+        ]
+      ],
+      "tipe_rumah": [
+        [
+          "tapak",
+          271697
+        ],
+        [
+          "susun",
+          3128
+        ]
+      ],
+      "Komersil-Tersedia": [
+        [
+          0.0,
+          274510
+        ],
+        [
+          1.0,
+          195
+        ],
+        [
+          2.0,
+          38
+        ],
+        [
+          3.0,
+          18
+        ],
+        [
+          4.0,
+          13
+        ],
+        [
+          7.0,
+          5
+        ],
+        [
+          6.0,
+          4
+        ],
+        [
+          5.0,
+          4
+        ],
+        [
+          15.0,
+          4
+        ],
+        [
+          9.0,
+          4
+        ],
+        [
+          18.0,
+          3
+        ],
+        [
+          11.0,
+          3
+        ],
+        [
+          8.0,
+          3
+        ],
+        [
+          21.0,
+          3
+        ],
+        [
+          12.0,
+          2
+        ],
+        [
+          17.0,
+          2
+        ],
+        [
+          14.0,
+          2
+        ],
+        [
+          67.0,
+          1
+        ],
+        [
+          51.0,
+          1
+        ],
+        [
+          23.0,
+          1
+        ],
+        [
+          131.0,
+          1
+        ],
+        [
+          69.0,
+          1
+        ],
+        [
+          20.0,
+          1
+        ],
+        [
+          422.0,
+          1
+        ],
+        [
+          26.0,
+          1
+        ],
+        [
+          19.0,
+          1
+        ],
+        [
+          37.0,
+          1
+        ],
+        [
+          13.0,
+          1
+        ],
+        [
+          47.0,
+          1
+        ]
+      ],
+      "duplicate_grain_flag": [
+        [
+          false,
+          274746
+        ],
+        [
+          true,
+          79
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "perumahan": "GRIYA LAPANG MINIMALIS",
+        "pengembang": "PETRA MEGA CITRA",
+        "asosiasi": "IKADERI",
+        "provinsi": "ACEH",
+        "kabupaten": "KAB ACEH BARAT",
+        "kecamatan": "Johan Pahlawan",
+        "province_code": "11",
+        "regency_code": "1107",
+        "geography_mapping_status": "matched",
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=0,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "Subsidi-Kavling": 34.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 4.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "total_units_recorded": 38.0,
+        "duplicate_grain_flag": false,
+        "event_id": "GRIYA LAPANG MINIMALIS|PETRA MEGA CITRA|tapak|2021-01|34|0|0|0|4|0|0|0|0|0",
+        "source_file": "sup-001_data-supply-perumahan.csv",
+        "source_dataset": "BP Tapera SUP-001",
+        "data_nature": "status_change_record",
+        "metric_class": "administrative_status_record",
+        "metric_class_note": "Rekaman status unit per proyek per bulan; bukan stok. Menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah.",
+        "is_stock_snapshot": false,
+        "retrieved_at_utc": "2026-11-16T14:14:07+00:00"
+      },
+      {
+        "perumahan": "GRIYA LAPANG MINIMALIS",
+        "pengembang": "PETRA MEGA CITRA",
+        "asosiasi": "IKADERI",
+        "provinsi": "ACEH",
+        "kabupaten": "KAB ACEH BARAT",
+        "kecamatan": "Johan Pahlawan",
+        "province_code": "11",
+        "regency_code": "1107",
+        "geography_mapping_status": "matched",
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "Subsidi-Kavling": 55.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 0.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "total_units_recorded": 55.0,
+        "duplicate_grain_flag": false,
+        "event_id": "GRIYA LAPANG MINIMALIS|PETRA MEGA CITRA|tapak|2023-07|55|0|0|0|0|0|0|0|0|0",
+        "source_file": "sup-001_data-supply-perumahan.csv",
+        "source_dataset": "BP Tapera SUP-001",
+        "data_nature": "status_change_record",
+        "metric_class": "administrative_status_record",
+        "metric_class_note": "Rekaman status unit per proyek per bulan; bukan stok. Menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah.",
+        "is_stock_snapshot": false,
+        "retrieved_at_utc": "2026-11-16T14:14:07+00:00"
+      },
+      {
+        "perumahan": "GRIYA LAPANG MINIMALIS",
+        "pengembang": "PETRA MEGA CITRA",
+        "asosiasi": "IKADERI",
+        "provinsi": "ACEH",
+        "kabupaten": "KAB ACEH BARAT",
+        "kecamatan": "Johan Pahlawan",
+        "province_code": "11",
+        "regency_code": "1107",
+        "geography_mapping_status": "matched",
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "Subsidi-Kavling": 0.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 1.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "total_units_recorded": 1.0,
+        "duplicate_grain_flag": false,
+        "event_id": "GRIYA LAPANG MINIMALIS|PETRA MEGA CITRA|tapak|2023-08|0|0|0|0|1|0|0|0|0|0",
+        "source_file": "sup-001_data-supply-perumahan.csv",
+        "source_dataset": "BP Tapera SUP-001",
+        "data_nature": "status_change_record",
+        "metric_class": "administrative_status_record",
+        "metric_class_note": "Rekaman status unit per proyek per bulan; bukan stok. Menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah.",
+        "is_stock_snapshot": false,
+        "retrieved_at_utc": "2026-11-16T14:14:07+00:00"
+      }
+    ]
+  },
+  "bp_tapera/fact_supply_project_latest": {
+    "table": "bp_tapera/fact_supply_project_latest",
+    "row_count": 34470,
+    "columns": [
+      {
+        "name": "perumahan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "pengembang",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "asosiasi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "provinsi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "kabupaten",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "kecamatan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "regency_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_mapping_status",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "tipe_rumah",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "bulan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Kavling",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Ready",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Tersedia",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "total_units_recorded",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "duplicate_grain_flag",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "event_id",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "state_as_of",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_file",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "data_nature",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class_note",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "is_stock_snapshot",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "note",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "perumahan": {
+        "distinct": 33870,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "pengembang": {
+        "distinct": 14622,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "asosiasi": {
+        "distinct": 23,
+        "non_null": 33995,
+        "nulls": 475
+      },
+      "provinsi": {
+        "distinct": 38,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "kabupaten": {
+        "distinct": 456,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "kecamatan": {
+        "distinct": 2570,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "province_code": {
+        "distinct": 37,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "regency_code": {
+        "distinct": 453,
+        "non_null": 34436,
+        "nulls": 34
+      },
+      "geography_mapping_status": {
+        "distinct": 2,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "tipe_rumah": {
+        "distinct": 2,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "bulan": {
+        "distinct": 78,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Subsidi-Kavling": {
+        "distinct": 213,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Subsidi-Pembangunan": {
+        "distinct": 16,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Subsidi-Dibooking": {
+        "distinct": 34,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Subsidi-Ready": {
+        "distinct": 48,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Subsidi-Terjual": {
+        "distinct": 238,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Komersil": {
+        "distinct": 134,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Komersil-Pembangunan": {
+        "distinct": 17,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Komersil-Dibooking": {
+        "distinct": 32,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Komersil-Tersedia": {
+        "distinct": 19,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "Komersil-Terjual": {
+        "distinct": 114,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "total_units_recorded": {
+        "distinct": 320,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "duplicate_grain_flag": {
+        "distinct": 2,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "event_id": {
+        "distinct": 34470,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "state_as_of": {
+        "distinct": 78,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "source_file": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "data_nature": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "metric_class": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "metric_class_note": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "is_stock_snapshot": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "note": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 34470,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "asosiasi": [
+        [
+          "REI",
+          16327
+        ],
+        [
+          "APERSI",
+          8112
+        ],
+        [
+          "HIMPERRA",
+          4151
+        ],
+        [
+          "APERNAS",
+          1370
+        ],
+        [
+          "PI",
+          1151
+        ],
+        [
+          "APPERNAS JAYA",
+          781
+        ],
+        [
+          "ASPRUMNAS",
+          630
+        ],
+        [
+          null,
+          475
+        ],
+        [
+          "AB",
+          355
+        ],
+        [
+          "PIN",
+          242
+        ],
+        [
+          "ASPERI",
+          159
+        ],
+        [
+          "DEPRINDO",
+          150
+        ],
+        [
+          "PERUMNAS",
+          128
+        ],
+        [
+          "APPERINDO",
+          122
+        ],
+        [
+          "PERWIRANUSA",
+          111
+        ],
+        [
+          "IKADERI",
+          59
+        ],
+        [
+          "HIPNU",
+          37
+        ],
+        [
+          "PARSINDO",
+          30
+        ],
+        [
+          "ASPPRIN",
+          26
+        ],
+        [
+          "APSI",
+          24
+        ],
+        [
+          "AP2ERSI",
+          22
+        ],
+        [
+          "APEPPI",
+          4
+        ],
+        [
+          "PERPESMA",
+          3
+        ],
+        [
+          "ADPS",
+          1
+        ]
+      ],
+      "geography_mapping_status": [
+        [
+          "matched",
+          34436
+        ],
+        [
+          "unmatched",
+          34
+        ]
+      ],
+      "tipe_rumah": [
+        [
+          "tapak",
+          34139
+        ],
+        [
+          "susun",
+          331
+        ]
+      ],
+      "Subsidi-Pembangunan": [
+        [
+          0.0,
+          34370
+        ],
+        [
+          1.0,
+          55
+        ],
+        [
+          2.0,
+          15
+        ],
+        [
+          3.0,
+          7
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          6.0,
+          3
+        ],
+        [
+          5.0,
+          3
+        ],
+        [
+          8.0,
+          3
+        ],
+        [
+          7.0,
+          2
+        ],
+        [
+          10.0,
+          2
+        ],
+        [
+          28.0,
+          1
+        ],
+        [
+          9.0,
+          1
+        ],
+        [
+          32.0,
+          1
+        ],
+        [
+          29.0,
+          1
+        ],
+        [
+          53.0,
+          1
+        ],
+        [
+          11.0,
+          1
+        ]
+      ],
+      "Komersil-Pembangunan": [
+        [
+          0.0,
+          34407
+        ],
+        [
+          1.0,
+          34
+        ],
+        [
+          2.0,
+          11
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          24.0,
+          2
+        ],
+        [
+          8.0,
+          2
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          31.0,
+          1
+        ],
+        [
+          7.0,
+          1
+        ],
+        [
+          17.0,
+          1
+        ],
+        [
+          46.0,
+          1
+        ],
+        [
+          34.0,
+          1
+        ],
+        [
+          13.0,
+          1
+        ],
+        [
+          33.0,
+          1
+        ],
+        [
+          5.0,
+          1
+        ],
+        [
+          6.0,
+          1
+        ],
+        [
+          137.0,
+          1
+        ]
+      ],
+      "Komersil-Tersedia": [
+        [
+          0.0,
+          34379
+        ],
+        [
+          1.0,
+          54
+        ],
+        [
+          2.0,
+          12
+        ],
+        [
+          4.0,
+          5
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          6.0,
+          3
+        ],
+        [
+          7.0,
+          2
+        ],
+        [
+          18.0,
+          1
+        ],
+        [
+          20.0,
+          1
+        ],
+        [
+          17.0,
+          1
+        ],
+        [
+          37.0,
+          1
+        ],
+        [
+          8.0,
+          1
+        ],
+        [
+          15.0,
+          1
+        ],
+        [
+          9.0,
+          1
+        ],
+        [
+          21.0,
+          1
+        ],
+        [
+          14.0,
+          1
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          69.0,
+          1
+        ],
+        [
+          47.0,
+          1
+        ]
+      ],
+      "duplicate_grain_flag": [
+        [
+          false,
+          34466
+        ],
+        [
+          true,
+          4
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "perumahan": "G-Land Padalarang Estate",
+        "pengembang": "PT GRAHA ADICIPTA NUGRAHA",
+        "asosiasi": "REI",
+        "provinsi": "JAWA BARAT",
+        "kabupaten": "KAB BANDUNG BARAT",
+        "kecamatan": "Padalarang",
+        "province_code": "32",
+        "regency_code": "3217",
+        "geography_mapping_status": "matched",
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=0,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "Subsidi-Kavling": 0.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 0.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 1.0,
+        "total_units_recorded": 1.0,
+        "duplicate_grain_flag": false,
+        "event_id": "G-Land Padalarang Estate|PT GRAHA ADICIPTA NUGRAHA|tapak",
+        "state_as_of": "2026-01",
+        "source_file": "sup-001_data-supply-perumahan.csv",
+        "source_dataset": "BP Tapera SUP-001",
+        "data_nature": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "metric_class_note": "Status terakhir yang tercatat per proyek (state recorded), bukan stok aktual; nilai berubah mengikuti pembaruan sumber.",
+        "is_stock_snapshot": false,
+        "note": "Status terakhir yang tercatat per proyek; bukan stok historis dan bukan snapshot resmi.",
+        "retrieved_at_utc": "2026-11-16T14:14:08+00:00"
+      },
+      {
+        "perumahan": "G-Land Padalarang Estate 2 (DORTMUND)",
+        "pengembang": "PT GRIYA ADIMITRA NUSANTARA",
+        "asosiasi": "REI",
+        "provinsi": "JAWA BARAT",
+        "kabupaten": "KAB BANDUNG BARAT",
+        "kecamatan": "Padalarang",
+        "province_code": "32",
+        "regency_code": "3217",
+        "geography_mapping_status": "matched",
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "Subsidi-Kavling": 0.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 0.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 2.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "total_units_recorded": 2.0,
+        "duplicate_grain_flag": false,
+        "event_id": "G-Land Padalarang Estate 2 (DORTMUND)|PT GRIYA ADIMITRA NUSANTARA|tapak",
+        "state_as_of": "2026-09",
+        "source_file": "sup-001_data-supply-perumahan.csv",
+        "source_dataset": "BP Tapera SUP-001",
+        "data_nature": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "metric_class_note": "Status terakhir yang tercatat per proyek (state recorded), bukan stok aktual; nilai berubah mengikuti pembaruan sumber.",
+        "is_stock_snapshot": false,
+        "note": "Status terakhir yang tercatat per proyek; bukan stok historis dan bukan snapshot resmi.",
+        "retrieved_at_utc": "2026-11-16T14:14:08+00:00"
+      },
+      {
+        "perumahan": "G-Land Padalarang Residence",
+        "pengembang": "RAMBERT GANDA PUTRA",
+        "asosiasi": "APERSI",
+        "provinsi": "JAWA BARAT",
+        "kabupaten": "KAB BANDUNG BARAT",
+        "kecamatan": "Padalarang",
+        "province_code": "32",
+        "regency_code": "3217",
+        "geography_mapping_status": "matched",
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "Subsidi-Kavling": 0.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 0.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 1.0,
+        "total_units_recorded": 1.0,
+        "duplicate_grain_flag": false,
+        "event_id": "G-Land Padalarang Residence|RAMBERT GANDA PUTRA|tapak",
+        "state_as_of": "2025-12",
+        "source_file": "sup-001_data-supply-perumahan.csv",
+        "source_dataset": "BP Tapera SUP-001",
+        "data_nature": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "metric_class_note": "Status terakhir yang tercatat per proyek (state recorded), bukan stok aktual; nilai berubah mengikuti pembaruan sumber.",
+        "is_stock_snapshot": false,
+        "note": "Status terakhir yang tercatat per proyek; bukan stok historis dan bukan snapshot resmi.",
+        "retrieved_at_utc": "2026-11-16T14:14:08+00:00"
+      }
+    ]
+  },
+  "bp_tapera/fact_supply_province_latest_state": {
+    "table": "bp_tapera/fact_supply_province_latest_state",
+    "row_count": 51,
+    "columns": [
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "provinsi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "tipe_rumah",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "state_year",
+        "type": "int",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Kavling",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Ready",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Tersedia",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "projects",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "state_as_of",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_basis",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "is_stock_snapshot",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "province_code": {
+        "distinct": 37,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "provinsi": {
+        "distinct": 38,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "tipe_rumah": {
+        "distinct": 2,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "state_year": {
+        "distinct": 0,
+        "non_null": 0,
+        "nulls": 51
+      },
+      "Subsidi-Kavling": {
+        "distinct": 40,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Subsidi-Pembangunan": {
+        "distinct": 16,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Subsidi-Dibooking": {
+        "distinct": 38,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Subsidi-Ready": {
+        "distinct": 37,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Subsidi-Terjual": {
+        "distinct": 40,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Komersil": {
+        "distinct": 43,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Komersil-Pembangunan": {
+        "distinct": 11,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Komersil-Dibooking": {
+        "distinct": 23,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Komersil-Tersedia": {
+        "distinct": 17,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "Komersil-Terjual": {
+        "distinct": 43,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "projects": {
+        "distinct": 46,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "state_as_of": {
+        "distinct": 8,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "metric_basis": {
+        "distinct": 1,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "metric_class": {
+        "distinct": 1,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "is_stock_snapshot": {
+        "distinct": 1,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 51,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 51,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "tipe_rumah": [
+        [
+          "tapak",
+          38
+        ],
+        [
+          "susun",
+          13
+        ]
+      ],
+      "Subsidi-Pembangunan": [
+        [
+          0.0,
+          24
+        ],
+        [
+          1.0,
+          5
+        ],
+        [
+          6.0,
+          3
+        ],
+        [
+          3.0,
+          3
+        ],
+        [
+          7.0,
+          2
+        ],
+        [
+          10.0,
+          2
+        ],
+        [
+          4.0,
+          2
+        ],
+        [
+          8.0,
+          2
+        ],
+        [
+          14.0,
+          1
+        ],
+        [
+          59.0,
+          1
+        ],
+        [
+          28.0,
+          1
+        ],
+        [
+          17.0,
+          1
+        ],
+        [
+          20.0,
+          1
+        ],
+        [
+          15.0,
+          1
+        ],
+        [
+          92.0,
+          1
+        ],
+        [
+          40.0,
+          1
+        ]
+      ],
+      "Komersil-Pembangunan": [
+        [
+          0.0,
+          36
+        ],
+        [
+          1.0,
+          6
+        ],
+        [
+          6.0,
+          1
+        ],
+        [
+          140.0,
+          1
+        ],
+        [
+          13.0,
+          1
+        ],
+        [
+          26.0,
+          1
+        ],
+        [
+          8.0,
+          1
+        ],
+        [
+          128.0,
+          1
+        ],
+        [
+          9.0,
+          1
+        ],
+        [
+          43.0,
+          1
+        ],
+        [
+          91.0,
+          1
+        ]
+      ],
+      "Komersil-Dibooking": [
+        [
+          0.0,
+          16
+        ],
+        [
+          1.0,
+          10
+        ],
+        [
+          2.0,
+          4
+        ],
+        [
+          44.0,
+          2
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          64.0,
+          1
+        ],
+        [
+          6.0,
+          1
+        ],
+        [
+          414.0,
+          1
+        ],
+        [
+          10.0,
+          1
+        ],
+        [
+          18.0,
+          1
+        ],
+        [
+          191.0,
+          1
+        ],
+        [
+          33.0,
+          1
+        ],
+        [
+          174.0,
+          1
+        ],
+        [
+          3.0,
+          1
+        ],
+        [
+          36.0,
+          1
+        ],
+        [
+          972.0,
+          1
+        ],
+        [
+          72.0,
+          1
+        ],
+        [
+          338.0,
+          1
+        ],
+        [
+          15.0,
+          1
+        ],
+        [
+          5.0,
+          1
+        ],
+        [
+          11.0,
+          1
+        ],
+        [
+          24.0,
+          1
+        ],
+        [
+          80.0,
+          1
+        ]
+      ],
+      "Komersil-Tersedia": [
+        [
+          0.0,
+          26
+        ],
+        [
+          1.0,
+          7
+        ],
+        [
+          12.0,
+          2
+        ],
+        [
+          5.0,
+          2
+        ],
+        [
+          2.0,
+          2
+        ],
+        [
+          25.0,
+          1
+        ],
+        [
+          75.0,
+          1
+        ],
+        [
+          77.0,
+          1
+        ],
+        [
+          31.0,
+          1
+        ],
+        [
+          6.0,
+          1
+        ],
+        [
+          41.0,
+          1
+        ],
+        [
+          47.0,
+          1
+        ],
+        [
+          17.0,
+          1
+        ],
+        [
+          3.0,
+          1
+        ],
+        [
+          23.0,
+          1
+        ],
+        [
+          15.0,
+          1
+        ],
+        [
+          21.0,
+          1
+        ]
+      ],
+      "state_as_of": [
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          42
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          3
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "province_code": "11",
+        "provinsi": "ACEH",
+        "tipe_rumah": "tapak",
+        "state_year": null,
+        "Subsidi-Kavling": 1038.0,
+        "Subsidi-Pembangunan": 3.0,
+        "Subsidi-Dibooking": 59.0,
+        "Subsidi-Ready": 71.0,
+        "Subsidi-Terjual": 2598.0,
+        "Komersil": 57.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 1.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 31.0,
+        "projects": 656,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:16:30+00:00"
+      },
+      {
+        "province_code": "12",
+        "provinsi": "SUMATERA UTARA",
+        "tipe_rumah": "susun",
+        "state_year": null,
+        "Subsidi-Kavling": 0.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 0.0,
+        "Komersil": 13.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 1.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 16.0,
+        "projects": 11,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:16:30+00:00"
+      },
+      {
+        "province_code": "12",
+        "provinsi": "SUMATERA UTARA",
+        "tipe_rumah": "tapak",
+        "state_year": null,
+        "Subsidi-Kavling": 6078.0,
+        "Subsidi-Pembangunan": 8.0,
+        "Subsidi-Dibooking": 622.0,
+        "Subsidi-Ready": 269.0,
+        "Subsidi-Terjual": 15926.0,
+        "Komersil": 1122.0,
+        "Komersil-Pembangunan": 26.0,
+        "Komersil-Dibooking": 44.0,
+        "Komersil-Tersedia": 25.0,
+        "Komersil-Terjual": 520.0,
+        "projects": 2238,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:16:30+00:00"
+      }
+    ]
+  },
+  "bp_tapera/fact_supply_regency_latest_state": {
+    "table": "bp_tapera/fact_supply_regency_latest_state",
+    "row_count": 483,
+    "columns": [
+      {
+        "name": "regency_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "kabupaten",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "tipe_rumah",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "state_year",
+        "type": "int",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Kavling",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Ready",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Tersedia",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "projects",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "state_as_of",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_basis",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "is_stock_snapshot",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "regency_code": {
+        "distinct": 453,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "kabupaten": {
+        "distinct": 453,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "province_code": {
+        "distinct": 37,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "tipe_rumah": {
+        "distinct": 2,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "state_year": {
+        "distinct": 0,
+        "non_null": 0,
+        "nulls": 483
+      },
+      "Subsidi-Kavling": {
+        "distinct": 227,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Subsidi-Pembangunan": {
+        "distinct": 17,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Subsidi-Dibooking": {
+        "distinct": 95,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Subsidi-Ready": {
+        "distinct": 68,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Subsidi-Terjual": {
+        "distinct": 294,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Komersil": {
+        "distinct": 135,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Komersil-Pembangunan": {
+        "distinct": 18,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Komersil-Dibooking": {
+        "distinct": 44,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Komersil-Tersedia": {
+        "distinct": 18,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "Komersil-Terjual": {
+        "distinct": 113,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "projects": {
+        "distinct": 166,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "state_as_of": {
+        "distinct": 30,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "metric_basis": {
+        "distinct": 1,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "metric_class": {
+        "distinct": 1,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "is_stock_snapshot": {
+        "distinct": 1,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 483,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 483,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "tipe_rumah": [
+        [
+          "tapak",
+          452
+        ],
+        [
+          "susun",
+          31
+        ]
+      ],
+      "Subsidi-Pembangunan": [
+        [
+          0.0,
+          411
+        ],
+        [
+          1.0,
+          30
+        ],
+        [
+          3.0,
+          9
+        ],
+        [
+          2.0,
+          7
+        ],
+        [
+          7.0,
+          6
+        ],
+        [
+          5.0,
+          4
+        ],
+        [
+          6.0,
+          3
+        ],
+        [
+          4.0,
+          3
+        ],
+        [
+          9.0,
+          2
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          14.0,
+          1
+        ],
+        [
+          10.0,
+          1
+        ],
+        [
+          28.0,
+          1
+        ],
+        [
+          32.0,
+          1
+        ],
+        [
+          53.0,
+          1
+        ],
+        [
+          37.0,
+          1
+        ],
+        [
+          8.0,
+          1
+        ]
+      ],
+      "Komersil-Pembangunan": [
+        [
+          0.0,
+          444
+        ],
+        [
+          1.0,
+          14
+        ],
+        [
+          3.0,
+          6
+        ],
+        [
+          2.0,
+          4
+        ],
+        [
+          4.0,
+          2
+        ],
+        [
+          25.0,
+          1
+        ],
+        [
+          6.0,
+          1
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          55.0,
+          1
+        ],
+        [
+          13.0,
+          1
+        ],
+        [
+          139.0,
+          1
+        ],
+        [
+          17.0,
+          1
+        ],
+        [
+          84.0,
+          1
+        ],
+        [
+          8.0,
+          1
+        ],
+        [
+          34.0,
+          1
+        ],
+        [
+          9.0,
+          1
+        ],
+        [
+          15.0,
+          1
+        ],
+        [
+          5.0,
+          1
+        ]
+      ],
+      "Komersil-Tersedia": [
+        [
+          0.0,
+          430
+        ],
+        [
+          1.0,
+          20
+        ],
+        [
+          2.0,
+          8
+        ],
+        [
+          4.0,
+          6
+        ],
+        [
+          15.0,
+          3
+        ],
+        [
+          7.0,
+          2
+        ],
+        [
+          18.0,
+          2
+        ],
+        [
+          8.0,
+          2
+        ],
+        [
+          13.0,
+          1
+        ],
+        [
+          6.0,
+          1
+        ],
+        [
+          47.0,
+          1
+        ],
+        [
+          71.0,
+          1
+        ],
+        [
+          3.0,
+          1
+        ],
+        [
+          37.0,
+          1
+        ],
+        [
+          5.0,
+          1
+        ],
+        [
+          23.0,
+          1
+        ],
+        [
+          29.0,
+          1
+        ],
+        [
+          21.0,
+          1
+        ]
+      ],
+      "state_as_of": [
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          359
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          27
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=10,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          25
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          12
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          10
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          8
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          6
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          4
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=3,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          3
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          3
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          2
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          2
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          2
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          2
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          2
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=10,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          2
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ],
+        [
+          "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=1,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+          1
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "regency_code": "1102",
+        "kabupaten": "KAB ACEH SINGKIL",
+        "province_code": "11",
+        "tipe_rumah": "tapak",
+        "state_year": null,
+        "Subsidi-Kavling": 7.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 7.0,
+        "Subsidi-Terjual": 130.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "projects": 3,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:14+00:00"
+      },
+      {
+        "regency_code": "1103",
+        "kabupaten": "KAB ACEH SELATAN",
+        "province_code": "11",
+        "tipe_rumah": "tapak",
+        "state_year": null,
+        "Subsidi-Kavling": 38.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 1.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 13.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "projects": 3,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:14+00:00"
+      },
+      {
+        "regency_code": "1104",
+        "kabupaten": "KAB ACEH TENGGARA",
+        "province_code": "11",
+        "tipe_rumah": "tapak",
+        "state_year": null,
+        "Subsidi-Kavling": 6.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 6.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 18.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "projects": 14,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:14+00:00"
+      }
+    ]
+  },
+  "bp_tapera/fact_supply_developer_latest_state": {
+    "table": "bp_tapera/fact_supply_developer_latest_state",
+    "row_count": 15096,
+    "columns": [
+      {
+        "name": "pengembang",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "asosiasi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "provinsi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "tipe_rumah",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Kavling",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Ready",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Subsidi-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Tersedia",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "Komersil-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "projects",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "state_as_of",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_basis",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "is_stock_snapshot",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "pengembang": {
+        "distinct": 14622,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "asosiasi": {
+        "distinct": 23,
+        "non_null": 14784,
+        "nulls": 312
+      },
+      "provinsi": {
+        "distinct": 38,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "tipe_rumah": {
+        "distinct": 2,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Subsidi-Kavling": {
+        "distinct": 214,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Subsidi-Pembangunan": {
+        "distinct": 16,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Subsidi-Dibooking": {
+        "distinct": 41,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Subsidi-Ready": {
+        "distinct": 46,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Subsidi-Terjual": {
+        "distinct": 313,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Komersil": {
+        "distinct": 142,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Komersil-Pembangunan": {
+        "distinct": 18,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Komersil-Dibooking": {
+        "distinct": 35,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Komersil-Tersedia": {
+        "distinct": 21,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "Komersil-Terjual": {
+        "distinct": 123,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "projects": {
+        "distinct": 43,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "state_as_of": {
+        "distinct": 76,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "metric_basis": {
+        "distinct": 1,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "metric_class": {
+        "distinct": 1,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "is_stock_snapshot": {
+        "distinct": 1,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 15096,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 15096,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "asosiasi": [
+        [
+          "REI",
+          6127
+        ],
+        [
+          "APERSI",
+          3969
+        ],
+        [
+          "HIMPERRA",
+          1903
+        ],
+        [
+          "APERNAS",
+          726
+        ],
+        [
+          "PI",
+          557
+        ],
+        [
+          "APPERNAS JAYA",
+          391
+        ],
+        [
+          "ASPRUMNAS",
+          350
+        ],
+        [
+          null,
+          312
+        ],
+        [
+          "AB",
+          209
+        ],
+        [
+          "DEPRINDO",
+          97
+        ],
+        [
+          "PIN",
+          83
+        ],
+        [
+          "APPERINDO",
+          82
+        ],
+        [
+          "ASPERI",
+          71
+        ],
+        [
+          "PERWIRANUSA",
+          61
+        ],
+        [
+          "PERUMNAS",
+          33
+        ],
+        [
+          "IKADERI",
+          32
+        ],
+        [
+          "PARSINDO",
+          22
+        ],
+        [
+          "ASPPRIN",
+          19
+        ],
+        [
+          "HIPNU",
+          19
+        ],
+        [
+          "APSI",
+          16
+        ],
+        [
+          "AP2ERSI",
+          9
+        ],
+        [
+          "APEPPI",
+          4
+        ],
+        [
+          "PERPESMA",
+          3
+        ],
+        [
+          "ADPS",
+          1
+        ]
+      ],
+      "tipe_rumah": [
+        [
+          "tapak",
+          14844
+        ],
+        [
+          "susun",
+          252
+        ]
+      ],
+      "Subsidi-Pembangunan": [
+        [
+          0.0,
+          14999
+        ],
+        [
+          1.0,
+          51
+        ],
+        [
+          2.0,
+          14
+        ],
+        [
+          3.0,
+          9
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          6.0,
+          3
+        ],
+        [
+          5.0,
+          3
+        ],
+        [
+          8.0,
+          3
+        ],
+        [
+          7.0,
+          2
+        ],
+        [
+          10.0,
+          2
+        ],
+        [
+          28.0,
+          1
+        ],
+        [
+          53.0,
+          1
+        ],
+        [
+          32.0,
+          1
+        ],
+        [
+          9.0,
+          1
+        ],
+        [
+          29.0,
+          1
+        ],
+        [
+          11.0,
+          1
+        ]
+      ],
+      "Komersil-Pembangunan": [
+        [
+          0.0,
+          15040
+        ],
+        [
+          1.0,
+          27
+        ],
+        [
+          2.0,
+          8
+        ],
+        [
+          3.0,
+          6
+        ],
+        [
+          8.0,
+          2
+        ],
+        [
+          6.0,
+          1
+        ],
+        [
+          31.0,
+          1
+        ],
+        [
+          25.0,
+          1
+        ],
+        [
+          7.0,
+          1
+        ],
+        [
+          13.0,
+          1
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          18.0,
+          1
+        ],
+        [
+          36.0,
+          1
+        ],
+        [
+          33.0,
+          1
+        ],
+        [
+          46.0,
+          1
+        ],
+        [
+          24.0,
+          1
+        ],
+        [
+          5.0,
+          1
+        ],
+        [
+          137.0,
+          1
+        ]
+      ],
+      "Komersil-Tersedia": [
+        [
+          0.0,
+          15025
+        ],
+        [
+          1.0,
+          34
+        ],
+        [
+          2.0,
+          10
+        ],
+        [
+          4.0,
+          4
+        ],
+        [
+          6.0,
+          3
+        ],
+        [
+          7.0,
+          3
+        ],
+        [
+          3.0,
+          2
+        ],
+        [
+          9.0,
+          2
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          14.0,
+          1
+        ],
+        [
+          47.0,
+          1
+        ],
+        [
+          18.0,
+          1
+        ],
+        [
+          10.0,
+          1
+        ],
+        [
+          69.0,
+          1
+        ],
+        [
+          20.0,
+          1
+        ],
+        [
+          17.0,
+          1
+        ],
+        [
+          15.0,
+          1
+        ],
+        [
+          5.0,
+          1
+        ],
+        [
+          8.0,
+          1
+        ],
+        [
+          37.0,
+          1
+        ],
+        [
+          21.0,
+          1
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "pengembang": "238 MANDIRI GROUP",
+        "asosiasi": "REI",
+        "provinsi": "KEPULAUAN BANGKA BELITUNG",
+        "tipe_rumah": "tapak",
+        "Subsidi-Kavling": 6.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 1.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 87.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 15.0,
+        "projects": 2,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=10,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:31+00:00"
+      },
+      {
+        "pengembang": "AAJ MULIANA MAKMUR",
+        "asosiasi": "APERSI",
+        "provinsi": "JAWA BARAT",
+        "tipe_rumah": "tapak",
+        "Subsidi-Kavling": 0.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 0.0,
+        "Subsidi-Terjual": 0.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 4.0,
+        "projects": 1,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:31+00:00"
+      },
+      {
+        "pengembang": "ABADI JAYA OPTIMAL NURIFKY",
+        "asosiasi": "REI",
+        "provinsi": "KALIMANTAN SELATAN",
+        "tipe_rumah": "tapak",
+        "Subsidi-Kavling": 0.0,
+        "Subsidi-Pembangunan": 0.0,
+        "Subsidi-Dibooking": 0.0,
+        "Subsidi-Ready": 1.0,
+        "Subsidi-Terjual": 1.0,
+        "Komersil": 0.0,
+        "Komersil-Pembangunan": 0.0,
+        "Komersil-Dibooking": 0.0,
+        "Komersil-Tersedia": 0.0,
+        "Komersil-Terjual": 0.0,
+        "projects": 1,
+        "state_as_of": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "metric_basis": "latest_recorded_state",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:31+00:00"
+      }
+    ]
+  },
+  "bp_tapera/fact_supply_province_monthly_events": {
+    "table": "bp_tapera/fact_supply_province_monthly_events",
+    "row_count": 3238,
+    "columns": [
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "provinsi",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "bulan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "tipe_rumah",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Kavling",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Ready",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Tersedia",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_records",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "projects",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "metric_basis",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "is_stock_snapshot",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "province_code": {
+        "distinct": 37,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "provinsi": {
+        "distinct": 38,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "bulan": {
+        "distinct": 78,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "tipe_rumah": {
+        "distinct": 2,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Subsidi-Kavling": {
+        "distinct": 835,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Subsidi-Pembangunan": {
+        "distinct": 65,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Subsidi-Dibooking": {
+        "distinct": 128,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Subsidi-Ready": {
+        "distinct": 181,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Subsidi-Terjual": {
+        "distinct": 985,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Komersil": {
+        "distinct": 407,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Komersil-Pembangunan": {
+        "distinct": 40,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Komersil-Dibooking": {
+        "distinct": 96,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Komersil-Tersedia": {
+        "distinct": 30,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_Komersil-Terjual": {
+        "distinct": 420,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "event_records": {
+        "distinct": 462,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "projects": {
+        "distinct": 462,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "metric_basis": {
+        "distinct": 1,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "metric_class": {
+        "distinct": 1,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "is_stock_snapshot": {
+        "distinct": 1,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 3238,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 3238,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "tipe_rumah": [
+        [
+          "tapak",
+          2773
+        ],
+        [
+          "susun",
+          465
+        ]
+      ],
+      "event_Komersil-Tersedia": [
+        [
+          0.0,
+          3042
+        ],
+        [
+          1.0,
+          93
+        ],
+        [
+          2.0,
+          25
+        ],
+        [
+          3.0,
+          11
+        ],
+        [
+          4.0,
+          8
+        ],
+        [
+          6.0,
+          7
+        ],
+        [
+          9.0,
+          6
+        ],
+        [
+          11.0,
+          5
+        ],
+        [
+          5.0,
+          5
+        ],
+        [
+          7.0,
+          4
+        ],
+        [
+          13.0,
+          3
+        ],
+        [
+          19.0,
+          3
+        ],
+        [
+          21.0,
+          3
+        ],
+        [
+          8.0,
+          3
+        ],
+        [
+          18.0,
+          2
+        ],
+        [
+          10.0,
+          2
+        ],
+        [
+          16.0,
+          2
+        ],
+        [
+          15.0,
+          2
+        ],
+        [
+          12.0,
+          1
+        ],
+        [
+          58.0,
+          1
+        ],
+        [
+          47.0,
+          1
+        ],
+        [
+          69.0,
+          1
+        ],
+        [
+          20.0,
+          1
+        ],
+        [
+          555.0,
+          1
+        ],
+        [
+          26.0,
+          1
+        ],
+        [
+          30.0,
+          1
+        ],
+        [
+          80.0,
+          1
+        ],
+        [
+          67.0,
+          1
+        ],
+        [
+          23.0,
+          1
+        ],
+        [
+          37.0,
+          1
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "province_code": "32",
+        "provinsi": "JAWA BARAT",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "tipe_rumah": "tapak",
+        "event_Subsidi-Kavling": 1494.0,
+        "event_Subsidi-Pembangunan": 14.0,
+        "event_Subsidi-Dibooking": 11.0,
+        "event_Subsidi-Ready": 94.0,
+        "event_Subsidi-Terjual": 10110.0,
+        "event_Komersil": 1452.0,
+        "event_Komersil-Pembangunan": 3.0,
+        "event_Komersil-Dibooking": 21.0,
+        "event_Komersil-Tersedia": 2.0,
+        "event_Komersil-Terjual": 1103.0,
+        "event_records": 1264,
+        "projects": 1262,
+        "metric_basis": "event_sum_not_stock",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:48+00:00"
+      },
+      {
+        "province_code": "32",
+        "provinsi": "JAWA BARAT",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "tipe_rumah": "tapak",
+        "event_Subsidi-Kavling": 1659.0,
+        "event_Subsidi-Pembangunan": 14.0,
+        "event_Subsidi-Dibooking": 19.0,
+        "event_Subsidi-Ready": 91.0,
+        "event_Subsidi-Terjual": 5292.0,
+        "event_Komersil": 1052.0,
+        "event_Komersil-Pembangunan": 30.0,
+        "event_Komersil-Dibooking": 39.0,
+        "event_Komersil-Tersedia": 13.0,
+        "event_Komersil-Terjual": 661.0,
+        "event_records": 1135,
+        "projects": 1134,
+        "metric_basis": "event_sum_not_stock",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:48+00:00"
+      },
+      {
+        "province_code": "32",
+        "provinsi": "JAWA BARAT",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "tipe_rumah": "tapak",
+        "event_Subsidi-Kavling": 1257.0,
+        "event_Subsidi-Pembangunan": 1.0,
+        "event_Subsidi-Dibooking": 12.0,
+        "event_Subsidi-Ready": 0.0,
+        "event_Subsidi-Terjual": 3847.0,
+        "event_Komersil": 650.0,
+        "event_Komersil-Pembangunan": 0.0,
+        "event_Komersil-Dibooking": 24.0,
+        "event_Komersil-Tersedia": 0.0,
+        "event_Komersil-Terjual": 3090.0,
+        "event_records": 744,
+        "projects": 743,
+        "metric_basis": "event_sum_not_stock",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:17:48+00:00"
+      }
+    ]
+  },
+  "bp_tapera/fact_supply_type_monthly_events": {
+    "table": "bp_tapera/fact_supply_type_monthly_events",
+    "row_count": 147,
+    "columns": [
+      {
+        "name": "tipe_rumah",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "bulan",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Kavling",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Ready",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Subsidi-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Pembangunan",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Dibooking",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Tersedia",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_Komersil-Terjual",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "event_records",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "projects",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "metric_basis",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "metric_class",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "is_stock_snapshot",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "source_dataset",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "retrieved_at_utc",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "tipe_rumah": {
+        "distinct": 2,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "bulan": {
+        "distinct": 78,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Subsidi-Kavling": {
+        "distinct": 97,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Subsidi-Pembangunan": {
+        "distinct": 64,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Subsidi-Dibooking": {
+        "distinct": 65,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Subsidi-Ready": {
+        "distinct": 35,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Subsidi-Terjual": {
+        "distinct": 94,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Komersil": {
+        "distinct": 137,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Komersil-Pembangunan": {
+        "distinct": 36,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Komersil-Dibooking": {
+        "distinct": 79,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Komersil-Tersedia": {
+        "distinct": 35,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_Komersil-Terjual": {
+        "distinct": 140,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "event_records": {
+        "distinct": 118,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "projects": {
+        "distinct": 118,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "metric_basis": {
+        "distinct": 1,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "metric_class": {
+        "distinct": 1,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "is_stock_snapshot": {
+        "distinct": 1,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "source_dataset": {
+        "distinct": 1,
+        "non_null": 147,
+        "nulls": 0
+      },
+      "retrieved_at_utc": {
+        "distinct": 1,
+        "non_null": 147,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "tipe_rumah": [
+        [
+          "tapak",
+          78
+        ],
+        [
+          "susun",
+          69
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "event_Subsidi-Kavling": 22457.0,
+        "event_Subsidi-Pembangunan": 327.0,
+        "event_Subsidi-Dibooking": 788.0,
+        "event_Subsidi-Ready": 2413.0,
+        "event_Subsidi-Terjual": 21049.0,
+        "event_Komersil": 3715.0,
+        "event_Komersil-Pembangunan": 30.0,
+        "event_Komersil-Dibooking": 604.0,
+        "event_Komersil-Tersedia": 27.0,
+        "event_Komersil-Terjual": 2833.0,
+        "event_records": 6737,
+        "projects": 6701,
+        "metric_basis": "event_sum_not_stock",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:18:09+00:00"
+      },
+      {
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "event_Subsidi-Kavling": 7020.0,
+        "event_Subsidi-Pembangunan": 12.0,
+        "event_Subsidi-Dibooking": 77.0,
+        "event_Subsidi-Ready": 0.0,
+        "event_Subsidi-Terjual": 2551.0,
+        "event_Komersil": 15674.0,
+        "event_Komersil-Pembangunan": 177.0,
+        "event_Komersil-Dibooking": 328.0,
+        "event_Komersil-Tersedia": 75.0,
+        "event_Komersil-Terjual": 14528.0,
+        "event_records": 1969,
+        "projects": 1966,
+        "metric_basis": "event_sum_not_stock",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:18:09+00:00"
+      },
+      {
+        "tipe_rumah": "tapak",
+        "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=10,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+        "event_Subsidi-Kavling": 4306.0,
+        "event_Subsidi-Pembangunan": 7.0,
+        "event_Subsidi-Dibooking": 4.0,
+        "event_Subsidi-Ready": 0.0,
+        "event_Subsidi-Terjual": 2414.0,
+        "event_Komersil": 1495.0,
+        "event_Komersil-Pembangunan": 0.0,
+        "event_Komersil-Dibooking": 85.0,
+        "event_Komersil-Tersedia": 0.0,
+        "event_Komersil-Terjual": 7110.0,
+        "event_records": 1189,
+        "projects": 1187,
+        "metric_basis": "event_sum_not_stock",
+        "metric_class": "administrative_status_record",
+        "is_stock_snapshot": false,
+        "source_dataset": "BP Tapera SUP-001",
+        "retrieved_at_utc": "2026-11-16T14:18:09+00:00"
+      }
+    ]
+  },
+  "dimensions/dim_province": {
+    "table": "dimensions/dim_province",
+    "row_count": 38,
+    "columns": [
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "province_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_from",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_to",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "reference_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "validation_status",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "province_code": {
+        "distinct": 38,
+        "non_null": 38,
+        "nulls": 0
+      },
+      "province_name": {
+        "distinct": 38,
+        "non_null": 38,
+        "nulls": 0
+      },
+      "geography_level": {
+        "distinct": 1,
+        "non_null": 38,
+        "nulls": 0
+      },
+      "valid_from": {
+        "distinct": 1,
+        "non_null": 38,
+        "nulls": 0
+      },
+      "valid_to": {
+        "distinct": 0,
+        "non_null": 0,
+        "nulls": 38
+      },
+      "source": {
+        "distinct": 1,
+        "non_null": 38,
+        "nulls": 0
+      },
+      "reference_year": {
+        "distinct": 1,
+        "non_null": 38,
+        "nulls": 0
+      },
+      "validation_status": {
+        "distinct": 1,
+        "non_null": 38,
+        "nulls": 0
+      }
+    },
+    "categorical": {},
+    "sample": [
+      {
+        "province_code": "74",
+        "province_name": "SULAWESI TENGGARA",
+        "geography_level": "province",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "source": "BPS Statistics Table (kode wilayah BPS)",
+        "reference_year": 2025,
+        "validation_status": "verified"
+      },
+      {
+        "province_code": "75",
+        "province_name": "GORONTALO",
+        "geography_level": "province",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "source": "BPS Statistics Table (kode wilayah BPS)",
+        "reference_year": 2025,
+        "validation_status": "verified"
+      },
+      {
+        "province_code": "76",
+        "province_name": "SULAWESI BARAT",
+        "geography_level": "province",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "source": "BPS Statistics Table (kode wilayah BPS)",
+        "reference_year": 2025,
+        "validation_status": "verified"
+      }
+    ]
+  },
+  "dimensions/dim_regency": {
+    "table": "dimensions/dim_regency",
+    "row_count": 514,
+    "columns": [
+      {
+        "name": "regency_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "regency_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_from",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_to",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "reference_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "validation_status",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "regency_code": {
+        "distinct": 514,
+        "non_null": 514,
+        "nulls": 0
+      },
+      "regency_name": {
+        "distinct": 514,
+        "non_null": 514,
+        "nulls": 0
+      },
+      "province_code": {
+        "distinct": 38,
+        "non_null": 514,
+        "nulls": 0
+      },
+      "geography_level": {
+        "distinct": 1,
+        "non_null": 514,
+        "nulls": 0
+      },
+      "valid_from": {
+        "distinct": 1,
+        "non_null": 514,
+        "nulls": 0
+      },
+      "valid_to": {
+        "distinct": 0,
+        "non_null": 0,
+        "nulls": 514
+      },
+      "source": {
+        "distinct": 1,
+        "non_null": 514,
+        "nulls": 0
+      },
+      "reference_year": {
+        "distinct": 1,
+        "non_null": 514,
+        "nulls": 0
+      },
+      "validation_status": {
+        "distinct": 1,
+        "non_null": 514,
+        "nulls": 0
+      }
+    },
+    "categorical": {},
+    "sample": [
+      {
+        "regency_code": "1101",
+        "regency_name": "Simeulue",
+        "province_code": "11",
+        "geography_level": "regency",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "source": "BPS Statistics Table (kode wilayah BPS)",
+        "reference_year": 2025,
+        "validation_status": "verified"
+      },
+      {
+        "regency_code": "1102",
+        "regency_name": "Aceh Singkil",
+        "province_code": "11",
+        "geography_level": "regency",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "source": "BPS Statistics Table (kode wilayah BPS)",
+        "reference_year": 2025,
+        "validation_status": "verified"
+      },
+      {
+        "regency_code": "1103",
+        "regency_name": "Aceh Selatan",
+        "province_code": "11",
+        "geography_level": "regency",
+        "valid_from": "2025-01-01",
+        "valid_to": null,
+        "source": "BPS Statistics Table (kode wilayah BPS)",
+        "reference_year": 2025,
+        "validation_status": "verified"
+      }
+    ]
+  },
+  "dimensions/dim_district": {
+    "table": "dimensions/dim_district",
+    "row_count": 2682,
+    "columns": [
+      {
+        "name": "district_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "district_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "regency_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "regency_name_tapera",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "province_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "province_name_tapera",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_from",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_to",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "reference_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "validation_status",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "district_code": {
+        "distinct": 0,
+        "non_null": 0,
+        "nulls": 2682
+      },
+      "district_name": {
+        "distinct": 2571,
+        "non_null": 2682,
+        "nulls": 0
+      },
+      "regency_code": {
+        "distinct": 406,
+        "non_null": 2561,
+        "nulls": 121
+      },
+      "regency_name_tapera": {
+        "distinct": 457,
+        "non_null": 2682,
+        "nulls": 0
+      },
+      "province_code": {
+        "distinct": 35,
+        "non_null": 2609,
+        "nulls": 73
+      },
+      "province_name_tapera": {
+        "distinct": 38,
+        "non_null": 2682,
+        "nulls": 0
+      },
+      "geography_level": {
+        "distinct": 1,
+        "non_null": 2682,
+        "nulls": 0
+      },
+      "valid_from": {
+        "distinct": 1,
+        "non_null": 2682,
+        "nulls": 0
+      },
+      "valid_to": {
+        "distinct": 0,
+        "non_null": 0,
+        "nulls": 2682
+      },
+      "source": {
+        "distinct": 1,
+        "non_null": 2682,
+        "nulls": 0
+      },
+      "reference_year": {
+        "distinct": 1,
+        "non_null": 2682,
+        "nulls": 0
+      },
+      "validation_status": {
+        "distinct": 2,
+        "non_null": 2682,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "validation_status": [
+        [
+          "name_matched_no_official_code",
+          2561
+        ],
+        [
+          "unmatched_code",
+          121
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "district_code": null,
+        "district_name": "Bandar Petalangan",
+        "regency_code": "1404",
+        "regency_name_tapera": "KAB PELALAWAN",
+        "province_code": "14",
+        "province_name_tapera": "RIAU",
+        "geography_level": "district",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source": "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)",
+        "reference_year": 2026,
+        "validation_status": "name_matched_no_official_code"
+      },
+      {
+        "district_code": null,
+        "district_name": "Bandar Sei Kijang",
+        "regency_code": "1404",
+        "regency_name_tapera": "KAB PELALAWAN",
+        "province_code": "14",
+        "province_name_tapera": "RIAU",
+        "geography_level": "district",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source": "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)",
+        "reference_year": 2026,
+        "validation_status": "name_matched_no_official_code"
+      },
+      {
+        "district_code": null,
+        "district_name": "Pangkalan Kerinci",
+        "regency_code": "1404",
+        "regency_name_tapera": "KAB PELALAWAN",
+        "province_code": "14",
+        "province_name_tapera": "RIAU",
+        "geography_level": "district",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source": "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)",
+        "reference_year": 2026,
+        "validation_status": "name_matched_no_official_code"
+      }
+    ]
+  },
+  "dimensions/dim_geography": {
+    "table": "dimensions/dim_geography",
+    "row_count": 3235,
+    "columns": [
+      {
+        "name": "geography_level",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "geography_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "parent_code",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "parent_name",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_from",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "valid_to",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "reference_year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "validation_status",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "geography_level": {
+        "distinct": 4,
+        "non_null": 3235,
+        "nulls": 0
+      },
+      "geography_code": {
+        "distinct": 553,
+        "non_null": 553,
+        "nulls": 2682
+      },
+      "geography_name": {
+        "distinct": 3029,
+        "non_null": 3235,
+        "nulls": 0
+      },
+      "parent_code": {
+        "distinct": 444,
+        "non_null": 3075,
+        "nulls": 160
+      },
+      "parent_name": {
+        "distinct": 495,
+        "non_null": 3196,
+        "nulls": 39
+      },
+      "valid_from": {
+        "distinct": 2,
+        "non_null": 3235,
+        "nulls": 0
+      },
+      "valid_to": {
+        "distinct": 0,
+        "non_null": 0,
+        "nulls": 3235
+      },
+      "source": {
+        "distinct": 2,
+        "non_null": 3235,
+        "nulls": 0
+      },
+      "reference_year": {
+        "distinct": 2,
+        "non_null": 3235,
+        "nulls": 0
+      },
+      "validation_status": {
+        "distinct": 3,
+        "non_null": 3235,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "geography_level": [
+        [
+          "district",
+          2682
+        ],
+        [
+          "regency",
+          514
+        ],
+        [
+          "province",
+          38
+        ],
+        [
+          "national",
+          1
+        ]
+      ],
+      "valid_from": [
+        [
+          "2026-01-01",
+          2682
+        ],
+        [
+          "2025-01-01",
+          553
+        ]
+      ],
+      "source": [
+        [
+          "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)",
+          2682
+        ],
+        [
+          "BPS Statistics Table (kode wilayah BPS)",
+          553
+        ]
+      ],
+      "reference_year": [
+        [
+          2026,
+          2682
+        ],
+        [
+          2025,
+          553
+        ]
+      ],
+      "validation_status": [
+        [
+          "name_matched_no_official_code",
+          2561
+        ],
+        [
+          "verified",
+          553
+        ],
+        [
+          "unmatched_code",
+          121
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "geography_level": "district",
+        "geography_code": null,
+        "geography_name": "Curup Tengah",
+        "parent_code": "1702",
+        "parent_name": "KAB REJANG LEBONG",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source": "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)",
+        "reference_year": 2026,
+        "validation_status": "name_matched_no_official_code"
+      },
+      {
+        "geography_level": "district",
+        "geography_code": null,
+        "geography_name": "Curup Timur",
+        "parent_code": "1702",
+        "parent_name": "KAB REJANG LEBONG",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source": "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)",
+        "reference_year": 2026,
+        "validation_status": "name_matched_no_official_code"
+      },
+      {
+        "geography_level": "district",
+        "geography_code": null,
+        "geography_name": "Curup Utara",
+        "parent_code": "1702",
+        "parent_name": "KAB REJANG LEBONG",
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source": "BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)",
+        "reference_year": 2026,
+        "validation_status": "name_matched_no_official_code"
+      }
+    ]
+  },
+  "dimensions/dim_period": {
+    "table": "dimensions/dim_period",
+    "row_count": 35,
+    "columns": [
+      {
+        "name": "period",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "year",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "quarter",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "quarter_label",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "period_index",
+        "type": "bigint",
+        "nullable": true
+      },
+      {
+        "name": "is_quarter_end",
+        "type": "boolean",
+        "nullable": true
+      },
+      {
+        "name": "source_institution",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "period": {
+        "distinct": 35,
+        "non_null": 35,
+        "nulls": 0
+      },
+      "year": {
+        "distinct": 9,
+        "non_null": 35,
+        "nulls": 0
+      },
+      "quarter": {
+        "distinct": 4,
+        "non_null": 35,
+        "nulls": 0
+      },
+      "quarter_label": {
+        "distinct": 4,
+        "non_null": 35,
+        "nulls": 0
+      },
+      "period_index": {
+        "distinct": 35,
+        "non_null": 35,
+        "nulls": 0
+      },
+      "is_quarter_end": {
+        "distinct": 2,
+        "non_null": 35,
+        "nulls": 0
+      },
+      "source_institution": {
+        "distinct": 1,
+        "non_null": 35,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "year": [
+        [
+          2025,
+          4
+        ],
+        [
+          2024,
+          4
+        ],
+        [
+          2020,
+          4
+        ],
+        [
+          2021,
+          4
+        ],
+        [
+          2018,
+          4
+        ],
+        [
+          2019,
+          4
+        ],
+        [
+          2022,
+          4
+        ],
+        [
+          2023,
+          4
+        ],
+        [
+          2026,
+          3
+        ]
+      ],
+      "quarter": [
+        [
+          2,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "quarter_label": [
+        [
+          "Q2",
+          9
+        ],
+        [
+          "Q3",
+          9
+        ],
+        [
+          "Q1",
+          9
+        ],
+        [
+          "Q4",
+          8
+        ]
+      ],
+      "is_quarter_end": [
+        [
+          false,
+          27
+        ],
+        [
+          true,
+          8
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "period": "2024Q1",
+        "year": 2024,
+        "quarter": 1,
+        "quarter_label": "Q1",
+        "period_index": 8097,
+        "is_quarter_end": false,
+        "source_institution": "Bank Indonesia"
+      },
+      {
+        "period": "2024Q2",
+        "year": 2024,
+        "quarter": 2,
+        "quarter_label": "Q2",
+        "period_index": 8098,
+        "is_quarter_end": false,
+        "source_institution": "Bank Indonesia"
+      },
+      {
+        "period": "2024Q3",
+        "year": 2024,
+        "quarter": 3,
+        "quarter_label": "Q3",
+        "period_index": 8099,
+        "is_quarter_end": false,
+        "source_institution": "Bank Indonesia"
+      }
+    ]
+  },
+  "dimensions/dim_property_type": {
+    "table": "dimensions/dim_property_type",
+    "row_count": 4,
+    "columns": [
+      {
+        "name": "building_type",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "building_type_label",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "min_building_area_sqm",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "max_building_area_sqm",
+        "type": "double",
+        "nullable": true
+      },
+      {
+        "name": "definition_source",
+        "type": "string",
+        "nullable": true
+      },
+      {
+        "name": "source_institution",
+        "type": "string",
+        "nullable": true
+      }
+    ],
+    "profile": {
+      "building_type": {
+        "distinct": 4,
+        "non_null": 4,
+        "nulls": 0
+      },
+      "building_type_label": {
+        "distinct": 4,
+        "non_null": 4,
+        "nulls": 0
+      },
+      "min_building_area_sqm": {
+        "distinct": 4,
+        "non_null": 4,
+        "nulls": 0
+      },
+      "max_building_area_sqm": {
+        "distinct": 3,
+        "non_null": 4,
+        "nulls": 0
+      },
+      "definition_source": {
+        "distinct": 1,
+        "non_null": 4,
+        "nulls": 0
+      },
+      "source_institution": {
+        "distinct": 1,
+        "non_null": 4,
+        "nulls": 0
+      }
+    },
+    "categorical": {
+      "building_type": [
+        [
+          "KECIL",
+          1
+        ],
+        [
+          "MENENGAH",
+          1
+        ],
+        [
+          "TOTAL",
+          1
+        ],
+        [
+          "BESAR",
+          1
+        ]
+      ],
+      "building_type_label": [
+        [
+          "Rumah tipe kecil/sederhana",
+          1
+        ],
+        [
+          "Rumah tipe menengah",
+          1
+        ],
+        [
+          "Gabungan semua tipe bangunan",
+          1
+        ],
+        [
+          "Rumah tipe besar",
+          1
+        ]
+      ],
+      "min_building_area_sqm": [
+        [
+          0.0,
+          1
+        ],
+        [
+          36.0,
+          1
+        ],
+        [
+          NaN,
+          1
+        ],
+        [
+          70.0,
+          1
+        ]
+      ],
+      "max_building_area_sqm": [
+        [
+          NaN,
+          2
+        ],
+        [
+          36.0,
+          1
+        ],
+        [
+          70.0,
+          1
+        ]
+      ]
+    },
+    "sample": [
+      {
+        "building_type": "KECIL",
+        "building_type_label": "Rumah tipe kecil/sederhana",
+        "min_building_area_sqm": 0.0,
+        "max_building_area_sqm": 36.0,
+        "definition_source": "Metadata SHPR BPS/BI \u00a72.2 (luas bangunan)",
+        "source_institution": "Bank Indonesia"
+      },
+      {
+        "building_type": "TOTAL",
+        "building_type_label": "Gabungan semua tipe bangunan",
+        "min_building_area_sqm": NaN,
+        "max_building_area_sqm": NaN,
+        "definition_source": "Metadata SHPR BPS/BI \u00a72.2 (luas bangunan)",
+        "source_institution": "Bank Indonesia"
+      },
+      {
+        "building_type": "BESAR",
+        "building_type_label": "Rumah tipe besar",
+        "min_building_area_sqm": 70.0,
+        "max_building_area_sqm": NaN,
+        "definition_source": "Metadata SHPR BPS/BI \u00a72.2 (luas bangunan)",
+        "source_institution": "Bank Indonesia"
+      }
+    ]
+  }
+}

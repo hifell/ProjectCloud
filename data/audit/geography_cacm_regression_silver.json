@@ -1,0 +1,129 @@
+{
+  "generated_at_utc": "2026-11-18T15:48:45+00:00",
+  "mode": "--silver",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "test": "silver_dim_district_rows",
+      "status": "PASS",
+      "detail": "baris dim_district = 2682",
+      "nilai": null
+    },
+    {
+      "test": "silver_dim_geography_rows",
+      "status": "PASS",
+      "detail": "baris dim_geography = 3235",
+      "nilai": null
+    },
+    {
+      "test": "silver_null_parent_is_4",
+      "status": "PASS",
+      "detail": "baris tanpa regency_code = 4",
+      "nilai": null
+    },
+    {
+      "test": "silver_null_has_status",
+      "status": "PASS",
+      "detail": "status baris NULL = ['unmatched_code']",
+      "nilai": null
+    },
+    {
+      "test": "silver_no_cross_province_parent",
+      "status": "PASS",
+      "detail": "baris parent lintas provinsi = 0",
+      "nilai": null
+    },
+    {
+      "test": "silver_province_code_complete",
+      "status": "PASS",
+      "detail": "baris tanpa province_code = 0",
+      "nilai": null
+    },
+    {
+      "test": "silver_rows_match_algorithm",
+      "status": "PASS",
+      "detail": "baris dim_district berbeda dari hasil CACM = 0 []",
+      "nilai": null
+    },
+    {
+      "test": "silver_geography_parent_consistent",
+      "status": "PASS",
+      "detail": "baris dim_geographydistrict dengan parent != regency_code = 0",
+      "nilai": null
+    },
+    {
+      "test": "silver_composite_key_unique",
+      "status": "PASS",
+      "detail": "duplikat (regency_code, district_name) = 0",
+      "nilai": null
+    },
+    {
+      "test": "silver_geo_code_unique",
+      "status": "PASS",
+      "detail": "duplikat (level, kode) pada dim_geography = 0",
+      "nilai": null
+    },
+    {
+      "test": "silver_dim_regency_514",
+      "status": "PASS",
+      "detail": "baris dim_regency = 514",
+      "nilai": null
+    },
+    {
+      "test": "silver_dim_regency_labels_match_master",
+      "status": "PASS",
+      "detail": "label dim_regency identik dengan master v1",
+      "nilai": null
+    },
+    {
+      "test": "silver_unresolved_names",
+      "status": "PASS",
+      "detail": "nama wilayah tanpa kode = ['KAB KEPULAUAN TANIMBAR', 'KAB PASANGKAYU', 'KAB TOBA']",
+      "nilai": null
+    },
+    {
+      "test": "silver_audit_exists",
+      "status": "PASS",
+      "detail": "/home/thufail/ProjectCloud/data/audit/geography_mapping_audit.csv ada",
+      "nilai": null
+    },
+    {
+      "test": "silver_audit_covers_all_rows",
+      "status": "PASS",
+      "detail": "baris audit = 2682",
+      "nilai": null
+    },
+    {
+      "test": "silver_audit_has_reason",
+      "status": "PASS",
+      "detail": "semua baris audit punya reason",
+      "nilai": null
+    },
+    {
+      "test": "silver_audit_unresolved_reasons",
+      "status": "PASS",
+      "detail": "baris audit tanpa kode = 4",
+      "nilai": null
+    },
+    {
+      "test": "silver_mapping_district_unmatched_4",
+      "status": "PASS",
+      "detail": "baris district mapping tanpa match = 4",
+      "nilai": null
+    },
+    {
+      "test": "silver_mapping_kotabaru_6302",
+      "status": "PASS",
+      "detail": "KAB KOTABARU -> 6302",
+      "nilai": null
+    },
+    {
+      "test": "silver_mapping_dim_fact_parity",
+      "status": "PASS",
+      "detail": "divergensi dim-path vs fact-path = 0 []",
+      "nilai": null
+    }
+  ]
+}

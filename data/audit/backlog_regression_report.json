@@ -1,0 +1,227 @@
+{
+  "generated_at_utc": "2026-11-18T09:34:24+00:00",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "golden_values": {
+    "rows_tabel_2_1": 39,
+    "rows_tabel_2_2": 514,
+    "rows_tabel_2_3": 39,
+    "rows_tabel_2_4": 514,
+    "rows_provinsi": 78,
+    "rows_kabkota": 1028,
+    "karantina": 0,
+    "baris_missing": 21,
+    "missing_semua": 15,
+    "missing_partial": 6,
+    "silver_rows": 2212,
+    "silver_value_pct_null": 36,
+    "silver_households_null": 36,
+    "silver_unmatched_wilayah": 4,
+    "silver_unmatched_rows": 36,
+    "silver_unmapped_structural": 2,
+    "silver_unmapped_structural_rows": 8,
+    "silver_truncated_labels": 2,
+    "silver_truncated_rows": 28,
+    "distinct_wilayah_names": 509
+  },
+  "tests": [
+    {
+      "test": "T01_SOURCE_ROW_COUNTS",
+      "status": "PASS",
+      "detail": "baris hasil ekstraksi per tabel PDF: {'rows_tabel_2_1': 39, 'rows_tabel_2_2': 514, 'rows_tabel_2_3': 39, 'rows_tabel_2_4': 514, 'rows_provinsi': 78, 'rows_kabkota': 1028}",
+      "nilai": {
+        "rows_tabel_2_1": 39,
+        "rows_tabel_2_2": 514,
+        "rows_tabel_2_3": 39,
+        "rows_tabel_2_4": 514,
+        "rows_provinsi": 78,
+        "rows_kabkota": 1028
+      }
+    },
+    {
+      "test": "T02_SOURCE_ANCHOR_DIM",
+      "status": "PASS",
+      "detail": "Tabel 2.2/2.4 == dim_regency (514), Tabel 2.1/2.3 == dim_province+1 (38+1 = 39)",
+      "nilai": {
+        "dim_regency": 514,
+        "dim_province": 38
+      }
+    },
+    {
+      "test": "T03_QUARANTINE_EMPTY",
+      "status": "PASS",
+      "detail": "baris karantina: 0 (harus 0; baris tak pasti dibuang, bukan dipaksakan)",
+      "nilai": {
+        "karantina": 0
+      }
+    },
+    {
+      "test": "T04_MISSING_COUNTS",
+      "status": "PASS",
+      "detail": "baris >=1 sel missing: 21 (semua sel missing: 15, parsial: 6)",
+      "nilai": {
+        "missing_rows": 21,
+        "semua": 15,
+        "partial": 6
+      }
+    },
+    {
+      "test": "T05_NO_MISSING_AS_ZERO",
+      "status": "PASS",
+      "detail": "sel berstatus missing yang bernilai 0: 0 (harus 0)",
+      "nilai": {
+        "baris": 0
+      }
+    },
+    {
+      "test": "T06_STATUS_VOCABULARY",
+      "status": "PASS",
+      "detail": "status yang dipakai: ['missing_source_dash', 'missing_source_na', 'value']",
+      "nilai": {
+        "status_asing": []
+      }
+    },
+    {
+      "test": "T07_SILVER_ROW_COUNT",
+      "status": "PASS",
+      "detail": "baris Silver fact_housing_backlog: 2212 (39 provinsi + 514 kab/kota) x 2 tipe backlog x 2 tahun = 2212)",
+      "nilai": {
+        "silver_rows": 2212
+      }
+    },
+    {
+      "test": "T08_SILVER_MISSING_MATCHES_SOURCE",
+      "status": "PASS",
+      "detail": "value_pct null: 36, households_thousand null: 36 (sumber: 18 sel 2025 + 18 sel 2026 = 36 per kolom)",
+      "nilai": {
+        "null_pct": 36,
+        "null_hh": 36
+      }
+    },
+    {
+      "test": "T09_VALUE_PER_REGION",
+      "status": "PASS",
+      "detail": "baris tidak ter-pasangkan: 0, beda value_pct: 0, beda households_thousand: 0, beda status: 0",
+      "nilai": {
+        "unmatched_join": 0,
+        "val": 0,
+        "hh": 0,
+        "status": 0
+      }
+    },
+    {
+      "test": "T10_SILVER_NO_MISSING_AS_ZERO",
+      "status": "PASS",
+      "detail": "baris Silver dengan sel missing bernilai 0: 0 (harus 0)",
+      "nilai": {
+        "baris": 0
+      }
+    },
+    {
+      "test": "T11_COVERAGE_PER_BACKLOG_TYPE",
+      "status": "PASS",
+      "detail": "baris sumber {('backlog_1', 'kabkota'): 514, ('backlog_1', 'provinsi'): 39, ('backlog_2', 'kabkota'): 514, ('backlog_2', 'provinsi'): 39}; nama distinct sumber {('backlog_1', 'kabkota'): 509, ('backlog_1', 'provinsi'): 39, ('backlog_2', 'kabkota'): 509, ('backlog_2', 'provinsi'): 39}; baris Silver {('backlog_1', 'national'): 2, ('backlog_1', 'province'): 76, ('backlog_1', 'regency'): 1028, ('backlog_2', 'national'): 2, ('backlog_2', 'province'): 76, ('backlog_2', 'regency'): 1028}; himpunan wilayah backlog_1 == backlog_2: True",
+      "nilai": {
+        "baris_sumber": {
+          "('backlog_1', 'kabkota')": 514,
+          "('backlog_1', 'provinsi')": 39,
+          "('backlog_2', 'kabkota')": 514,
+          "('backlog_2', 'provinsi')": 39
+        },
+        "nama_sumber": {
+          "('backlog_1', 'kabkota')": 509,
+          "('backlog_1', 'provinsi')": 39,
+          "('backlog_2', 'kabkota')": 509,
+          "('backlog_2', 'provinsi')": 39
+        },
+        "baris_silver": {
+          "('backlog_1', 'national')": 2,
+          "('backlog_1', 'province')": 76,
+          "('backlog_1', 'regency')": 1028,
+          "('backlog_2', 'national')": 2,
+          "('backlog_2', 'province')": 76,
+          "('backlog_2', 'regency')": 1028
+        }
+      }
+    },
+    {
+      "test": "T12_SILVER_UNMAPPED_REGIONS",
+      "status": "PASS",
+      "detail": "tanpa kode: ['Kab. Bolaang Mongondow', 'Kab. Kepulauan Tanimbar', 'Kab. Ogan Komering Ulu', 'Kab. Pasangkayu'] (36 baris). Struktural (perubahan nama wilayah BPS): ['Kab. Kepulauan Tanimbar', 'Kab. Pasangkayu'] (8 baris). Label PDF terpotong: ['Kab. Bolaang Mongondow', 'Kab. Ogan Komering Ulu'] (28 baris)",
+      "nilai": {
+        "wilayah": [
+          "Kab. Bolaang Mongondow",
+          "Kab. Kepulauan Tanimbar",
+          "Kab. Ogan Komering Ulu",
+          "Kab. Pasangkayu"
+        ],
+        "baris": 36,
+        "struktural": [
+          "Kab. Kepulauan Tanimbar",
+          "Kab. Pasangkayu"
+        ],
+        "terpotong": [
+          "Kab. Bolaang Mongondow",
+          "Kab. Ogan Komering Ulu"
+        ]
+      }
+    },
+    {
+      "test": "T13_UNITS_AND_RANGES",
+      "status": "PASS",
+      "detail": "value_pct dalam [0,100]: True; households_thousand >= 0: True; unit_pct=['persen']; unit_households=['ribu rumah tangga']",
+      "nilai": {
+        "unit_pct": [
+          "persen"
+        ],
+        "unit_households": [
+          "ribu rumah tangga"
+        ]
+      }
+    },
+    {
+      "test": "T14_TRACEABILITY_TO_PDF",
+      "status": "PASS",
+      "detail": "baris Silver yang source_text-nya tidak cocok dengan baris PDF pada source_line: 0",
+      "nilai": {
+        "tidak_cocok": 0,
+        "total_baris_pdf": 24335
+      }
+    },
+    {
+      "test": "T15_NON_BACKLOG_UNCHANGED",
+      "status": "PASS",
+      "detail": "tabel yang berubah: ['bps/fact_housing_backlog']; baris backlog 2182 -> 2212; tabel non-backlog berubah: 0",
+      "nilai": [
+        {
+          "tabel": "bps/fact_housing_backlog",
+          "baris_sebelum": 2182,
+          "baris_sesudah": 2212,
+          "hash_sebelum": "968251455a09",
+          "hash_sesudah": "c6e656b12d62"
+        }
+      ]
+    },
+    {
+      "test": "T16_RAW_CHECKSUMS_UNCHANGED",
+      "status": "PASS",
+      "detail": "raw dicek=33 cocok=33 mismatch=0 hilang=0 tambahan=0",
+      "nilai": {
+        "checked": 33,
+        "ok": 33,
+        "mismatch": 0,
+        "missing": 0,
+        "extra": 0
+      }
+    },
+    {
+      "test": "T17_DELTA_READBACK",
+      "status": "PASS",
+      "detail": "Delta read-back 18 tabel; jumlah baris tidak sama dengan fingerprint: tidak ada",
+      "nilai": {
+        "tabel": 18
+      }
+    }
+  ]
+}

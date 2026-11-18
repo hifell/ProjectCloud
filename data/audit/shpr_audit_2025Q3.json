@@ -1,0 +1,1099 @@
+{
+  "source_file": "shpr_series_2025Q3.xlsx",
+  "source_bytes": 97044,
+  "sheets": [
+    "TABEL 1",
+    "TABEL 2",
+    "TABEL 3"
+  ],
+  "tables": {
+    "TABEL 1 (indeks nasional per tipe)": {
+      "sheet": "TABEL 1",
+      "grid_rows": 104,
+      "grid_cols": 37,
+      "observations_extracted": 124,
+      "period_first": "2018Q1",
+      "period_last": "2025Q3",
+      "n_periods": 31
+    },
+    "TABEL 2 (indeks kota x tipe)": {
+      "sheet": "TABEL 2",
+      "grid_rows": 200,
+      "grid_cols": 23,
+      "observations_extracted": 1064,
+      "period_first": "2022Q2",
+      "period_last": "2025Q3",
+      "n_periods": 14
+    },
+    "TABEL 3 (pertumbuhan qoq & yoy)": {
+      "sheet": "TABEL 3",
+      "grid_rows": 199,
+      "grid_cols": 37,
+      "observations_extracted": 2128,
+      "period_first": "2022Q2",
+      "period_last": "2025Q3",
+      "n_periods": 14
+    }
+  },
+  "quality": {
+    "index_rows": 1188,
+    "index_cols": 8,
+    "index_dtypes": {
+      "level": "object",
+      "area": "object",
+      "area_label_variant": "object",
+      "area_label_source": "object",
+      "area_label_source_en": "object",
+      "building_type": "object",
+      "period": "object",
+      "index_2018_100": "float64"
+    },
+    "index_missing_cells": 0,
+    "index_missing_by_col": {
+      "level": 0,
+      "area": 0,
+      "area_label_variant": 0,
+      "area_label_source": 0,
+      "area_label_source_en": 0,
+      "building_type": 0,
+      "period": 0,
+      "index_2018_100": 0
+    },
+    "index_duplicate_keys": 0,
+    "index_rows_with_null_value": 0,
+    "period_coverage_per_series": [
+      {
+        "level": "city",
+        "area": "BALIKPAPAN",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BALIKPAPAN",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BALIKPAPAN",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BALIKPAPAN",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDAR LAMPUNG",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDAR LAMPUNG",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDAR LAMPUNG",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDAR LAMPUNG",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDUNG",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDUNG",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDUNG",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANDUNG",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANJARMASIN",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANJARMASIN",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANJARMASIN",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BANJARMASIN",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BATAM",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BATAM",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BATAM",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "BATAM",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "DENPASAR",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "DENPASAR",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "DENPASAR",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "DENPASAR",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "GABUNGAN 18 KOTA",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "GABUNGAN 18 KOTA",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "GABUNGAN 18 KOTA",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "GABUNGAN 18 KOTA",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "JABODEBEK-BANTEN",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "JABODEBEK-BANTEN",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "JABODEBEK-BANTEN",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "JABODEBEK-BANTEN",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MAKASSAR",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MAKASSAR",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MAKASSAR",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MAKASSAR",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MANADO",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MANADO",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MANADO",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MANADO",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MEDAN",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MEDAN",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MEDAN",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "MEDAN",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PADANG",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PADANG",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PADANG",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PADANG",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PALEMBANG",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PALEMBANG",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PALEMBANG",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PALEMBANG",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PEKANBARU",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PEKANBARU",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PEKANBARU",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PEKANBARU",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PONTIANAK",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PONTIANAK",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PONTIANAK",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "PONTIANAK",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SAMARINDA",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SAMARINDA",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SAMARINDA",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SEMARANG",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SEMARANG",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SEMARANG",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SEMARANG",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SURABAYA",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SURABAYA",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SURABAYA",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "SURABAYA",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "YOGYAKARTA",
+        "building_type": "BESAR",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "YOGYAKARTA",
+        "building_type": "KECIL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "YOGYAKARTA",
+        "building_type": "MENENGAH",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "city",
+        "area": "YOGYAKARTA",
+        "building_type": "TOTAL",
+        "min": "2022Q2",
+        "max": "2025Q3",
+        "count": 14
+      },
+      {
+        "level": "national",
+        "area": "NASIONAL",
+        "building_type": "BESAR",
+        "min": "2018Q1",
+        "max": "2025Q3",
+        "count": 31
+      },
+      {
+        "level": "national",
+        "area": "NASIONAL",
+        "building_type": "KECIL",
+        "min": "2018Q1",
+        "max": "2025Q3",
+        "count": 31
+      },
+      {
+        "level": "national",
+        "area": "NASIONAL",
+        "building_type": "MENENGAH",
+        "min": "2018Q1",
+        "max": "2025Q3",
+        "count": 31
+      },
+      {
+        "level": "national",
+        "area": "NASIONAL",
+        "building_type": "TOTAL",
+        "min": "2018Q1",
+        "max": "2025Q3",
+        "count": 31
+      }
+    ],
+    "n_national_series": 4,
+    "n_areas_city_level": 19,
+    "areas_city_level": [
+      "BALIKPAPAN",
+      "BANDAR LAMPUNG",
+      "BANDUNG",
+      "BANJARMASIN",
+      "BATAM",
+      "DENPASAR",
+      "GABUNGAN 18 KOTA",
+      "JABODEBEK-BANTEN",
+      "MAKASSAR",
+      "MANADO",
+      "MEDAN",
+      "PADANG",
+      "PALEMBANG",
+      "PEKANBARU",
+      "PONTIANAK",
+      "SAMARINDA",
+      "SEMARANG",
+      "SURABAYA",
+      "YOGYAKARTA"
+    ],
+    "national_period_count": 31,
+    "city_period_count": 14,
+    "index_min": 97.18074409262293,
+    "index_max": 132.69703596211806,
+    "index_nonpositive_count": 0,
+    "index_gt_300_count": 0,
+    "growth_min": -2.5805212069308654,
+    "growth_max": 13.841619800303961,
+    "growth_outlier_threshold": [
+      -3.6989552134629378,
+      5.19462436018838
+    ],
+    "growth_outlier_count": 23,
+    "growth_outlier_examples": [
+      {
+        "area": "PONTIANAK",
+        "building_type": "KECIL",
+        "period": "2025Q3",
+        "growth_type": "yoy_pct",
+        "value": 5.2252883705253605,
+        "area_label_variant": "",
+        "area_label_source": "PONTIANAK",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "PONTIANAK",
+        "building_type": "TOTAL",
+        "period": "2024Q2",
+        "growth_type": "yoy_pct",
+        "value": 5.404837914711735,
+        "area_label_variant": "",
+        "area_label_source": "PONTIANAK",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "period": "2024Q4",
+        "growth_type": "yoy_pct",
+        "value": 5.430080757312972,
+        "area_label_variant": "",
+        "area_label_source": "SAMARINDA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "YOGYAKARTA",
+        "building_type": "KECIL",
+        "period": "2024Q2",
+        "growth_type": "yoy_pct",
+        "value": 5.489015715084267,
+        "area_label_variant": "",
+        "area_label_source": "YOGYAKARTA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "YOGYAKARTA",
+        "building_type": "KECIL",
+        "period": "2024Q3",
+        "growth_type": "yoy_pct",
+        "value": 5.496828860942937,
+        "area_label_variant": "",
+        "area_label_source": "YOGYAKARTA",
+        "area_label_source_en": ""
+      }
+    ],
+    "growth_zero_count": 204,
+    "growth_duplicate_keys": 0,
+    "growth_vs_index_max_abs_diff_pct": 1.1102230246251565e-13,
+    "growth_vs_index_n_checked": 836,
+    "growth_vs_index_median_abs_diff_pct": 4.440892098500626e-15,
+    "series_with_repeated_value_runs": 30,
+    "repeated_value_examples": [
+      {
+        "area": "MEDAN",
+        "building_type": "KECIL",
+        "run_length": 11
+      },
+      {
+        "area": "BANDAR LAMPUNG",
+        "building_type": "BESAR",
+        "run_length": 10
+      },
+      {
+        "area": "PADANG",
+        "building_type": "BESAR",
+        "run_length": 6
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "BESAR",
+        "run_length": 6
+      },
+      {
+        "area": "BANJARMASIN",
+        "building_type": "BESAR",
+        "run_length": 5
+      }
+    ],
+    "repeated_value_total_runs": 101,
+    "repeated_value_affected_series": [
+      "BANDAR LAMPUNG|BESAR",
+      "BANDAR LAMPUNG|KECIL",
+      "BANDAR LAMPUNG|MENENGAH",
+      "BANDUNG|BESAR",
+      "BANDUNG|MENENGAH",
+      "BANJARMASIN|BESAR",
+      "BATAM|BESAR",
+      "DENPASAR|BESAR",
+      "MANADO|KECIL",
+      "MEDAN|KECIL",
+      "MEDAN|MENENGAH",
+      "PADANG|BESAR",
+      "PADANG|MENENGAH",
+      "PALEMBANG|KECIL",
+      "PEKANBARU|BESAR",
+      "PEKANBARU|KECIL",
+      "PEKANBARU|MENENGAH",
+      "PEKANBARU|TOTAL",
+      "PONTIANAK|BESAR",
+      "SAMARINDA|BESAR",
+      "SAMARINDA|KECIL",
+      "SAMARINDA|MENENGAH"
+    ],
+    "growth_outlier_rows": [
+      {
+        "area": "PONTIANAK",
+        "building_type": "KECIL",
+        "period": "2025Q3",
+        "growth_type": "yoy_pct",
+        "value": 5.2252883705253605,
+        "area_label_variant": "",
+        "area_label_source": "PONTIANAK",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "PONTIANAK",
+        "building_type": "TOTAL",
+        "period": "2024Q2",
+        "growth_type": "yoy_pct",
+        "value": 5.404837914711735,
+        "area_label_variant": "",
+        "area_label_source": "PONTIANAK",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "period": "2024Q4",
+        "growth_type": "yoy_pct",
+        "value": 5.430080757312972,
+        "area_label_variant": "",
+        "area_label_source": "SAMARINDA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "YOGYAKARTA",
+        "building_type": "KECIL",
+        "period": "2024Q2",
+        "growth_type": "yoy_pct",
+        "value": 5.489015715084267,
+        "area_label_variant": "",
+        "area_label_source": "YOGYAKARTA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "YOGYAKARTA",
+        "building_type": "KECIL",
+        "period": "2024Q3",
+        "growth_type": "yoy_pct",
+        "value": 5.496828860942937,
+        "area_label_variant": "",
+        "area_label_source": "YOGYAKARTA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "BATAM",
+        "building_type": "KECIL",
+        "period": "2024Q4",
+        "growth_type": "yoy_pct",
+        "value": 5.503231196737657,
+        "area_label_variant": "",
+        "area_label_source": "BATAM",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "period": "2024Q1",
+        "growth_type": "yoy_pct",
+        "value": 5.529860996798752,
+        "area_label_variant": "",
+        "area_label_source": "SAMARINDA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "period": "2024Q2",
+        "growth_type": "yoy_pct",
+        "value": 5.744862191946387,
+        "area_label_variant": "",
+        "area_label_source": "SAMARINDA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "period": "2024Q3",
+        "growth_type": "yoy_pct",
+        "value": 5.747206274881189,
+        "area_label_variant": "",
+        "area_label_source": "SAMARINDA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "BATAM",
+        "building_type": "BESAR",
+        "period": "2023Q1",
+        "growth_type": "yoy_pct",
+        "value": 5.820182137615149,
+        "area_label_variant": "",
+        "area_label_source": "BATAM",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "YOGYAKARTA",
+        "building_type": "KECIL",
+        "period": "2022Q3",
+        "growth_type": "yoy_pct",
+        "value": 6.130287048298211,
+        "area_label_variant": "",
+        "area_label_source": "YOGYAKARTA",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "PONTIANAK",
+        "building_type": "BESAR",
+        "period": "2023Q3",
+        "growth_type": "yoy_pct",
+        "value": 6.220637029004172,
+        "area_label_variant": "",
+        "area_label_source": "PONTIANAK",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "PEKANBARU",
+        "building_type": "BESAR",
+        "period": "2022Q3",
+        "growth_type": "yoy_pct",
+        "value": 6.330578097587747,
+        "area_label_variant": "",
+        "area_label_source": "PEKANBARU",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "PEKANBARU",
+        "building_type": "BESAR",
+        "period": "2022Q4",
+        "growth_type": "yoy_pct",
+        "value": 6.632591661959841,
+        "area_label_variant": "",
+        "area_label_source": "PEKANBARU",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "PONTIANAK",
+        "building_type": "BESAR",
+        "period": "2024Q2",
+        "growth_type": "yoy_pct",
+        "value": 7.256860859530567,
+        "area_label_variant": "",
+        "area_label_source": "PONTIANAK",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "PONTIANAK",
+        "building_type": "BESAR",
+        "period": "2024Q1",
+        "growth_type": "yoy_pct",
+        "value": 7.256860859530567,
+        "area_label_variant": "",
+        "area_label_source": "PONTIANAK",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "MANADO",
+        "building_type": "KECIL",
+        "period": "2022Q2",
+        "growth_type": "yoy_pct",
+        "value": 7.492224909849399,
+        "area_label_variant": "",
+        "area_label_source": "MANADO",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "MANADO",
+        "building_type": "KECIL",
+        "period": "2022Q3",
+        "growth_type": "yoy_pct",
+        "value": 8.314342542664699,
+        "area_label_variant": "",
+        "area_label_source": "MANADO",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "BATAM",
+        "building_type": "KECIL",
+        "period": "2023Q2",
+        "growth_type": "qoq_pct",
+        "value": 10.542429898645958,
+        "area_label_variant": "",
+        "area_label_source": "BATAM",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "BATAM",
+        "building_type": "KECIL",
+        "period": "2023Q4",
+        "growth_type": "yoy_pct",
+        "value": 11.632808942703154,
+        "area_label_variant": "",
+        "area_label_source": "BATAM",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "BATAM",
+        "building_type": "KECIL",
+        "period": "2023Q3",
+        "growth_type": "yoy_pct",
+        "value": 11.793870588657818,
+        "area_label_variant": "",
+        "area_label_source": "BATAM",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "BATAM",
+        "building_type": "KECIL",
+        "period": "2023Q2",
+        "growth_type": "yoy_pct",
+        "value": 12.406787237819493,
+        "area_label_variant": "",
+        "area_label_source": "BATAM",
+        "area_label_source_en": ""
+      },
+      {
+        "area": "BATAM",
+        "building_type": "KECIL",
+        "period": "2024Q1",
+        "growth_type": "yoy_pct",
+        "value": 13.841619800303961,
+        "area_label_variant": "",
+        "area_label_source": "BATAM",
+        "area_label_source_en": ""
+      }
+    ],
+    "growth_outlier_by_area": {
+      "BATAM|BESAR": 1,
+      "BATAM|KECIL": 6,
+      "MANADO|KECIL": 2,
+      "PEKANBARU|BESAR": 2,
+      "PONTIANAK|BESAR": 3,
+      "PONTIANAK|KECIL": 1,
+      "PONTIANAK|TOTAL": 1,
+      "SAMARINDA|KECIL": 4,
+      "YOGYAKARTA|KECIL": 3
+    },
+    "national_vs_gabungan18_n_compared": 14,
+    "national_vs_gabungan18_max_abs_diff": 0.005170167624839905
+  },
+  "vintage_tag": "2025Q3"
+}

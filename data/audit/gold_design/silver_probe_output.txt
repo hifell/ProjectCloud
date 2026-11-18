@@ -1,0 +1,3760 @@
+
+########## bi_index_meta
+{
+  "base_year_values": [
+    2018
+  ],
+  "index_type_values": [
+    "IHPR_Primer"
+  ],
+  "market_segment_values": [
+    "primer"
+  ],
+  "source_institution": [
+    "Bank Indonesia"
+  ],
+  "source_dataset": [
+    "SHPR Pasar Primer (IHPR Primer)"
+  ]
+}
+
+########## bi_index_grain_dup
+{
+  "dup_on_level_area_btype_period_vintage": 0,
+  "dup_on_area_btype_period_vintage": 0,
+  "rows": 2680
+}
+
+########## bi_index_area_level_vintage
+[
+  {
+    "level": "city",
+    "area": "BALIKPAPAN",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "6471",
+    "match_status": "matched",
+    "off_name": "Kota Balikpapan"
+  },
+  {
+    "level": "city",
+    "area": "BALIKPAPAN",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "6471",
+    "match_status": "matched",
+    "off_name": "Kota Balikpapan"
+  },
+  {
+    "level": "city",
+    "area": "BANDAR LAMPUNG",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "1871",
+    "match_status": "matched",
+    "off_name": "Kota Bandar Lampung"
+  },
+  {
+    "level": "city",
+    "area": "BANDAR LAMPUNG",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "1871",
+    "match_status": "matched",
+    "off_name": "Kota Bandar Lampung"
+  },
+  {
+    "level": "city",
+    "area": "BANDUNG",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "3273",
+    "match_status": "matched",
+    "off_name": "Kota Bandung"
+  },
+  {
+    "level": "city",
+    "area": "BANDUNG",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "3273",
+    "match_status": "matched",
+    "off_name": "Kota Bandung"
+  },
+  {
+    "level": "city",
+    "area": "BANJARMASIN",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "6371",
+    "match_status": "matched",
+    "off_name": "Kota Banjarmasin"
+  },
+  {
+    "level": "city",
+    "area": "BANJARMASIN",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "6371",
+    "match_status": "matched",
+    "off_name": "Kota Banjarmasin"
+  },
+  {
+    "level": "city",
+    "area": "BATAM",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "2171",
+    "match_status": "matched",
+    "off_name": "Kota Batam"
+  },
+  {
+    "level": "city",
+    "area": "BATAM",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "2171",
+    "match_status": "matched",
+    "off_name": "Kota Batam"
+  },
+  {
+    "level": "city",
+    "area": "DENPASAR",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "5171",
+    "match_status": "matched",
+    "off_name": "Kota Denpasar"
+  },
+  {
+    "level": "city",
+    "area": "DENPASAR",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "5171",
+    "match_status": "matched",
+    "off_name": "Kota Denpasar"
+  },
+  {
+    "level": "city",
+    "area": "GABUNGAN 18 KOTA",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "99",
+    "match_status": "matched",
+    "off_name": "Indonesia (agregat nasional)"
+  },
+  {
+    "level": "city",
+    "area": "GABUNGAN 18 KOTA",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "99",
+    "match_status": "matched",
+    "off_name": "Indonesia (agregat nasional)"
+  },
+  {
+    "level": "city",
+    "area": "JABODEBEK-BANTEN",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 0,
+    "geo_code": null,
+    "match_status": "ambiguous_multi_region",
+    "off_name": null
+  },
+  {
+    "level": "city",
+    "area": "JABODEBEK-BANTEN",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 0,
+    "geo_code": null,
+    "match_status": "ambiguous_multi_region",
+    "off_name": null
+  },
+  {
+    "level": "city",
+    "area": "MAKASSAR",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "7371",
+    "match_status": "matched",
+    "off_name": "Kota Makassar"
+  },
+  {
+    "level": "city",
+    "area": "MAKASSAR",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "7371",
+    "match_status": "matched",
+    "off_name": "Kota Makassar"
+  },
+  {
+    "level": "city",
+    "area": "MANADO",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "7171",
+    "match_status": "matched",
+    "off_name": "Kota Manado"
+  },
+  {
+    "level": "city",
+    "area": "MANADO",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "7171",
+    "match_status": "matched",
+    "off_name": "Kota Manado"
+  },
+  {
+    "level": "city",
+    "area": "MEDAN",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "1275",
+    "match_status": "matched",
+    "off_name": "Kota Medan"
+  },
+  {
+    "level": "city",
+    "area": "MEDAN",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "1275",
+    "match_status": "matched",
+    "off_name": "Kota Medan"
+  },
+  {
+    "level": "city",
+    "area": "PADANG",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "1371",
+    "match_status": "matched",
+    "off_name": "Kota Padang"
+  },
+  {
+    "level": "city",
+    "area": "PADANG",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "1371",
+    "match_status": "matched",
+    "off_name": "Kota Padang"
+  },
+  {
+    "level": "city",
+    "area": "PALEMBANG",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "1671",
+    "match_status": "matched",
+    "off_name": "Kota Palembang"
+  },
+  {
+    "level": "city",
+    "area": "PALEMBANG",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "1671",
+    "match_status": "matched",
+    "off_name": "Kota Palembang"
+  },
+  {
+    "level": "city",
+    "area": "PEKANBARU",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "1471",
+    "match_status": "matched",
+    "off_name": "Kota Pekanbaru"
+  },
+  {
+    "level": "city",
+    "area": "PEKANBARU",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "1471",
+    "match_status": "matched",
+    "off_name": "Kota Pekanbaru"
+  },
+  {
+    "level": "city",
+    "area": "PONTIANAK",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "6171",
+    "match_status": "matched",
+    "off_name": "Kota Pontianak"
+  },
+  {
+    "level": "city",
+    "area": "PONTIANAK",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "6171",
+    "match_status": "matched",
+    "off_name": "Kota Pontianak"
+  },
+  {
+    "level": "city",
+    "area": "SAMARINDA",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "6472",
+    "match_status": "matched",
+    "off_name": "Kota Samarinda"
+  },
+  {
+    "level": "city",
+    "area": "SAMARINDA",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "6472",
+    "match_status": "matched",
+    "off_name": "Kota Samarinda"
+  },
+  {
+    "level": "city",
+    "area": "SEMARANG",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "3374",
+    "match_status": "matched",
+    "off_name": "Kota Semarang"
+  },
+  {
+    "level": "city",
+    "area": "SEMARANG",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "3374",
+    "match_status": "matched",
+    "off_name": "Kota Semarang"
+  },
+  {
+    "level": "city",
+    "area": "SURABAYA",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "3578",
+    "match_status": "matched",
+    "off_name": "Kota Surabaya"
+  },
+  {
+    "level": "city",
+    "area": "SURABAYA",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "3578",
+    "match_status": "matched",
+    "off_name": "Kota Surabaya"
+  },
+  {
+    "level": "city",
+    "area": "YOGYAKARTA",
+    "vintage": "2025Q3",
+    "n_periods": 14,
+    "min_p": "2022Q2",
+    "max_p": "2025Q3",
+    "n_codes": 1,
+    "geo_code": "3471",
+    "match_status": "matched",
+    "off_name": "Kota Yogyakarta"
+  },
+  {
+    "level": "city",
+    "area": "YOGYAKARTA",
+    "vintage": "2026Q3",
+    "n_periods": 18,
+    "min_p": "2022Q2",
+    "max_p": "2026Q3",
+    "n_codes": 1,
+    "geo_code": "3471",
+    "match_status": "matched",
+    "off_name": "Kota Yogyakarta"
+  },
+  {
+    "level": "national",
+    "area": "NASIONAL",
+    "vintage": "2025Q3",
+    "n_periods": 31,
+    "min_p": "2018Q1",
+    "max_p": "2025Q3",
+    "n_codes": 0,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "level": "national",
+    "area": "NASIONAL",
+    "vintage": "2026Q3",
+    "n_periods": 31,
+    "min_p": "2019Q1",
+    "max_p": "2026Q3",
+    "n_codes": 0,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  }
+]
+
+########## bi_index_periods_by_vintage
+{
+  "2025Q3": [
+    "2018Q1",
+    "2018Q2",
+    "2018Q3",
+    "2018Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4",
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3"
+  ],
+  "2026Q3": [
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4",
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ]
+}
+
+########## bi_index_base_year_by_vintage
+[
+  {
+    "vintage": "2025Q3",
+    "base_year": 2018,
+    "index_type": "IHPR_Primer",
+    "count": 1188
+  },
+  {
+    "vintage": "2026Q3",
+    "base_year": 2018,
+    "index_type": "IHPR_Primer",
+    "count": 1492
+  }
+]
+
+########## bi_samarinda
+[
+  {
+    "period": "2022Q2",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 102.96926625479428,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q2",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 101.7884902446846,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q2",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 105.23731160005558,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q2",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 108.68335203499431,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q2",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 105.24,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q2",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 108.68,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q2",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 102.97,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q2",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 101.79,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 102.1265662901392,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 107.91605178210456,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 104.08699227846222,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 105.26790762565396,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 105.27,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 107.92,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 102.13,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q3",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 104.09,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 107.91605178210456,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 102.1265662901392,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 104.08699227846222,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 105.26790762565396,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 107.92,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 105.27,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 104.09,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2022Q4",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 102.13,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 105.88549477484555,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.38786508283168,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.10691163939032,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 107.91605178210456,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 107.92,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.11,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 105.89,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q1",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.39,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 106.34452954017408,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.22298569026366,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 107.91605178210456,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.38786508283168,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 107.92,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.22,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.39,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q2",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 106.34,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.22298569026366,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 106.34452954017408,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 107.91605178210456,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.38786508283168,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 106.34,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 107.92,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.39,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q3",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.22,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 106.66440564885887,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.68115995606986,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 107.91605178210456,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.39169289556531,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 107.92,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 103.68,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 106.39,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2023Q4",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 106.66,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 111.74081545166716,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43307359336188,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.87453558696622,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.7083661304593,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 111.74,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.71,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q1",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.87,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.8736214721226,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.84221179682916,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43307359336188,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 112.4538762109308,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.45,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.84,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q2",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.87,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43307359336188,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.84221179682916,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.8742304741322,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 112.45636901489983,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.46,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.84,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q3",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.87,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.92668702992626,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43307359336188,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.89987266454196,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 112.45636901489983,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.93,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.46,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.9,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2024Q4",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.89987266454196,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43307359336188,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.92668702992626,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 112.45636901489983,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.46,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 104.93,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q1",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.9,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43307359336188,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.14528322482404,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 112.55987967933982,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.99148265112878,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.15,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.99,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.56,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q2",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2025Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43307359336188,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2025Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.14528322482404,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2025Q3",
+    "building_type": "KECIL",
+    "index_value": 112.55987967933982,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2025Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.99148265112878,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.56,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 108.99,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q3",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.15,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q4",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.15,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2025Q4",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.6,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q4",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 109.0,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2025Q4",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q1",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 109.12,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2026Q1",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.77,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2026Q1",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.42,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2026Q1",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q2",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 109.12,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q2",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.42,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q2",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q2",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 112.77,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q3",
+    "vintage": "2026Q3",
+    "building_type": "BESAR",
+    "index_value": 109.43,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q3",
+    "vintage": "2026Q3",
+    "building_type": "KECIL",
+    "index_value": 115.75,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  },
+  {
+    "period": "2026Q3",
+    "vintage": "2026Q3",
+    "building_type": "MENENGAH",
+    "index_value": 105.42,
+    "qc_flag": "carried_forward",
+    "qc_note": "nilai identik dengan triwulan sebelumnya",
+    "count": 1
+  },
+  {
+    "period": "2026Q3",
+    "vintage": "2026Q3",
+    "building_type": "TOTAL",
+    "index_value": 109.85,
+    "qc_flag": "ok",
+    "qc_note": "",
+    "count": 1
+  }
+]
+
+########## bi_qc_flag_by_vintage
+[
+  {
+    "vintage": "2025Q3",
+    "qc_flag": "ok",
+    "count": 1024
+  },
+  {
+    "vintage": "2025Q3",
+    "qc_flag": "carried_forward",
+    "count": 164
+  },
+  {
+    "vintage": "2026Q3",
+    "qc_flag": "ok",
+    "count": 1239
+  },
+  {
+    "vintage": "2026Q3",
+    "qc_flag": "carried_forward",
+    "count": 253
+  }
+]
+
+########## bi_growth_meta
+{
+  "base_year": [
+    2018
+  ],
+  "growth_type": [
+    "qoq",
+    "yoy"
+  ],
+  "dup_on_area_btype_period_vintage_growthtype": 0,
+  "rows": 4864
+}
+
+########## bi_growth_area_codes
+[
+  {
+    "area": "(TERMASUK JABODEBEK",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "(TERMASUK JABODEBEK",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "(TERMASUK JABODEBEK",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "(TERMASUK JABODEBEK",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "BALIKPAPAN",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "6471",
+    "match_status": "matched",
+    "off_name": "Kota Balikpapan"
+  },
+  {
+    "area": "BALIKPAPAN",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "6471",
+    "match_status": "matched",
+    "off_name": "Kota Balikpapan"
+  },
+  {
+    "area": "BALIKPAPAN",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "6471",
+    "match_status": "matched",
+    "off_name": "Kota Balikpapan"
+  },
+  {
+    "area": "BALIKPAPAN",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "6471",
+    "match_status": "matched",
+    "off_name": "Kota Balikpapan"
+  },
+  {
+    "area": "BANDAR LAMPUNG",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "1871",
+    "match_status": "matched",
+    "off_name": "Kota Bandar Lampung"
+  },
+  {
+    "area": "BANDAR LAMPUNG",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "1871",
+    "match_status": "matched",
+    "off_name": "Kota Bandar Lampung"
+  },
+  {
+    "area": "BANDAR LAMPUNG",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "1871",
+    "match_status": "matched",
+    "off_name": "Kota Bandar Lampung"
+  },
+  {
+    "area": "BANDAR LAMPUNG",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "1871",
+    "match_status": "matched",
+    "off_name": "Kota Bandar Lampung"
+  },
+  {
+    "area": "BANDUNG",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "3273",
+    "match_status": "matched",
+    "off_name": "Kota Bandung"
+  },
+  {
+    "area": "BANDUNG",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "3273",
+    "match_status": "matched",
+    "off_name": "Kota Bandung"
+  },
+  {
+    "area": "BANDUNG",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "3273",
+    "match_status": "matched",
+    "off_name": "Kota Bandung"
+  },
+  {
+    "area": "BANDUNG",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "3273",
+    "match_status": "matched",
+    "off_name": "Kota Bandung"
+  },
+  {
+    "area": "BANJARMASIN",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "6371",
+    "match_status": "matched",
+    "off_name": "Kota Banjarmasin"
+  },
+  {
+    "area": "BANJARMASIN",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "6371",
+    "match_status": "matched",
+    "off_name": "Kota Banjarmasin"
+  },
+  {
+    "area": "BANJARMASIN",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "6371",
+    "match_status": "matched",
+    "off_name": "Kota Banjarmasin"
+  },
+  {
+    "area": "BANJARMASIN",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "6371",
+    "match_status": "matched",
+    "off_name": "Kota Banjarmasin"
+  },
+  {
+    "area": "BATAM",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "2171",
+    "match_status": "matched",
+    "off_name": "Kota Batam"
+  },
+  {
+    "area": "BATAM",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "2171",
+    "match_status": "matched",
+    "off_name": "Kota Batam"
+  },
+  {
+    "area": "BATAM",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "2171",
+    "match_status": "matched",
+    "off_name": "Kota Batam"
+  },
+  {
+    "area": "BATAM",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "2171",
+    "match_status": "matched",
+    "off_name": "Kota Batam"
+  },
+  {
+    "area": "DAN BANTEN)",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "DAN BANTEN)",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "DAN BANTEN)",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "DAN BANTEN)",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "DENPASAR",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "5171",
+    "match_status": "matched",
+    "off_name": "Kota Denpasar"
+  },
+  {
+    "area": "DENPASAR",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "5171",
+    "match_status": "matched",
+    "off_name": "Kota Denpasar"
+  },
+  {
+    "area": "DENPASAR",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "5171",
+    "match_status": "matched",
+    "off_name": "Kota Denpasar"
+  },
+  {
+    "area": "DENPASAR",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "5171",
+    "match_status": "matched",
+    "off_name": "Kota Denpasar"
+  },
+  {
+    "area": "GABUNGAN 16 KOTA",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "GABUNGAN 16 KOTA",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "GABUNGAN 16 KOTA",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "GABUNGAN 16 KOTA",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "unmatched",
+    "off_name": null
+  },
+  {
+    "area": "JABODEBEK-BANTEN",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "ambiguous_multi_region",
+    "off_name": null
+  },
+  {
+    "area": "JABODEBEK-BANTEN",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": null,
+    "match_status": "ambiguous_multi_region",
+    "off_name": null
+  },
+  {
+    "area": "JABODEBEK-BANTEN",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "ambiguous_multi_region",
+    "off_name": null
+  },
+  {
+    "area": "JABODEBEK-BANTEN",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": null,
+    "match_status": "ambiguous_multi_region",
+    "off_name": null
+  },
+  {
+    "area": "MAKASSAR",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "7371",
+    "match_status": "matched",
+    "off_name": "Kota Makassar"
+  },
+  {
+    "area": "MAKASSAR",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "7371",
+    "match_status": "matched",
+    "off_name": "Kota Makassar"
+  },
+  {
+    "area": "MAKASSAR",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "7371",
+    "match_status": "matched",
+    "off_name": "Kota Makassar"
+  },
+  {
+    "area": "MAKASSAR",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "7371",
+    "match_status": "matched",
+    "off_name": "Kota Makassar"
+  },
+  {
+    "area": "MANADO",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "7171",
+    "match_status": "matched",
+    "off_name": "Kota Manado"
+  },
+  {
+    "area": "MANADO",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "7171",
+    "match_status": "matched",
+    "off_name": "Kota Manado"
+  },
+  {
+    "area": "MANADO",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "7171",
+    "match_status": "matched",
+    "off_name": "Kota Manado"
+  },
+  {
+    "area": "MANADO",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "7171",
+    "match_status": "matched",
+    "off_name": "Kota Manado"
+  },
+  {
+    "area": "MEDAN",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "1275",
+    "match_status": "matched",
+    "off_name": "Kota Medan"
+  },
+  {
+    "area": "MEDAN",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "1275",
+    "match_status": "matched",
+    "off_name": "Kota Medan"
+  },
+  {
+    "area": "MEDAN",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "1275",
+    "match_status": "matched",
+    "off_name": "Kota Medan"
+  },
+  {
+    "area": "MEDAN",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "1275",
+    "match_status": "matched",
+    "off_name": "Kota Medan"
+  },
+  {
+    "area": "PADANG",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "1371",
+    "match_status": "matched",
+    "off_name": "Kota Padang"
+  },
+  {
+    "area": "PADANG",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "1371",
+    "match_status": "matched",
+    "off_name": "Kota Padang"
+  },
+  {
+    "area": "PADANG",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "1371",
+    "match_status": "matched",
+    "off_name": "Kota Padang"
+  },
+  {
+    "area": "PADANG",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "1371",
+    "match_status": "matched",
+    "off_name": "Kota Padang"
+  },
+  {
+    "area": "PALEMBANG",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "1671",
+    "match_status": "matched",
+    "off_name": "Kota Palembang"
+  },
+  {
+    "area": "PALEMBANG",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "1671",
+    "match_status": "matched",
+    "off_name": "Kota Palembang"
+  },
+  {
+    "area": "PALEMBANG",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "1671",
+    "match_status": "matched",
+    "off_name": "Kota Palembang"
+  },
+  {
+    "area": "PALEMBANG",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "1671",
+    "match_status": "matched",
+    "off_name": "Kota Palembang"
+  },
+  {
+    "area": "PEKANBARU",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "1471",
+    "match_status": "matched",
+    "off_name": "Kota Pekanbaru"
+  },
+  {
+    "area": "PEKANBARU",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "1471",
+    "match_status": "matched",
+    "off_name": "Kota Pekanbaru"
+  },
+  {
+    "area": "PEKANBARU",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "1471",
+    "match_status": "matched",
+    "off_name": "Kota Pekanbaru"
+  },
+  {
+    "area": "PEKANBARU",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "1471",
+    "match_status": "matched",
+    "off_name": "Kota Pekanbaru"
+  },
+  {
+    "area": "PONTIANAK",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "6171",
+    "match_status": "matched",
+    "off_name": "Kota Pontianak"
+  },
+  {
+    "area": "PONTIANAK",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "6171",
+    "match_status": "matched",
+    "off_name": "Kota Pontianak"
+  },
+  {
+    "area": "PONTIANAK",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "6171",
+    "match_status": "matched",
+    "off_name": "Kota Pontianak"
+  },
+  {
+    "area": "PONTIANAK",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "6171",
+    "match_status": "matched",
+    "off_name": "Kota Pontianak"
+  },
+  {
+    "area": "SAMARINDA",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "6472",
+    "match_status": "matched",
+    "off_name": "Kota Samarinda"
+  },
+  {
+    "area": "SAMARINDA",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "6472",
+    "match_status": "matched",
+    "off_name": "Kota Samarinda"
+  },
+  {
+    "area": "SAMARINDA",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "6472",
+    "match_status": "matched",
+    "off_name": "Kota Samarinda"
+  },
+  {
+    "area": "SAMARINDA",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "6472",
+    "match_status": "matched",
+    "off_name": "Kota Samarinda"
+  },
+  {
+    "area": "SEMARANG",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "3374",
+    "match_status": "matched",
+    "off_name": "Kota Semarang"
+  },
+  {
+    "area": "SEMARANG",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "3374",
+    "match_status": "matched",
+    "off_name": "Kota Semarang"
+  },
+  {
+    "area": "SEMARANG",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "3374",
+    "match_status": "matched",
+    "off_name": "Kota Semarang"
+  },
+  {
+    "area": "SEMARANG",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "3374",
+    "match_status": "matched",
+    "off_name": "Kota Semarang"
+  },
+  {
+    "area": "SURABAYA",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "3578",
+    "match_status": "matched",
+    "off_name": "Kota Surabaya"
+  },
+  {
+    "area": "SURABAYA",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "3578",
+    "match_status": "matched",
+    "off_name": "Kota Surabaya"
+  },
+  {
+    "area": "SURABAYA",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "3578",
+    "match_status": "matched",
+    "off_name": "Kota Surabaya"
+  },
+  {
+    "area": "SURABAYA",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "3578",
+    "match_status": "matched",
+    "off_name": "Kota Surabaya"
+  },
+  {
+    "area": "YOGYAKARTA",
+    "vintage": "2025Q3",
+    "growth_type": "qoq",
+    "n_periods": 14,
+    "geo_code": "3471",
+    "match_status": "matched",
+    "off_name": "Kota Yogyakarta"
+  },
+  {
+    "area": "YOGYAKARTA",
+    "vintage": "2025Q3",
+    "growth_type": "yoy",
+    "n_periods": 14,
+    "geo_code": "3471",
+    "match_status": "matched",
+    "off_name": "Kota Yogyakarta"
+  },
+  {
+    "area": "YOGYAKARTA",
+    "vintage": "2026Q3",
+    "growth_type": "qoq",
+    "n_periods": 18,
+    "geo_code": "3471",
+    "match_status": "matched",
+    "off_name": "Kota Yogyakarta"
+  },
+  {
+    "area": "YOGYAKARTA",
+    "vintage": "2026Q3",
+    "growth_type": "yoy",
+    "n_periods": 18,
+    "geo_code": "3471",
+    "match_status": "matched",
+    "off_name": "Kota Yogyakarta"
+  }
+]
+
+########## bi_growth_periods_by_vintage
+{
+  "2025Q3": [
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3"
+  ],
+  "2026Q3": [
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+  ]
+}
+
+########## dim_period
+[
+  {
+    "period": "2018Q1",
+    "year": 2018,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8073,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2018Q2",
+    "year": 2018,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8074,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2018Q3",
+    "year": 2018,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8075,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2018Q4",
+    "year": 2018,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8076,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2019Q1",
+    "year": 2019,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8077,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2019Q2",
+    "year": 2019,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8078,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2019Q3",
+    "year": 2019,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8079,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2019Q4",
+    "year": 2019,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8080,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2020Q1",
+    "year": 2020,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8081,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2020Q2",
+    "year": 2020,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8082,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2020Q3",
+    "year": 2020,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8083,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2020Q4",
+    "year": 2020,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8084,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2021Q1",
+    "year": 2021,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8085,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2021Q2",
+    "year": 2021,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8086,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2021Q3",
+    "year": 2021,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8087,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2021Q4",
+    "year": 2021,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8088,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2022Q1",
+    "year": 2022,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8089,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2022Q2",
+    "year": 2022,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8090,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2022Q3",
+    "year": 2022,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8091,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2022Q4",
+    "year": 2022,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8092,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2023Q1",
+    "year": 2023,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8093,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2023Q2",
+    "year": 2023,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8094,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2023Q3",
+    "year": 2023,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8095,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2023Q4",
+    "year": 2023,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8096,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2024Q1",
+    "year": 2024,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8097,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2024Q2",
+    "year": 2024,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8098,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2024Q3",
+    "year": 2024,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8099,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2024Q4",
+    "year": 2024,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8100,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2025Q1",
+    "year": 2025,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8101,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2025Q2",
+    "year": 2025,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8102,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2025Q3",
+    "year": 2025,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8103,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2025Q4",
+    "year": 2025,
+    "quarter": 4,
+    "quarter_label": "Q4",
+    "period_index": 8104,
+    "is_quarter_end": true,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2026Q1",
+    "year": 2026,
+    "quarter": 1,
+    "quarter_label": "Q1",
+    "period_index": 8105,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2026Q2",
+    "year": 2026,
+    "quarter": 2,
+    "quarter_label": "Q2",
+    "period_index": 8106,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  },
+  {
+    "period": "2026Q3",
+    "year": 2026,
+    "quarter": 3,
+    "quarter_label": "Q3",
+    "period_index": 8107,
+    "is_quarter_end": false,
+    "source_institution": "Bank Indonesia"
+  }
+]
+
+########## backlog_shape
+[
+  {
+    "geography_level": "regency",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "n": 494,
+    "n_code": 486,
+    "n_name": 494,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  },
+  {
+    "geography_level": "regency",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "n": 494,
+    "n_code": 486,
+    "n_name": 494,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  },
+  {
+    "geography_level": "regency",
+    "observation_year": 2025,
+    "backlog_type": "backlog_2",
+    "n": 509,
+    "n_code": 507,
+    "n_name": 509,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  },
+  {
+    "geography_level": "province",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "n": 39,
+    "n_code": 39,
+    "n_name": 39,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  },
+  {
+    "geography_level": "province",
+    "observation_year": 2026,
+    "backlog_type": "backlog_2",
+    "n": 39,
+    "n_code": 39,
+    "n_name": 39,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  },
+  {
+    "geography_level": "province",
+    "observation_year": 2025,
+    "backlog_type": "backlog_2",
+    "n": 39,
+    "n_code": 39,
+    "n_name": 39,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  },
+  {
+    "geography_level": "regency",
+    "observation_year": 2026,
+    "backlog_type": "backlog_2",
+    "n": 509,
+    "n_code": 507,
+    "n_name": 509,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  },
+  {
+    "geography_level": "province",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "n": 39,
+    "n_code": 39,
+    "n_name": 39,
+    "n_srctbl": 1,
+    "n_def": 1,
+    "u_pct": 1,
+    "u_hh": 1,
+    "freq": 1
+  }
+]
+
+########## backlog_sample
+[
+  {
+    "geography_level": "regency",
+    "geography_code": "3308",
+    "geography_name": "Kab. Magelang",
+    "matched_official_name": "Magelang",
+    "geography_match_status": "matched",
+    "backlog_type": "backlog_1",
+    "observation_year": 2025,
+    "value_pct": 6.89,
+    "households_thousand": 24.8,
+    "unit_pct": "persen",
+    "unit_households": "ribu rumah tangga",
+    "indicator_definition": "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni",
+    "source_institution": "BPS",
+    "source_publication": "Statistik Perumahan 2026 (katalog 3303002)",
+    "source_table": "Tabel 2.2",
+    "source_file": "bps_statistik_perumah_2026.pdf",
+    "frequency": "tahunan",
+    "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+  },
+  {
+    "geography_level": "regency",
+    "geography_code": "3308",
+    "geography_name": "Kab. Magelang",
+    "matched_official_name": "Magelang",
+    "geography_match_status": "matched",
+    "backlog_type": "backlog_1",
+    "observation_year": 2026,
+    "value_pct": 6.78,
+    "households_thousand": 24.65,
+    "unit_pct": "persen",
+    "unit_households": "ribu rumah tangga",
+    "indicator_definition": "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni",
+    "source_institution": "BPS",
+    "source_publication": "Statistik Perumahan 2026 (katalog 3303002)",
+    "source_table": "Tabel 2.2",
+    "source_file": "bps_statistik_perumah_2026.pdf",
+    "frequency": "tahunan",
+    "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+  },
+  {
+    "geography_level": "regency",
+    "geography_code": "3309",
+    "geography_name": "Kab. Boyolali",
+    "matched_official_name": "Boyolali",
+    "geography_match_status": "matched",
+    "backlog_type": "backlog_1",
+    "observation_year": 2025,
+    "value_pct": 5.78,
+    "households_thousand": 16.23,
+    "unit_pct": "persen",
+    "unit_households": "ribu rumah tangga",
+    "indicator_definition": "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni",
+    "source_institution": "BPS",
+    "source_publication": "Statistik Perumahan 2026 (katalog 3303002)",
+    "source_table": "Tabel 2.2",
+    "source_file": "bps_statistik_perumah_2026.pdf",
+    "frequency": "tahunan",
+    "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+  },
+  {
+    "geography_level": "regency",
+    "geography_code": "3309",
+    "geography_name": "Kab. Boyolali",
+    "matched_official_name": "Boyolali",
+    "geography_match_status": "matched",
+    "backlog_type": "backlog_1",
+    "observation_year": 2026,
+    "value_pct": 5.7,
+    "households_thousand": 16.03,
+    "unit_pct": "persen",
+    "unit_households": "ribu rumah tangga",
+    "indicator_definition": "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni",
+    "source_institution": "BPS",
+    "source_publication": "Statistik Perumahan 2026 (katalog 3303002)",
+    "source_table": "Tabel 2.2",
+    "source_file": "bps_statistik_perumah_2026.pdf",
+    "frequency": "tahunan",
+    "retrieved_at_utc": "2026-11-16T13:57:57+00:00"
+  }
+]
+
+########## backlog_units
+{
+  "unit_pct": [
+    "persen"
+  ],
+  "unit_households": [
+    "ribu rumah tangga"
+  ],
+  "indicator_definition": [
+    "Backlog 1 = rumah tangga tinggal di rumah bukan milik sendiri dan tidak memiliki rumah lain; Backlog 2 = pemilik rumah yang tidak layak huni"
+  ],
+  "frequency": [
+    "tahunan"
+  ],
+  "source_publication": [
+    "Statistik Perumahan 2026 (katalog 3303002)"
+  ]
+}
+
+########## backlog_unmatched
+[
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pegunungan Arfak NA NA",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pegunungan Arfak NA NA",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pegunungan Bintang NA NA",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pegunungan Bintang NA NA",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Bojonegoro NA NA",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Bojonegoro NA NA",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Malaka NA NA",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Malaka NA NA",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Kapuas Hulu NA NA",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Kapuas Hulu NA NA",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Konawe Kepulauan NA NA",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Konawe Kepulauan NA NA",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pasangkayu",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pasangkayu",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Kepulauan Tanimbar",
+    "observation_year": 2025,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Kepulauan Tanimbar",
+    "observation_year": 2026,
+    "backlog_type": "backlog_1",
+    "source_table": "Tabel 2.2"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pasangkayu",
+    "observation_year": 2025,
+    "backlog_type": "backlog_2",
+    "source_table": "Tabel 2.4"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Pasangkayu",
+    "observation_year": 2026,
+    "backlog_type": "backlog_2",
+    "source_table": "Tabel 2.4"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Kepulauan Tanimbar",
+    "observation_year": 2025,
+    "backlog_type": "backlog_2",
+    "source_table": "Tabel 2.4"
+  },
+  {
+    "geography_level": "regency",
+    "geography_name": "Kab. Kepulauan Tanimbar",
+    "observation_year": 2026,
+    "backlog_type": "backlog_2",
+    "source_table": "Tabel 2.4"
+  }
+]
+
+########## backlog_regency_coverage
+{
+  "regency_names_2025": 1003,
+  "regency_names_2026": 1003,
+  "distinct_regency_names": 515,
+  "distinct_regency_codes_matched": 507,
+  "distinct_province_codes": 39
+}
+
+########## backlog_dup_grain
+{
+  "dup_level_code_year_type": 4,
+  "dup_level_name_year_type": 0
+}
+
+########## condition_shape
+[
+  {
+    "geography_level": "settlement_type",
+    "indicator_code": "air_minum_layak",
+    "observation_year": 2019,
+    "geography_match_status": "unmatched",
+    "n": 3,
+    "n_code": 0,
+    "n_name": 3,
+    "n_src": 1
+  },
+  {
+    "geography_level": "province",
+    "indicator_code": "hunian_layak",
+    "observation_year": 2025,
+    "geography_match_status": "unmatched",
+    "n": 39,
+    "n_code": 0,
+    "n_name": 39,
+    "n_src": 1
+  },
+  {
+    "geography_level": "regency",
+    "indicator_code": "hunian_layak",
+    "observation_year": 2025,
+    "geography_match_status": "matched",
+    "n": 99,
+    "n_code": 99,
+    "n_name": 99,
+    "n_src": 1
+  },
+  {
+    "geography_level": "regency",
+    "indicator_code": "hunian_layak",
+    "observation_year": 2025,
+    "geography_match_status": "unmatched",
+    "n": 415,
+    "n_code": 0,
+    "n_name": 415,
+    "n_src": 1
+  },
+  {
+    "geography_level": "regency",
+    "indicator_code": "luas_lantai_ge7_2",
+    "observation_year": 2025,
+    "geography_match_status": "matched",
+    "n": 99,
+    "n_code": 99,
+    "n_name": 99,
+    "n_src": 1
+  },
+  {
+    "geography_level": "regency",
+    "indicator_code": "luas_lantai_ge7_2",
+    "observation_year": 2025,
+    "geography_match_status": "unmatched",
+    "n": 415,
+    "n_code": 0,
+    "n_name": 415,
+    "n_src": 1
+  },
+  {
+    "geography_level": "regency",
+    "indicator_code": "sanitasi_layak",
+    "observation_year": 2025,
+    "geography_match_status": "unmatched",
+    "n": 39,
+    "n_code": 0,
+    "n_name": 39,
+    "n_src": 1
+  },
+  {
+    "geography_level": "province",
+    "indicator_code": "status_kepemilikan_milik_sendiri",
+    "observation_year": 2025,
+    "geography_match_status": "unmatched",
+    "n": 39,
+    "n_code": 0,
+    "n_name": 39,
+    "n_src": 1
+  }
+]
+
+########## condition_dup_grain
+{
+  "dup_level_name_ind_year": 0
+}
+
+########## condition_units
+{
+  "unit": [
+    "persen"
+  ],
+  "freq": [
+    "tahunan"
+  ],
+  "pub": [
+    "BPS Statistics Table"
+  ]
+}
+
+########## socio_shape
+[
+  {
+    "geography_level": "national",
+    "indicator_code": "pengeluaran_per_kapita",
+    "observation_year": 2026,
+    "geography_match_status": "unmatched",
+    "n": 1,
+    "n_code": 0,
+    "n_name": 1
+  },
+  {
+    "geography_level": "province",
+    "indicator_code": "pengeluaran_per_kapita",
+    "observation_year": 2026,
+    "geography_match_status": "unmatched",
+    "n": 449,
+    "n_code": 0,
+    "n_name": 449
+  },
+  {
+    "geography_level": "province",
+    "indicator_code": "pengeluaran_per_kapita",
+    "observation_year": 2026,
+    "geography_match_status": "matched",
+    "n": 98,
+    "n_code": 98,
+    "n_name": 98
+  },
+  {
+    "geography_level": "regency",
+    "indicator_code": "pengeluaran_per_kapita",
+    "observation_year": 2026,
+    "geography_match_status": "unmatched",
+    "n": 4,
+    "n_code": 0,
+    "n_name": 4
+  },
+  {
+    "geography_level": "province",
+    "indicator_code": "proporsi_milik_dan_sewa",
+    "observation_year": 2023,
+    "geography_match_status": "unmatched",
+    "n": 68,
+    "n_code": 0,
+    "n_name": 34
+  },
+  {
+    "geography_level": "national",
+    "indicator_code": "proporsi_milik_dan_sewa",
+    "observation_year": 2023,
+    "geography_match_status": "unmatched",
+    "n": 2,
+    "n_code": 0,
+    "n_name": 1
+  },
+  {
+    "geography_level": "regency",
+    "indicator_code": "pengeluaran_per_kapita",
+    "observation_year": 2026,
+    "geography_match_status": "matched",
+    "n": 1,
+    "n_code": 1,
+    "n_name": 1
+  }
+]
+
+########## socio_dup_grain
+{
+  "dup_level_name_ind_year": 35
+}
+
+########## socio_national_rows
+[
+  {
+    "geography_level": "national",
+    "geography_code": null,
+    "geography_name": "INDONESIA",
+    "matched_official_name": null,
+    "geography_match_status": "unmatched",
+    "indicator_code": "pengeluaran_per_kapita",
+    "indicator_subcategory": "",
+    "subcategory_source": "",
+    "indicator_definition": "Pengeluaran per kapita (metode baru)",
+    "observation_year": 2026,
+    "value": 13368.0,
+    "unit": "ribu rupiah/orang/tahun",
+    "source_institution": "BPS",
+    "source_publication": "BPS Statistics Table",
+    "source_table": "pengeluaran_per_kapita_disesuaikan_metode_baru",
+    "frequency": "tahunan",
+    "retrieved_at_utc": "2026-11-16T13:57:58+00:00"
+  },
+  {
+    "geography_level": "national",
+    "geography_code": null,
+    "geography_name": "INDONESIA",
+    "matched_official_name": null,
+    "geography_match_status": "unmatched",
+    "indicator_code": "proporsi_milik_dan_sewa",
+    "indicator_subcategory": "Milik Sendiri",
+    "subcategory_source": "kode var dari kunci payload BPS; label mengikuti judul tabel resmi BPS",
+    "indicator_definition": "Proporsi rumah tangga menurut status kepemilikan (milik sendiri / sewa kontrak)",
+    "observation_year": 2023,
+    "value": 84.79,
+    "unit": "persen",
+    "source_institution": "BPS",
+    "source_publication": "BPS Statistics Table",
+    "source_table": "proporsi_status_kepemilikan_milik_dan_sewa_kontrak_per_provinsi",
+    "frequency": "tahunan",
+    "retrieved_at_utc": "2026-11-16T13:57:58+00:00"
+  },
+  {
+    "geography_level": "national",
+    "geography_code": null,
+    "geography_name": "INDONESIA",
+    "matched_official_name": null,
+    "geography_match_status": "unmatched",
+    "indicator_code": "proporsi_milik_dan_sewa",
+    "indicator_subcategory": "Sewa/Kontrak",
+    "subcategory_source": "kode var dari kunci payload BPS; label mengikuti judul tabel resmi BPS",
+    "indicator_definition": "Proporsi rumah tangga menurut status kepemilikan (milik sendiri / sewa kontrak)",
+    "observation_year": 2023,
+    "value": 5.05,
+    "unit": "persen",
+    "source_institution": "BPS",
+    "source_publication": "BPS Statistics Table",
+    "source_table": "proporsi_status_kepemilikan_milik_dan_sewa_kontrak_per_provinsi",
+    "frequency": "tahunan",
+    "retrieved_at_utc": "2026-11-16T13:57:58+00:00"
+  }
+]
+
+########## tapera_event
+{
+  "metric_class": [
+    "administrative_status_record"
+  ],
+  "metric_class_note": [
+    "Rekaman status unit per proyek per bulan; bukan stok. Menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah."
+  ],
+  "data_nature": [
+    "status_change_record"
+  ],
+  "is_stock_snapshot": [
+    false
+  ],
+  "tipe_rumah": [
+    "tapak",
+    "susun"
+  ],
+  "geography_mapping_status": [
+    "matched",
+    "unmatched"
+  ],
+  "bulan_min": {
+    "a": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=10,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "b": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]"
+  },
+  "bulan_sample": [
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=1,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]"
+  ],
+  "dup_event_id": 3,
+  "dup_grain_proj_bulan": 1058,
+  "dup_grain_proj_bulan_type": 1058,
+  "duplicate_grain_flag_true": 79,
+  "sum_total_units": 3390013.0,
+  "rows": 274825,
+  "distinct_perumahan": 33870,
+  "distinct_kecamatan": 2571
+}
+
+########## tapera_event_duplicate_rows
+[
+  {
+    "event_id": "Perumahan Griya Nagita|PT JOYO MULYO PROPERTI|tapak|2025-09|0|0|0|0|1|0|0|0|0|0",
+    "count": 2
+  },
+  {
+    "event_id": "HERLITA RESIDENCE|PT MEGA JAYA CONSTRUKSI|tapak|2024-05|0|0|0|0|32|0|0|0|0|0",
+    "count": 2
+  },
+  {
+    "event_id": "VILLA TAMARA|PT BATISTUTA JAYA PROPERTY|tapak|2022-02|1|0|0|0|0|0|0|0|0|0",
+    "count": 2
+  }
+]
+
+########## tapera_event_dupe_grain_sample
+[
+  {
+    "perumahan": "GRIYA PERMATA INDAH",
+    "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "tipe_rumah": "tapak",
+    "count": 5
+  },
+  {
+    "perumahan": "Griya Lestari",
+    "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "tipe_rumah": "tapak",
+    "count": 5
+  },
+  {
+    "perumahan": "GRIYA MUTIARA",
+    "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "tipe_rumah": "tapak",
+    "count": 4
+  },
+  {
+    "perumahan": "CAHAYA RESIDENCE",
+    "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "tipe_rumah": "tapak",
+    "count": 4
+  },
+  {
+    "perumahan": "ROYAL RESIDENCE",
+    "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "tipe_rumah": "tapak",
+    "count": 4
+  }
+]
+
+########## tapera_event_sample
+[
+  {
+    "perumahan": "GRIYA LAPANG MINIMALIS",
+    "pengembang": "PETRA MEGA CITRA",
+    "asosiasi": "IKADERI",
+    "provinsi": "ACEH",
+    "kabupaten": "KAB ACEH BARAT",
+    "kecamatan": "Johan Pahlawan",
+    "province_code": "11",
+    "regency_code": "1107",
+    "geography_mapping_status": "matched",
+    "tipe_rumah": "tapak",
+    "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=0,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "Subsidi-Kavling": 34.0,
+    "Subsidi-Pembangunan": 0.0,
+    "Subsidi-Dibooking": 0.0,
+    "Subsidi-Ready": 0.0,
+    "Subsidi-Terjual": 4.0,
+    "Komersil": 0.0,
+    "Komersil-Pembangunan": 0.0,
+    "Komersil-Dibooking": 0.0,
+    "Komersil-Tersedia": 0.0,
+    "Komersil-Terjual": 0.0,
+    "total_units_recorded": 38.0,
+    "duplicate_grain_flag": false,
+    "event_id": "GRIYA LAPANG MINIMALIS|PETRA MEGA CITRA|tapak|2021-01|34|0|0|0|4|0|0|0|0|0",
+    "source_file": "sup-001_data-supply-perumahan.csv",
+    "source_dataset": "BP Tapera SUP-001",
+    "data_nature": "status_change_record",
+    "metric_class": "administrative_status_record",
+    "metric_class_note": "Rekaman status unit per proyek per bulan; bukan stok. Menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah.",
+    "is_stock_snapshot": false,
+    "retrieved_at_utc": "2026-11-16T14:14:07+00:00"
+  },
+  {
+    "perumahan": "GRIYA LAPANG MINIMALIS",
+    "pengembang": "PETRA MEGA CITRA",
+    "asosiasi": "IKADERI",
+    "provinsi": "ACEH",
+    "kabupaten": "KAB ACEH BARAT",
+    "kecamatan": "Johan Pahlawan",
+    "province_code": "11",
+    "regency_code": "1107",
+    "geography_mapping_status": "matched",
+    "tipe_rumah": "tapak",
+    "bulan": "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "Subsidi-Kavling": 55.0,
+    "Subsidi-Pembangunan": 0.0,
+    "Subsidi-Dibooking": 0.0,
+    "Subsidi-Ready": 0.0,
+    "Subsidi-Terjual": 0.0,
+    "Komersil": 0.0,
+    "Komersil-Pembangunan": 0.0,
+    "Komersil-Dibooking": 0.0,
+    "Komersil-Tersedia": 0.0,
+    "Komersil-Terjual": 0.0,
+    "total_units_recorded": 55.0,
+    "duplicate_grain_flag": false,
+    "event_id": "GRIYA LAPANG MINIMALIS|PETRA MEGA CITRA|tapak|2023-07|55|0|0|0|0|0|0|0|0|0",
+    "source_file": "sup-001_data-supply-perumahan.csv",
+    "source_dataset": "BP Tapera SUP-001",
+    "data_nature": "status_change_record",
+    "metric_class": "administrative_status_record",
+    "metric_class_note": "Rekaman status unit per proyek per bulan; bukan stok. Menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah.",
+    "is_stock_snapshot": false,
+    "retrieved_at_utc": "2026-11-16T14:14:07+00:00"
+  }
+]
+
+########## tapera_agg_fact_supply_province_latest_state
+{
+  "metric_class": [
+    "administrative_status_record"
+  ],
+  "metric_basis": [
+    "latest_recorded_state"
+  ],
+  "is_stock_snapshot": [
+    false
+  ],
+  "rows": 51,
+  "state_as_of": [
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2025,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2026,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]"
+  ],
+  "n_state_as_of": 8
+}
+
+########## tapera_agg_fact_supply_regency_latest_state
+{
+  "metric_class": [
+    "administrative_status_record"
+  ],
+  "metric_basis": [
+    "latest_recorded_state"
+  ],
+  "is_stock_snapshot": [
+    false
+  ],
+  "rows": 483,
+  "state_as_of": [
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2022,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2023,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=4,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2024,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]"
+  ],
+  "n_state_as_of": 30
+}
+
+########## tapera_agg_fact_supply_developer_latest_state
+{
+  "metric_class": [
+    "administrative_status_record"
+  ],
+  "metric_basis": [
+    "latest_recorded_state"
+  ],
+  "is_stock_snapshot": [
+    false
+  ],
+  "rows": 15096,
+  "state_as_of": [
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=10,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=5,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=6,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=7,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=8,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2020,MONTH=9,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=0,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=1,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=10,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=11,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]",
+    "java.util.GregorianCalendar[time=?,areFieldsSet=false,areAllFieldsSet=false,lenient=true,zone=sun.util.calendar.ZoneInfo[id=\"Asia/Jakarta\",offset=25200000,dstSavings=0,useDaylight=false,transitions=9,lastRule=null],firstDayOfWeek=1,minimalDaysInFirstWeek=1,ERA=?,YEAR=2021,MONTH=2,WEEK_OF_YEAR=?,WEEK_OF_MONTH=?,DAY_OF_MONTH=1,DAY_OF_YEAR=?,DAY_OF_WEEK=?,DAY_OF_WEEK_IN_MONTH=?,AM_PM=0,HOUR=0,HOUR_OF_DAY=0,MINUTE=0,SECOND=0,MILLISECOND=0,ZONE_OFFSET=?,DST_OFFSET=?]"
+  ],
+  "n_state_as_of": 76
+}

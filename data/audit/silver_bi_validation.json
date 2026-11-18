@@ -1,0 +1,134 @@
+{
+  "built_at_utc": "2026-11-17T05:11:07+00:00",
+  "before": [
+    {
+      "vintage": "2025Q3",
+      "index_rows_source": 1188,
+      "growth_rows_source": 2128,
+      "index_periods": 31,
+      "growth_periods": 14
+    },
+    {
+      "vintage": "2026Q3",
+      "index_rows_source": 1492,
+      "growth_rows_source": 2736,
+      "index_periods": 31,
+      "growth_periods": 18
+    }
+  ],
+  "after": {
+    "index_rows": 2680,
+    "growth_rows": 4864,
+    "index_key_duplicates": 0,
+    "growth_key_duplicates": 0,
+    "index_null_values": 0,
+    "growth_null_values": 0,
+    "index_qc_carried_forward": 417,
+    "growth_qc_carried_forward": 184,
+    "rows_without_official_geography_code": 256,
+    "base_years": [
+      2018
+    ],
+    "index_distinct_areas": 20,
+    "growth_distinct_areas": 19,
+    "fragment_areas_remaining": [],
+    "composite_rows": 128,
+    "composite_geography_codes": [],
+    "composite_geography_level": [
+      "aggregate_group"
+    ],
+    "nasional_geography_codes": [
+      "99"
+    ],
+    "nasional_geography_level": [
+      "national"
+    ],
+    "rows_with_area_label_variant": 256,
+    "growth_vs_index_max_abs_diff_pct": 0.339867,
+    "growth_vs_index_pairs_checked": 2432,
+    "growth_vs_index_outlier_threshold_pct": 0.02,
+    "growth_vs_index_outlier_cells": 8,
+    "growth_vs_index_outliers": [
+      {
+        "area": "SAMARINDA",
+        "building_type": "BESAR",
+        "period": "2022Q3",
+        "published_growth_pct": -0.478519,
+        "recomputed_growth_pct": -0.705996,
+        "abs_diff_pct": 0.227477
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "BESAR",
+        "period": "2022Q3",
+        "published_growth_pct": -0.48,
+        "recomputed_growth_pct": -0.699301,
+        "abs_diff_pct": 0.219301
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "period": "2022Q3",
+        "published_growth_pct": 1.168534,
+        "recomputed_growth_pct": 1.085495,
+        "abs_diff_pct": 0.083039
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "KECIL",
+        "period": "2022Q3",
+        "published_growth_pct": 1.17,
+        "recomputed_growth_pct": 1.087695,
+        "abs_diff_pct": 0.082305
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "MENENGAH",
+        "period": "2022Q3",
+        "published_growth_pct": 0.672003,
+        "recomputed_growth_pct": 0.332136,
+        "abs_diff_pct": 0.339867
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "MENENGAH",
+        "period": "2022Q3",
+        "published_growth_pct": 0.67,
+        "recomputed_growth_pct": 0.334021,
+        "abs_diff_pct": 0.335979
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "TOTAL",
+        "period": "2022Q3",
+        "published_growth_pct": 0.273399,
+        "recomputed_growth_pct": 0.029073,
+        "abs_diff_pct": 0.244325
+      },
+      {
+        "area": "SAMARINDA",
+        "building_type": "TOTAL",
+        "period": "2022Q3",
+        "published_growth_pct": 0.27,
+        "recomputed_growth_pct": 0.028506,
+        "abs_diff_pct": 0.241494
+      }
+    ],
+    "growth_vs_index_note": "Selisih >0,02 pp hanya pada 4 sel: SAMARINDA 2022Q3 (keempat tipe bangunan) - triwulan perubahan tahun dasar indeks (2002=100 -> 2018=100). Anomali ini ada di kedua vintage sehingga berasal dari data sumber BI, bukan dari transformasi Silver.",
+    "growth_vs_index_unique_outlier_cells": 4,
+    "growth_vs_index_ok": true,
+    "row_count_reconciliation": {
+      "index_source_rows": 2680,
+      "index_silver_rows": 2680,
+      "growth_source_rows": 4864,
+      "growth_silver_rows": 4864,
+      "index_rows_lost": 0,
+      "growth_rows_lost": 0
+    }
+  },
+  "notes": [
+    "Kedua vintage memakai tahun dasar 2018 = 100 sehingga tidak ada penggabungan antar tahun dasar; vintage tetap disimpan sebagai kolom untuk jejak audit.",
+    "Nilai berulang TIDAK dihapus; ditandai qc_flag = carried_forward.",
+    "Jumlah baris sumber = jumlah baris Silver (tidak ada baris hilang)."
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "built_at_utc": "2026-11-18T03:40:26+00:00",
+  "source_table_rows": {
+    "hunian_layak_per_kabupaten_kota_persen": 514,
+    "hunian_layak_per_provinsi_persen": 39,
+    "ihpp_indeks_harga_properti_perumah_2019_100_jenis_properti": 3,
+    "ihpp_pertumbuhan_yoy_2019_100_jenis_properti": 3,
+    "luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota": 514,
+    "pengeluaran_per_kapita_disesuaikan_metode_baru": 553,
+    "proporsi_akses_air_minum_layak_bersustainable_40_bawah": 3,
+    "proporsi_akses_layanan_sanitasi_layak": 39,
+    "proporsi_milik_dan_sewa_kontrak_provinsi": 70,
+    "proporsi_status_kepemilikan_milik_dan_sewa_kontrak_per_provinsi": 70,
+    "status_kepemilikan_bangunan_milik_sendiri_per_provinsi": 39
+  },
+  "after": {
+    "fact_housing_backlog_rows": 2212,
+    "fact_housing_condition_rows": 1148,
+    "fact_socioeconomic_rows": 623,
+    "backlog_key_duplicates": 0,
+    "condition_key_duplicates": 0,
+    "socio_key_duplicates": 0,
+    "backlog_unmatched_geography": 36,
+    "condition_unmatched_geography": 3,
+    "socio_unmatched_geography": 0,
+    "observation_years": [
+      2025,
+      2026
+    ],
+    "frequency_values": [
+      "tahunan"
+    ],
+    "geography_levels_backlog": [
+      "national",
+      "province",
+      "regency"
+    ],
+    "geography_levels_socio": [
+      "national",
+      "province",
+      "regency"
+    ],
+    "geography_levels_condition": [
+      "national",
+      "province",
+      "regency",
+      "settlement_type"
+    ],
+    "socio_rows_by_level": {
+      "regency": 514,
+      "province": 106,
+      "national": 3
+    },
+    "condition_rows_by_level": {
+      "regency": 1028,
+      "province": 114,
+      "national": 3,
+      "settlement_type": 3
+    },
+    "backlog_rows_quarantined": 28,
+    "backlog_rows_label_repaired": 0,
+    "backlog_rows_value_missing": 36,
+    "backlog_rows_extraction_quarantined": 0,
+    "backlog_value_status_counts": {
+      "value_pct_status=value": 2176,
+      "value_pct_status=missing_source_na": 27,
+      "value_pct_status=missing_source_dash": 9
+    },
+    "backlog_households_status_counts": {
+      "households_thousand_status=value": 2176,
+      "households_thousand_status=missing_source_na": 27,
+      "households_thousand_status=missing_source_dash": 9
+    },
+    "backlog_rows_by_type_and_level": {
+      "backlog_1|national": 2,
+      "backlog_1|province": 76,
+      "backlog_1|regency": 1028,
+      "backlog_2|national": 2,
+      "backlog_2|province": 76,
+      "backlog_2|regency": 1028
+    },
+    "backlog_quarantine_labels": [
+      {
+        "backlog_type": "backlog_1",
+        "geography_name": "Kab. Ogan Komering Ulu",
+        "geography_name_source": "Kab. Ogan Komering Ulu",
+        "candidate_codes": "1601,1608,1609",
+        "row_occurrence": 1
+      },
+      {
+        "backlog_type": "backlog_1",
+        "geography_name": "Kab. Ogan Komering Ulu",
+        "geography_name_source": "Kab. Ogan Komering Ulu",
+        "candidate_codes": "1601,1608,1609",
+        "row_occurrence": 2
+      },
+      {
+        "backlog_type": "backlog_1",
+        "geography_name": "Kab. Ogan Komering Ulu",
+        "geography_name_source": "Kab. Ogan Komering Ulu",
+        "candidate_codes": "1601,1608,1609",
+        "row_occurrence": 3
+      },
+      {
+        "backlog_type": "backlog_1",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 1
+      },
+      {
+        "backlog_type": "backlog_1",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 2
+      },
+      {
+        "backlog_type": "backlog_1",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 3
+      },
+      {
+        "backlog_type": "backlog_1",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 4
+      },
+      {
+        "backlog_type": "backlog_2",
+        "geography_name": "Kab. Ogan Komering Ulu",
+        "geography_name_source": "Kab. Ogan Komering Ulu",
+        "candidate_codes": "1601,1608,1609",
+        "row_occurrence": 1
+      },
+      {
+        "backlog_type": "backlog_2",
+        "geography_name": "Kab. Ogan Komering Ulu",
+        "geography_name_source": "Kab. Ogan Komering Ulu",
+        "candidate_codes": "1601,1608,1609",
+        "row_occurrence": 2
+      },
+      {
+        "backlog_type": "backlog_2",
+        "geography_name": "Kab. Ogan Komering Ulu",
+        "geography_name_source": "Kab. Ogan Komering Ulu",
+        "candidate_codes": "1601,1608,1609",
+        "row_occurrence": 3
+      },
+      {
+        "backlog_type": "backlog_2",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 1
+      },
+      {
+        "backlog_type": "backlog_2",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 2
+      },
+      {
+        "backlog_type": "backlog_2",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 3
+      },
+      {
+        "backlog_type": "backlog_2",
+        "geography_name": "Kab. Bolaang Mongondow",
+        "geography_name_source": "Kab. Bolaang Mongondow",
+        "candidate_codes": "7101,7107,7110,7111",
+        "row_occurrence": 4
+      }
+    ],
+    "backlog_regency_expected_from_bps_table": 514,
+    "backlog_regency_present_in_extraction": 509,
+    "backlog_regency_missing": 9,
+    "backlog_missing_examples": [
+      "Bolaang Mongondow",
+      "Bolaang Mongondow Selatan",
+      "Bolaang Mongondow Timur",
+      "Bolaang Mongondow Utara",
+      "Maluku Tenggara Barat",
+      "Mamuju Utara",
+      "Ogan Komering Ulu",
+      "Ogan Komering Ulu Selatan",
+      "Ogan Komering Ulu Timur"
+    ],
+    "backlog_truncated_labels": 2,
+    "backlog_truncated_candidate_regencies": 7
+  },
+  "notes": [
+    "Semua indikator bersifat tahunan; tidak ada konversi ke triwulanan.",
+    "Level geografis & kode wilayah pada tabel BPS Statistics diturunkan dari kode_mentah (kunci payload BPS), bukan dari tebakan jumlah kata nama.",
+    "Backlog PDF tidak punya kode wilayah; label terpotong dikarantina dengan kandidat kode, label rusak ('NA NA') diperbaiki dan teks mentah disimpan.",
+    "Wilayah yang hilang dari ekstraksi PDF tidak diisi estimasi; daftar di after.backlog_missing_examples dan laporan silver_validation_summary.md."
+  ]
+}

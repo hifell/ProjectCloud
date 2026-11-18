@@ -1,0 +1,950 @@
+{
+  "generated_at_utc": "2026-11-18T08:04:01+00:00",
+  "B1_sumber": {
+    "total_baris_sumber": 1106,
+    "total_sel_sumber": 4424,
+    "baris_dengan_celah": 21,
+    "baris_tanpa_nilai": 15,
+    "baris_parsial": 6,
+    "sel_kosong": 72,
+    "distribusi_per_backlog_type": {
+      "backlog_1": 21
+    },
+    "distribusi_per_level": {
+      "kabkota": 21
+    },
+    "distribusi_per_kolom_status": {
+      "value_status_persentase_2025": {
+        "missing_source_na": 12,
+        "missing_source_dash": 6,
+        "value": 3
+      },
+      "value_status_persentase_2026": {
+        "missing_source_na": 15,
+        "value": 3,
+        "missing_source_dash": 3
+      },
+      "value_status_jumlah_rt_ribu_2025": {
+        "missing_source_na": 12,
+        "missing_source_dash": 6,
+        "value": 3
+      },
+      "value_status_jumlah_rt_ribu_2026": {
+        "missing_source_na": 15,
+        "value": 3,
+        "missing_source_dash": 3
+      }
+    },
+    "daftar_wilayah_tanpa_nilai": [
+      "Kab. Deiyai",
+      "Kab. Dogiyai",
+      "Kab. Gianyar",
+      "Kab. Intan Jaya",
+      "Kab. Kolaka Timur",
+      "Kab. Konawe Utara",
+      "Kab. Lanny Jaya",
+      "Kab. Mamberamo Tengah",
+      "Kab. Maybrat",
+      "Kab. Nduga",
+      "Kab. Paniai",
+      "Kab. Puncak",
+      "Kab. Puncak Jaya",
+      "Kab. Tolikara",
+      "Kab. Yalimo"
+    ],
+    "daftar_wilayah_parsial": [
+      "Kab. Bojonegoro",
+      "Kab. Kapuas Hulu",
+      "Kab. Konawe Kepulauan",
+      "Kab. Malaka",
+      "Kab. Pegunungan Arfak",
+      "Kab. Pegunungan Bintang"
+    ],
+    "baris_affected_detail": [
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Bojonegoro",
+        "n_missing_sel": 2,
+        "value_status_persentase_2025": "value",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "value",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Gianyar",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Malaka",
+        "n_missing_sel": 2,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "value",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "value"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Kapuas Hulu",
+        "n_missing_sel": 2,
+        "value_status_persentase_2025": "value",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "value",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Konawe Utara",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Kolaka Timur",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Konawe Kepulauan",
+        "n_missing_sel": 2,
+        "value_status_persentase_2025": "value",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "value",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Pegunungan Arfak",
+        "n_missing_sel": 2,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "value",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "value"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Maybrat",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Dogiyai",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Deiyai",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_dash",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Paniai",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_dash"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Intan Jaya",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Puncak",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_dash",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Puncak Jaya",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_dash",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Nduga",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Lanny Jaya",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Tolikara",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_dash",
+        "value_status_persentase_2026": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_dash"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Mamberamo Tengah",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_dash",
+        "value_status_persentase_2026": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_dash"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Yalimo",
+        "n_missing_sel": 4,
+        "value_status_persentase_2025": "missing_source_dash",
+        "value_status_persentase_2026": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_dash",
+        "value_status_jumlah_rt_ribu_2026": "missing_source_na"
+      },
+      {
+        "backlog": "backlog_1",
+        "level": "kabkota",
+        "wilayah": "Kab. Pegunungan Bintang",
+        "n_missing_sel": 2,
+        "value_status_persentase_2025": "missing_source_na",
+        "value_status_persentase_2026": "value",
+        "value_status_jumlah_rt_ribu_2025": "missing_source_na",
+        "value_status_jumlah_rt_ribu_2026": "value"
+      }
+    ]
+  },
+  "B2_fact_silver": {
+    "total_baris_fact": 2212,
+    "baris_fact_dengan_null": 36,
+    "baris_kedua_kolom_null": 36,
+    "baris_hanya_satu_kolom_null": 0,
+    "sel_null_total": 72,
+    "distribusi_per_backlog_type": {
+      "backlog_1": 36
+    },
+    "distribusi_per_tahun": {
+      "2025": 18,
+      "2026": 18
+    },
+    "distribusi_per_level": {
+      "regency": 36
+    },
+    "distribusi_per_status_pct": {
+      "missing_source_na": 27,
+      "missing_source_dash": 9
+    },
+    "distribusi_per_status_hh": {
+      "missing_source_na": 27,
+      "missing_source_dash": 9
+    },
+    "qc_flag": {
+      "source_value_missing": 36
+    },
+    "wilayah_distinct": 21,
+    "nilai_nonnull_di_baris_affected": {
+      "value_pct": 0,
+      "households_thousand": 0
+    },
+    "baris_affected_detail": [
+      {
+        "geography_name_source": "Kab. Pegunungan Arfak",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9112",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Maybrat",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9204",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Maybrat",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9204",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Dogiyai",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9602",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Dogiyai",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9602",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Deiyai",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9603",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Deiyai",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9603",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Paniai",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9605",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Paniai",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9605",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Intan Jaya",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9606",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Intan Jaya",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9606",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Puncak",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9607",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Puncak",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9607",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Puncak Jaya",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9608",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Puncak Jaya",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9608",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Nduga",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9701",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Nduga",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9701",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Lanny Jaya",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9703",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Lanny Jaya",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9703",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Tolikara",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9704",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Tolikara",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9704",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Mamberamo Tengah",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9705",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Mamberamo Tengah",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9705",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Yalimo",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9706",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_dash",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_dash"
+      },
+      {
+        "geography_name_source": "Kab. Yalimo",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "9706",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Pegunungan Bintang",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "9708",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Bojonegoro",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "3522",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Gianyar",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "5104",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Gianyar",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "5104",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Malaka",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "5321",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Kapuas Hulu",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "6108",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Konawe Utara",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "7410",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Konawe Utara",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "7410",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Kolaka Timur",
+        "backlog_type": "backlog_1",
+        "observation_year": 2025,
+        "geography_code": "7411",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Kolaka Timur",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "7411",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      },
+      {
+        "geography_name_source": "Kab. Konawe Kepulauan",
+        "backlog_type": "backlog_1",
+        "observation_year": 2026,
+        "geography_code": "7412",
+        "value_pct": NaN,
+        "value_pct_status": "missing_source_na",
+        "households_thousand": NaN,
+        "households_thousand_status": "missing_source_na"
+      }
+    ]
+  },
+  "B3_rekonsiliasi": {
+    "baris_rekonsiliasi": 2224,
+    "kategori": {
+      "TIDAK_BERUBAH": 2170,
+      "TIDAK_BERUBAH_MISSING": 36,
+      "HILANG": 12,
+      "BARIS_BARU": 6
+    },
+    "baris_missing_di_rekonsiliasi": 48,
+    "sisi_baris": {
+      "src+before+after": 2170,
+      "src+after": 42,
+      "before": 12
+    }
+  },
+  "B4_ekspansi": {
+    "baris_wilayah_dengan_celah": 21,
+    "ekspansi_baris_tahun": 42,
+    "baris_fact_null_hasil_ekspansi": 36,
+    "baris_fact_null_dari_silver": 36,
+    "cocok": true,
+    "baris_dengan_1_kolom_null_per_tahun": 0
+  },
+  "D3_supply": {
+    "fact_supply_project_latest_baris": 34470,
+    "kolom_kunci_proyek": [
+      "perumahan",
+      "pengembang",
+      "tipe_rumah"
+    ],
+    "proyek_distinct": 34470,
+    "distribusi_catatan_per_proyek": {
+      "1": 34470
+    },
+    "proyek_dengan_lebih_dari_satu_catatan": 0,
+    "baris_event": 274825,
+    "proyek_distinct_event": 34470,
+    "event_per_proyek_distribusi": {
+      "1": 3354,
+      "2": 4378,
+      "3": 3720,
+      "4": 3063,
+      "5": 2411,
+      "6": 2130,
+      "7": 1847,
+      "8": 1539,
+      "9": 1339,
+      "10": 1282,
+      "11": 1151,
+      "12": 1017
+    },
+    "duplicate_grain_flag_event": 79,
+    "state_as_of_sample": [
+      "2020-06",
+      "2020-07",
+      "2020-08",
+      "2020-09",
+      "2020-10"
+    ],
+    "state_as_of_min_max": [
+      "2020-06",
+      "2026-11"
+    ],
+    "state_year_distribusi": null,
+    "metric_basis": null,
+    "is_stock_snapshot": {
+      "False": 34470
+    },
+    "kolom_tersedia": [
+      "Komersil",
+      "Komersil-Dibooking",
+      "Komersil-Pembangunan",
+      "Komersil-Terjual",
+      "Komersil-Tersedia",
+      "Subsidi-Dibooking",
+      "Subsidi-Kavling",
+      "Subsidi-Pembangunan",
+      "Subsidi-Ready",
+      "Subsidi-Terjual",
+      "asosiasi",
+      "bulan",
+      "bulan_source_date",
+      "data_nature",
+      "duplicate_grain_flag",
+      "event_id",
+      "geography_mapping_status",
+      "is_stock_snapshot",
+      "kabupaten",
+      "kecamatan",
+      "metric_class",
+      "metric_class_note",
+      "note",
+      "pengembang",
+      "perumahan",
+      "province_code",
+      "provinsi",
+      "regency_code",
+      "retrieved_at_utc",
+      "source_dataset",
+      "source_file",
+      "state_as_of",
+      "tipe_rumah",
+      "total_units_recorded"
+    ]
+  },
+  "D4_anomali": {
+    "sel_samarinda_2022Q3_growth": 16,
+    "sel_samarinda_2022Q3_index": 8,
+    "vintage": {
+      "2025Q3": 8,
+      "2026Q3": 8
+    },
+    "building_type": {
+      "BESAR": 4,
+      "KECIL": 4,
+      "MENENGAH": 4,
+      "TOTAL": 4
+    },
+    "qc_flag_sekarang": {
+      "ok": 16
+    },
+    "kolom_anomali_ada_di_silver": [],
+    "nilai_growth": [
+      {
+        "building_type": "BESAR",
+        "vintage": "2025Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": -0.4785189577302706,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "BESAR",
+        "vintage": "2025Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 0.6602106461260693,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "KECIL",
+        "vintage": "2025Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": 1.1685340067057306,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "KECIL",
+        "vintage": "2025Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 1.250707444670773,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "MENENGAH",
+        "vintage": "2025Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": 0.6720028068481048,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "MENENGAH",
+        "vintage": "2025Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 0.9866702973888586,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "TOTAL",
+        "vintage": "2025Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": 0.2733985016341994,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "TOTAL",
+        "vintage": "2025Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 0.911181060538091,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "BESAR",
+        "vintage": "2026Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": -0.48,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "BESAR",
+        "vintage": "2026Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 0.66,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "KECIL",
+        "vintage": "2026Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": 1.17,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "KECIL",
+        "vintage": "2026Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 1.25,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "MENENGAH",
+        "vintage": "2026Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": 0.67,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "MENENGAH",
+        "vintage": "2026Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 0.99,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "TOTAL",
+        "vintage": "2026Q3",
+        "growth_type": "qoq",
+        "growth_value_pct": 0.27,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "TOTAL",
+        "vintage": "2026Q3",
+        "growth_type": "yoy",
+        "growth_value_pct": 0.91,
+        "qc_flag": "ok"
+      }
+    ],
+    "nilai_index": [
+      {
+        "building_type": "BESAR",
+        "vintage": "2025Q3",
+        "index_value": 107.91605178210456
+      },
+      {
+        "building_type": "KECIL",
+        "vintage": "2025Q3",
+        "index_value": 104.08699227846222
+      },
+      {
+        "building_type": "MENENGAH",
+        "vintage": "2025Q3",
+        "index_value": 102.1265662901392
+      },
+      {
+        "building_type": "TOTAL",
+        "vintage": "2025Q3",
+        "index_value": 105.26790762565396
+      },
+      {
+        "building_type": "BESAR",
+        "vintage": "2026Q3",
+        "index_value": 107.92
+      },
+      {
+        "building_type": "KECIL",
+        "vintage": "2026Q3",
+        "index_value": 104.09
+      },
+      {
+        "building_type": "MENENGAH",
+        "vintage": "2026Q3",
+        "index_value": 102.13
+      },
+      {
+        "building_type": "TOTAL",
+        "vintage": "2026Q3",
+        "index_value": 105.27
+      }
+    ]
+  }
+}

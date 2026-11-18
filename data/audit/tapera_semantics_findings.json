@@ -1,0 +1,76 @@
+{
+  "source_file": "sup-001_data-supply-perumahan.csv",
+  "rows": 274825,
+  "columns": 20,
+  "distinct_months": 78,
+  "month_min": "2020-06-01",
+  "month_max": "2026-11-01",
+  "distinct_projects": 33870,
+  "distinct_developers": 14622,
+  "distinct_province": 38,
+  "distinct_regency": 457,
+  "distinct_district": 2571,
+  "distinct_type": 2,
+  "full_row_duplicates": 2,
+  "grain_key_duplicates": 40,
+  "grain": [
+    "perumahan",
+    "pengembang",
+    "tipe_rumah",
+    "bulan"
+  ],
+  "units_by_status_column": {
+    "Subsidi-Kavling": 844740,
+    "Subsidi-Pembangunan": 7240,
+    "Subsidi-Dibooking": 28683,
+    "Subsidi-Ready": 44106,
+    "Subsidi-Terjual": 1890538,
+    "Komersil": 247318,
+    "Komersil-Pembangunan": 1809,
+    "Komersil-Dibooking": 15274,
+    "Komersil-Tersedia": 1737,
+    "Komersil-Terjual": 308568
+  },
+  "units_total_recorded": 3390013,
+  "headline_sup001_total": 3390002,
+  "matches_headline": false,
+  "headline_delta": 11,
+  "months_per_project": {
+    "min": 1,
+    "median": 6.0,
+    "mean": 7.97,
+    "max": 62,
+    "projects_with_more_than_1_month": 31115,
+    "projects_total": 34468
+  },
+  "terjual_monotonic_test": {
+    "projects_monotonic_non_decreasing": 7905,
+    "projects_with_decrease": 23210,
+    "interpretation": "Mayoritas proyek multi-bulan mengalami PENURUNAN nilai 'Terjual'. Kalau kolom ini counter kumulatif unit terjual, nilainya tidak boleh turun. Karena turun, kolom ini bukan counter kumulatif yang konsisten, melainkan rekaman status berkala per proyek yang tidak membentuk satu populasi unit yang sama antar bulan."
+  },
+  "double_counting_test": {
+    "sum_of_monthly_subsidi_terjual": 1890538,
+    "max_per_project_subsidi_terjual": 1089888,
+    "inflation_factor": 1.735,
+    "projects_where_sum_gt_max": 24277,
+    "interpretation": "Kalau jumlah per bulan jauh lebih besar dari jumlah per proyek per status, maka menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah."
+  },
+  "unit_level_identifiers_present": {
+    "id_lokasi column (per Blitz project id)": false,
+    "individual unit id": false,
+    "developer id": true,
+    "note": "SUP-001 hanya menyimpan id lokasi (perumahan), bukan id unit. Karena itu status per unit tidak dapat ditelusuri; rekonstruksi stok per bulan secara valid tidak mungkin dilakukan dari tabel ini."
+  },
+  "status_behaviour": {
+    "projects_with_kavling": 25067,
+    "projects_with_terjual": 27722,
+    "both": 23614
+  },
+  "classification": "rekaman status berkala per proyek (periodic project status record) - bukan snapshot stok bulunan, bukan event log unit-level",
+  "snapshot_reconstructable": false,
+  "stock_series_valid": false,
+  "reason": "Kolom 'updatedAt: Month' adalah waktu pencatatan/pembaruan status, bukan periode stok. Bukti: satu proyek muncul di banyak bulan (median 6, maks 62); jumlah 'Terjual' naik DAN turun antar bulan pada mayoritas proyek, sehingga baris-baris itu tidak menggambarkan satu populasi unit yang sama; menjumlahkan antar bulan memberi angka 1,7x lebih besar dari jumlah unit unik; dan tidak ada id unit maupun id_lokasi di file publikasi, sehingga unit tidak dapat ditelusuri. Karena itu stok historis per bulan TIDAK dapat direkonstruksi secara valid. Yang boleh dipakai: (a) rekaman status per proyek-bulan, (b) state terakhir per proyek.",
+  "duplicate_grain_groups": 39,
+  "duplicate_grain_rows": 79,
+  "duplicate_grain_explanation": "Kolom id_lokasi tidak dipublikasikan di CSV/XLSX, sehingga dua proyek dengan nama sama menjadi satu kunci. Baris konflik ditandai duplicate_grain_flag=true dan TIDAK boleh dijumlahkan tanpa keputusan bisnis."
+}

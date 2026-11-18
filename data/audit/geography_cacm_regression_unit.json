@@ -1,0 +1,243 @@
+{
+  "generated_at_utc": "2026-11-18T15:49:12+00:00",
+  "mode": "--unit",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "results": [
+    {
+      "test": "parse_kab_type",
+      "status": "PASS",
+      "detail": "parse_name('KAB BANDUNG') = ('KAB', 'BANDUNG')",
+      "nilai": null
+    },
+    {
+      "test": "parse_kota_type",
+      "status": "PASS",
+      "detail": "parse_name('KOTA BANDUNG') = ('KOTA', 'BANDUNG')",
+      "nilai": null
+    },
+    {
+      "test": "parse_kota_adm_type",
+      "status": "PASS",
+      "detail": "parse_name('KOTA ADM JAKARTA SELATAN') = ('KOTA', 'JAKARTA SELATAN')",
+      "nilai": null
+    },
+    {
+      "test": "parse_no_prefix",
+      "status": "PASS",
+      "detail": "parse_name('Bandung') = (None, 'BANDUNG')",
+      "nilai": null
+    },
+    {
+      "test": "token_kepulauan_normalised",
+      "status": "PASS",
+      "detail": "tokenize('KEPULAUAN RIAU') = ('KEP', 'RIAU')",
+      "nilai": null
+    },
+    {
+      "test": "token_legal_dropped",
+      "status": "PASS",
+      "detail": "tokenize('DAERAH ISTIMEWA YOGYAKARTA') = ('YOGYAKARTA',)",
+      "nilai": null
+    },
+    {
+      "test": "alias_type_kota",
+      "status": "PASS",
+      "detail": "alias_type('Kota Bandung') = KOTA",
+      "nilai": null
+    },
+    {
+      "test": "alias_type_kabupaten",
+      "status": "PASS",
+      "detail": "alias_type('Bandung') = KAB",
+      "nilai": null
+    },
+    {
+      "test": "registry_size",
+      "status": "PASS",
+      "detail": "kode di registry = 514 (master v1)",
+      "nilai": null
+    },
+    {
+      "test": "payload_outside_registry_excluded",
+      "status": "PASS",
+      "detail": "kode payload di luar registry = 65 (38 xx00 + 26 Papua baru + 9999)",
+      "nilai": null
+    },
+    {
+      "test": "type_conflict_recorded",
+      "status": "PASS",
+      "detail": "konflik tipe master/payload = [('6302', 'Kota Baru', 'Kotabaru')]",
+      "nilai": null
+    },
+    {
+      "test": "kotabaru_master_alias_dropped",
+      "status": "PASS",
+      "detail": "alias 6302 = [('Kotabaru', 'KAB', 'payload')]",
+      "nilai": null
+    },
+    {
+      "test": "pending_combined_names",
+      "status": "PASS",
+      "detail": "nama gabungan tanpa kode = {'1206': 'Toba', '7605': 'Pasangkayu', '8101': 'Kepulauan Tanimbar'}",
+      "nilai": null
+    },
+    {
+      "test": "province_resolve_DAERAH_ISTIMEWA_YO",
+      "status": "PASS",
+      "detail": "DAERAH ISTIMEWA YOGYAKARTA -> 34 (tier1:master_v1)",
+      "nilai": null
+    },
+    {
+      "test": "province_resolve_KEPULAUAN_BANGKA_B",
+      "status": "PASS",
+      "detail": "KEPULAUAN BANGKA BELITUNG -> 19 (tier1:master_v1)",
+      "nilai": null
+    },
+    {
+      "test": "province_resolve_KEPULAUAN_RIAU",
+      "status": "PASS",
+      "detail": "KEPULAUAN RIAU -> 21 (tier1:master_v1)",
+      "nilai": null
+    },
+    {
+      "test": "province_resolve_JAWA_BARAT",
+      "status": "PASS",
+      "detail": "JAWA BARAT -> 32 (tier1:master_v1)",
+      "nilai": null
+    },
+    {
+      "test": "ambiguous_rejected",
+      "status": "PASS",
+      "detail": "match_regency('BANDUNG') -> ambiguous_candidate_rejected ['3204', '3273']",
+      "nilai": null
+    },
+    {
+      "test": "cross_province_rejected",
+      "status": "PASS",
+      "detail": "match_regency('KAB BANDUNG', prov=63) -> cross_province_conflict_rejected kandidat 3204 (prov 32) != provinsi sumber 63",
+      "nilai": null
+    },
+    {
+      "test": "kota_not_mapped_to_kabupaten",
+      "status": "PASS",
+      "detail": "'KOTA BANDUNG' -> 3273",
+      "nilai": null
+    },
+    {
+      "test": "kabupaten_not_mapped_to_kota",
+      "status": "PASS",
+      "detail": "'KAB BANDUNG' -> 3204",
+      "nilai": null
+    },
+    {
+      "test": "source_pairs_457",
+      "status": "PASS",
+      "detail": "pasangan (provinsi, kabupaten) = 457",
+      "nilai": null
+    },
+    {
+      "test": "no_ambiguous_accepted",
+      "status": "PASS",
+      "detail": "kandidat ambigu = 0",
+      "nilai": null
+    },
+    {
+      "test": "no_cross_province_accepted",
+      "status": "PASS",
+      "detail": "konflik provinsi = 0",
+      "nilai": null
+    },
+    {
+      "test": "unresolved_exactly_3_wilayah",
+      "status": "PASS",
+      "detail": "unresolved = ['KAB KEPULAUAN TANIMBAR', 'KAB PASANGKAYU', 'KAB TOBA']",
+      "nilai": null
+    },
+    {
+      "test": "matched_454",
+      "status": "PASS",
+      "detail": "terpetakan = 454",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_BANDUNG",
+      "status": "PASS",
+      "detail": "KAB BANDUNG -> ['3204'] (harapan 3204)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KOTA_BANDUNG",
+      "status": "PASS",
+      "detail": "KOTA BANDUNG -> ['3273'] (harapan 3273)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_SOLOK",
+      "status": "PASS",
+      "detail": "KAB SOLOK -> ['1303'] (harapan 1303)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KOTA_BANJAR",
+      "status": "PASS",
+      "detail": "KOTA BANJAR -> ['3279'] (harapan 3279)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_SERANG",
+      "status": "PASS",
+      "detail": "KAB SERANG -> ['3604'] (harapan 3604)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_CIREBON",
+      "status": "PASS",
+      "detail": "KAB CIREBON -> ['3209'] (harapan 3209)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_BOGOR",
+      "status": "PASS",
+      "detail": "KAB BOGOR -> ['3201'] (harapan 3201)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_KOTABARU",
+      "status": "PASS",
+      "detail": "KAB KOTABARU -> ['6302'] (harapan 6302)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KOTA_ADM_JAKARTA_SELATAN",
+      "status": "PASS",
+      "detail": "KOTA ADM JAKARTA SELATAN -> ['3171'] (harapan 3171)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KOTA_ADM_JAKARTA_BARAT",
+      "status": "PASS",
+      "detail": "KOTA ADM JAKARTA BARAT -> ['3174'] (harapan 3174)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_LABUHANBATU",
+      "status": "PASS",
+      "detail": "KAB LABUHANBATU -> ['1207'] (harapan 1207)",
+      "nilai": null
+    },
+    {
+      "test": "golden_KAB_PANGKAJENE_KEPULAUAN",
+      "status": "PASS",
+      "detail": "KAB PANGKAJENE KEPULAUAN -> ['7309'] (harapan 7309)",
+      "nilai": null
+    },
+    {
+      "test": "tier_evidence_documented",
+      "status": "PASS",
+      "detail": "distribusi tier = {1.0: 438, 3.0: 15, nan: 3, 2.0: 1}",
+      "nilai": null
+    }
+  ]
+}

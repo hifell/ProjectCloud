@@ -1,0 +1,14 @@
+dataset,measure,source_value,silver_value,delta,status
+bank_indonesia/fact_price_index,jumlah baris sumber vs Silver,2680,2680,0.0,LOLOS_VALIDASI
+bank_indonesia/fact_price_growth,jumlah baris sumber vs Silver,4864,4864,0.0,LOLOS_VALIDASI
+bank_indonesia/fact_price_index,nilai indeks & tahun observasi tidak berubah saat transformasi,2680 baris (2 vintage),"2680 baris, index_value identik",0.0,LOLOS_VALIDASI
+bps/fact_housing_backlog,cakupan wilayah kab/kota (tabel BPS 514 vs ekstraksi PDF),514,509,9.0,LOLOS_DENGAN_CATATAN
+bps/fact_housing_backlog,tahun observasi (tidak diubah jadi triwulanan),2025;2026,2025;2026,0.0,LOLOS_VALIDASI
+bp_tapera/fact_supply_event,"total rekaman status unit (indikator administratif, bukan stok)",3390013,3390013,0.0,LOLOS_VALIDASI
+bp_tapera/fact_supply_province_monthly_events,inflasi jumlah bila dijumlahkan lintas bulan (indikasi double counting),1.0,1.735,0.735,LOLOS_DENGAN_CATATAN
+bank_indonesia/fact_price_growth,label area unik (fragmen TABEL 3 digabung ke satu seri),21,19,-2.0,LOLOS_VALIDASI
+bank_indonesia/fact_price_growth,baris pertumbuhan (tidak ada baris hilang saat konsolidasi label),4864,4864,0.0,LOLOS_VALIDASI
+bank_indonesia/fact_price_index,"kode geografi agregat 'GABUNGAN 18 KOTA' (sebelumnya '99', kini NULL)",99 (salah semantik),NULL,0.0,LOLOS_VALIDASI
+bps/fact_socioeconomic,"baris per level geografis (level dari kode_mentah, bukan tebakan nama)",national=3;province=106;regency=514,national=3;province=106;regency=514,0.0,LOLOS_VALIDASI
+bps/fact_housing_backlog,"baris karantina (label sumber terpotong, tanpa kode wilayah)",28,28,0.0,LOLOS_DENGAN_CATATAN
+bps/fact_housing_backlog,"baris dengan label sumber diperbaiki ('NA NA'), teks mentah disimpan",0,0,0.0,LOLOS_VALIDASI

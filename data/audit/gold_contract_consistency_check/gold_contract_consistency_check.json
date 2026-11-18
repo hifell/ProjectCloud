@@ -1,0 +1,166 @@
+{
+  "generated_at_utc": "2026-11-18T10:57:00+00:00",
+  "documents_checked": [
+    "gold_dashboard_mapping.md",
+    "gold_data_contracts.md",
+    "gold_decision_freeze.md",
+    "gold_human_decision_review.md",
+    "gold_implementation_plan.md",
+    "gold_join_matrix.md",
+    "gold_layer_design.md",
+    "gold_open_decisions.md",
+    "gold_pre_freeze_audit.md",
+    "gold_quality_rules.md"
+  ],
+  "core_documents": [
+    "gold_implementation_plan.md",
+    "gold_data_contracts.md",
+    "gold_join_matrix.md",
+    "gold_quality_rules.md"
+  ],
+  "summary": {
+    "total": 23,
+    "pass": 23,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "C-01",
+      "desc": "Tidak ada karakter CJK di dokumen Gold",
+      "status": "PASS",
+      "detail": "0 kemunculan"
+    },
+    {
+      "id": "C-02",
+      "desc": "Cakupan anomali 16 baris disebut di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-03",
+      "desc": "Tidak ada sisa '8 baris anomali'",
+      "status": "PASS",
+      "detail": "0 kemunculan"
+    },
+    {
+      "id": "C-04",
+      "desc": "Kedua tipe pertumbuhan (qoq & yoy) disebut di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-05",
+      "desc": "Aturan validator mencakup qoq dan yoy (quality rules + implementation plan)",
+      "status": "PASS",
+      "detail": "V-96 / T-PG-14"
+    },
+    {
+      "id": "C-06",
+      "desc": "Ambang deteksi 0,05 poin persen di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-07",
+      "desc": "Nama flag anomali kanonik `anomaly_rebase_2002_2018`",
+      "status": "PASS",
+      "detail": "kanonik di 4 dokumen inti"
+    },
+    {
+      "id": "C-08",
+      "desc": "Angka `event_id` 274.822 distinct / 274.825 baris konsisten di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-09",
+      "desc": "Surrogate PK `supply_event_key` disebut di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-10",
+      "desc": "`duplicate_class` disebut di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-11",
+      "desc": "Quality rules melarang penghapusan/penyatuan baris event dobel tanpa bukti",
+      "status": "PASS",
+      "detail": "V-94 / V-98"
+    },
+    {
+      "id": "C-12",
+      "desc": "Angka 33.870 dan 34.470 konsisten di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-13",
+      "desc": "33.870 tidak disebut 'jumlah proyek unik' (kecuali pada larangan eksplisit)",
+      "status": "PASS",
+      "detail": "0 pelanggaran"
+    },
+    {
+      "id": "C-14",
+      "desc": "Kalimat coverage_note terkunci ada di kontrak + rencana + tinjauan",
+      "status": "PASS",
+      "detail": "dokumen: gold_data_contracts.md, gold_decision_freeze.md, gold_human_decision_review.md, gold_implementation_plan.md, gold_layer_design.md, gold_open_decisions.md, gold_quality_rules.md"
+    },
+    {
+      "id": "C-15",
+      "desc": "Pemisahan ledger 2.224 vs tabel Silver 2.212 di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-16",
+      "desc": "D1: `join_eligible` dan 26 entri Papua (D1-e) di 4 dokumen inti",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-17",
+      "desc": "Item terbuka D1-e terdaftar di dokumen kunci",
+      "status": "PASS",
+      "detail": "dokumen: gold_data_contracts.md, gold_decision_freeze.md, gold_human_decision_review.md, gold_implementation_plan.md, gold_join_matrix.md, gold_layer_design.md, gold_open_decisions.md, gold_quality_rules.md"
+    },
+    {
+      "id": "C-18",
+      "desc": "Item terbuka D3-f & D3-g terdaftar",
+      "status": "PASS",
+      "detail": "D3-f: gold_data_contracts.md, gold_decision_freeze.md, gold_human_decision_review.md, gold_implementation_plan.md, gold_layer_design.md, gold_open_decisions.md, gold_quality_rules.md | D3-g: gold_data_contracts.md, gold_decision_freeze.md, gold_human_decision_review.md, gold_implementation_plan.md, gold_open_decisions.md, gold_quality_rules.md"
+    },
+    {
+      "id": "C-19",
+      "desc": "D1–D4 tidak berstatus APPROVED di dokumen mana pun",
+      "status": "PASS",
+      "detail": "0 pelanggaran"
+    },
+    {
+      "id": "C-20",
+      "desc": "Aturan V-93 … V-99 terdefinisi di quality rules",
+      "status": "PASS",
+      "detail": "ok"
+    },
+    {
+      "id": "C-21",
+      "desc": "Dokumen inti merujuk dokumen tinjauan manusia",
+      "status": "PASS",
+      "detail": "dokumen: gold_data_contracts.md, gold_decision_freeze.md, gold_implementation_plan.md, gold_join_matrix.md, gold_layer_design.md, gold_open_decisions.md, gold_quality_rules.md"
+    },
+    {
+      "id": "C-22",
+      "desc": "Angka 21/36/72 dipakai pada level yang benar",
+      "status": "PASS",
+      "detail": "0 pelanggaran"
+    },
+    {
+      "id": "C-23",
+      "desc": "Tidak ada klaim tabel Gold sudah dibuat",
+      "status": "PASS",
+      "detail": "0 pelanggaran"
+    }
+  ]
+}
