@@ -40,13 +40,18 @@ TABLES = {
 }
 
 
+# Tabel yang didistribusikan lewat jalur terpisah (lihat
+# docs/data_distribution_policy.md). Tidak ikut di-commit, jadi boleh absen.
+EXTERNAL_TABLES = {"gold_price_index", "gold_price_growth"}
+
+
 @lru_cache(maxsize=None)
 def load(table: str):
     import pandas as pd
 
     path = PARQUET / f"{table}.parquet"
     if not path.exists():
-        raise FileNotFoundError(f"tabel tidak ada: {table}")
+        raise FileNotFoundError(f"tabel tidak tersedia: {table}")
     return pd.read_parquet(path)
 
 
@@ -94,6 +99,20 @@ def _limit(params: dict, default: int = 500, maximum: int = 5000) -> int:
 
 def route(method: str, path: str, params: dict | None = None) -> tuple[int, dict]:
     """Inti API: (status_code, payload)."""
+    try:
+        return _dispatch(method, path, params)
+    except FileNotFoundError as exc:
+        table = str(exc).split(":")[-1].strip()
+        return 503, {
+            "error": "table_not_available_in_repo",
+            "table": table,
+            "hint": ("Tabel ini didistribusikan lewat jalur terpisah. "
+                     "Lihat docs/data_distribution_policy.md."),
+        }
+
+
+def _dispatch(method: str, path: str, params: dict | None = None) -> tuple[int, dict]:
+    """Implementasi rute (lihat route untuk penanganan error)."""
     params = params or {}
     if method != "GET":
         return 405, {"error": "method_not_allowed"}
@@ -235,13 +254,23 @@ def selftest() -> int:
         ("/exceptions", {}),
         ("/tidak-ada", {}),
     ]
+    missing_required = [
+        name for name in sorted(set(TABLES) - EXTERNAL_TABLES)
+        if not (PARQUET / f"{name}.parquet").exists()
+    ]
     failed = 0
     for path, params in cases:
         status, payload = route("GET", path, params)
-        ok = 200 <= status < 300 or path == "/tidak-ada"
+        external_absent = status == 503 and isinstance(payload, dict) \
+            and payload.get("table") in EXTERNAL_TABLES
+        ok = (200 <= status < 300) or path == "/tidak-ada" or external_absent
         failed += 0 if ok else 1
         n = payload.get("count", "-") if isinstance(payload, dict) else "-"
-        print(f"[{'OK' if ok else 'FAIL'}] {status} {path} count={n}")
+        note = " (tabel eksternal absen - jalur terpisah)" if external_absent else ""
+        print(f"[{'OK' if ok else 'FAIL'}] {status} {path} count={n}{note}")
+    if missing_required:
+        failed += 1
+        print(f"[FAIL] tabel wajib hilang dari repo: {missing_required}")
     print(f"\nselftest: {len(cases) - failed}/{len(cases)} OK")
     return 1 if failed else 0
 

@@ -47,8 +47,24 @@ def warn(name: str, ok: bool, detail: str, expected=None, actual=None) -> bool:
     return ok
 
 
+# Tabel yang didistribusikan lewat jalur terpisah (docs/data_distribution_policy.md)
+EXTERNAL_TABLES = {"gold_price_index", "gold_price_growth"}
+
+
 def load(name: str) -> pd.DataFrame:
     return pd.read_parquet(PARQUET / f"{name}.parquet")
+
+
+def skip(name: str, detail: str) -> None:
+    """Tabel tidak ada di repo ini (jalur distribusi terpisah) - uji dilewati."""
+    RESULTS.append({
+        "test": name,
+        "status": "SKIPPED",
+        "detail": detail,
+        "expected": None,
+        "actual": None,
+    })
+    print(f"[SKIP] {name}: {detail}")
 
 
 def dup_count(df: pd.DataFrame, cols: list[str]) -> int:
@@ -474,8 +490,17 @@ def main() -> int:
     validate_successor(load("dim_wilayah_successor"), geo)
     per = load("dim_period")
     validate_period(per)
-    validate_price_index(load("gold_price_index"), geo, per)
-    validate_price_growth(load("gold_price_growth"), geo)
+
+    absent = sorted(n for n in EXTERNAL_TABLES if not (PARQUET / f"{n}.parquet").exists())
+    if "gold_price_index" in absent:
+        skip("T-PI-price_index", "gold_price_index tidak ada di repo (jalur distribusi terpisah)")
+    else:
+        validate_price_index(load("gold_price_index"), geo, per)
+    if "gold_price_growth" in absent:
+        skip("T-PG-price_growth", "gold_price_growth tidak ada di repo (jalur distribusi terpisah)")
+    else:
+        validate_price_growth(load("gold_price_growth"), geo)
+
     validate_backlog(load("gold_housing_backlog"), geo)
     validate_condition(load("gold_housing_condition"), geo)
     validate_socioeconomic(load("gold_socioeconomic"), geo)
@@ -484,17 +509,23 @@ def main() -> int:
 
     failed = [r for r in RESULTS if r["status"] == "FAIL"]
     warned = [r for r in RESULTS if r["status"] == "WARNING"]
+    skipped = [r for r in RESULTS if r["status"] == "SKIPPED"]
     report = {
         "generated_at_utc": now_utc(),
         "total": len(RESULTS),
-        "passed": len(RESULTS) - len(failed) - len(warned),
+        "passed": len(RESULTS) - len(failed) - len(warned) - len(skipped),
         "warnings": len(warned),
+        "skipped": len(skipped),
         "failed": len(failed),
+        "skipped_tables": absent,
         "results": RESULTS,
     }
     AUDIT_GOLD.mkdir(parents=True, exist_ok=True)
     json_dump(report, AUDIT_GOLD / "gold_validation.json")
-    print(f"\n{report['passed']} PASS, {report['warnings']} WARNING, {report['failed']} FAIL")
+    print(f"\n{report['passed']} PASS, {report['warnings']} WARNING, "
+          f"{report['skipped']} SKIPPED, {report['failed']} FAIL")
+    if absent:
+        print(f"tabel tidak ada di repo (jalur distribusi terpisah): {absent}")
     print(f"tulis {AUDIT_GOLD / 'gold_validation.json'}")
     return 1 if failed else 0
 

@@ -1,9 +1,11 @@
 {
-  "generated_at_utc": "2026-11-18T17:39:03+00:00",
+  "generated_at_utc": "2026-11-18T18:04:31+00:00",
   "total": 128,
   "passed": 124,
   "warnings": 4,
+  "skipped": 0,
   "failed": 0,
+  "skipped_tables": [],
   "results": [
     {
       "test": "T-GEO-01_rows",
