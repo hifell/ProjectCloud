@@ -93,9 +93,28 @@ Repository ini **Private**: akses butuh collaborator (lihat §12).
 Dataset Gold sudah ada di repo pada `data/gold/parquet/` (8 dari 10 tabel).
 
 Dua tabel turunan BI (`gold_price_index.parquet`, `gold_price_growth.parquet`)
-tidak ikut di-commit karena hak redistribusinya belum terverifikasi. Cara
-memperolehnya: transfer terpisah dari Anggota 1, atau unduh ulang dari sumber
-publik BI lalu bangun ulang. Detailnya di `docs/data_distribution_policy.md`.
+tidak ikut di-commit karena hak redistribusinya belum terverifikasi
+(`docs/data_distribution_policy.md`). Setelah dua file itu ada di folder,
+seluruh endpoint dan seluruh uji validator aktif penuh.
+
+Cara memperolehnya (pilih salah satu):
+
+1. **Transfer terpisah dari Anggota 1** (paling cepat):
+
+   ```bash
+   cp <jalur>/gold_price_index.parquet  data/gold/parquet/
+   cp <jalur>/gold_price_growth.parquet data/gold/parquet/
+   ```
+
+2. **Unduh ulang dari sumber publik BI**, lalu bangun ulang dengan pipeline
+   (`docs/local_pipeline_guide.md`).
+
+Sebelum dua file itu tersedia:
+- `python3 scripts/gold_api.py --selftest` tetap **14/14 OK**; endpoint harga
+  (`/price-index`, `/price-growth`, `/price-trend`, `/city-comparison`)
+  membalas HTTP 503 dengan pesan `table_not_available_in_repo`.
+- `python3 scripts/validate_gold.py` melaporkan **2 SKIPPED** (bukan FAIL) untuk
+  dua tabel tersebut; sisanya tetap diuji.
 
 Cek isi folder:
 
@@ -149,8 +168,10 @@ python3 scripts/validate_gold.py
 ```
 
 Validator menulis hasil ke `data/audit/gold/gold_validation.json`.
-Status terakhir: **PASS=124, WARNING=4, FAIL=0** (WARNING = keputusan data yang
-masih menunggu tanda tangan manusia, bukan kegagalan).
+Status terakhir (lengkap, 10 tabel): **PASS=124, WARNING=4, FAIL=0**.
+WARNING = keputusan data yang masih menunggu tanda tangan manusia, bukan
+kegagalan. Jika dua tabel BI belum tersedia, hasilnya **PASS=97, WARNING=3,
+SKIPPED=2, FAIL=0**.
 
 ## 9. Baca Gold Parquet langsung
 

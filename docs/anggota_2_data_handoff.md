@@ -17,8 +17,15 @@ pemakaiannya.
 | API lokal (opsional) | `python3 scripts/gold_api.py --serve --port 8080` |
 | Contoh query | Bagian 5 dokumen ini |
 
-Semua tabel Gold **sudah divalidasi** (validator kontrak: 127 uji, 0 gagal).
-Status keputusan manusia ada di kolom `decision_status` - baca bagian 7.
+Semua tabel Gold **sudah divalidasi** (validator kontrak: 124 PASS / 4 WARNING /
+0 FAIL; WARNING = keputusan manusia yang belum ditandatangani). Status keputusan
+manusia ada di kolom `decision_status` - baca bagian 7.
+
+Dua tabel turunan Bank Indonesia (`gold_price_index`, `gold_price_growth`) tidak
+ikut di-commit repo karena hak redistribusinya belum terverifikasi - lihat
+`docs/data_distribution_policy.md`. Sebelum dua file itu disalin ke
+`data/gold/parquet/`, endpoint harga membalas HTTP 503
+(`table_not_available_in_repo`) dan validator menandai 2 uji sebagai SKIPPED.
 
 ---
 

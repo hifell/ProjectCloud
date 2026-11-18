@@ -36,6 +36,19 @@ Metadata kedua tabel (skema, jumlah baris, definisi kolom, contoh nilai) sudah
 tersedia di `docs/gold_final_data_dictionary.md`, sehingga kerangka analisis bisa
 dimulai sebelum file-nya tersedia.
 
+Setelah dua file itu ada di `data/gold/parquet/`:
+- `python3 scripts/gold_api.py --selftest` -> 14/14 OK (seluruh endpoint aktif)
+- `python3 scripts/validate_gold.py` -> 124 PASS / 4 WARNING / 0 FAIL
+
+Sebelum dua file itu tersedia:
+- selftest tetap 14/14 OK; endpoint harga membalas HTTP 503
+  (`table_not_available_in_repo`)
+- validator -> 97 PASS / 3 WARNING / 2 SKIPPED / 0 FAIL
+
+Status repository: **Private** (bukan Public). Jika pemilik memutuskan dua tabel BI
+boleh masuk repo (repo private, collaborator terbatas), cukup hapus aturan
+`.gitignore` untuk kedua file itu lalu `git add -f` keduanya.
+
 ## Aturan atribusi
 
 - BPS: "Sumber: Badan Pusat Statistik (BPS), [judul publikasi], [tahun]" +
