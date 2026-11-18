@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment / secrets (jangan pernah commit .env asli)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+credentials.json
+secrets/
+
+# Data yang TIDAK dibagikan (lisensi / ukuran / turunan mentah)
+data/raw/
+data/silver/
+data/preview/
+data/processed/
+data/audit/per_dataset/
+data/audit/backlog_reconciliation.csv
+data/audit/geography_mapping_audit.csv
+
+# Tabel Gold turunan Bank Indonesia (SHPR): hak redistribusi belum terverifikasi.
+# Didapatkan lewat jalur terpisah - lihat docs/data_distribution_policy.md
+data/gold/parquet/gold_price_index.parquet
+data/gold/parquet/gold_price_growth.parquet
+
+# Backup & cache
+backups/
+backup/
+spark-warehouse/
+metastore_db/
+derby.log
+*.lck
+.tmp/
+
+# Tooling lokal (JDK, jar hasil unduhan, archive)
+/tools/
+*.tar.gz
+*.tgz
+
+# Log & OS
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
