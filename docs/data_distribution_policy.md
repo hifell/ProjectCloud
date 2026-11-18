@@ -49,6 +49,12 @@ Status repository: **Private** (bukan Public). Jika pemilik memutuskan dua tabel
 boleh masuk repo (repo private, collaborator terbatas), cukup hapus aturan
 `.gitignore` untuk kedua file itu lalu `git add -f` keduanya.
 
+Artefak audit turunan BI yang juga tidak di-commit:
+`data/audit/gold_pre_freeze_audit/bi_growth_recomputed.csv` (4.105 baris nilai
+pertumbuhan hasil rekomputasi dari indeks SHPR). Artefak audit lain di repo
+hanya berisi metadata struktural (jumlah baris, ambang, status) - bukan nilai
+data mentah.
+
 ## Aturan atribusi
 
 - BPS: "Sumber: Badan Pusat Statistik (BPS), [judul publikasi], [tahun]" +

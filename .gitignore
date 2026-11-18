@@ -29,6 +29,7 @@ data/audit/geography_mapping_audit.csv
 # Didapatkan lewat jalur terpisah - lihat docs/data_distribution_policy.md
 data/gold/parquet/gold_price_index.parquet
 data/gold/parquet/gold_price_growth.parquet
+data/audit/gold_pre_freeze_audit/bi_growth_recomputed.csv
 
 # Backup & cache
 backups/
