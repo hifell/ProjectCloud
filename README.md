@@ -42,7 +42,8 @@ siap di `data/gold/parquet/`.
 ├── docs/                    # panduan pipeline, kamus data, handoff, laporan uji
 ├── scripts/                 # pipeline, builder Gold, validator, API
 ├── libs/                    # jar Delta (untuk pipeline Silver penuh)
-├── requirements.txt
+├── requirements.txt            # dependency inti (pandas/pyarrow/numpy)
+├── requirements-pipeline.txt   # opsional: pyspark untuk pipeline penuh
 └── .env.example
 ```
 
@@ -67,7 +68,8 @@ Tabel Gold:
 ## 4. Persyaratan
 
 - Python 3.10+ (terverifikasi 3.12)
-- `pandas`, `pyarrow`, `numpy` (lihat `requirements.txt`)
+- `pandas`, `pyarrow`, `numpy` (lihat `requirements.txt`). Dependency pipeline
+  penuh (pyspark) dipisah di `requirements-pipeline.txt`
 - JDK 17 **hanya** bila menjalankan pipeline Silver/Gold penuh (Spark 3.4.4 +
   Delta 2.4.0 tidak kompatibel JDK 21). Untuk baca Parquet + API, JDK tidak
   diperlukan.

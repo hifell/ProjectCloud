@@ -5,6 +5,9 @@ pandas==2.3.3
 pyarrow==24.0.0
 numpy==2.5.4
 
-# Opsional: hanya bila ingin menjalankan pipeline Silver/Gold penuh (butuh JDK 17
-# dan jar Delta di libs/). Anggota 2 tidak perlu ini untuk mulai bekerja.
-pyspark==3.4.4
+# Opsional (pipeline Silver/Gold penuh): lihat requirements-pipeline.txt
+# - butuh JDK 17 (Spark 3.4.4 + Delta 2.4.0 tidak kompatibel JDK 21)
+# - pyspark 3.4.4 hanya punya wheel untuk Python <= 3.11
+# - Delta jars ada di libs/ (delta-core_2.12-2.4.0.jar, delta-storage-2.4.0.jar)
+#
+# Anggota 2 tidak memerlukan ini untuk mulai bekerja.

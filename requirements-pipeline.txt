@@ -1,0 +1,12 @@
+# Dependency OPSIONAL - hanya untuk menjalankan pipeline Silver/Gold penuh.
+#
+# Syarat:
+#   - Python <= 3.11 (pyspark 3.4.4 tidak punya wheel untuk 3.12)
+#   - JDK 17 (Spark 3.4.4 + Delta 2.4.0 tidak kompatibel JDK 21)
+#   - jar Delta sudah tersedia di libs/
+#
+# Pip install:
+#   pip install -r requirements.txt -r requirements-pipeline.txt
+#
+# Anggota 2 tidak perlu ini untuk membaca Gold Parquet atau menjalankan API.
+pyspark==3.4.4
