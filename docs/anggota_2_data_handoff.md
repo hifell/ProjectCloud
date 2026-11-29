@@ -21,11 +21,10 @@ Semua tabel Gold **sudah divalidasi** (validator kontrak: 124 PASS / 4 WARNING /
 0 FAIL; WARNING = keputusan manusia yang belum ditandatangani). Status keputusan
 manusia ada di kolom `decision_status` - baca bagian 7.
 
-Dua tabel turunan Bank Indonesia (`gold_price_index`, `gold_price_growth`) tidak
-ikut di-commit repo karena hak redistribusinya belum terverifikasi - lihat
-`docs/data_distribution_policy.md`. Sebelum dua file itu disalin ke
-`data/gold/parquet/`, endpoint harga membalas HTTP 503
-(`table_not_available_in_repo`) dan validator menandai 2 uji sebagai SKIPPED.
+Dua tabel turunan Bank Indonesia (`gold_price_index`, `gold_price_growth`) **sudah
+ikut di-commit** ke repo (keputusan owner 2026-11-29; repo tetap private - lihat
+`docs/data_distribution_policy.md`). Jadi seluruh 10 tabel Gold tersedia setelah
+clone, endpoint harga aktif, dan validator tidak menandai SKIPPED.
 
 ---
 

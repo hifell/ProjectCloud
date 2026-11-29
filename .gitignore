@@ -26,9 +26,8 @@ data/audit/backlog_reconciliation.csv
 data/audit/geography_mapping_audit.csv
 
 # Tabel Gold turunan Bank Indonesia (SHPR): hak redistribusi belum terverifikasi.
-# Didapatkan lewat jalur terpisah - lihat docs/data_distribution_policy.md
-data/gold/parquet/gold_price_index.parquet
-data/gold/parquet/gold_price_growth.parquet
+# Commit ke repo PRIVATE atas keputusan owner (2026-11-29) - lihat
+# docs/data_distribution_policy.md. Jangan dipublikasikan ke repo publik.
 data/audit/gold_pre_freeze_audit/bi_growth_recomputed.csv
 
 # Backup & cache

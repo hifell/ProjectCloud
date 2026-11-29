@@ -90,31 +90,22 @@ Repository ini **Private**: akses butuh collaborator (lihat §12).
 
 ## 6. Mendapatkan dataset Gold
 
-Dataset Gold sudah ada di repo pada `data/gold/parquet/` (8 dari 10 tabel).
+Dataset Gold sudah ada di repo pada `data/gold/parquet/` (**10 dari 10 tabel**,
+lengkap termasuk `gold_price_index.parquet` dan `gold_price_growth.parquet`).
 
-Dua tabel turunan BI (`gold_price_index.parquet`, `gold_price_growth.parquet`)
-tidak ikut di-commit karena hak redistribusinya belum terverifikasi
-(`docs/data_distribution_policy.md`). Setelah dua file itu ada di folder,
-seluruh endpoint dan seluruh uji validator aktif penuh.
+Clone repo ini (private, butuh akses collaborator) lalu:
 
-Cara memperolehnya (pilih salah satu):
+```bash
+ls data/gold/parquet/   # 10 file .parquet
+```
 
-1. **Transfer terpisah dari Anggota 1** (paling cepat):
-
-   ```bash
-   cp <jalur>/gold_price_index.parquet  data/gold/parquet/
-   cp <jalur>/gold_price_growth.parquet data/gold/parquet/
-   ```
-
-2. **Unduh ulang dari sumber publik BI**, lalu bangun ulang dengan pipeline
-   (`docs/local_pipeline_guide.md`).
-
-Sebelum dua file itu tersedia:
-- `python3 scripts/gold_api.py --selftest` tetap **14/14 OK**; endpoint harga
-  (`/price-index`, `/price-growth`, `/price-trend`, `/city-comparison`)
-  membalas HTTP 503 dengan pesan `table_not_available_in_repo`.
-- `python3 scripts/validate_gold.py` melaporkan **2 SKIPPED** (bukan FAIL) untuk
-  dua tabel tersebut; sisanya tetap diuji.
+Seluruh endpoint API dan seluruh uji validator aktif penuh tanpa langkah
+tambahan. Jika dua tabel harga BI tidak ada (mis. clone lama sebelum
+2026-11-29), endpoint harga membalas HTTP 503
+(`table_not_available_in_repo`) dan validator menandai 2 uji sebagai SKIPPED -
+bukan FAIL. Cara memperolehnya: transfer terpisah dari Anggota 1, atau unduh
+ulang dari sumber publik BI lalu bangun ulang dengan pipeline
+(`docs/local_pipeline_guide.md`). Status distributisi: `docs/data_distribution_policy.md`.
 
 Cek isi folder:
 
