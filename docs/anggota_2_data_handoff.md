@@ -1,9 +1,16 @@
-# Data Handoff untuk Anggota 2 (Data Analyst / Dashboard)
+# Data Handoff untuk Anggota 2 (Data Analyst & Frontend Developer)
 
 Dokumen ini adalah kontrak akses data untuk layer Gold. Target pembaca:
 Anggota 2 yang membangun dashboard/analisis. **Person 1 tidak membangun
 frontend** - berikut adalah data yang tersedia, cara membacanya, dan batas
 pemakaiannya.
+
+> **Batas dokumen ini.** Isinya mencakup data, query, dan visualisasi.
+> Pembuatan model prediksi, evaluasi model, drift/retraining, dan API
+> prediksi adalah jobdesk **Anggota 3** - lihat
+> `docs/anggota_3_ml_handoff.md`. Kalau kamu butuh angka prediksi untuk
+> ditampilkan di dashboard, ambil dari API prediksi milik Anggota 3, bukan
+> menghitung sendiri di frontend.
 
 ---
 
@@ -84,7 +91,8 @@ Aturan join yang wajib dijaga:
 | Tren historis | `gold_price_index` + `gold_price_growth` | join via `period` (quarter) |
 | Backlog & kondisi perumahan | `gold_housing_backlog`, `gold_housing_condition` | dua tipe backlog **tidak boleh dijumlahkan** |
 | Data supply valid | `gold_supply_project_latest` | status terakhir tercatat, **bukan stok** |
-| Data prediksi | - | **belum ada model tervalidasi**; gunakan `is_forecasting_eligible` pada `gold_price_growth` sebagai pagar |
+| Data prediksi | - | **belum ada model tervalidasi** - itu keluaran API prediksi milik **Anggota 3** (`docs/anggota_3_ml_handoff.md`). Sambil menunggu, pakai `is_forecasting_eligible` pada `gold_price_growth` sebagai pagar |
+| Filter wajib saat pakai tabel harga | `gold_price_index`, `gold_price_growth` | `vintage` (jangan gabung 2 vintage), `series_type`, `qc_flag`, `is_forecasting_eligible` - detail lengkap di `docs/anggota_3_ml_handoff.md` §4 |
 
 ---
 
@@ -204,8 +212,11 @@ jadi re-run `python3 scripts/run_gold_pipeline.py --force` cukup.
 
 ## 9. Yang belum tersedia (bisa diminta ke Person 1)
 
-- Model prediksi harga (belum ada model tervalidasi).
+- Model prediksi harga (belum ada model tervalidasi) - jobdesk Anggota 3,
+  keluaran lewat API prediksinya.
 - Tabel supply event bulanan (`gold_supply_project_event`) dan agregat
   provinsi/kabupaten per bulan (butuh D3 disetujui).
 - Snapshot resmi Tapera per wilayah (SUP-002/003) - status OPEN.
 - Data BI di luar SHPR Primer (IHPP CPI, dsb.) - tidak diimpor.
+- Harga satuan per unit properti (data listing) - ditolak di
+  `docs/Dataset_Decision.md`; yang tersedia hanya indeks.

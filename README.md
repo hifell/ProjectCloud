@@ -22,14 +22,25 @@ dari awal.
 
 ## 2. Pembagian jobdesk
 
-| Anggota | Jobdesk | Status |
-|---|---|---|
-| Anggota 1 | Pipeline Raw→Bronze→Silver→Gold, validator, kamus data, API inti, dokumentasi | **Selesai (local-first)** |
-| Anggota 2 | Analisis data, dashboard/frontend, model prediksi, interpretasi | **Mulai di repo ini** |
-| Tim infra (Ops) | Deployment Azure, CI/CD, scheduling, hardening API | Tertunda (lihat `docs/person_1_completion_report.md` §7) |
+| Anggota | Jobdesk | Output | Status di repo ini |
+|---|---|---|---|
+| Anggota 1 | Data Engineer & Cloud Engineer: akumulasi & audit data, pipeline ingestion/cleaning, struktur Bronze/Silver/Gold, Parquet, ADF, ADLS Gen2, deployment infrastruktur | Pipeline data yang bisa dijalankan ulang otomatis | Lapisan data **Selesai (local-first)**; tier cloud (ADF, ADLS, deployment) **belum** |
+| Anggota 2 | Data Analyst & Frontend Developer: eksplorasi & analisis data, indikator harga & tren properti, visualisasi & dashboard, frontend website, integrasi dashboard dengan API dari Azure Functions | Dashboard interaktif yang menampilkan hasil analisis dan prediksi | Data siap pakai di `data/gold/parquet/`; handoff: `docs/anggota_2_data_handoff.md` |
+| Anggota 3 | Data Scientist & Backend/ML Engineer: fitur & target prediksi, model prediksi harga individual, model tren regional, training/testing/evaluasi, data drift & retraining, backend + Azure Functions untuk API prediksi | Model yang tervalidasi dan API untuk menyajikan hasil prediksi | Data siap pakai di `data/gold/parquet/`; handoff: `docs/anggota_3_ml_handoff.md` |
 
-Anggota 2 **tidak perlu** menjalankan ulang Raw→Silver→Gold. Dataset Gold sudah
-siap di `data/gold/parquet/`.
+Anggota 2 dan 3 **tidak perlu** menjalankan ulang Raw→Silver→Gold. Dataset Gold
+sudah siap di `data/gold/parquet/` (10 tabel).
+
+Batas tanggung jawab antar anggota:
+
+- **Anggota 1** membangun pipeline data, validator, kamus data, dan API data
+  read-only (`scripts/gold_api.py`).
+- **Anggota 2** membangun dashboard dan mengonsumsi API (data + hasil prediksi).
+- **Anggota 3** membangun model prediksi dan **API prediksi** (Azure Functions).
+  API prediksi adalah miliknya; `gold_api.py` hanya menyajikan data Gold.
+
+Deployment Azure (ADF, ADLS Gen2, CI/CD, scheduling) belum ada di repo ini -
+lihat `docs/person_1_completion_report.md` §7.
 
 ## 3. Struktur direktori
 
