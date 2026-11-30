@@ -47,10 +47,11 @@ Tanggal akses semua URL di bawah: **2026-11-14**.
 | Lisensi | "Hak Cipta © 2023 Badan Pusat Statistik"; halaman publication menautkan ketentuan penggunaan BPS. Tidak ada lisensi data terbuka eksplisit | VERIFIED (teks) / UNVERIFIED (hak redistribusi) |
 | API | BPS Web API (`webapi.bps.go.id`) — **memerlukan API key** | UNVERIFIED |
 | Metode ingestion | PDF → ekstraksi tabel (pdftotext -layout + regex, sudah ada `scripts/extract_sp2026_backlog.py`); tabel statistik → decode payload JSON (script `scripts/parse_bps_statistics_tables.py`). Token download session-scoped + wajib cookie | VERIFIED |
+| Otomasi unduhan | `scripts/download_datasets.py` menangani token + cookie secara otomatis (`scripts/_bps_acquire.py`); tabel statistik diambil dari payload JSON yang disematkan di HTML. Tidak ada langkah manual | VERIFIED |
 | Statistik Perumahan 2026 (backlog) | https://www.bps.go.id/id/publication/2026/08/31/777a9ca5c6cfd2a1d8626198/statistik-perumah-2026.html | Katalog 3303002; PDF 292 hlm; observasi 2025-2026 (Susenas Maret); 38 provinsi + 514 kab/kota | VERIFIED |
 | Indikator Perumahan & Kesehatan Lingkungan 2025 | https://www.bps.go.id/id/publication/2025/12/12/e73efd3b09f4c257ef30cbef/indikator-perumah-dan-kesehatan-lingkungan-2025.html | Katalog 3301001; PDF 430 hlm; backlog 1 per provinsi 2023-2025 | VERIFIED |
 | Statistik Kesejahteraan Rakyat 2025 | https://www.bps.go.id/id/publication/2025/10/10/b37dd4fb6b1727f8cf3c0271/statistik-kesejahteraan-rakyat-2025.html | Katalog 4101002; PDF 584 hlm; konteks demografi, pendidikan, kesehatan, perumahan | VERIFIED |
-| Tabel Statistik BPS (10 tabel JSON) | https://www.bps.go.id/id/statistics-table/2/<base64 id>/<slug> | hunian layak per kab/kota (514), luas lantai >=7,2 m2 per kapita (514), sanitasi (39), air minum (3), status kepemilikan (39), proporsi milik vs sewa (70), pengeluaran per kapita (553), IHPP indeks & YoY (3+3) | VERIFIED |
+| Tabel Statistik BPS (10 tabel JSON) | https://www.bps.go.id/id/statistics-table/2/<base64 id>/index.html — slug halaman **tidak berpengaruh**; bentuk kanonik tanpa slug (`/2/<id>/`) mengembalikan 404 | hunian layak per kab/kota (514), luas lantai >=7,2 m2 per kapita (514), sanitasi (39), air minum (3), status kepemilikan (39), proporsi milik vs sewa (70), pengeluaran per kapita (553), IHPP indeks & YoY (3+3) | VERIFIED |
 | Web API BPS | https://webapi.bps.go.id | WAJIB API key (pendaftaran via SSO PST BPS) - belum dimiliki | UNVERIFIED |
 | Status audit | **Selesai**: Tabel 2.1-2.4 diekstrak ke `data/processed/sp2026_backlog_*.csv`; 10 tabel statistik di-decode ke `data/processed/bps_tables/*.csv` | VERIFIED |
 
@@ -95,3 +96,21 @@ curl --http1.1 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, li
 # BPS — token download berubah per halaman; timeout lama perlu (file ~19 MB)
 curl -A "Mozilla/5.0" -o bps_ihpp_2025.pdf "<URL download.php dari halaman publikasi>"
 ```
+
+Unduhan otomatis (semua 33 entri registry):
+
+```bash
+python3 scripts/download_datasets.py --dry-run   # rencana, tanpa mengunduh
+python3 scripts/download_datasets.py             # unduh yang belum ada
+python3 scripts/download_datasets.py --force     # unduh ulang semuanya
+```
+
+Tiga mode pengambilan ada di `scripts/discover_sources.py` (kolom `fetch`):
+
+| Mode | Entri | Cara kerja |
+|---|---|---|
+| `direct` | 19 (BI + Tapera) | unduh file biasa; Tapera butuh HTTP/1.1 + browser UA |
+| `bps_publication` | 4 (PDF BPS) | ambil token + cookie dari halaman publikasi, lalu unduh `download.php?f=<token>` |
+| `bps_table` | 10 (tabel statistik BPS) | ambil HTML halaman, ekstrak payload JSON, tulis sebagai `.json` |
+
+Pemisahan sumber immutable vs mutable: BI dan BPS bersifat immutable — unduhan ulang menghasilkan byte identik (sha256 cocok dengan `data/metadata/checksums.csv`). BP Tapera mutable (supply aktual, diperbarui bulanan) — sha256 berubah tiap unduhan, jadi `checksums.csv` diperbarui otomatis oleh `download_datasets.py` setelah unduhan sukses.

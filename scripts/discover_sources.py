@@ -15,8 +15,6 @@ import argparse
 import subprocess
 
 from _pipeline_lib import (
-    INSTITUTION_DIRS,
-    ROOT,
     METADATA,
     UA,
     ensure_dirs,
@@ -36,6 +34,7 @@ SOURCES = [
         "dataset_name": "Data Series Survei Harga Properti Residensial di Pasar Primer Triwulan III 2026",
         "page_url": "https://www.bi.go.id/id/publikasi/laporan/Pages/SHPR_Tw_III_2026.aspx",
         "download_url": "https://www.bi.go.id/id/publikasi/laporan/Documents/Data-Series-SHPR_Tw_III_2026.zip",
+        "fetch": "direct",
         "local_filename": "shpr_series_2026Q3.xlsx",
         "extract_from_zip": True,
         "file_format": "XLSX (in ZIP)",
@@ -53,6 +52,7 @@ SOURCES = [
         "dataset_name": "Data Series SHPR Primer BI Triwulan III 2025 (2018=100) - arsip bulk lama",
         "page_url": "https://www.bi.go.id/id/publikasi/laporan/default.aspx?Kategori=survei%20harga%20properti%20residensial%20di%20pasar%20primer&Periode=",
         "download_url": "https://www.bi.go.id/id/publikasi/laporan/Documents/shpr.zip",
+        "fetch": "direct",
         "local_filename": "shpr_series_2025Q3.xlsx",
         "extract_from_zip": True,
         "file_format": "XLSX (in ZIP)",
@@ -70,6 +70,7 @@ SOURCES = [
         "dataset_name": "Bulk ZIP SHPR (tautan legacy di halaman laporan) - arsip",
         "page_url": "https://www.bi.go.id/id/publikasi/laporan/default.aspx?Kategori=survei%20harga%20properti%20residensial%20di%20pasar%20primer&Periode=",
         "download_url": "https://www.bi.go.id/id/publikasi/laporan/Documents/shpr.zip",
+        "fetch": "direct",
         "local_filename": "bi_legacy_shpr.zip",
         "extract_from_zip": False,
         "file_format": "ZIP",
@@ -87,6 +88,7 @@ SOURCES = [
         "dataset_name": "Survei Harga Properti Residensial di Pasar Primer Triwulan III 2026 (laporan)",
         "page_url": "https://www.bi.go.id/id/publikasi/laporan/Pages/SHPR_Tw_III_2026.aspx",
         "download_url": "https://www.bi.go.id/id/publikasi/laporan/Documents/SHPR_Tw_III_2026.pdf",
+        "fetch": "direct",
         "local_filename": "SHPR_Tw_III_2026.pdf",
         "extract_from_zip": False,
         "file_format": "PDF",
@@ -104,6 +106,7 @@ SOURCES = [
         "dataset_name": "Metadata Survei Harga Properti Residensial (SHPR)",
         "page_url": "https://www.bi.go.id/id/statistik/Metadata/Survei/Documents/3-Metadata-SHPR-2022.pdf",
         "download_url": "https://www.bi.go.id/id/statistik/Metadata/Survei/Documents/3-Metadata-SHPR-2022.pdf",
+        "fetch": "direct",
         "local_filename": "bi_shpr_metadata_2022.pdf",
         "extract_from_zip": False,
         "file_format": "PDF",
@@ -120,7 +123,8 @@ SOURCES = [
         "institution": "BPS",
         "dataset_name": "Statistik Perumahan 2026 (backlog kepemilikan & backlog kelayakhunian)",
         "page_url": "https://www.bps.go.id/id/publication/2026/08/31/777a9ca5c6cfd2a1d8626198/statistik-perumah-2026.html",
-        "download_url": "https://webapi.bps.go.id/download.php?f=<token-session>",
+        "download_url": "https://webapi.bps.go.id/download.php?f=<token-dari-page_url>",
+        "fetch": "bps_publication",
         "local_filename": "bps_statistik_perumah_2026.pdf",
         "extract_from_zip": False,
         "file_format": "PDF",
@@ -137,7 +141,8 @@ SOURCES = [
         "institution": "BPS",
         "dataset_name": "Indikator Perumahan dan Kesehatan Lingkungan 2025",
         "page_url": "https://www.bps.go.id/id/publication/2025/12/12/e73efd3b09f4c257ef30cbef/indikator-perumah-dan-kesehatan-lingkungan-2025.html",
-        "download_url": "https://webapi.bps.go.id/download.php?f=<token-session>",
+        "download_url": "https://webapi.bps.go.id/download.php?f=<token-dari-page_url>",
+        "fetch": "bps_publication",
         "local_filename": "bps_indikator_perumahan_kesehatan_lingkungan_2025.pdf",
         "extract_from_zip": False,
         "file_format": "PDF",
@@ -154,7 +159,8 @@ SOURCES = [
         "institution": "BPS",
         "dataset_name": "Statistik Kesejahteraan Rakyat 2025",
         "page_url": "https://www.bps.go.id/id/publication/2025/10/10/b37dd4fb6b1727f8cf3c0271/statistik-kesejahteraan-rakyat-2025.html",
-        "download_url": "https://webapi.bps.go.id/download.php?f=<token-session>",
+        "download_url": "https://webapi.bps.go.id/download.php?f=<token-dari-page_url>",
+        "fetch": "bps_publication",
         "local_filename": "bps_statistik_kesejahteraan_rakyat_2025.pdf",
         "extract_from_zip": False,
         "file_format": "PDF",
@@ -171,7 +177,8 @@ SOURCES = [
         "institution": "BPS",
         "dataset_name": "Indeks Harga Properti Perumahan 2025",
         "page_url": "https://www.bps.go.id/id/publication/2025/12/30/7f0654d2e93cbdf636093218/indeks-harga-properti-perumahan-2025.html",
-        "download_url": "https://webapi.bps.go.id/download.php?f=<token-from-page>",
+        "download_url": "https://webapi.bps.go.id/download.php?f=<token-dari-page_url>",
+        "fetch": "bps_publication",
         "local_filename": "bps_ihpp_2025.pdf",
         "extract_from_zip": False,
         "file_format": "PDF",
@@ -256,52 +263,115 @@ def tapera_entries() -> list[dict]:
                     "license": "CC-BY-4.0 (Visibilitas Publik, Akses File Mentah)",
                     "provenance_note": "Portal Data Terintegrasi BP Tapera (opendata.tapera.go.id); file di-host Metabase; data supply AKTUAL (stok unit terdaftar + status), bukan rencana pembangunan",
                     "verification": "VERIFIED",
+                    "fetch": "direct",
                 }
             )
     return out
 
 
-def statistics_table_entries() -> list[dict]:
-    """BPS Statistics Table payloads saved under data/raw/bps/statistics_tables/."""
-    import json
+# --------------------------------------------------------------------------- BPS Statistics Table
+# Tabel Statistik BPS: halaman HTML menyematkan payload JSON. Yang disimpan
+# di data/raw adalah rekonstruksi payload itu, bukan HTML-nya.
+# Manifest ini statis (bukan hasil membaca data/raw) supaya tabel tetap bisa
+# diunduh di clone baru, sebelum file raw ada.
+# Kolom: stem, table_id_encoded, title, unit, subject, observation_start,
+#        observation_end, geographic_coverage, last_update
+BPS_STATISTICS_TABLES = [
+    ("hunian_layak_per_kabupaten_kota_persen", "MjY5OSMy",
+     "11.1.1.(a) Persentase Rumah Tangga yang Memiliki Akses Terhadap Hunian Yang Layak Menurut Kabupaten/Kota",
+     "Persen", "Tujuan Pembangunan Berkelanjutan 2025", "2025", "2025",
+     "514 kabupaten/kota", "2026-04-30 11:16:15"),
+    ("hunian_layak_per_provinsi_persen", "MTI0MSMy",
+     "11.1.1.(a) Persentase Rumah Tangga yang Memiliki Akses Terhadap Hunian Yang Layak Menurut Provinsi",
+     "Persen", "Tujuan Pembangunan Berkelanjutan 2025", "2025", "2025",
+     "39 provinsi", "2026-04-15 03:08:40"),
+    ("ihpp_indeks_harga_properti_perumah_2019_100_jenis_properti", "MjU0NyMy",
+     "Indeks Harga Properti Perumahan (IHPP) (Maret 2019=100) Menurut Jenis Properti",
+     None, "Harga Perdagangan Besar", "2019", "2025",
+     "3 jenis properti (indeks, bukan harga rupiah)", "2026-01-09 08:45:37"),
+    ("ihpp_pertumbuhan_yoy_2019_100_jenis_properti", "MjU0OSMy",
+     "Pertumbuhan Indeks Harga Properti Perumahan (IHPP) (Tahun ke Tahun) (Maret 2019=100) Menurut Jenis Properti",
+     "Persen", "Harga Perdagangan Besar", "2019", "2025",
+     "3 jenis properti (pertumbuhan YoY)", "2026-01-09 08:46:11"),
+    ("luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota", "MjgzMSMy",
+     "Persentase Rumah Tangga yang Tinggal di Bangunan Tempat Tinggal dengan luas lantai lebih dari sama dengan 7.2 m2 per kapita menurut Kabupaten/Kota",
+     "Persen", None, "2025", "2025",
+     "514 kabupaten/kota", "2026-08-29 07:00:49"),
+    ("pengeluaran_per_kapita_disesuaikan_metode_baru", "NDE2IzI=",
+     "[Metode Baru] Pengeluaran per Kapita Disesuaikan",
+     "Ribu Rupiah/Orang/Tahun", "Tujuan Pembangunan Berkelanjutan Edisi I", "2026", "2026",
+     "553 observasi lintas 579 kategori wilayah", "2026-11-05 16:57:26"),
+    ("proporsi_akses_air_minum_layak_bersustainable_40_bawah", "MTU1NiMy",
+     "Persentase Rumah Tangga Yang Memiliki Akses Terhadap Layanan Sumber Air Minum Layak Dan Berkelanjutan (40% Bawah), Menurut Daerah Tempat Tinggal",
+     "Persen", "Tujuan Pembangunan Berkelanjutan Edisi I", "2019", "2019",
+     "3 daerah tempat tinggal", "2019-10-04 00:00:00"),
+    ("proporsi_akses_layanan_sanitasi_layak", "MTI2NyMy",
+     "Proporsi Rumah Tangga Yang Memiliki Akses Terhadap Layanan Sanitasi Layak",
+     "Persen", "Tujuan Pembangunan Berkelanjutan Edisi I", "2025", "2025",
+     "39 provinsi", "2026-07-06 15:06:12"),
+    ("proporsi_status_kepemilikan_milik_dan_sewa_kontrak_per_provinsi", "MjAxOCMy",
+     "Proporsi rumah tangga dengan status kepemilikan rumah milik dan sewa/kontrak menurut provinsi",
+     None, "Tujuan Pembangunan Berkelanjutan Edisi I", "2023", "2023",
+     "39 provinsi x 2 status kepemilikan", "2024-05-22 07:27:59"),
+    ("status_kepemilikan_bangunan_milik_sendiri_per_provinsi", "ODQ5IzI=",
+     "Persentase Rumah Tangga menurut Provinsi dan Status Kepemilikan Bangunan Tempat Tinggal yang Ditempati Milik Sendiri",
+     "Persen", "Perumahan", "2025", "2025",
+     "39 provinsi", "2025-12-16 14:31:27"),
+]
 
+
+def statistics_table_entries() -> list[dict]:
+    """BPS Statistics Table payloads (10 tabel JSON) di data/raw/bps/statistics_tables/.
+
+    `source_url` adalah URL kanonik tabel tanpa slug; `download_url` memakai
+    varian `index.html` yang bisa diambil tanpa slug. Both point to the same
+    table, but only the latter is fetchable.
+    """
     out = []
-    folder = ROOT / "data" / "raw" / "bps" / "statistics_tables"
-    if not folder.exists():
-        return out
-    for jf in sorted(folder.glob("*.json")):
-        try:
-            d = json.loads(jf.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            continue
+    for stem, enc, title, unit, subject, obs_start, obs_end, coverage, last_update in BPS_STATISTICS_TABLES:
+        canonical = f"https://www.bps.go.id/id/statistics-table/2/{enc}/"
         out.append(
             {
-                "dataset_id": f"bps_table_{jf.stem}",
+                "dataset_id": f"bps_table_{stem}",
                 "institution": "BPS",
-                "dataset_name": d.get("title", jf.stem),
-                "page_url": d.get("source_url", ""),
-                "download_url": d.get("source_url", ""),
-                "local_filename": f"statistics_tables/{jf.name}",
+                "dataset_name": title,
+                "page_url": canonical,
+                "download_url": f"https://www.bps.go.id/id/statistics-table/2/{enc}/index.html",
+                "local_filename": f"statistics_tables/{stem}.json",
                 "extract_from_zip": False,
                 "file_format": "JSON (BPS Statistics Table payload)",
-                "observation_start": "2025",
-                "observation_end": "2025",
+                "observation_start": obs_start,
+                "observation_end": obs_end,
                 "frequency": "Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)",
-                "geographic_coverage": "Bervariasi: nasional, provinsi, atau kabupaten/kota",
+                "geographic_coverage": coverage,
                 "license": "BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)",
-                "provenance_note": f"last_update {d.get('last_update')}; tidak ada tombol XLSX di halaman statistik-table",
+                "provenance_note": (
+                    f"last_update {last_update}; unit {unit or 'tidak dinyatakan'}; "
+                    f"subject {subject or 'tidak dinyatakan'}; tidak ada tombol XLSX di halaman "
+                    f"statistik-table; payload JSON disematkan di HTML"
+                ),
                 "verification": "VERIFIED",
+                "fetch": "bps_table",
             }
         )
     return out
 
 
-def check_url(url: str, timeout: int = 45) -> tuple[str, str]:
-    """Return (status, http_code_or_error). No file is downloaded."""
+def check_url(url: str, timeout: int = 150) -> tuple[str, str]:
+    """Return (status, http_code_or_error). No file is downloaded.
+
+    Pakai GET dengan `--max-filesize`, bukan HEAD: server BPS statistics-table
+    dan Tapera menjawab 404 untuk HEAD padahal GET-nya normal.
+    `--max-filesize` membuat probe berhenti begitu 100 KB pertama masuk, jadi
+    kode HTTP tetap terbaca tanpa mengunduh seluruh file.
+    Timeout longgar: Metabase membuat file XLSX SUP-001 on-the-fly, butuh
+    lebih dari 45 detik sebelum byte pertama keluar.
+    """
     if "<" in url:
         return ("TOKEN_REQUIRED", "n/a")
     cmd = [
-        "curl", "-sS", "-I", "-L", "-A", UA, "--max-time", str(timeout),
+        "curl", "-sS", "-L", "--http1.1", "-A", UA,
+        "--max-filesize", "100000", "--max-time", str(timeout),
         "-o", "/dev/null", "-w", "%{http_code}", url,
     ]
     try:
@@ -309,7 +379,8 @@ def check_url(url: str, timeout: int = 45) -> tuple[str, str]:
     except subprocess.TimeoutExpired:
         return ("TIMEOUT", "n/a")
     code = (proc.stdout or "").strip()
-    if proc.returncode == 0 and code:
+    # exit 63 = file lebih besar dari --max-filesize; responsnya tetap valid.
+    if code and (proc.returncode == 0 or proc.returncode == 63):
         return ("REACHABLE", code)
     err = (proc.stderr or "").strip().splitlines()
     return ("ERROR", err[-1] if err else f"exit {proc.returncode}")
@@ -322,7 +393,10 @@ def main(run_check: bool) -> None:
         row = dict(s)
         row["accessed_at"] = now_utc()
         if run_check:
-            status, code = check_url(s["download_url"])
+            # Untuk publikasi BPS, URL unduhan berisi token session. Yang dicek
+            # adalah halaman publikasinya - token diambil saat runtime.
+            probe = s["page_url"] if s.get("fetch") == "bps_publication" else s["download_url"]
+            status, code = check_url(probe)
             row["url_check"] = f"{status} ({code})"
         rows.append(row)
 
@@ -330,7 +404,7 @@ def main(run_check: bool) -> None:
         "dataset_id", "institution", "dataset_name", "page_url", "download_url",
         "local_filename", "file_format", "observation_start", "observation_end",
         "frequency", "geographic_coverage", "license", "provenance_note",
-        "verification", "accessed_at", "url_check",
+        "verification", "fetch", "accessed_at", "url_check",
     ]
     out = METADATA / "source_registry.csv"
     write_csv(out, rows, fieldnames)
@@ -341,6 +415,6 @@ def main(run_check: bool) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true", help="probe URLs with HEAD request")
+    ap.add_argument("--check", action="store_true", help="probe URL tiap entri registry")
     a = ap.parse_args()
     main(a.check)

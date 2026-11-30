@@ -8,7 +8,6 @@ earlier stages:
   data/audit/dataset_audit.xlsx
   data/audit/quality_report.xlsx
   data/audit/audit_summary.md
-  data/metadata/checksums.csv
 
 Run: python3 scripts/generate_reports.py
 """
@@ -35,6 +34,7 @@ from _pipeline_lib import (  # noqa: E402
     now_utc,
     raw_files,
     sha256_file,
+    update_checksum_manifest,
     write_csv,
     write_json,
 )
@@ -260,26 +260,6 @@ def write_xlsx(path: Path, sheets: dict[str, pd.DataFrame]) -> None:
             df.to_excel(xw, sheet_name=name[:31], index=False)
 
 
-def build_checksums() -> list[dict]:
-    rows = []
-    for path in raw_files():
-        rows.append(
-            {
-                "file": str(path.relative_to(RAW)),
-                "bytes": path.stat().st_size,
-                "sha256": sha256_file(path),
-                "downloaded_at_utc": datetime_from_mtime(path),
-            }
-        )
-    return rows
-
-
-def datetime_from_mtime(path: Path) -> str:
-    from datetime import datetime, timezone
-
-    return datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
-
-
 def main() -> None:
     ensure_dirs()
     inventory, dictionary, audit_rows = collect()
@@ -304,31 +284,11 @@ def main() -> None:
     fdf["recommended_action"] = fdf.get("severity", pd.Series(dtype=str)).map(SEVERITY_ACTION).fillna("")
     write_xlsx(AUDIT / "quality_report.xlsx", {"quality_findings": fdf})
 
-    checksums = build_checksums()
-    write_csv(METADATA / "checksums.csv", checksums)
-
-    # download log: registry URL + what actually landed in data/raw
-    reg_by_file = {}
-    for s in SOURCES + statistics_table_entries() + tapera_entries():
-        reg_by_file.setdefault(s["local_filename"], s)
-    log_rows = []
-    for c in checksums:
-        s = reg_by_file.get(c["file"], {})
-        log_rows.append(
-            {
-                "timestamp_utc": c["downloaded_at_utc"],
-                "dataset_id": s.get("dataset_id", Path(c["file"]).stem),
-                "institution": s.get("institution", ""),
-                "download_url": s.get("download_url", ""),
-                "page_url": s.get("page_url", ""),
-                "local_path": c["file"],
-                "bytes": c["bytes"],
-                "sha256": c["sha256"],
-                "status": "DOWNLOADED",
-                "message": s.get("provenance_note", ""),
-            }
-        )
-    write_csv(METADATA / "download_log.csv", log_rows)
+    # checksums.csv dan download_log.csv TIDAK ditulis di sini: keduanya milik
+    # scripts/download_datasets.py. Dua penulis untuk satu file pernah membuat
+    # dataset_id melenceng dari registry.
+    changed = update_checksum_manifest()
+    log(f"checksums.csv: {changed} entri berubah, {len(raw_files())} file raw")
 
     write_json(AUDIT / "inventory_snapshot.json", {"generated_at_utc": now_utc(),
                                                     "datasets": len(inventory)})

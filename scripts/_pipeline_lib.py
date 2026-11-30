@@ -35,6 +35,18 @@ UA = (
     "(KHTML, like Gecko) Chrome/125.0 Safari/537.36"
 )
 
+
+def registry_local_path(entry: dict) -> str:
+    """Path file registry relatif terhadap data/raw.
+
+    Dipakai sebagai kunci join antara registry (yang menyimpan
+    `local_filename`) dan data yang benar-benar ada di data/raw (yang path-nya
+    relatif ke data/raw, jadi ikut berisi direktori institusi).
+    """
+    inst = INSTITUTION_DIRS.get(entry.get("institution", ""), "other_official_sources")
+    return f"{inst}/{entry['local_filename']}"
+
+
 PERIOD_HINTS = re.compile(
     r"(?i)(tahun|year|thn|periode|period|triwulan|quarter|qtr|bulan|month|date|tanggal)"
 )
@@ -91,6 +103,57 @@ def dataset_id(path: Path) -> str:
     if len(siblings) > 1:
         return f"{stem}_{path.suffix.lstrip('.').lower()}"
     return stem
+
+
+def update_checksum_manifest() -> int:
+    """Perbarui data/metadata/checksums.csv dari file raw yang ada.
+
+    Manifest ini dibandingkan `verify_raw_checksums()` setiap pipeline run.
+    Sumber Tapera bersifat mutable (supply aktual, diperbarui bulanan), jadi
+    unduhan ulang menghasilkan sha256 baru - manifest harus ikut diperbarui
+    supaya pipeline tidak gagal karena file raw yang memang berubah.
+
+    Timestamp unduhan yang sudah tercatat dipertahankan selama hash tidak
+    berubah, jadi manifest tetap menunjukkan kapan tiap file benar-benar
+    diambil.
+    """
+    manifest = METADATA / "checksums.csv"
+    fields = ["file", "bytes", "sha256", "downloaded_at_utc"]
+    rows: list[dict] = []
+    if manifest.exists():
+        with manifest.open(newline="", encoding="utf-8") as fh:
+            reader = csv.DictReader(fh)
+            fields = list(reader.fieldnames or fields)
+            rows = list(reader)
+
+    known = {r["file"]: r for r in rows}
+    stamp = now_utc()
+    changed = 0
+    for path in sorted(RAW.rglob("*")):
+        if not path.is_file() or path.name == "manifest.json":
+            continue
+        rel = str(path.relative_to(RAW))
+        sha = sha256_file(path)
+        prev = known.get(rel)
+        if prev and prev.get("sha256") == sha:
+            continue
+        known[rel] = {
+            "file": rel,
+            "bytes": path.stat().st_size,
+            "sha256": sha,
+            "downloaded_at_utc": stamp,
+        }
+        changed += 1
+
+    order = [r["file"] for r in rows]
+    order += [rel for rel in sorted(known) if rel not in set(order)]
+    tmp = manifest.with_suffix(".csv.tmp")
+    with tmp.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(known[rel] for rel in order if rel in known)
+    tmp.replace(manifest)
+    return changed
 
 
 def append_csv(path: Path, row: dict, fieldnames: list[str]) -> None:
