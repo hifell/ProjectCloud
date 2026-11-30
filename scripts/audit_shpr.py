@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 
@@ -20,10 +21,12 @@ import numpy as np
 import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw" / "bronze"
-RAW_DIRS = [RAW, ROOT / "data" / "raw" / "bank_indonesia"]
-PROC = ROOT / "data" / "processed"
-AUDIT = ROOT / "data" / "audit"
+# Folder data bisa di-override (Synapse Spark: ADLS yang di-mount).
+DATA = Path(os.environ.get("PROJECTCLOUD_DATA_ROOT") or (ROOT / "data"))
+RAW = DATA / "raw" / "bronze"
+RAW_DIRS = [RAW, DATA / "raw" / "bank_indonesia"]
+PROC = DATA / "processed"
+AUDIT = DATA / "audit"
 
 TYPES = ("KECIL", "MENENGAH", "BESAR", "TOTAL")
 INDEX_FILENAME_RE = re.compile(r"(Data-Series-SHPR|Data Series SHPR|shpr_series).*\.xlsx$", re.I)

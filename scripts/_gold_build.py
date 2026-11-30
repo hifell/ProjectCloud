@@ -26,6 +26,7 @@ from _gold_lib import (  # noqa: E402
     AUDIT_GOLD,
     RAW,
     ROOT,
+    SILVER,
     norm_name,
     source_row_key,
     surrogate_key,
@@ -947,7 +948,7 @@ SUPPLY_GOLD_NAMES = [
 ]
 
 
-REGISTRY_PATH = ROOT / "data" / "silver" / "validation" / "mapping_tapera_geography.csv"
+REGISTRY_PATH = SILVER / "validation" / "mapping_tapera_geography.csv"
 REGENCY_MATCH_METHODS = ("manual_verified", "exact")
 
 

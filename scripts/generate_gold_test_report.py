@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from _gold_lib import AUDIT_GOLD, ROOT  # noqa: E402
+from _gold_lib import AUDIT_GOLD, ROOT, rel  # noqa: E402
 
 OUT = ROOT / "docs" / "local_pipeline_test_report.md"
 RUNS = AUDIT_GOLD / "gold_pipeline_runs.csv"
@@ -52,7 +52,7 @@ def main() -> None:
         "# Laporan Uji Pipeline Lokal (Gold)",
         "",
         "Dibuat otomatis oleh `scripts/generate_gold_test_report.py`.",
-        f"Sumber artefak run: `{RUNS.relative_to(ROOT)}`.",
+        f"Sumber artefak run: `{rel(RUNS)}`.",
         "",
         "## 1. Ringkasan",
         "",
