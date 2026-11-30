@@ -1,0 +1,14 @@
+{
+  "name": "LS_ADLS_ProjectCloud",
+  "properties": {
+    "type": "AzureBlobStorage",
+    "typeProperties": {
+      "serviceEndpoint": "https://<storage-account>.dfs.core.windows.net/",
+      "accountName": "<storage-account>",
+      "containerName": "bronze",
+      "authenticationType": "ManagedIdentity",
+      "blobServiceEndpoint": "https://<storage-account>.blob.core.windows.net/",
+      "httpsEndpoint": "https://<storage-account>.blob.core.windows.net/"
+    }
+  }
+}

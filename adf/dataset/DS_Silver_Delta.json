@@ -1,0 +1,21 @@
+{
+  "name": "DS_Silver_Delta",
+  "properties": {
+    "description": "Dataset Silver - tabel Delta di container `silver` ADLS Gen2.",
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "LS_ADLS_ProjectCloud",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "folder": {
+        "type": "string",
+        "defaultValue": "silver"
+      }
+    },
+    "annotations": [
+      "silver",
+      "delta"
+    ]
+  }
+}

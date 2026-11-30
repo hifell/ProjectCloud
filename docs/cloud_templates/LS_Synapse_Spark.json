@@ -1,0 +1,16 @@
+{
+  "name": "LS_Synapse_Spark",
+  "properties": {
+    "type": "AzureSynapseSpark",
+    "typeProperties": {
+      "workspaceName": "ws-projectcloud",
+      "resourceGroupName": "rg-projectcloud",
+      "clusterName": "spark-projectcloud",
+      "apiKey": {
+        "type": "SecureString",
+        "value": "{{linkedService secrets}}"
+      },
+      "testConnect": false
+    }
+  }
+}

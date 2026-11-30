@@ -21,6 +21,7 @@ Run: python3 scripts/run_silver_pipeline.py [--clean]
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -76,20 +77,55 @@ def clean_tables() -> None:
 
 
 def run_step(name: str, desc: str) -> tuple[str, int, float]:
-    cmd = [sys.executable, str(SCRIPTS / f"{name}.py")]
     t0 = time.time()
-    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
+    if os.environ.get("PROJECTCLOUD_SPARK_MODE") == "synapse":
+        code, out, err = _run_step_inprocess(name)
+    else:
+        cmd = [sys.executable, str(SCRIPTS / f"{name}.py")]
+        proc = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT))
+        code, out, err = proc.returncode, proc.stdout or "", proc.stderr or ""
     dt = time.time() - t0
-    out = proc.stdout or ""
     for line in out.splitlines():
         if "[INFO]" in line or "[ERROR]" in line:
             log(f"  {line.split('] ', 1)[-1] if '] ' in line else line}")
-    if proc.returncode != 0:
-        log(f"STEP GAGAL: {name}\n{proc.stderr[-1500:]}", "ERROR")
-    return name, proc.returncode, dt
+    if code != 0:
+        log(f"STEP GAGAL: {name}\n{err[-1500:]}", "ERROR")
+    return name, code, dt
 
 
-def main(do_clean: bool) -> int:
+def _run_step_inprocess(name: str) -> tuple[int, str, str]:
+    """Jalankan langkah di proses yang sama.
+
+    Di Synapse, session Spark hanya ada di proses notebook. Menjalankan
+    script lewat subprocess akan membuat session baru tanpa master, jadi
+    langkah harus diimpor dan dipanggil langsung.
+    """
+    import importlib
+    import io
+    from contextlib import redirect_stderr, redirect_stdout
+
+    buf = io.StringIO()
+    err = io.StringIO()
+    old_argv = sys.argv
+    sys.argv = [f"{name}.py"]
+    try:
+        module = importlib.import_module(name)
+        importlib.reload(module)
+        with redirect_stdout(buf), redirect_stderr(err):
+            rc = module.main()
+    except SystemExit as exc:
+        rc = exc.code if isinstance(exc.code, int) else 1
+    except Exception:  # noqa: BLE001
+        import traceback
+
+        traceback.print_exc(file=err)
+        rc = 1
+    finally:
+        sys.argv = old_argv
+    return (rc or 0), buf.getvalue(), err.getvalue()
+
+
+def main(do_clean: bool = False) -> int:
     log("=== run_silver_pipeline ===")
     checks = verify_raw_checksums()
     log(f"raw checksum: dicek={checks['checked']} cocok={checks['ok']} "

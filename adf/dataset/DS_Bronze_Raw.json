@@ -1,0 +1,21 @@
+{
+  "name": "DS_Bronze_Raw",
+  "properties": {
+    "description": "Dataset Bronze - file sumber mentah (33 file) di container `bronze` ADLS Gen2.",
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "LS_ADLS_ProjectCloud",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "folder": {
+        "type": "string",
+        "defaultValue": "raw"
+      }
+    },
+    "annotations": [
+      "bronze",
+      "immutable"
+    ]
+  }
+}

@@ -464,10 +464,15 @@ def print_summary(report, idx, gro):
         )
 
 
-if __name__ == "__main__":
+def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("xlsx", nargs="?", default=None)
     a = ap.parse_args()
     for src in find_sources(a.xlsx):
         rep, i, g = audit(str(src))
         print_summary(rep, i, g)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -9,14 +9,19 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+# Di cloud, folder data bisa dipindah (mis. ADLS yang di-mount ke path lokal
+# Synapse Spark). Env var ini overriding lokasi folder data tanpa mengubah
+# kode: lokal tetap <repo>/data.
+DATA = Path(os.environ.get("PROJECTCLOUD_DATA_ROOT") or (ROOT / "data"))
 RAW = DATA / "raw"
 PREVIEW = DATA / "preview"
 PROCESSED = DATA / "processed"
@@ -183,9 +188,17 @@ def write_json(path: Path, payload) -> None:
 
 
 def curl(url: str, out: Path, timeout: int = 300) -> tuple[bool, str]:
-    """Download with browser UA; retry over HTTP/1.1 when the peer resets."""
+    """Download with browser UA; retry over HTTP/1.1 when the peer resets.
+
+    Kalau binary `curl` tidak ada (mis. image Synapse Spark minimal), pakai
+    urllib dari stdlib - perilaku yang sama untuk semua sumber yang dipakai
+    pipeline (semua GET tanpa header khusus).
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(out.suffix + ".part")
+    if shutil.which("curl") is None:
+        return _urllib_download(url, tmp, out, timeout)
+
     for extra in ([], ["--http1.1"]):
         cmd = [
             "curl", "-sS", "-L", "--fail", "-A", UA,
@@ -201,6 +214,26 @@ def curl(url: str, out: Path, timeout: int = 300) -> tuple[bool, str]:
         if "Connection reset by peer" not in last:
             return False, last
     return False, last
+
+
+def _urllib_download(url: str, tmp: Path, out: Path, timeout: int) -> tuple[bool, str]:
+    """Fallback unduh tanpa binary curl."""
+    import urllib.error
+    import urllib.request
+
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = resp.read()
+    except urllib.error.HTTPError as exc:
+        return False, f"HTTP {exc.code}"
+    except Exception as exc:  # noqa: BLE001
+        return False, f"{type(exc).__name__}: {exc}"
+    if not data:
+        return False, "respons kosong"
+    tmp.write_bytes(data)
+    tmp.replace(out)
+    return True, f"ok ({out.stat().st_size} bytes)"
 
 
 def pdf_text(path: Path) -> tuple[str, int]:

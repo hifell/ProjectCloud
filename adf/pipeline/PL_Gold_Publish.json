@@ -1,0 +1,46 @@
+{
+  "name": "PL_Gold_Publish",
+  "properties": {
+    "description": "Gold - 10 tabel Parquet siap pakai. Menjalankan scripts/run_gold_pipeline.py di Synapse Spark pool (stage gold + validate + finger); kode Gold identik dengan hasil lokal, hanya storage-nya yang dipindah.",
+    "activities": [
+      {
+        "name": "Build_Gold",
+        "type": "Microsoft.DataFactory/factories/activities/Notebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0:4:00:00",
+          "retry": 0,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebook": {
+            "notebookPath": {
+              "linkedServiceName": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "notebookPath": "/notebooks/nb_gold_build"
+            },
+            "baseParameters": {},
+            "additionalParameters": {},
+            "executor": {
+              "pool": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "type": "SynapseSpark"
+            }
+          }
+        }
+      }
+    ],
+    "annotations": [
+      "gold",
+      "parquet",
+      "RPS-2.5.1",
+      "RPS-2.5.2"
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "PL_Bronze_Ingest",
+  "properties": {
+    "description": "Bronze - unduh 33 sumber resmi ke container bronze (ADLS Gen2). Menjalankan scripts/download_datasets.py di Synapse Spark pool, jadi logika token+cookie BPS tetap sama dengan pipeline lokal.",
+    "activities": [
+      {
+        "name": "Download_All_Sources",
+        "type": "Microsoft.DataFactory/factories/activities/Notebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0:6:00:00",
+          "retry": 1,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebook": {
+            "notebookPath": {
+              "linkedServiceName": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "notebookPath": "/notebooks/nb_bronze_ingest"
+            },
+            "baseParameters": {},
+            "additionalParameters": {},
+            "executor": {
+              "pool": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "type": "SynapseSpark"
+            }
+          }
+        }
+      },
+      {
+        "name": "Verify_Checksum",
+        "type": "Microsoft.DataFactory/factories/activities/Notebook",
+        "dependsOn": [
+          {
+            "activity": "Download_All_Sources",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0:1:00:00",
+          "retry": 0,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebook": {
+            "notebookPath": {
+              "linkedServiceName": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "notebookPath": "/notebooks/nb_bronze_verify"
+            },
+            "baseParameters": {},
+            "additionalParameters": {},
+            "executor": {
+              "pool": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "type": "SynapseSpark"
+            }
+          }
+        }
+      }
+    ],
+    "annotations": [
+      "raw",
+      "bronze",
+      "RPS-2.3.4",
+      "RPS-2.5.2"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "adf-projectcloud",
+  "properties": {
+    "description": "Indonesia Housing Market Intelligence Platform - pipeline Raw->Bronze->Silver->Gold",
+    "git": {
+      "repositoryType": "GitHub",
+      "repositoryName": "hifell/ProjectCloud",
+      "branch": "main",
+      "rootFolder": "adf",
+      "publishBranch": "adf_publish",
+      "lastCommitId": "",
+      "ignoreChange": false
+    }
+  }
+}

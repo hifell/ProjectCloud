@@ -21,11 +21,15 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
-SILVER = ROOT / "data" / "silver"
-GOLD = ROOT / "data" / "gold"
+# Lokasi folder data bisa di-override lewat env var supaya script yang sama
+# bisa jalan di Synapse Spark dengan ADLS yang di-mount (lihat
+# docs/cloud_architecture.md). Lokal: <repo>/data.
+DATA = Path(os.environ.get("PROJECTCLOUD_DATA_ROOT") or (ROOT / "data"))
+RAW = DATA / "raw"
+SILVER = DATA / "silver"
+GOLD = DATA / "gold"
 PARQUET = GOLD / "parquet"
-AUDIT = ROOT / "data" / "audit"
+AUDIT = DATA / "audit"
 AUDIT_GOLD = AUDIT / "gold"
 LOG_PATH = AUDIT_GOLD / "gold_pipeline.log"
 
@@ -89,7 +93,7 @@ def write_parquet(df: pd.DataFrame, table: str, sort_by: list[str]) -> Path:
     if sort_by:
         work = work.sort_values(sort_by, kind="mergesort").reset_index(drop=True)
     work.to_parquet(out, engine="pyarrow", index=False, compression="snappy")
-    log(f"parquet written: {out.relative_to(ROOT)} rows={len(work)} cols={len(work.columns)}")
+    log(f"parquet written: {rel(out)} rows={len(work)} cols={len(work.columns)}")
     return out
 
 
@@ -104,13 +108,25 @@ def sha256_file(path: Path) -> str:
 VOLATILE_COLUMNS = ("exception_detected_at_utc",)
 
 
+def rel(path: Path) -> str:
+    """Path relatif untuk log/manifest.
+
+    Kalau folder data berada di luar repo (mis. ADLS yang di-mount di Synapse),
+    `relative_to(ROOT)` akan melempar ValueError - pakai path penuh saja.
+    """
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def fingerprint_table(path: Path) -> dict:
     df = pd.read_parquet(path)
     stable_cols = [c for c in df.columns if c not in VOLATILE_COLUMNS]
     stable = df[stable_cols].to_csv(index=False, lineterminator="\n")
     return {
         "table": path.stem,
-        "file": str(path.relative_to(ROOT)),
+        "file": rel(path),
         "rows": int(len(df)),
         "columns": list(df.columns),
         "sha256": sha256_file(path),

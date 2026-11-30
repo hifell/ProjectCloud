@@ -170,21 +170,53 @@ def stage_gold(force: bool) -> tuple[bool, str]:
     if have_output and not force and not silver_berubah():
         return True, "SKIP: Silver tidak berubah dan artefak Gold ada (gunakan --force untuk rebuild)"
     backup_gold()
-    rc = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "build_gold.py"), "--all"],
-        cwd=str(ROOT),
-    ).returncode
+    rc = _run_script("build_gold.py", ["--all"])
     if rc != 0:
         return False, f"build_gold.py exit={rc}"
     n = len(list(PARQUET.glob("*.parquet")))
     return True, f"build_gold selesai, {n} file parquet"
 
 
-def stage_validate() -> tuple[bool, str]:
-    rc = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "validate_gold.py")],
+def _run_script(name: str, args: list[str]) -> int:
+    """Jalankan script lain dan kembalikan exit code-nya.
+
+    Di Synapse, script dijalankan di proses yang sama (session Spark hanya ada
+    di proses notebook), jadi subproses baru akan punya session tanpa master.
+    """
+    if os.environ.get("PROJECTCLOUD_SPARK_MODE") == "synapse":
+        import importlib
+        import io
+        from contextlib import redirect_stderr, redirect_stdout
+
+        buf, err = io.StringIO(), io.StringIO()
+        try:
+            module = importlib.import_module(name[:-3])
+            importlib.reload(module)
+            old_argv = sys.argv
+            sys.argv = [name, *args]
+            try:
+                with redirect_stdout(buf), redirect_stderr(err):
+                    rc = module.main()
+            finally:
+                sys.argv = old_argv
+        except SystemExit as exc:
+            rc = exc.code if isinstance(exc.code, int) else 1
+        except Exception:  # noqa: BLE001
+            import traceback
+
+            traceback.print_exc(file=err)
+            rc = 1
+        print(buf.getvalue())
+        return rc or 0
+
+    return subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / name), *args],
         cwd=str(ROOT),
     ).returncode
+
+
+def stage_validate() -> tuple[bool, str]:
+    rc = _run_script("validate_gold.py", [])
     if rc != 0:
         return False, f"validate_gold.py exit={rc}"
     import json

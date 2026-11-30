@@ -1,0 +1,7 @@
+{
+  "publishConfig": {
+    "branch": "adf_publish",
+    "rootFolder": "adf",
+    "factoryName": "adf-projectcloud"
+  }
+}

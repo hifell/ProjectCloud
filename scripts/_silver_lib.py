@@ -22,11 +22,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
-PROCESSED = ROOT / "data" / "processed"
-SILVER = ROOT / "data" / "silver"
-AUDIT = ROOT / "data" / "audit"
-METADATA = ROOT / "data" / "metadata"
+# Lokasi folder data bisa di-override lewat env var supaya script yang sama
+# bisa jalan di Synapse Spark dengan ADLS yang di-mount (lihat
+# docs/cloud_architecture.md). Lokal: <repo>/data.
+DATA = Path(os.environ.get("PROJECTCLOUD_DATA_ROOT") or (ROOT / "data"))
+RAW = DATA / "raw"
+PROCESSED = DATA / "processed"
+SILVER = DATA / "silver"
+AUDIT = DATA / "audit"
+METADATA = DATA / "metadata"
 LIBS = ROOT / "libs"
 TOOLS = ROOT / "tools"
 LOG_PATH = AUDIT / "silver_pipeline.log"
@@ -39,6 +43,18 @@ if _jdk:
 os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
 
 DELTA_JARS = sorted(glob.glob(str(LIBS / "*.jar")))
+
+
+def rel(path: Path) -> str:
+    """Path relatif untuk log.
+
+    Kalau folder data berada di luar repo (mis. ADLS yang di-mount di Synapse),
+    `relative_to(ROOT)` akan melempar ValueError - pakai path penuh saja.
+    """
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
 
 
 def now_utc() -> str:
@@ -54,13 +70,32 @@ def log(msg: str, level: str = "INFO") -> None:
 
 
 def spark_session(app_name: str):
-    """Local Spark session with Delta Lake enabled."""
+    """Spark session dengan Delta Lake aktif.
+
+    Lokal: session `local[2]` dibangun dari Delta jars di libs/.
+    Synapse Spark: session sudah dibuat platform (dengan Delta aktif), jadi
+    pakai session existing - jangan set master/config yang tidak berlaku di
+    cluster. Deteksi lewat `PROJECTCLOUD_SPARK_MODE=synapse`.
+    """
+    from pyspark.sql import SparkSession
+
+    if os.environ.get("PROJECTCLOUD_SPARK_MODE") == "synapse":
+        # Synapse sudah menyediakan session untuk pool. getOrCreate mengembalikan
+        # session yang sama (Spark menyimpan instance aktif), sehingga tidak
+        # perlu set master/jars - Delta sudah aktif di image Synapse.
+        spark = (
+            SparkSession.getActiveSession()
+            or SparkSession.getDefaultSession()
+            or SparkSession.builder.appName(app_name).getOrCreate()
+        )
+        spark.sparkContext.setLogLevel("WARN")
+        return spark
+
     if not DELTA_JARS:
         raise RuntimeError(
             "Delta jars missing. Expected delta-core_2.12-2.4.0.jar and "
             "delta-storage-2.4.0.jar in libs/. See docs/Silver_Layer_Notes.md."
         )
-    from pyspark.sql import SparkSession
 
     spark = (
         SparkSession.builder.appName(app_name)
@@ -186,7 +221,7 @@ def write_table(df, path: Path, partition_by: list[str] | None = None, mode: str
     if partition_by:
         writer = writer.partitionBy(*partition_by)
     writer.save(str(path))
-    log(f"delta written: {path.relative_to(ROOT)} rows={df.count()}")
+    log(f"delta written: {rel(path)} rows={df.count()}")
 
 
 def write_csv(df, path: Path) -> None:
@@ -201,14 +236,14 @@ def write_csv(df, path: Path) -> None:
         raise RuntimeError(f"tidak ada file csv hasil tulis: {tmp}")
     shutil.move(str(parts[0]), str(path))
     shutil.rmtree(tmp)
-    log(f"csv written: {path.relative_to(ROOT)} rows={df.count()}")
+    log(f"csv written: {rel(path)} rows={df.count()}")
 
 
 def write_dataframe_pandas(df, path: Path, index: bool = False) -> None:
     """Small lookup tables: written with pandas for readability."""
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=index)
-    log(f"pandas csv written: {path.relative_to(ROOT)} rows={len(df)}")
+    log(f"pandas csv written: {rel(path)} rows={len(df)}")
 
 
 def verify_raw_checksums() -> dict:

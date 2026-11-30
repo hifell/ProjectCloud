@@ -1,0 +1,45 @@
+{
+  "name": "PL_Silver_Transform",
+  "properties": {
+    "description": "Silver - 18 tabel Delta dari Bronze. Menjalankan scripts/run_silver_pipeline.py di Synapse Spark pool; kode Silver sama persis dengan pipeline lokal, storage hanya dipindah ke ADLS. validate_silver adalah langkah terakhir pipeline, jadi gate ada di dalam pipeline ini.",
+    "activities": [
+      {
+        "name": "Build_Silver",
+        "type": "Microsoft.DataFactory/factories/activities/Notebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0:8:00:00",
+          "retry": 0,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebook": {
+            "notebookPath": {
+              "linkedServiceName": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "notebookPath": "/notebooks/nb_silver_build"
+            },
+            "baseParameters": {},
+            "additionalParameters": {},
+            "executor": {
+              "pool": {
+                "referenceName": "LS_Synapse_Spark",
+                "type": "LinkedServiceReference"
+              },
+              "type": "SynapseSpark"
+            }
+          }
+        }
+      }
+    ],
+    "annotations": [
+      "silver",
+      "delta",
+      "RPS-2.3.5"
+    ]
+  }
+}
