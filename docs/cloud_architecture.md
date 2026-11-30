@@ -168,7 +168,7 @@ adf/
   publish_config.json
   pipeline/     PL_*.json
   dataset/      DS_*.json
-  linkedService/LS_ADLS_ProjectCloud.json
+  linkedService/LS_ADLS_Bronze.json, LS_ADLS_Silver.json, LS_ADLS_Gold.json
   trigger/      TR_*.json
 ```
 
@@ -218,8 +218,8 @@ Semua langkah berikut butuh login ke portal Azure sebagai killian.
 3. Publish branch: `adf_publish` (see `adf/publish_config.json`).
 4. Linked services (lewat UI, karena butuh credential):
    - `LS_Synapse_Spark` - Azure Synapse Spark, isi dari `docs/cloud_templates/LS_Synapse_Spark.json`.
-   - `LS_ADLS_ProjectCloud` - Azure Blob Storage, Managed Identity, container `bronze`
-     (dari `adf/linkedService/LS_ADLS_ProjectCloud.json`).
+   - `LS_ADLS_Bronze`, `LS_ADLS_Silver`, `LS_ADLS_Gold` - Azure Blob Storage,
+     Managed Identity, satu per container (dari `adf/linkedService/`).
 
 ### 6.4 Akses dan biaya
 

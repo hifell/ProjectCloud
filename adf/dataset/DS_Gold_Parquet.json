@@ -4,14 +4,8 @@
     "description": "Dataset Gold - tabel Parquet siap pakai di container `gold` ADLS Gen2.",
     "type": "Binary",
     "linkedServiceName": {
-      "referenceName": "LS_ADLS_ProjectCloud",
+      "referenceName": "LS_ADLS_Gold",
       "type": "LinkedServiceReference"
-    },
-    "parameters": {
-      "folder": {
-        "type": "string",
-        "defaultValue": "gold"
-      }
     },
     "annotations": [
       "gold",
