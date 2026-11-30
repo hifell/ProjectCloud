@@ -153,10 +153,19 @@ notebook. Ini yang membuat ADF tetap sinkron dengan pipeline lokal.
 | `PROJECTCLOUD_DATA_ROOT` | `/mnt/projectcloud/data` | Pipeline Spark (Configuration) |
 | `PROJECTCLOUD_SPARK_MODE` | `synapse` | Pipeline Spark (Configuration) |
 | `PROJECTCLOUD_STORAGE_ACCOUNT` | `stgprojectcloud` | Pipeline Spark (Configuration) |
-| `PROJECTCLOUD_REPO_ROOT` | `/workspace/ProjectCloud` | Synapse workspace link |
+| `PROJECTCLOUD_REPO_ROOT` | (opsional) | Pipeline Spark (Configuration) |
 
-`PROJECTCLOUD_REPO_ROOT` menunjuk ke workspace Synapse yang ter-link ke repo
-yang sama. Jadi script yang dijalankan adalah file yang sama persis dengan
+`PROJECTCLOUD_REPO_ROOT` opsional. Kalau diisi, itu path repo di node Spark.
+Kalau tidak, notebook mencari sendiri: ia menelusuri direktori kerja dan
+parent-nya untuk marker `scripts/_cloud_lib.py`, dengan kandidat
+`/mnt/projectcloud/repo`, `/workspace/ProjectCloud`, `/home/code/projectcloud`.
+
+Kenapa tidak hardcode satu path: workspace Synapse yang ter-link ke GitHub
+menaruh isi repo di workspace storage, dan lokasinya bergantung cara link-nya
+dibuat - tidak ada path standar yang bisa diasumsikan. Kalau gagal menemukan
+repo, notebook berhenti dengan pesan yang menyebut `PROJECTCLOUD_REPO_ROOT`.
+
+Apapun hasilnya, script yang dijalankan adalah file yang sama persis dengan
 yang ada di GitHub.
 
 > Secret (BPS API key, Synapse Spark API key) **tidak** ada di repo. Semuanya
@@ -225,9 +234,17 @@ Semua langkah berikut butuh login ke portal Azure sebagai killian.
    - Node size: Small (DS3 v2) atau Medium.
    - **autoScale: min 0, max 2** - matikan saat tidak dipakai biar tidak burns credit.
    - Delta Lake: aktif (default di image Synapse).
-4. Workspace > Git > link ke `hifell/ProjectCloud`, branch `main`, root folder `synapse`.
-   - Ini yang membuat `PROJECTCLOUD_REPO_ROOT` terisi.
+4. Workspace > Git > link ke `hifell/ProjectCloud`, branch `main`.
+   - **Root folder: biarkan kosong (repo root)** - jangan diisi `synapse/`.
+     Kalau hanya `synapse/` yang di-sync, folder `scripts/` tidak ada di node
+     Spark dan pipeline tidak punya kode yang bisa dipanggil.
+   - Kalau `scripts/` ternyata tidak tersedia, isi `PROJECTCLOUD_REPO_ROOT`
+     di konfigurasi Spark pool dengan path repo di node.
 5. Notebook > buat 4 dari `synapse/notebooks/`.
+   - Notebook Synapse dibuat lewat UI Synapse Studio, bukan Syn git sync.
+     `synapse/notebooks/*.ipynb` di repo adalah sumber isinya - salin
+     manual, atau pakai `az synapse spark notebook import` yang membaca
+     file .ipynb yang sama.
 
 ### 6.3 ADF
 
