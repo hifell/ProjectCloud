@@ -1,0 +1,211 @@
+{
+  "created_at_utc": "2026-11-29T17:24:32+00:00",
+  "target_vintage": "2026Q3",
+  "selection_method": "expanding_window_cv_train_only",
+  "models": {
+    "1": {
+      "horizon": 1,
+      "experiment": "exp2_compact_broad",
+      "target_mode": "direct_level",
+      "model_name": "Ridge",
+      "config_id": "Ridge_a1",
+      "params": {
+        "alpha": 1.0
+      },
+      "model_key": "h1__exp2_compact_broad__direct_level__Ridge_a1",
+      "selected_by": "expanding_window_cv_train_only",
+      "cv_mean_mae": 0.42476,
+      "cv_mean_rmse": 0.636355,
+      "cv_n_folds": 4,
+      "cv_fold_details": [
+        {
+          "val_target_period": "2025Q1",
+          "n_train": 494,
+          "n_val": 42,
+          "mae": 0.309638,
+          "rmse": 0.453168
+        },
+        {
+          "val_target_period": "2025Q2",
+          "n_train": 536,
+          "n_val": 39,
+          "mae": 0.410385,
+          "rmse": 0.585091
+        },
+        {
+          "val_target_period": "2025Q3",
+          "n_train": 575,
+          "n_val": 40,
+          "mae": 0.679286,
+          "rmse": 1.091898
+        },
+        {
+          "val_target_period": "2025Q4",
+          "n_train": 615,
+          "n_val": 35,
+          "mae": 0.299729,
+          "rmse": 0.415264
+        }
+      ],
+      "feature_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos",
+        "geography_code",
+        "building_type"
+      ],
+      "num_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos"
+      ],
+      "n_eval": 126,
+      "mae": 0.496604,
+      "rmse": 0.780964,
+      "mape_pct": 0.43665,
+      "artifact_path": "models/ihpr/model_h1.joblib"
+    },
+    "2": {
+      "horizon": 2,
+      "experiment": "exp2_compact_broad",
+      "target_mode": "direct_level",
+      "model_name": "Ridge",
+      "config_id": "Ridge_a10",
+      "params": {
+        "alpha": 10.0
+      },
+      "model_key": "h2__exp2_compact_broad__direct_level__Ridge_a10",
+      "selected_by": "expanding_window_cv_train_only",
+      "cv_mean_mae": 0.650463,
+      "cv_mean_rmse": 0.904803,
+      "cv_n_folds": 4,
+      "cv_fold_details": [
+        {
+          "val_target_period": "2025Q1",
+          "n_train": 435,
+          "n_val": 49,
+          "mae": 0.47047,
+          "rmse": 0.613737
+        },
+        {
+          "val_target_period": "2025Q2",
+          "n_train": 484,
+          "n_val": 45,
+          "mae": 0.536076,
+          "rmse": 0.669158
+        },
+        {
+          "val_target_period": "2025Q3",
+          "n_train": 529,
+          "n_val": 42,
+          "mae": 0.745955,
+          "rmse": 1.116159
+        },
+        {
+          "val_target_period": "2025Q4",
+          "n_train": 571,
+          "n_val": 40,
+          "mae": 0.849352,
+          "rmse": 1.220158
+        }
+      ],
+      "feature_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos",
+        "geography_code",
+        "building_type"
+      ],
+      "num_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos"
+      ],
+      "n_eval": 119,
+      "mae": 0.740806,
+      "rmse": 1.073481,
+      "mape_pct": 0.646922,
+      "artifact_path": "models/ihpr/model_h2.joblib"
+    },
+    "4": {
+      "horizon": 4,
+      "experiment": "exp2_compact_broad",
+      "target_mode": "direct_level",
+      "model_name": "Ridge",
+      "config_id": "Ridge_a10",
+      "params": {
+        "alpha": 10.0
+      },
+      "model_key": "h4__exp2_compact_broad__direct_level__Ridge_a10",
+      "selected_by": "expanding_window_cv_train_only",
+      "cv_mean_mae": 0.809348,
+      "cv_mean_rmse": 1.062766,
+      "cv_n_folds": 4,
+      "cv_fold_details": [
+        {
+          "val_target_period": "2025Q1",
+          "n_train": 338,
+          "n_val": 45,
+          "mae": 0.628891,
+          "rmse": 0.84034
+        },
+        {
+          "val_target_period": "2025Q2",
+          "n_train": 383,
+          "n_val": 47,
+          "mae": 0.745175,
+          "rmse": 0.967383
+        },
+        {
+          "val_target_period": "2025Q3",
+          "n_train": 430,
+          "n_val": 43,
+          "mae": 0.896439,
+          "rmse": 1.21709
+        },
+        {
+          "val_target_period": "2025Q4",
+          "n_train": 473,
+          "n_val": 40,
+          "mae": 0.966887,
+          "rmse": 1.226253
+        }
+      ],
+      "feature_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos",
+        "geography_code",
+        "building_type"
+      ],
+      "num_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos"
+      ],
+      "n_eval": 116,
+      "mae": 0.982884,
+      "rmse": 1.358124,
+      "mape_pct": 0.858002,
+      "artifact_path": "models/ihpr/model_h4.joblib"
+    }
+  }
+}

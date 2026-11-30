@@ -1,0 +1,146 @@
+{
+  "generated_at_utc": "2026-11-29T17:38:59+00:00",
+  "candidate_id": "cand_20261129T173749Z",
+  "candidate_dir": "models/ihpr/candidates/cand_20261129T173749Z",
+  "is_verification_dry_run": true,
+  "executed_challenger_training": true,
+  "dataset_validation_passed": true,
+  "auto_promoted": false,
+  "promotion_requires_manual_approval": true,
+  "champion_untouched": true,
+  "gold_vintage_status": {
+    "fingerprint_available": true,
+    "fingerprint_match": {
+      "gold_price_index": true,
+      "gold_price_growth": true,
+      "any_changed": false
+    },
+    "previous_vintage": "2026Q3",
+    "previous_registry_created_at_utc": "2026-11-29T17:24:32+00:00",
+    "latest_vintage": "2026Q3",
+    "available_vintages": [
+      "2025Q3",
+      "2026Q3"
+    ],
+    "new_vintages_detected": [],
+    "previous_period_max": "2026Q3",
+    "latest_period": "2026Q3",
+    "new_periods_detected": [],
+    "new_city_observations": 0,
+    "row_counts": {
+      "gold_price_index_actual": 2680,
+      "gold_price_index_fingerprint": 2680,
+      "gold_price_index_delta": 0,
+      "gold_price_growth_actual": 4864,
+      "gold_price_growth_fingerprint": 4864,
+      "gold_price_growth_delta": 0
+    },
+    "data_quality_latest_vintage_city": {
+      "qc_flag_counts": {
+        "ok": 971,
+        "carried_forward": 253
+      },
+      "growth_anomaly_rows": 8
+    },
+    "governance_status": {
+      "decision_statuses": {
+        "gold_price_index": [
+          "approved_contract_A"
+        ],
+        "gold_price_growth": [
+          "provisional_pending_D4"
+        ]
+      },
+      "provisional_impact_note": "gold_price_growth carries provisional_pending_D4 (Samarinda rebase anomaly flag). Automatic champion replacement remains disabled; manual governance sign-off is required."
+    },
+    "retraining_eligibility": "not_required_no_new_vintage_or_period"
+  },
+  "horizon_comparisons": {
+    "1": {
+      "n_train": 650,
+      "n_test": 126,
+      "champion": {
+        "config_id": "Ridge_a1",
+        "experiment": "exp2_compact_broad",
+        "target_mode": "direct_level",
+        "test_mae": 0.496604,
+        "test_rmse": 0.780964,
+        "test_mape_pct": 0.43665
+      },
+      "challenger": {
+        "config_id": "Ridge_a1",
+        "experiment": "exp2_compact_broad",
+        "target_mode": "direct_level",
+        "cv_mean_mae": 0.42476,
+        "cv_mean_rmse": 0.636355,
+        "test_mae": 0.496604,
+        "test_rmse": 0.780964,
+        "test_mape_pct": 0.43665
+      },
+      "naive_persistence": {
+        "test_mae": 0.465238,
+        "test_rmse": 0.78772,
+        "test_mape_pct": 0.40672
+      },
+      "challenger_vs_champion_status": "equivalent"
+    },
+    "2": {
+      "n_train": 611,
+      "n_test": 119,
+      "champion": {
+        "config_id": "Ridge_a10",
+        "experiment": "exp2_compact_broad",
+        "target_mode": "direct_level",
+        "test_mae": 0.740806,
+        "test_rmse": 1.073481,
+        "test_mape_pct": 0.646922
+      },
+      "challenger": {
+        "config_id": "Ridge_a10",
+        "experiment": "exp2_compact_broad",
+        "target_mode": "direct_level",
+        "cv_mean_mae": 0.650463,
+        "cv_mean_rmse": 0.904803,
+        "test_mae": 0.740806,
+        "test_rmse": 1.073481,
+        "test_mape_pct": 0.646922
+      },
+      "naive_persistence": {
+        "test_mae": 0.772521,
+        "test_rmse": 1.193439,
+        "test_mape_pct": 0.669041
+      },
+      "challenger_vs_champion_status": "equivalent"
+    },
+    "4": {
+      "n_train": 513,
+      "n_test": 116,
+      "champion": {
+        "config_id": "Ridge_a10",
+        "experiment": "exp2_compact_broad",
+        "target_mode": "direct_level",
+        "test_mae": 0.982884,
+        "test_rmse": 1.358124,
+        "test_mape_pct": 0.858002
+      },
+      "challenger": {
+        "config_id": "Ridge_a10",
+        "experiment": "exp2_compact_broad",
+        "target_mode": "direct_level",
+        "cv_mean_mae": 0.809348,
+        "cv_mean_rmse": 1.062766,
+        "test_mae": 0.982884,
+        "test_rmse": 1.358124,
+        "test_mape_pct": 0.858002
+      },
+      "naive_persistence": {
+        "test_mae": 1.305603,
+        "test_rmse": 1.949059,
+        "test_mape_pct": 1.128681
+      },
+      "challenger_vs_champion_status": "equivalent"
+    }
+  },
+  "recommendation": "keep_champion_no_new_vintage",
+  "recommendation_reason": "No new Gold vintage or post-2026Q3 periods detected; challenger run is a verification dry-run. Keep current Champion."
+}

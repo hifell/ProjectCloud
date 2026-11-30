@@ -1,0 +1,663 @@
+{
+  "generated_at_utc": "2026-11-29T17:37:50+00:00",
+  "target_vintage": "2026Q3",
+  "all_checks_passed": true,
+  "summary": {
+    "panel_rows": 965,
+    "lag_only_rows": 965,
+    "lag_plus_context_rows": 965,
+    "lag_only_columns": 40,
+    "lag_plus_context_columns": 53,
+    "cities_count": 17,
+    "building_types_count": 4,
+    "series_count": 68,
+    "series_length_min": 2,
+    "series_length_median": 16.0,
+    "series_length_max": 18,
+    "period_min": "2022Q2",
+    "period_max": "2026Q3",
+    "contiguous_quarter_span": 18,
+    "handoff_row_count_note": "docs/anggota_3_ml_handoff.md snippet yields 971 rows because it filters gold_price_index without cross-checking gold_price_growth anomalies. Excluding the 6 Samarinda anomaly rows from 2022Q3/2023Q2 yields 965 clean rows."
+  },
+  "filter_funnel": [
+    {
+      "step": "raw_gold_price_index",
+      "rows": 2680
+    },
+    {
+      "step": "filter_vintage_eq_2026Q3",
+      "rows": 1492
+    },
+    {
+      "step": "filter_series_type_eq_city",
+      "rows": 1224
+    },
+    {
+      "step": "filter_join_eligible_true",
+      "rows": 1224
+    },
+    {
+      "step": "filter_qc_flag_eq_ok",
+      "rows": 971
+    },
+    {
+      "step": "filter_geography_match_status_matched",
+      "rows": 971
+    },
+    {
+      "step": "exclude_samarinda_growth_anomalies",
+      "rows": 965,
+      "excluded_rows": 6
+    }
+  ],
+  "qc_flag_before_filter": {
+    "ok": 2263,
+    "carried_forward": 417
+  },
+  "qc_flag_after_filter": {
+    "ok": 965
+  },
+  "excluded_samarinda_index_rows": [
+    {
+      "area": "SAMARINDA",
+      "geography_code": "6472",
+      "building_type": "BESAR",
+      "period": "2022Q3",
+      "index_value": 107.92,
+      "qc_flag": "ok"
+    },
+    {
+      "area": "SAMARINDA",
+      "geography_code": "6472",
+      "building_type": "KECIL",
+      "period": "2022Q3",
+      "index_value": 104.09,
+      "qc_flag": "ok"
+    },
+    {
+      "area": "SAMARINDA",
+      "geography_code": "6472",
+      "building_type": "KECIL",
+      "period": "2023Q2",
+      "index_value": 106.34,
+      "qc_flag": "ok"
+    },
+    {
+      "area": "SAMARINDA",
+      "geography_code": "6472",
+      "building_type": "MENENGAH",
+      "period": "2022Q3",
+      "index_value": 102.13,
+      "qc_flag": "ok"
+    },
+    {
+      "area": "SAMARINDA",
+      "geography_code": "6472",
+      "building_type": "TOTAL",
+      "period": "2022Q3",
+      "index_value": 105.27,
+      "qc_flag": "ok"
+    },
+    {
+      "area": "SAMARINDA",
+      "geography_code": "6472",
+      "building_type": "TOTAL",
+      "period": "2023Q2",
+      "index_value": 106.22,
+      "qc_flag": "ok"
+    }
+  ],
+  "checks": {
+    "grain_uniqueness": {
+      "panel_clean_duplicates": 0,
+      "features_lag_only_duplicates": 0,
+      "features_lag_plus_context_duplicates": 0,
+      "passed": true
+    },
+    "filter_invariants": {
+      "vintages_present": [
+        "2026Q3"
+      ],
+      "series_types_present": [
+        "city"
+      ],
+      "qc_flags_present": [
+        "ok"
+      ],
+      "geography_match_statuses_present": [
+        "matched"
+      ],
+      "all_join_eligible": true,
+      "samarinda_anomalies_remaining": 0,
+      "passed": true
+    },
+    "chronological_ordering": {
+      "monotonic_q_idx_per_series": true,
+      "passed": true
+    },
+    "leakage_prevention": {
+      "exact_calendar_lag_mismatches": 0,
+      "exact_calendar_target_mismatches": 0,
+      "max_period_non_null_targets": 0,
+      "city_context_temporal_leakage_rows": 813,
+      "city_context_experiment_only_warning": "BPS (2025/2026) and Tapera latest-state features post-date historical 2022-2025 quarters; use features_lag_only.parquet for leak-free historical backtesting and features_lag_plus_city_context.parquet strictly for cross-sectional ablation experiments.",
+      "passed": true
+    }
+  },
+  "missing_values": {
+    "panel_clean": {
+      "price_index_key": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "source_row_key": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "area": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "area_label_variant": {
+        "null_count": 965,
+        "null_pct": 100.0
+      },
+      "area_label_source": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "series_type": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_level": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_code": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_name": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_match_status": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "is_official_code": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "join_eligible": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "building_type": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "building_type_label": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "period": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "year": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "quarter": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "vintage": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "index_value": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "base_year": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "index_type": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "market_segment": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "index_constructor": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "qc_flag": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "qc_note": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "source_table": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "source_file": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "source_institution": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "source_dataset": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "retrieved_at_utc": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "metric_class": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "metric_basis": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "is_stock_snapshot": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "decision_status": {
+        "null_count": 0,
+        "null_pct": 0.0
+      }
+    },
+    "features_lag_only": {
+      "price_index_key": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_code": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "area": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_name": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "building_type": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "building_type_label": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "period": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "year": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "quarter": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "vintage": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "index_value": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "base_year": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "qc_flag": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "decision_status": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_qoq_pct": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_qoq_qc_flag": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_yoy_pct": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_yoy_qc_flag": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "q_idx": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "index_lag_1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "index_lag_2": {
+        "null_count": 235,
+        "null_pct": 24.35
+      },
+      "index_lag_4": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "qoq_computed_pct": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "yoy_computed_pct": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "qoq_computed_lag_1": {
+        "null_count": 314,
+        "null_pct": 32.54
+      },
+      "yoy_computed_lag_1": {
+        "null_count": 446,
+        "null_pct": 46.22
+      },
+      "bi_qoq_lag_1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "bi_yoy_lag_1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "rolling_mean_qoq_4q": {
+        "null_count": 249,
+        "null_pct": 25.8
+      },
+      "rolling_mean_bi_qoq_4q": {
+        "null_count": 83,
+        "null_pct": 8.6
+      },
+      "trend_4q_diff": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "target_index_h1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "period_h1": {
+        "null_count": 52,
+        "null_pct": 5.39
+      },
+      "target_index_h2": {
+        "null_count": 235,
+        "null_pct": 24.35
+      },
+      "period_h2": {
+        "null_count": 103,
+        "null_pct": 10.67
+      },
+      "target_index_h4": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "period_h4": {
+        "null_count": 197,
+        "null_pct": 20.41
+      },
+      "quarter_sin": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "quarter_cos": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "baseline_naive_index": {
+        "null_count": 0,
+        "null_pct": 0.0
+      }
+    },
+    "features_lag_plus_city_context": {
+      "price_index_key": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_code": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "area": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "geography_name": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "building_type": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "building_type_label": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "period": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "year": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "quarter": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "vintage": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "index_value": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "base_year": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "qc_flag": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "decision_status": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_qoq_pct": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_qoq_qc_flag": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_yoy_pct": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "bi_yoy_qc_flag": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "q_idx": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "index_lag_1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "index_lag_2": {
+        "null_count": 235,
+        "null_pct": 24.35
+      },
+      "index_lag_4": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "qoq_computed_pct": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "yoy_computed_pct": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "qoq_computed_lag_1": {
+        "null_count": 314,
+        "null_pct": 32.54
+      },
+      "yoy_computed_lag_1": {
+        "null_count": 446,
+        "null_pct": 46.22
+      },
+      "bi_qoq_lag_1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "bi_yoy_lag_1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "rolling_mean_qoq_4q": {
+        "null_count": 249,
+        "null_pct": 25.8
+      },
+      "rolling_mean_bi_qoq_4q": {
+        "null_count": 83,
+        "null_pct": 8.6
+      },
+      "trend_4q_diff": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "target_index_h1": {
+        "null_count": 189,
+        "null_pct": 19.59
+      },
+      "period_h1": {
+        "null_count": 52,
+        "null_pct": 5.39
+      },
+      "target_index_h2": {
+        "null_count": 235,
+        "null_pct": 24.35
+      },
+      "period_h2": {
+        "null_count": 103,
+        "null_pct": 10.67
+      },
+      "target_index_h4": {
+        "null_count": 336,
+        "null_pct": 34.82
+      },
+      "period_h4": {
+        "null_count": 197,
+        "null_pct": 20.41
+      },
+      "quarter_sin": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "quarter_cos": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "baseline_naive_index": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_backlog_1_pct_2025": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_backlog_1_pct_2026": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_backlog_2_pct_2025": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_backlog_2_pct_2026": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_hunian_layak_pct_2025": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_luas_lantai_ge7_2_pct_2025": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_pengeluaran_per_kapita_ribu_rp_2026": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_supply_projects_recorded": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_supply_projects_active": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_supply_projects_stale": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_supply_share_tapak": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_supply_share_active": {
+        "null_count": 0,
+        "null_pct": 0.0
+      },
+      "ctx_is_future_snapshot_for_row": {
+        "null_count": 0,
+        "null_pct": 0.0
+      }
+    }
+  }
+}
