@@ -30,6 +30,25 @@ membeku setelah 90 hari, sementara `audit`/`metadata` tetap ditulis setiap run.
 > Catatan: Spark pool, bukan Databricks. Keputusan ini sudah final dan
 > sudah dipakai di JSON ADF di repo ini.
 
+### Alur data
+
+```
+Sumber resmi                Bronze (ADLS)              Silver (ADLS)          Gold (ADLS)
+-----------                 --------------              -----------          -----------
+BI SHPR (5 file)  ──┐
+BPS publikasi (4)  ──┤
+BPS tabel (10)     ──┼──▶  raw/  33 file Immutable ──▶ 18 tabel Delta ──▶ 10 tabel Parquet
+BP Tapera (14)     ──┘      + checksums.csv            + mirror CSV          + validator 127 uji
+                            (metadata/)
+                                    ▲
+                                    │  ADF trigger harian 02:00 WIB
+                          Synapse Spark pool
+                    (script Python yang sama dgn pipeline lokal)
+```
+
+Bronze dibaca Python (openpyxl/pandas untuk XLSX & ZIP), Silver/Gold ditulis
+Spark. Karena itu Bronze perlu mount filesystem, bukan hanya `abfss://`.
+
 ---
 
 ## 2. Pemetaan path
@@ -239,7 +258,26 @@ cluster kalau lewat.
 
 ---
 
-## 7. Reproduksi lokal vs cloud
+## 7. Consumption API (Y1)
+
+`scripts/gold_api.py` sudah dipisah supaya intinya bisa dipakai ulang tanpa
+mengubah frontend:
+
+```python
+route(method, path, params) -> (status_code, payload_dict)
+```
+
+Di lokal, `route()` dipakai HTTP server stdlib (`--serve --port 8080`).
+Di cloud, tiap rute jadi satu Azure Function yang memanggil `route()` yang
+sama. Frontend tidak berubah - yang berubah hanya transport.
+
+Karena `gold_api.py` membaca Gold lewat `_gold_lib.PARQUET`, env var
+`PROJECTCLOUD_DATA_ROOT` otomatis berlaku di Functions (Functions App
+memakai mount yang sama dengan Synapse).
+
+---
+
+## 8. Reproduksi lokal vs cloud
 
 | Aspek | Lokal | Cloud |
 |---|---|---|
@@ -260,7 +298,7 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
 
 ---
 
-## 8. Yang belum dilakukan
+## 9. Yang belum dilakukan
 
 - Deployment nyata ke akun killian belum dijalankan. Semua JSON dan notebook
   di repo ini sudah siap, tapi belum pernah dieksekusi di Azure - jadi
