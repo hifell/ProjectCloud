@@ -1,5 +1,5 @@
 # Silver Validation Summary
-Generated: 2026-11-18T15:39:19+00:00 · Pemeriksa: `scripts/validate_silver.py`
+Generated: 2026-11-30T05:47:53+00:00 · Pemeriksa: `scripts/validate_silver.py`
 ## Status per kategori
 | Status | Jumlah Pemeriksaan |
 |---|---|
@@ -21,7 +21,7 @@ Severity: **PASS 227 · WARNING 11 · ERROR 0**
 | bp_tapera/fact_supply_event | 274825 | 32 |
 | bp_tapera/fact_supply_project_latest | 34470 | 34 |
 | bp_tapera/fact_supply_province_latest_state | 287 | 21 |
-| bp_tapera/fact_supply_regency_latest_state | 2014 | 22 |
+| bp_tapera/fact_supply_regency_latest_state | 2019 | 22 |
 | bp_tapera/fact_supply_developer_latest_state | 15096 | 21 |
 | bp_tapera/fact_supply_province_monthly_events | 3238 | 21 |
 | bp_tapera/fact_supply_type_monthly_events | 147 | 19 |
@@ -43,7 +43,7 @@ Severity: **PASS 227 · WARNING 11 · ERROR 0**
 | bp_tapera/fact_supply_event | delta | OK | 274825 | 32 |
 | bp_tapera/fact_supply_project_latest | delta | OK | 34470 | 34 |
 | bp_tapera/fact_supply_province_latest_state | delta | OK | 287 | 21 |
-| bp_tapera/fact_supply_regency_latest_state | delta | OK | 2014 | 22 |
+| bp_tapera/fact_supply_regency_latest_state | delta | OK | 2019 | 22 |
 | bp_tapera/fact_supply_developer_latest_state | delta | OK | 15096 | 21 |
 | bp_tapera/fact_supply_province_monthly_events | delta | OK | 3238 | 21 |
 | bp_tapera/fact_supply_type_monthly_events | delta | OK | 147 | 19 |
@@ -114,7 +114,7 @@ Rincian per sumber:
 - **bps/fact_housing_backlog** / null_values: null pada kolom: {'geography_code': '36 (wilayah tidak terpetakan, sesuai status mapping)'}
 - **bps/fact_housing_condition** / null_values: null pada kolom: {'geography_code': '3 (wilayah tidak terpetakan, sesuai status mapping)'}
 - **bp_tapera/fact_supply_event** / duplicate_key: 3 grup duplikat pada key ['event_id']
-- **bp_tapera/fact_supply_event** / null_values: null pada kolom: {'regency_code': 284}
+- **bp_tapera/fact_supply_event** / null_values: null pada kolom: {'regency_code': 62}
 - **dimensions/dim_district** / null_values: null pada kolom: {'regency_code': 4}
 - **dimensions/dim_geography** / null_values: null pada kolom: {'geography_code': 2682}
 

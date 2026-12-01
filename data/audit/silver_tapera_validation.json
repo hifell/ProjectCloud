@@ -1,8 +1,8 @@
 {
-  "built_at_utc": "2026-11-17T04:38:06+00:00",
+  "built_at_utc": "2026-11-30T05:13:48+00:00",
   "row_counts": {
     "fact_supply_province_latest_state": 287,
-    "fact_supply_regency_latest_state": 2014,
+    "fact_supply_regency_latest_state": 2019,
     "fact_supply_developer_latest_state": 15096,
     "fact_supply_province_monthly_events": 3238,
     "fact_supply_type_monthly_events": 147

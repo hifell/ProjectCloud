@@ -1,6 +1,6 @@
 # Semantik Data BP Tapera SUP-001
 
-Generated: 2026-11-17T04:30:20+00:00
+Generated: 2026-11-30T05:12:44+00:00
 Sumber: `data/raw/bp_tapera/sup-001_data-supply-perumahan.csv` (SHA-256 diverifikasi pada pipeline Silver)
 
 ## 1. Struktur terverifikasi

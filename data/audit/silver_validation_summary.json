@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-18T15:39:19+00:00",
+  "generated_at_utc": "2026-11-30T05:47:53+00:00",
   "pass": 227,
   "warning": 11,
   "error": 0,
@@ -431,8 +431,8 @@
       "check": "null_values",
       "severity": "WARNING",
       "status": "LOLOS_DENGAN_CATATAN",
-      "detail": "null pada kolom: {'regency_code': 284}",
-      "value": 284
+      "detail": "null pada kolom: {'regency_code': 62}",
+      "value": 62
     },
     {
       "table": "bp_tapera/fact_supply_event",
@@ -615,8 +615,8 @@
       "check": "table_built",
       "severity": "PASS",
       "status": "BERHASIL_DIBANGUN",
-      "detail": "tabel terbangun: 2014 baris x 22 kolom",
-      "value": 2014
+      "detail": "tabel terbangun: 2019 baris x 22 kolom",
+      "value": 2019
     },
     {
       "table": "bp_tapera/fact_supply_regency_latest_state",
@@ -1703,8 +1703,8 @@
       "check": "delta_read_back_new_session",
       "severity": "PASS",
       "status": "BERHASIL_DIBACA_KEMBALI",
-      "detail": "format=delta, baris=2014, kolom=22",
-      "value": 2014
+      "detail": "format=delta, baris=2019, kolom=22",
+      "value": 2019
     },
     {
       "table": "bp_tapera/fact_supply_developer_latest_state",
@@ -2038,7 +2038,7 @@
       "rows": 4864,
       "columns": 20,
       "schema": "area, building_type, period, growth_type, area_label_variant, area_label_source, area_label_source_en, geography_code, geography_match_status, matched_official_name, geography_level, vintage, source_file, source_institution, source_dataset, base_year, growth_value_pct, area_source_note, qc_flag, qc_",
-      "sample": "[{\"area\": \"GABUNGAN 18 KOTA\", \"building_type\": \"MENENGAH\", \"period\": \"2023Q2\", \"growth_type\": \"qoq\", \"area_label_variant\": \"GABUNGAN 16 KOTA (TERMASUK JABODEBEK DAN BANTEN)\", \"area_label_source\": \"GABUNGAN 16 KOTA (TERMASUK JABODEBEK DAN BANTEN)\", \"area_label_source_en\": null, \"geography_code\": null"
+      "sample": "[{\"area\": \"BALIKPAPAN\", \"building_type\": \"BESAR\", \"period\": \"2022Q2\", \"growth_type\": \"qoq\", \"area_label_variant\": null, \"area_label_source\": \"BALIKPAPAN\", \"area_label_source_en\": null, \"geography_code\": \"6471\", \"geography_match_status\": \"matched\", \"matched_official_name\": \"Kota Balikpapan\", \"geograp"
     },
     {
       "table": "bps/fact_housing_backlog",
@@ -2047,7 +2047,7 @@
       "rows": 2212,
       "columns": 28,
       "schema": "geography_level, geography_code, geography_name, geography_name_source, geography_name_occurrence, matched_official_name, geography_match_status, candidate_codes, qc_flag, backlog_type, observation_year, value_pct, households_thousand, value_pct_status, households_thousand_status, unit_pct, unit_hou",
-      "sample": "[{\"geography_level\": \"regency\", \"geography_code\": \"3511\", \"geography_name\": \"Kab. Bondowoso\", \"geography_name_source\": \"Kab. Bondowoso\", \"geography_name_occurrence\": 1, \"matched_official_name\": \"Bondowoso\", \"geography_match_status\": \"matched\", \"candidate_codes\": null, \"qc_flag\": \"ok\", \"backlog_type\""
+      "sample": "[{\"geography_level\": \"regency\", \"geography_code\": \"3312\", \"geography_name\": \"Kab. Wonogiri\", \"geography_name_source\": \"Kab. Wonogiri\", \"geography_name_occurrence\": 1, \"matched_official_name\": \"Wonogiri\", \"geography_match_status\": \"matched\", \"candidate_codes\": null, \"qc_flag\": \"ok\", \"backlog_type\": \""
     },
     {
       "table": "bps/fact_housing_condition",
@@ -2056,7 +2056,7 @@
       "rows": 1148,
       "columns": 17,
       "schema": "geography_level, geography_code, geography_name, matched_official_name, geography_match_status, source_geography_key, indicator_code, indicator_subcategory, indicator_definition, observation_year, value, unit, source_institution, source_publication, source_table, frequency, retrieved_at_utc",
-      "sample": "[{\"geography_level\": \"regency\", \"geography_code\": \"5317\", \"geography_name\": \"Sumba Barat Daya\", \"matched_official_name\": \"Sumba Barat Daya\", \"geography_match_status\": \"matched\", \"source_geography_key\": \"5317283101250\", \"indicator_code\": \"luas_lantai_ge7_2\", \"indicator_subcategory\": \"\", \"indicator_de"
+      "sample": "[{\"geography_level\": \"regency\", \"geography_code\": \"1101\", \"geography_name\": \"Simeulue\", \"matched_official_name\": \"Simeulue\", \"geography_match_status\": \"matched\", \"source_geography_key\": \"1101269901250\", \"indicator_code\": \"hunian_layak\", \"indicator_subcategory\": \"\", \"indicator_definition\": \"Persentas"
     },
     {
       "table": "bps/fact_socioeconomic",
@@ -2074,7 +2074,7 @@
       "rows": 274825,
       "columns": 32,
       "schema": "perumahan, pengembang, asosiasi, provinsi, kabupaten, kecamatan, province_code, regency_code, geography_mapping_status, tipe_rumah, bulan, bulan_source_date, Subsidi-Kavling, Subsidi-Pembangunan, Subsidi-Dibooking, Subsidi-Ready, Subsidi-Terjual, Komersil, Komersil-Pembangunan, Komersil-Dibooking, K",
-      "sample": "[{\"perumahan\": \"GRIYA LAPANG MINIMALIS\", \"pengembang\": \"PETRA MEGA CITRA\", \"asosiasi\": \"IKADERI\", \"provinsi\": \"ACEH\", \"kabupaten\": \"KAB ACEH BARAT\", \"kecamatan\": \"Johan Pahlawan\", \"province_code\": \"11\", \"regency_code\": \"1107\", \"geography_mapping_status\": \"matched\", \"tipe_rumah\": \"tapak\", \"bulan\": \"2"
+      "sample": "[{\"perumahan\": \"SOKKO BAMPA PERMAI 1.\", \"pengembang\": \"PT SOKKO BAMPA MANDIRI\", \"asosiasi\": \"REI\", \"provinsi\": \"SULAWESI SELATAN\", \"kabupaten\": \"KAB BULUKUMBA\", \"kecamatan\": \"Gantarang\", \"province_code\": \"73\", \"regency_code\": \"7302\", \"geography_mapping_status\": \"matched\", \"tipe_rumah\": \"tapak\", \"bul"
     },
     {
       "table": "bp_tapera/fact_supply_project_latest",
@@ -2098,7 +2098,7 @@
       "table": "bp_tapera/fact_supply_regency_latest_state",
       "read_back": "OK",
       "format_detected": "delta",
-      "rows": 2014,
+      "rows": 2019,
       "columns": 22,
       "schema": "regency_code, kabupaten, province_code, tipe_rumah, state_year, Subsidi-Kavling, Subsidi-Pembangunan, Subsidi-Dibooking, Subsidi-Ready, Subsidi-Terjual, Komersil, Komersil-Pembangunan, Komersil-Dibooking, Komersil-Tersedia, Komersil-Terjual, projects, state_as_of, metric_basis, metric_class, is_stoc",
       "sample": "[{\"regency_code\": \"1102\", \"kabupaten\": \"KAB ACEH SINGKIL\", \"province_code\": \"11\", \"tipe_rumah\": \"tapak\", \"state_year\": 2025, \"Subsidi-Kavling\": 7.0, \"Subsidi-Pembangunan\": 0.0, \"Subsidi-Dibooking\": 0.0, \"Subsidi-Ready\": 7.0, \"Subsidi-Terjual\": 128.0, \"Komersil\": 0.0, \"Komersil-Pembangunan\": 0.0, \"Ko"
@@ -2137,7 +2137,7 @@
       "rows": 38,
       "columns": 8,
       "schema": "province_code, province_name, geography_level, valid_from, valid_to, source, reference_year, validation_status",
-      "sample": "[{\"province_code\": \"74\", \"province_name\": \"SULAWESI TENGGARA\", \"geography_level\": \"province\", \"valid_from\": \"2025-01-01\", \"valid_to\": null, \"source\": \"BPS Statistics Table (kode wilayah BPS)\", \"reference_year\": 2025, \"validation_status\": \"verified\"}, {\"province_code\": \"75\", \"province_name\": \"GORONTA"
+      "sample": "[{\"province_code\": \"11\", \"province_name\": \"ACEH\", \"geography_level\": \"province\", \"valid_from\": \"2025-01-01\", \"valid_to\": null, \"source\": \"BPS Statistics Table (kode wilayah BPS)\", \"reference_year\": 2025, \"validation_status\": \"verified\"}, {\"province_code\": \"12\", \"province_name\": \"SUMATERA UTARA\", \"ge"
     },
     {
       "table": "dimensions/dim_regency",
@@ -2146,7 +2146,7 @@
       "rows": 514,
       "columns": 9,
       "schema": "regency_code, regency_name, province_code, geography_level, valid_from, valid_to, source, reference_year, validation_status",
-      "sample": "[{\"regency_code\": \"7174\", \"regency_name\": \"Kota Kotamobagu\", \"province_code\": \"71\", \"geography_level\": \"regency\", \"valid_from\": \"2025-01-01\", \"valid_to\": null, \"source\": \"BPS Statistics Table (kode wilayah BPS)\", \"reference_year\": 2025, \"validation_status\": \"verified\"}, {\"regency_code\": \"7201\", \"reg"
+      "sample": "[{\"regency_code\": \"1804\", \"regency_name\": \"Lampung Timur\", \"province_code\": \"18\", \"geography_level\": \"regency\", \"valid_from\": \"2025-01-01\", \"valid_to\": null, \"source\": \"BPS Statistics Table (kode wilayah BPS)\", \"reference_year\": 2025, \"validation_status\": \"verified\"}, {\"regency_code\": \"1805\", \"regen"
     },
     {
       "table": "dimensions/dim_district",
@@ -2155,7 +2155,7 @@
       "rows": 2682,
       "columns": 12,
       "schema": "district_code, district_name, regency_code, regency_name_tapera, province_code, province_name_tapera, geography_level, valid_from, valid_to, source, reference_year, validation_status",
-      "sample": "[{\"district_code\": null, \"district_name\": \"Karang Ploso\", \"regency_code\": \"3507\", \"regency_name_tapera\": \"KAB MALANG\", \"province_code\": \"35\", \"province_name_tapera\": \"JAWA TIMUR\", \"geography_level\": \"district\", \"valid_from\": \"2026-01-01\", \"valid_to\": null, \"source\": \"BP Tapera SUP-001 (nama kecamata"
+      "sample": "[{\"district_code\": null, \"district_name\": \"Johan Pahlawan\", \"regency_code\": \"1107\", \"regency_name_tapera\": \"KAB ACEH BARAT\", \"province_code\": \"11\", \"province_name_tapera\": \"ACEH\", \"geography_level\": \"district\", \"valid_from\": \"2026-01-01\", \"valid_to\": null, \"source\": \"BP Tapera SUP-001 (nama kecamata"
     },
     {
       "table": "dimensions/dim_geography",
@@ -2164,7 +2164,7 @@
       "rows": 3235,
       "columns": 10,
       "schema": "geography_level, geography_code, geography_name, parent_code, parent_name, valid_from, valid_to, source, reference_year, validation_status",
-      "sample": "[{\"geography_level\": \"district\", \"geography_code\": null, \"geography_name\": \"Janapria\", \"parent_code\": \"5202\", \"parent_name\": \"KAB LOMBOK TENGAH\", \"valid_from\": \"2026-01-01\", \"valid_to\": null, \"source\": \"BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)\", \"reference_year"
+      "sample": "[{\"geography_level\": \"district\", \"geography_code\": null, \"geography_name\": \"Purworejo\", \"parent_code\": \"3306\", \"parent_name\": \"KAB PURWOREJO\", \"valid_from\": \"2026-01-01\", \"valid_to\": null, \"source\": \"BP Tapera SUP-001 (nama kecamatan; kode resmi tidak tersedia di lingkungan ini)\", \"reference_year\": "
     },
     {
       "table": "dimensions/dim_period",
@@ -2173,7 +2173,7 @@
       "rows": 35,
       "columns": 7,
       "schema": "period, year, quarter, quarter_label, period_index, is_quarter_end, source_institution",
-      "sample": "[{\"period\": \"2018Q1\", \"year\": 2018, \"quarter\": 1, \"quarter_label\": \"Q1\", \"period_index\": 8073, \"is_quarter_end\": false, \"source_institution\": \"Bank Indonesia\"}, {\"period\": \"2018Q2\", \"year\": 2018, \"quarter\": 2, \"quarter_label\": \"Q2\", \"period_index\": 8074, \"is_quarter_end\": false, \"source_institution\""
+      "sample": "[{\"period\": \"2024Q1\", \"year\": 2024, \"quarter\": 1, \"quarter_label\": \"Q1\", \"period_index\": 8097, \"is_quarter_end\": false, \"source_institution\": \"Bank Indonesia\"}, {\"period\": \"2024Q2\", \"year\": 2024, \"quarter\": 2, \"quarter_label\": \"Q2\", \"period_index\": 8098, \"is_quarter_end\": false, \"source_institution\""
     },
     {
       "table": "dimensions/dim_property_type",
@@ -2182,7 +2182,7 @@
       "rows": 4,
       "columns": 6,
       "schema": "building_type, building_type_label, min_building_area_sqm, max_building_area_sqm, definition_source, source_institution",
-      "sample": "[{\"building_type\": \"KECIL\", \"building_type_label\": \"Rumah tipe kecil/sederhana\", \"min_building_area_sqm\": 0.0, \"max_building_area_sqm\": 36.0, \"definition_source\": \"Metadata SHPR BPS/BI \\u00a72.2 (luas bangunan)\", \"source_institution\": \"Bank Indonesia\"}, {\"building_type\": \"TOTAL\", \"building_type_labe"
+      "sample": "[{\"building_type\": \"TOTAL\", \"building_type_label\": \"Gabungan semua tipe bangunan\", \"min_building_area_sqm\": NaN, \"max_building_area_sqm\": NaN, \"definition_source\": \"Metadata SHPR BPS/BI \\u00a72.2 (luas bangunan)\", \"source_institution\": \"Bank Indonesia\"}, {\"building_type\": \"BESAR\", \"building_type_lab"
     }
   ],
   "mapping_audit": {

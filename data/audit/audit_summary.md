@@ -1,6 +1,6 @@
 # Audit Summary - Indonesia Housing Market Intelligence Platform
 
-Generated: 2026-11-15T10:45:57+00:00 | pipeline: `scripts/discover_sources.py` -> `download_datasets.py` -> `inspect_datasets.py` -> `audit_data_quality.py` -> `generate_reports.py`
+Generated: 2026-11-30T02:51:57+00:00 | pipeline: `scripts/discover_sources.py` -> `download_datasets.py` -> `inspect_datasets.py` -> `audit_data_quality.py` -> `generate_reports.py`
 
 ## 1. Ringkasan pekerjaan
 
@@ -75,16 +75,16 @@ Generated: 2026-11-15T10:45:57+00:00 | pipeline: `scripts/discover_sources.py` -
 | Indikator Perumahan dan Kesehatan Lingkungan 2025 | BPS | PDF | bps_indikator_perumahan_kesehatan_lingkungan_2025.pdf | - x - | 2023..2025 | Nasional dan provinsi |
 | Statistik Kesejahteraan Rakyat 2025 | BPS | PDF | bps_statistik_kesejahteraan_rakyat_2025.pdf | - x - | 2025..2025 | Nasional, provinsi, kabupaten/kota |
 | Statistik Perumahan 2026 (backlog kepemilikan & backlog kelayakhunian) | BPS | PDF | bps_statistik_perumah_2026.pdf | - x - | 2025..2026 | Nasional, 38 provinsi, 514 kabupaten/kota |
-| 11.1.1.(a) Persentase Rumah Tangga yang Memiliki Akses Terhadap Hunian Yang Layak Menurut Kabupaten/Kota | BPS | JSON (BPS Statistics Table payload) | hunian_layak_per_kabupaten_kota_persen.json | 514.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| 11.1.1.(a) Persentase Rumah Tangga yang Memiliki Akses Terhadap Hunian Yang Layak Menurut Provinsi | BPS | JSON (BPS Statistics Table payload) | hunian_layak_per_provinsi_persen.json | 39.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| Indeks Harga Properti Perumahan (IHPP) (Maret 2019=100) Menurut Jenis Properti | BPS | JSON (BPS Statistics Table payload) | ihpp_indeks_harga_properti_perumah_2019_100_jenis_properti.json | 3.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| Pertumbuhan Indeks Harga Properti Perumahan (IHPP) (Tahun ke Tahun) (Maret 2019=100) Menurut Jenis Properti | BPS | JSON (BPS Statistics Table payload) | ihpp_pertumbuhan_yoy_2019_100_jenis_properti.json | 3.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| Persentase Rumah Tangga yang Tinggal di Bangunan Tempat Tinggal dengan luas lantai lebih dari sama dengan 7.2 m2 per kapita menurut Kabupaten/Kota | BPS | JSON (BPS Statistics Table payload) | luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota.json | 514.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| [Metode Baru] Pengeluaran per Kapita Disesuaikan | BPS | JSON (BPS Statistics Table payload) | pengeluaran_per_kapita_disesuaikan_metode_baru.json | 553.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| Persentase Rumah Tangga Yang Memiliki Akses Terhadap Layanan Sumber Air Minum Layak Dan Berkelanjutan (40% Bawah), Menurut Daerah Tempat Tinggal | BPS | JSON (BPS Statistics Table payload) | proporsi_akses_air_minum_layak_bersustainable_40_bawah.json | 3.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| Proporsi Rumah Tangga Yang Memiliki Akses Terhadap Layanan Sanitasi Layak | BPS | JSON (BPS Statistics Table payload) | proporsi_akses_layanan_sanitasi_layak.json | 39.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| Proporsi rumah tangga dengan status kepemilikan rumah milik dan sewa/kontrak menurut provinsi | BPS | JSON (BPS Statistics Table payload) | proporsi_status_kepemilikan_milik_dan_sewa_kontrak_per_provinsi.json | 70.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
-| Persentase Rumah Tangga menurut Provinsi dan Status Kepemilikan Bangunan Tempat Tinggal yang Ditempati Milik Sendiri | BPS | JSON (BPS Statistics Table payload) | status_kepemilikan_bangunan_milik_sendiri_per_provinsi.json | 39.0 x 6.0 | 2025..2025 | Bervariasi: nasional, provinsi, atau kabupaten/kota |
+| 11.1.1.(a) Persentase Rumah Tangga yang Memiliki Akses Terhadap Hunian Yang Layak Menurut Kabupaten/Kota | BPS | JSON (BPS Statistics Table payload) | hunian_layak_per_kabupaten_kota_persen.json | 514.0 x 6.0 | 2025..2025 | 514 kabupaten/kota |
+| 11.1.1.(a) Persentase Rumah Tangga yang Memiliki Akses Terhadap Hunian Yang Layak Menurut Provinsi | BPS | JSON (BPS Statistics Table payload) | hunian_layak_per_provinsi_persen.json | 39.0 x 6.0 | 2025..2025 | 39 provinsi |
+| Indeks Harga Properti Perumahan (IHPP) (Maret 2019=100) Menurut Jenis Properti | BPS | JSON (BPS Statistics Table payload) | ihpp_indeks_harga_properti_perumah_2019_100_jenis_properti.json | 3.0 x 6.0 | 2019..2025 | 3 jenis properti (indeks, bukan harga rupiah) |
+| Pertumbuhan Indeks Harga Properti Perumahan (IHPP) (Tahun ke Tahun) (Maret 2019=100) Menurut Jenis Properti | BPS | JSON (BPS Statistics Table payload) | ihpp_pertumbuhan_yoy_2019_100_jenis_properti.json | 3.0 x 6.0 | 2019..2025 | 3 jenis properti (pertumbuhan YoY) |
+| Persentase Rumah Tangga yang Tinggal di Bangunan Tempat Tinggal dengan luas lantai lebih dari sama dengan 7.2 m2 per kapita menurut Kabupaten/Kota | BPS | JSON (BPS Statistics Table payload) | luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota.json | 514.0 x 6.0 | 2025..2025 | 514 kabupaten/kota |
+| [Metode Baru] Pengeluaran per Kapita Disesuaikan | BPS | JSON (BPS Statistics Table payload) | pengeluaran_per_kapita_disesuaikan_metode_baru.json | 553.0 x 6.0 | 2026..2026 | 553 observasi lintas 579 kategori wilayah |
+| Persentase Rumah Tangga Yang Memiliki Akses Terhadap Layanan Sumber Air Minum Layak Dan Berkelanjutan (40% Bawah), Menurut Daerah Tempat Tinggal | BPS | JSON (BPS Statistics Table payload) | proporsi_akses_air_minum_layak_bersustainable_40_bawah.json | 3.0 x 6.0 | 2019..2019 | 3 daerah tempat tinggal |
+| Proporsi Rumah Tangga Yang Memiliki Akses Terhadap Layanan Sanitasi Layak | BPS | JSON (BPS Statistics Table payload) | proporsi_akses_layanan_sanitasi_layak.json | 39.0 x 6.0 | 2025..2025 | 39 provinsi |
+| Proporsi rumah tangga dengan status kepemilikan rumah milik dan sewa/kontrak menurut provinsi | BPS | JSON (BPS Statistics Table payload) | proporsi_status_kepemilikan_milik_dan_sewa_kontrak_per_provinsi.json | 70.0 x 6.0 | 2023..2023 | 39 provinsi x 2 status kepemilikan |
+| Persentase Rumah Tangga menurut Provinsi dan Status Kepemilikan Bangunan Tempat Tinggal yang Ditempati Milik Sendiri | BPS | JSON (BPS Statistics Table payload) | status_kepemilikan_bangunan_milik_sendiri_per_provinsi.json | 39.0 x 6.0 | 2025..2025 | 39 provinsi |
 
 ## 4. Dataset yang gagal diunduh / belum terverifikasi
 
@@ -313,7 +313,7 @@ Kandidat resmi yang **belum terverifikasi / belum diunduh**:
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
 - Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Cakupan geografis: 514 kabupaten/kota
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
@@ -321,23 +321,23 @@ Kandidat resmi yang **belum terverifikasi / belum diunduh**:
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
 - Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Cakupan geografis: 39 provinsi
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
 ### Indeks Harga Properti Perumahan (IHPP) (Maret 2019=100) Menurut Jenis Properti
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
-- Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Periode observasi: 2019 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
+- Cakupan geografis: 3 jenis properti (indeks, bukan harga rupiah)
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
 ### Pertumbuhan Indeks Harga Properti Perumahan (IHPP) (Tahun ke Tahun) (Maret 2019=100) Menurut Jenis Properti
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
-- Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Periode observasi: 2019 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
+- Cakupan geografis: 3 jenis properti (pertumbuhan YoY)
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
@@ -345,23 +345,23 @@ Kandidat resmi yang **belum terverifikasi / belum diunduh**:
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
 - Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Cakupan geografis: 514 kabupaten/kota
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
 ### [Metode Baru] Pengeluaran per Kapita Disesuaikan
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
-- Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Periode observasi: 2026 s.d. 2026 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
+- Cakupan geografis: 553 observasi lintas 579 kategori wilayah
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
 ### Persentase Rumah Tangga Yang Memiliki Akses Terhadap Layanan Sumber Air Minum Layak Dan Berkelanjutan (40% Bawah), Menurut Daerah Tempat Tinggal
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
-- Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Periode observasi: 2019 s.d. 2019 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
+- Cakupan geografis: 3 daerah tempat tinggal
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
@@ -369,15 +369,15 @@ Kandidat resmi yang **belum terverifikasi / belum diunduh**:
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
 - Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Cakupan geografis: 39 provinsi
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
 ### Proporsi rumah tangga dengan status kepemilikan rumah milik dan sewa/kontrak menurut provinsi
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
-- Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Periode observasi: 2023 s.d. 2023 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
+- Cakupan geografis: 39 provinsi x 2 status kepemilikan
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 
@@ -385,7 +385,7 @@ Kandidat resmi yang **belum terverifikasi / belum diunduh**:
 
 - Institusi: BPS | format: JSON (BPS Statistics Table payload) | struktur: grid sheet decoded
 - Periode observasi: 2025 s.d. 2025 | frekuensi: Tahunan (halaman statistik-table hanya mengembalikan tahun terbaru)
-- Cakupan geografis: Bervariasi: nasional, provinsi, atau kabupaten/kota
+- Cakupan geografis: 39 provinsi
 - Lisensi/ketentuan: BPS Terms of Use: wajib mengutip BPS (judul, tanggal akses, tautan)
 - Pratinjau data: `data/preview/` | kamus kolom: `data/audit/data_dictionary.xlsx`
 

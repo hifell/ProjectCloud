@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-18T17:39:06+00:00",
+  "generated_at_utc": "2026-12-01T04:16:44+00:00",
   "tables": {
     "dim_geo": {
       "table": "dim_geo",
@@ -99,7 +99,7 @@
         "affected_row_count",
         "exception_detected_at_utc"
       ],
-      "sha256": "5bcbf1cff1671b0dd8ffd86d44654078cb5878880cbdd7667f0c9224161c43db",
+      "sha256": "02854bb00ab6253e7f4b49c771c6607bca147975b0ac42dd26e6c5ab31c1e3f8",
       "content_sha256": "378b78701f449647b1245aabb66c920ccea7d8df4932bb3fcd73552d28d32d15",
       "volatile_columns": [
         "exception_detected_at_utc"
@@ -156,10 +156,10 @@
         "is_stock_snapshot",
         "decision_status"
       ],
-      "sha256": "2b8e26631e2d06eac9843296127a2d969a527937321c79851d07856c756295eb",
-      "content_sha256": "7de509be409e3fd35f4f3e82bb879d045f19f0c45f8ad2a6180729af3c21a31f",
+      "sha256": "a946f8d9a87785205a42777a5bab0495eb7603954eeee140067b6d8b96ebe6b2",
+      "content_sha256": "d4ca23364ec4a28bc7f0748c65ce6d45ab6b3aab74b6a9d2feba73d0918c6cad",
       "volatile_columns": [],
-      "bytes": 201624
+      "bytes": 202157
     },
     "gold_housing_condition": {
       "table": "gold_housing_condition",
@@ -197,10 +197,10 @@
         "is_stock_snapshot",
         "decision_status"
       ],
-      "sha256": "b721d75134d41c6dc2567741af1a3157ed6d1e839dba8f2e25d39bc2ad1924f5",
-      "content_sha256": "91171c85767c52b7b2c843308a88d68980ec811bb895044db35321a723696fef",
+      "sha256": "22c022bf622e3942a53699d66cf0fdcc306b17807404ea79e3b75a61cc171798",
+      "content_sha256": "ae90100a42440e28471df28970a4c84a9156e617b25f1163d5127d6eec7a40b4",
       "volatile_columns": [],
-      "bytes": 81236
+      "bytes": 81049
     },
     "gold_price_growth": {
       "table": "gold_price_growth",
@@ -250,8 +250,8 @@
         "is_stock_snapshot",
         "decision_status"
       ],
-      "sha256": "d3e6ff4ff661a43df858659a44e67663e5f136ec350e217226d9cce017d0813d",
-      "content_sha256": "6a7c0698fca10f6065399e4c0d16de548620f5a57afa4943596f8df8a597c40e",
+      "sha256": "55ec32e78d396595d7844ba39c99f1cccb8e92467d68dbfce7055288ecc88916",
+      "content_sha256": "d7eb7510ff6676517d3f156b45da8023ec7f51bd653041b64ca86a5570c32691",
       "volatile_columns": [],
       "bytes": 276515
     },
@@ -295,8 +295,8 @@
         "is_stock_snapshot",
         "decision_status"
       ],
-      "sha256": "46bb1afb07027902a36a9519ef405504b248e75aa66426fb05f168345032e898",
-      "content_sha256": "72e8ed350d3aa003bc0e085d119213cf684ec292fddf6e78107e9d8c19f7f744",
+      "sha256": "6f1b04acaf4d56dd3dcc0ff89908313985c2a3e60a2512e52729d3881705754a",
+      "content_sha256": "47e29dd9b049ccd5a7cd1b73a3e939baeadee656248a6ac777745380902c2af3",
       "volatile_columns": [],
       "bytes": 128849
     },
@@ -339,8 +339,8 @@
         "is_stock_snapshot",
         "decision_status"
       ],
-      "sha256": "0a54408bb3e7904aec7c1da42f9bde2e698c25c8699ed8d23ef0a55451972091",
-      "content_sha256": "f4e71eb06a67650796052b1f8f18311579e72e92fad3d1d68ebdd24fdc009e7e",
+      "sha256": "ac1d9d56548a52c62797528a3da22efc61e5e99d7c46eae15df790293c755d5f",
+      "content_sha256": "6887d03afc7a75f4d7d50a49ca100d51ab0f0763f922581300f442886a8a7b80",
       "volatile_columns": [],
       "bytes": 66419
     },
@@ -395,10 +395,10 @@
         "retrieved_at_utc",
         "decision_status"
       ],
-      "sha256": "bdf4ed2313e6f1f88c3cdb3f7bbda829e87913626fb327874fc4c6cf2e57858a",
-      "content_sha256": "2dbd8d0eced3a475e3158259c37f7323b793db1481f84f8c5612474043ea8769",
+      "sha256": "548dd2c50ee2bace2f4c7a8dbaad638c26558348fb71cd2df52001bb4ba8418a",
+      "content_sha256": "72df762d129c0697b4ef2ade94fe62ae3a654cb873d66abc2e7e5be4ecf7f4b3",
       "volatile_columns": [],
-      "bytes": 4062433
+      "bytes": 4062257
     }
   },
   "identical_to_previous_run": true

@@ -19,7 +19,7 @@ bank_indonesia/fact_price_index,base_year,bigint,True,0,0.0,2018 | 2018 | 2018,F
 bank_indonesia/fact_price_index,index_type,string,True,0,0.0,IHPR_Primer | IHPR_Primer | IHPR_Primer,False
 bank_indonesia/fact_price_index,market_segment,string,True,0,0.0,primer | primer | primer,False
 bank_indonesia/fact_price_index,area_source_note,string,True,0,0.0, |  | ,False
-bank_indonesia/fact_price_index,retrieved_at_utc,string,True,0,0.0,2026-11-17T05:08:29+00:00 | 2026-11-17T05:08:29+00:00 | 2026-11-17T05:08:29+00:00,False
+bank_indonesia/fact_price_index,retrieved_at_utc,string,True,0,0.0,2026-11-30T04:56:39+00:00 | 2026-11-30T04:56:39+00:00 | 2026-11-30T04:56:39+00:00,False
 bank_indonesia/fact_price_index,qc_flag,string,True,0,0.0,ok | ok | ok,False
 bank_indonesia/fact_price_index,qc_note,string,True,0,0.0, |  | ,False
 bank_indonesia/fact_price_growth,area,string,True,0,0.0,BALIKPAPAN | BALIKPAPAN | BALIKPAPAN,False
@@ -69,7 +69,7 @@ bps/fact_housing_backlog,source_publication,string,True,0,0.0,Statistik Perumaha
 bps/fact_housing_backlog,source_table,string,True,0,0.0,Tabel 2.2 | Tabel 2.2 | Tabel 2.2,False
 bps/fact_housing_backlog,source_file,string,True,0,0.0,bps_statistik_perumah_2026.pdf | bps_statistik_perumah_2026.pdf | bps_statistik_perumah_2026.pdf,False
 bps/fact_housing_backlog,frequency,string,True,0,0.0,tahunan | tahunan | tahunan,False
-bps/fact_housing_backlog,retrieved_at_utc,string,True,0,0.0,2026-11-18T03:38:59+00:00 | 2026-11-18T03:38:59+00:00 | 2026-11-18T03:38:59+00:00,False
+bps/fact_housing_backlog,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:01:38+00:00 | 2026-11-30T05:01:38+00:00 | 2026-11-30T05:01:38+00:00,False
 bps/fact_housing_condition,geography_level,string,True,0,0.0,regency | regency | regency,False
 bps/fact_housing_condition,geography_code,string,True,3,0.26,5317 | 5318 | 5319,True
 bps/fact_housing_condition,geography_name,string,True,0,0.0,Sumba Barat Daya | Nagekeo | Manggarai Timur,False
@@ -86,7 +86,7 @@ bps/fact_housing_condition,source_institution,string,True,0,0.0,BPS | BPS | BPS,
 bps/fact_housing_condition,source_publication,string,True,0,0.0,BPS Statistics Table | BPS Statistics Table | BPS Statistics Table,False
 bps/fact_housing_condition,source_table,string,True,0,0.0,luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota | luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota | luas_lantai_ge7_2_m2_per_kapita_per_kabupaten_kota,False
 bps/fact_housing_condition,frequency,string,True,0,0.0,tahunan | tahunan | tahunan,False
-bps/fact_housing_condition,retrieved_at_utc,string,True,0,0.0,2026-11-18T03:39:00+00:00 | 2026-11-18T03:39:00+00:00 | 2026-11-18T03:39:00+00:00,False
+bps/fact_housing_condition,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:01:39+00:00 | 2026-11-30T05:01:39+00:00 | 2026-11-30T05:01:39+00:00,False
 bps/fact_socioeconomic,geography_level,string,True,0,0.0,province | regency | regency,False
 bps/fact_socioeconomic,geography_code,string,True,0,0.0,11 | 1101 | 1102,True
 bps/fact_socioeconomic,geography_name,string,True,0,0.0,ACEH | Simeulue | Aceh Singkil,False
@@ -104,7 +104,7 @@ bps/fact_socioeconomic,source_institution,string,True,0,0.0,BPS | BPS | BPS,Fals
 bps/fact_socioeconomic,source_publication,string,True,0,0.0,BPS Statistics Table | BPS Statistics Table | BPS Statistics Table,False
 bps/fact_socioeconomic,source_table,string,True,0,0.0,pengeluaran_per_kapita_disesuaikan_metode_baru | pengeluaran_per_kapita_disesuaikan_metode_baru | pengeluaran_per_kapita_disesuaikan_metode_baru,False
 bps/fact_socioeconomic,frequency,string,True,0,0.0,tahunan | tahunan | tahunan,False
-bps/fact_socioeconomic,retrieved_at_utc,string,True,0,0.0,2026-11-18T03:39:00+00:00 | 2026-11-18T03:39:00+00:00 | 2026-11-18T03:39:00+00:00,False
+bps/fact_socioeconomic,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:01:39+00:00 | 2026-11-30T05:01:39+00:00 | 2026-11-30T05:01:39+00:00,False
 bp_tapera/fact_supply_event,perumahan,string,True,0,0.0,BUMI PASUNDAN 2 | BUMI PASUNDAN 2 | BUMI PASUNDAN 2,False
 bp_tapera/fact_supply_event,pengembang,string,True,0,0.0,PT RESTU BUMI PROPERTYNDO | PT RESTU BUMI PROPERTYNDO | PT RESTU BUMI PROPERTYNDO,False
 bp_tapera/fact_supply_event,asosiasi,string,True,2108,0.77,ASPRUMNAS | ASPRUMNAS | ASPRUMNAS,False
@@ -112,7 +112,7 @@ bp_tapera/fact_supply_event,provinsi,string,True,0,0.0,JAWA BARAT | JAWA BARAT |
 bp_tapera/fact_supply_event,kabupaten,string,True,0,0.0,KAB KARAWANG | KAB KARAWANG | KAB KARAWANG,False
 bp_tapera/fact_supply_event,kecamatan,string,True,0,0.0,Karawang Barat | Karawang Barat | Karawang Barat,False
 bp_tapera/fact_supply_event,province_code,string,True,0,0.0,32 | 32 | 32,True
-bp_tapera/fact_supply_event,regency_code,string,True,284,0.1,3215 | 3215 | 3215,True
+bp_tapera/fact_supply_event,regency_code,string,True,62,0.02,3215 | 3215 | 3215,True
 bp_tapera/fact_supply_event,geography_mapping_status,string,True,0,0.0,matched | matched | matched,False
 bp_tapera/fact_supply_event,tipe_rumah,string,True,0,0.0,tapak | tapak | tapak,False
 bp_tapera/fact_supply_event,bulan,string,True,0,0.0,2026-06 | 2026-08 | 2026-09,False
@@ -136,7 +136,7 @@ bp_tapera/fact_supply_event,data_nature,string,True,0,0.0,status_change_record |
 bp_tapera/fact_supply_event,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_event,metric_class_note,string,True,0,0.0,Rekaman status unit per proyek per bulan; bukan stok. Menjumlahkan antar bulan menghitung ulang unit yang statusnya berubah. | Rekaman status unit per proyek pe,False
 bp_tapera/fact_supply_event,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
-bp_tapera/fact_supply_event,retrieved_at_utc,string,True,0,0.0,2026-11-17T04:27:57+00:00 | 2026-11-17T04:27:57+00:00 | 2026-11-17T04:27:57+00:00,False
+bp_tapera/fact_supply_event,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:05:00+00:00 | 2026-11-30T05:05:00+00:00 | 2026-11-30T05:05:00+00:00,False
 bp_tapera/fact_supply_project_latest,perumahan,string,True,0,0.0,PURI TRI-A ASRI | PURI TUNTUNG PANDANG | PURI UJUNG BANDAR,False
 bp_tapera/fact_supply_project_latest,pengembang,string,True,0,0.0,PT BERKAT MANDIRI BERSAUDARA | PT PURI AMAN BERSAUDARA | KREASI MITRA MANDIRI,False
 bp_tapera/fact_supply_project_latest,asosiasi,string,True,475,1.38,APERSI | HIMPERRA | REI,False
@@ -144,7 +144,7 @@ bp_tapera/fact_supply_project_latest,provinsi,string,True,0,0.0,KALIMANTAN SELAT
 bp_tapera/fact_supply_project_latest,kabupaten,string,True,0,0.0,KAB BANJAR | KAB TANAH LAUT | KAB LABUHANBATU,False
 bp_tapera/fact_supply_project_latest,kecamatan,string,True,0,0.0,Kertak Hanyar | Pelaihari | Rantau Selatan,False
 bp_tapera/fact_supply_project_latest,province_code,string,True,0,0.0,63 | 63 | 12,True
-bp_tapera/fact_supply_project_latest,regency_code,string,True,34,0.1,6303 | 6301 | 1207,True
+bp_tapera/fact_supply_project_latest,regency_code,string,True,10,0.03,6303 | 6301 | 1207,True
 bp_tapera/fact_supply_project_latest,geography_mapping_status,string,True,0,0.0,matched | matched | matched,False
 bp_tapera/fact_supply_project_latest,tipe_rumah,string,True,0,0.0,tapak | tapak | tapak,False
 bp_tapera/fact_supply_project_latest,bulan,string,True,0,0.0,2025-04 | 2026-10 | 2022-01,False
@@ -170,7 +170,7 @@ bp_tapera/fact_supply_project_latest,metric_class,string,True,0,0.0,administrati
 bp_tapera/fact_supply_project_latest,metric_class_note,string,True,0,0.0,"Status terakhir yang tercatat per proyek (state recorded), bukan stok aktual; nilai berubah mengikuti pembaruan sumber. | Status terakhir yang tercatat per proy",False
 bp_tapera/fact_supply_project_latest,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_project_latest,note,string,True,0,0.0,Status terakhir yang tercatat per proyek; bukan stok historis dan bukan snapshot resmi. | Status terakhir yang tercatat per proyek; bukan stok historis dan buka,False
-bp_tapera/fact_supply_project_latest,retrieved_at_utc,string,True,0,0.0,2026-11-17T04:27:58+00:00 | 2026-11-17T04:27:58+00:00 | 2026-11-17T04:27:58+00:00,False
+bp_tapera/fact_supply_project_latest,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:05:02+00:00 | 2026-11-30T05:05:02+00:00 | 2026-11-30T05:05:02+00:00,False
 bp_tapera/fact_supply_province_latest_state,province_code,string,True,0,0.0,11 | 11 | 11,True
 bp_tapera/fact_supply_province_latest_state,provinsi,string,True,0,0.0,ACEH | ACEH | ACEH,False
 bp_tapera/fact_supply_province_latest_state,tipe_rumah,string,True,0,0.0,tapak | tapak | tapak,False
@@ -191,7 +191,7 @@ bp_tapera/fact_supply_province_latest_state,metric_basis,string,True,0,0.0,lates
 bp_tapera/fact_supply_province_latest_state,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_province_latest_state,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_province_latest_state,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_province_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-17T04:34:57+00:00 | 2026-11-17T04:34:57+00:00 | 2026-11-17T04:34:57+00:00,False
+bp_tapera/fact_supply_province_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:06:41+00:00 | 2026-11-30T05:06:41+00:00 | 2026-11-30T05:06:41+00:00,False
 bp_tapera/fact_supply_regency_latest_state,regency_code,string,True,0,0.0,1102 | 1102 | 1103,True
 bp_tapera/fact_supply_regency_latest_state,kabupaten,string,True,0,0.0,KAB ACEH SINGKIL | KAB ACEH SINGKIL | KAB ACEH SELATAN,False
 bp_tapera/fact_supply_regency_latest_state,province_code,string,True,0,0.0,11 | 11 | 11,True
@@ -213,7 +213,7 @@ bp_tapera/fact_supply_regency_latest_state,metric_basis,string,True,0,0.0,latest
 bp_tapera/fact_supply_regency_latest_state,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_regency_latest_state,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_regency_latest_state,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_regency_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-17T04:36:02+00:00 | 2026-11-17T04:36:02+00:00 | 2026-11-17T04:36:02+00:00,False
+bp_tapera/fact_supply_regency_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:09:50+00:00 | 2026-11-30T05:09:50+00:00 | 2026-11-30T05:09:50+00:00,False
 bp_tapera/fact_supply_developer_latest_state,pengembang,string,True,0,0.0,238 MANDIRI GROUP | AAJ MULIANA MAKMUR | ABADI JAYA OPTIMAL NURIFKY,False
 bp_tapera/fact_supply_developer_latest_state,asosiasi,string,True,312,2.07,REI | APERSI | REI,False
 bp_tapera/fact_supply_developer_latest_state,provinsi,string,True,0,0.0,KEPULAUAN BANGKA BELITUNG | JAWA BARAT | KALIMANTAN SELATAN,False
@@ -234,7 +234,7 @@ bp_tapera/fact_supply_developer_latest_state,metric_basis,string,True,0,0.0,late
 bp_tapera/fact_supply_developer_latest_state,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_developer_latest_state,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_developer_latest_state,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_developer_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-17T04:36:26+00:00 | 2026-11-17T04:36:26+00:00 | 2026-11-17T04:36:26+00:00,False
+bp_tapera/fact_supply_developer_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:11:20+00:00 | 2026-11-30T05:11:20+00:00 | 2026-11-30T05:11:20+00:00,False
 bp_tapera/fact_supply_province_monthly_events,province_code,string,True,0,0.0,32 | 32 | 32,True
 bp_tapera/fact_supply_province_monthly_events,provinsi,string,True,0,0.0,JAWA BARAT | JAWA BARAT | JAWA BARAT,False
 bp_tapera/fact_supply_province_monthly_events,bulan,string,True,0,0.0,2025-06 | 2026-10 | 2022-09,False
@@ -255,7 +255,7 @@ bp_tapera/fact_supply_province_monthly_events,metric_basis,string,True,0,0.0,eve
 bp_tapera/fact_supply_province_monthly_events,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_province_monthly_events,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_province_monthly_events,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_province_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-11-17T04:36:46+00:00 | 2026-11-17T04:36:46+00:00 | 2026-11-17T04:36:46+00:00,False
+bp_tapera/fact_supply_province_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:12:47+00:00 | 2026-11-30T05:12:47+00:00 | 2026-11-30T05:12:47+00:00,False
 bp_tapera/fact_supply_type_monthly_events,tipe_rumah,string,True,0,0.0,tapak | tapak | tapak,False
 bp_tapera/fact_supply_type_monthly_events,bulan,string,True,0,0.0,2025-05 | 2020-09 | 2022-03,False
 bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Kavling,double,True,0,0.0,9441.0 | 6082.0 | 7020.0,False
@@ -274,7 +274,7 @@ bp_tapera/fact_supply_type_monthly_events,metric_basis,string,True,0,0.0,event_s
 bp_tapera/fact_supply_type_monthly_events,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_type_monthly_events,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_type_monthly_events,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_type_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-11-17T04:37:13+00:00 | 2026-11-17T04:37:13+00:00 | 2026-11-17T04:37:13+00:00,False
+bp_tapera/fact_supply_type_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:11:11+00:00 | 2026-11-30T05:11:11+00:00 | 2026-11-30T05:11:11+00:00,False
 dimensions/dim_province,province_code,string,True,0,0.0,74 | 75 | 76,True
 dimensions/dim_province,province_name,string,True,0,0.0,SULAWESI TENGGARA | GORONTALO | SULAWESI BARAT,False
 dimensions/dim_province,geography_level,string,True,0,0.0,province | province | province,False
