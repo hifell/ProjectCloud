@@ -5,7 +5,7 @@
     "activities": [
       {
         "name": "Run_Bronze",
-        "type": "Microsoft.DataFactory/factories/activities/ExecutePipeline",
+        "type": "ExecutePipeline",
         "dependsOn": [],
         "policy": {
           "timeout": "0:3:00:00",
@@ -24,7 +24,7 @@
       },
       {
         "name": "Run_Silver",
-        "type": "Microsoft.DataFactory/factories/activities/ExecutePipeline",
+        "type": "ExecutePipeline",
         "dependsOn": [
           {
             "activity": "Run_Bronze",
@@ -50,7 +50,7 @@
       },
       {
         "name": "Run_Gold",
-        "type": "Microsoft.DataFactory/factories/activities/ExecutePipeline",
+        "type": "ExecutePipeline",
         "dependsOn": [
           {
             "activity": "Run_Silver",
