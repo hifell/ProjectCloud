@@ -1,0 +1,11 @@
+# Runtime dependencies for Azure Functions Python v2 deployment (Python 3.13)
+# Pinned to match the champion model training/serialization environment (no test-only packages)
+azure-functions==1.24.0
+fastapi==0.135.3
+pydantic==2.12.5
+joblib==1.6.0
+scikit-learn==1.9.1
+pandas==2.3.0
+pyarrow==26.0.0
+numpy==2.4.4
+scipy==1.18.1
