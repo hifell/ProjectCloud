@@ -218,3 +218,17 @@ Pengujian empiris dilakukan pada seluruh 6 tabel fact Gold terhadap `dim_geo` se
 3. **Toggle satuan & pemisahan backlog:** modul Backlog wajib memisahkan tab/layer `backlog_1` dan `backlog_2`, menyediakan toggle `%` vs `Ribu Rumah Tangga`, dan menampilkan keterangan cakupan (`496/514` valid + `18 NULL` untuk `backlog_1` 2026; `514/514` untuk `backlog_2` 2026).
 4. **Konteks lintas indikator yang jujur:** scatter plot `Pengeluaran per Kapita (2026)` vs `Backlog 1 / Backlog 2 (2026)` dan `Hunian Layak (2025)` menjadi salah satu visualisasi paling informatif karena secara visual menjelaskan polarisasi masalah hunian urban vs kualitas fisik daerah.
 5. **Filter kesegaran data Supply Tapera:** sediakan toggle `Semua Proyek` vs `Aktif/Segar (< 12 bulan, is_stale=False)` serta label eksplisit *"Jumlah Proyek dengan Status Tercatat (Bukan Stok)"* beserta rentang `state_as_of`.
+
+---
+
+## 10. Visualisasi Hasil EDA (300 DPI — Siap Pakai untuk Laporan Bab 4)
+
+Dihasilkan secara reproducible oleh [analysis/generate_eda_figures.py](../../analysis/generate_eda_figures.py) ke folder `docs/anggota_2/figures/`:
+
+| No | Domain | Jenis Grafik | File Gambar | Fungsi di Laporan Bab 4 |
+|---|---|---|---|---|
+| 1 | Harga Properti Primer (BI) | Multi-Line Chart | [fig1_indeks_nasional_per_tipe.png](figures/fig1_indeks_nasional_per_tipe.png) | Membuktikan kenaikan konsisten Indeks Nasional (`+9,99%`) & segmen `KECIL`/`MENENGAH` melampaui `BESAR` |
+| 2 | Harga Properti Primer (BI) | Dual Horizontal Bar Chart | [fig2_peringkat_17_kota_2026q3.png](figures/fig2_peringkat_17_kota_2026q3.png) | Membuktikan kota luar Jawa memimpin level indeks & YoY `2026Q3` + penanda `carried_forward` & anomali Samarinda |
+| 3 | Sosioekonomi vs Backlog (BPS) | 2-Panel Scatter Plot | [fig3_korelasi_sosioekonomi_vs_backlog.png](figures/fig3_korelasi_sosioekonomi_vs_backlog.png) | Membuktikan polarisasi daya beli 2026 vs `backlog_1` ($r = +0{,}614$) dan `backlog_2` ($r = -0{,}491$) dengan label outlier |
+| 4 | Backlog Perumahan (BPS) | Dual Horizontal Bar Chart | [fig4_backlog2_persen_vs_volume.png](figures/fig4_backlog2_persen_vs_volume.png) | Kontras Top 10 Provinsi `backlog_2` (2026) menurut `%` (Papua dominan) vs `Ribu RT` (Jawa dominan) |
+| 5 | Supply Perumahan (BP Tapera) | Stacked Bar Chart | [fig5_supply_tapera_state_year_stale.png](figures/fig5_supply_tapera_state_year_stale.png) | Membuktikan sebaran tahun `state_as_of` (2020–2026) & 47,5% proyek stale (bukan stok rumah) |
