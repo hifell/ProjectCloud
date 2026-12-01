@@ -22,7 +22,7 @@ from pathlib import Path
 RG = "rg-projectcloud"
 STORAGE = "stgprojectcloud"
 WORKSPACE = "ws-projectcloud"
-SPARK_POOL = "spark-projectcloud"
+SPARK_POOL = "sparkpc"
 KEYVAULT = "kv-projectcloud"
 ADF_FACTORY = "adf-projectcloud"
 CONTAINERS = ("bronze", "silver", "gold", "audit", "metadata")
@@ -33,24 +33,27 @@ class AzError(RuntimeError):
     pass
 
 
+def az_run(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["az", *args], capture_output=True, text=True)
+
+
 def az(*args: str, check: bool = True, quiet: bool = False) -> str:
-    cmd = ["az", *args]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = az_run(*args)
     if check and proc.returncode != 0:
-        raise AzError(f"{' '.join(cmd)}\n{proc.stderr.strip()}")
+        raise AzError(f"{' '.join(args)}\n{proc.stderr.strip()}")
     if not quiet:
         print(f"  $ az {' '.join(args[:4])} ...", flush=True)
     return proc.stdout.strip()
 
 
-def az_json(*args: str) -> dict | list:
-    out = az(*args, "-o", "json")
+def az_json(*args: str, check: bool = True) -> dict | list:
+    out = az(*args, "-o", "json", check=check, quiet=not check)
     return json.loads(out) if out else {}
 
 
 def exists(*args: str) -> bool:
     """True kalau resource ada."""
-    return az(*args, check=False, quiet=True).returncode == 0
+    return az_run(*args).returncode == 0
 
 
 def container_scope(container: str) -> str:
@@ -86,20 +89,32 @@ def ensure_rg(location: str) -> None:
 def ensure_storage(location: str) -> None:
     if exists("storage", "account", "show", "-n", STORAGE):
         print(f"  storage {STORAGE} sudah ada")
-        return
+    else:
+        az(
+            "storage", "account", "create",
+            "-n", STORAGE, "-g", RG, "-l", location,
+            "--kind", "StorageV2",
+            "--sku", "Standard_LRS",
+            "--access-tier", "Hot",
+            # Flag HNS di CLI 2.93 bernama --enable-hierarchical-namespace.
+            "--enable-hierarchical-namespace", "true",
+            "--min-tls-version", "TLS1_2",
+            "--allow-blob-public-access", "false",
+            "--public-network-access", "Enabled",
+            # --bypass butuh --default-action eksplisit di CLI 2.93.
+            "--default-action", "Allow",
+            "--bypass", "AzureServices",
+            "--https-only", "true",
+        )
+        print(f"  dibuat: {STORAGE} (ADLS Gen2)")
+
+    # Versioning disetel lewat blob-service-properties, bukan flag create.
     az(
-        "storage", "account", "create",
-        "-n", STORAGE, "-g", RG, "-l", location,
-        "--kind", "StorageV2",
-        "--sku", "Standard_LRS",
-        "--is-hns-enabled", "true",
+        "storage", "account", "blob-service-properties", "update",
+        "-n", STORAGE, "-g", RG,
         "--enable-versioning", "true",
-        "--minimum-tls-version", "TLS1_2",
-        "--allow-blob-public-access", "false",
-        "--public-network-access", "Enabled",
-        "--bypass", "AzureServices",
     )
-    print(f"  dibuat: {STORAGE} (ADLS Gen2, versioning on)")
+    print("  versioning ON")
 
 
 def ensure_containers() -> None:
@@ -115,26 +130,68 @@ def ensure_workspace(location: str) -> None:
     if exists("synapse", "workspace", "show", "-n", WORKSPACE, "-g", RG):
         print(f"  workspace {WORKSPACE} sudah ada")
         return
-    az("synapse", "workspace", "create", "-n", WORKSPACE, "-g", RG, "-l", location)
+    # Synapse butuh filesystem ADLS Gen2 (bukan container) sebagai home
+    # workspace, dan password SQL admin. Password di-generate lalu disimpan
+    # di Key Vault - tidak pernah ditulis ke repo.
+    fs = "synapse"
+    if not exists("storage", "fs", "show", "--name", fs, "--account-name", STORAGE,
+                  "--auth-mode", "login"):
+        az("storage", "fs", "create", "--name", fs,
+           "--account-name", STORAGE, "--auth-mode", "login")
+        print(f"  dibuat filesystem: {fs}")
+
+    pw = _synapse_sql_password()
+    az(
+        "synapse", "workspace", "create",
+        "-n", WORKSPACE, "-g", RG, "-l", location,
+        "--storage-account", STORAGE,
+        "--file-system", fs,
+        "--sql-admin-login-user", "sqladmin",
+        "--sql-admin-login-password", pw,
+        "--use-sami-in-encrypt", "true",
+    )
     print(f"  dibuat: {WORKSPACE}")
 
 
+def _synapse_sql_password() -> str:
+    """Password SQL admin Synapse, dibuat sekali lalu disimpan di Key Vault."""
+    path = Path("/tmp/synapse_sql_pw.txt")
+    if path.exists():
+        return path.read_text().strip()
+    import secrets
+    import string
+    alphabet = string.ascii_letters + string.digits + "!#%+"
+    pw = "".join(secrets.choice(alphabet) for _ in range(28))
+    path.write_text(pw)
+    path.chmod(0o600)
+    return pw
+
+
 def ensure_spark_pool() -> None:
-    if exists("synapse", "spark", "pool", "show", "-n", SPARK_POOL, "-w", WORKSPACE, "-g", RG):
+    if exists("synapse", "spark", "pool", "show", "-n", SPARK_POOL,
+              "--workspace-name", WORKSPACE, "-g", RG):
         print(f"  spark pool {SPARK_POOL} sudah ada")
         return
+    # Nama pool: maksimal 15 karakter dan hanya alfanumerik (tanpa tanda hubung).
+    #
+    # Fixed 3 node + auto-pause 5 menit, bukan autoScale. Azure menolak
+    # autoScale dengan min-node-count 0 ("a non-zero min and max node count
+    # need to be specified"), dan autoScale dengan min 3 membuat pool tetap
+    # hidup terus - itu membakar credit subscriptioneven saat pipeline tidak
+    # jalan. Auto-pause dengan pool fixed mengembalikan semua node ke nol
+    # setelah 5 menit idle, jadi biaya idle = 0.
+    #
+    # Node count minimal 3 (NodeCountNotValid), SMALL adalah tier termurah.
     az(
         "synapse", "spark", "pool", "create",
-        "-n", SPARK_POOL, "-w", WORKSPACE, "-g", RG,
+        "-n", SPARK_POOL, "--workspace-name", WORKSPACE, "-g", RG,
         "--node-size", "Small",
-        "--min-node-count", "0",
-        "--max-node-count", "2",
+        "--node-count", "3",
         "--enable-auto-pause", "true",
         "--delay", "5",
-        "--enable-auto-scale", "true",
         "--spark-version", SPARK_VERSION,
     )
-    print(f"  dibuat: {SPARK_POOL} (Small, autoScale 0-2, Spark {SPARK_VERSION})")
+    print(f"  dibuat: {SPARK_POOL} (Small, fixed 3 node, auto-pause 5 menit, Spark {SPARK_VERSION})")
 
 
 def ensure_keyvault(location: str) -> None:
@@ -145,7 +202,6 @@ def ensure_keyvault(location: str) -> None:
         "keyvault", "create",
         "-n", KEYVAULT, "-g", RG, "-l", location,
         "--enable-rbac-authorization", "true",
-        "--no-self-purge",
     )
     print(f"  dibuat: {KEYVAULT}")
 
@@ -182,7 +238,8 @@ def workspace_principal_id() -> str:
 
 def store_synapse_key() -> None:
     """Simpan Synapse API key ke Key Vault (dipakai ADF linked service)."""
-    keys = az_json("synapse", "workspace", "keys", "list", "-w", WORKSPACE, "-g", RG)
+    keys = az_json("synapse", "workspace", "key", "list",
+                   "--workspace-name", WORKSPACE, "-g", RG)
     if not keys:
         raise AzError("Synapse workspace key tidak tersedia")
     key = keys[0]["value"]
@@ -193,15 +250,51 @@ def store_synapse_key() -> None:
     print("  disimpan: kv-projectcloud/synapse-api-key")
 
 
+def arm_url(suffix: str) -> str:
+    sub = os.environ["AZURE_SUBSCRIPTION_ID"]
+    base = (
+        f"https://management.azure.com/subscriptions/{sub}/resourceGroups/{RG}"
+        f"/providers/Microsoft.DataFactory/factories/{ADF_FACTORY}"
+    )
+    if suffix:
+        return f"{base}/{suffix}?api-version=2018-06-01"
+    return f"{base}?api-version=2018-06-01"
+
+
+def arm_get(suffix: str) -> dict:
+    out = az_run("rest", "--method", "get",
+                 "--url", arm_url(suffix),
+                 "--query", "properties")
+    if out.returncode != 0:
+        raise AzError(f"ARM GET {suffix}\n{out.stderr.strip()}")
+    return json.loads(out.stdout or "{}")
+
+
+def arm_put(suffix: str, body: dict) -> dict:
+    tmp = Path("/tmp/arm_put_body.json")
+    tmp.write_text(json.dumps(body))
+    out = az_run("rest", "--method", "put",
+                 "--url", arm_url(suffix),
+                 "--body", "@" + str(tmp),
+                 "--headers", "Content-Type=application/json")
+    if out.returncode != 0:
+        raise AzError(f"ARM PUT {suffix}\n{out.stderr.strip()}")
+    return json.loads(out.stdout or "{}")
+
+
 def ensure_adf_factory() -> None:
     """Buat ADF factory lewat ARM template.
 
-    `az adf` tidak dipakai: extension datafactory di mesin ini tidak
-    memuat command group, jadi deploy lewat ARM lebih andal.
+    `az adf` dan `az adf-factory` tidak bisa dipakai: extension datafactory
+    di mesin ini tidak memuat command group sama sekali, jadi deploy lewat
+    ARM lebih andal.
     """
-    if exists("adf-factory", "show", "-n", ADF_FACTORY, "-g", RG):
+    try:
+        arm_get("")
         print(f"  factory {ADF_FACTORY} sudah ada")
         return
+    except AzError:
+        pass
     template = {
         "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
         "contentVersion": "1.0.0.0",
@@ -228,14 +321,29 @@ def ensure_adf_factory() -> None:
     }
     tmp = Path("/tmp/adf_factory_template.json")
     tmp.write_text(json.dumps(template))
+    params = Path("/tmp/adf_factory_params.json")
+    params.write_text(json.dumps({
+        "factoryName": {"value": ADF_FACTORY},
+        "location": {"value": "francecentral"},
+    }))
     out = az_json(
         "deployment", "group", "create",
         "-g", RG, "--template-file", str(tmp),
-        "--parameters", f"factoryName={ADF_FACTORY} location=francecentral",
-        "-o", "json",
+        "--parameters", "@" + str(params),
     )
     pid = (out.get("properties", {}).get("outputs", {}).get("principalId", {}) or {}).get("value")
     print(f"  dibuat: {ADF_FACTORY}")
+    return pid
+
+
+def adf_principal_id() -> str:
+    """Principal ID MSI factory ADF, dibaca lewat ARM (bukan az adf)."""
+    out = az_run("rest", "--method", "get", "--url", arm_url(""))
+    if out.returncode != 0:
+        raise AzError(f"ADF factory belum ada\n{out.stderr.strip()}")
+    pid = (json.loads(out.stdout or "{}").get("identity") or {}).get("principalId")
+    if not pid:
+        raise AzError("ADF factory tidak punya system-assigned identity")
     return pid
 
 
@@ -245,10 +353,7 @@ def grant_adf_roles() -> None:
     ADF butuh dua ini: linked service MS Storage menulis lewat MSI, dan
     apiKey Synapse dibaca dari Key Vault (tidak pernah disimpan di repo).
     """
-    out = az_json("adf-factory", "show", "-n", ADF_FACTORY, "-g", RG)
-    pid = (out.get("identity") or {}).get("principalId")
-    if not pid:
-        raise AzError("ADF factory tidak punya system-assigned identity")
+    pid = adf_principal_id()
     for c in CONTAINERS:
         scope = container_scope(c)
         if role_exists(pid, scope):

@@ -5,12 +5,8 @@
     "typeProperties": {
       "workspaceName": "ws-projectcloud",
       "resourceGroupName": "rg-projectcloud",
-      "clusterName": "spark-projectcloud",
-      "apiKey": {
-        "type": "AzureKeyVault",
-        "keyName": "synapse-api-key",
-        "vaultName": "kv-projectcloud"
-      },
+      "clusterName": "sparkpc",
+      "authenticationType": "ManagedIdentity",
       "testConnect": false
     },
     "annotations": [

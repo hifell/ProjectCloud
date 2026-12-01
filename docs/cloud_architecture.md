@@ -13,7 +13,7 @@ sama dijalankan di Synapse Spark; yang berubah hanya lokasi folder data.
 | Resource Group | `rg-projectcloud` | Semua sumber daya | killian |
 | Storage Account | `stgprojectcloud` | ADLS Gen2, HNS aktif | killian |
 | Synapse Workspace | `ws-projectcloud` | Spark pool + notebook | killian |
-| Spark Pool | `spark-projectcloud` | autoScale 0-2, Delta aktif | killian |
+| Spark Pool | `sparkpc` | autoScale 0-2, Delta aktif | killian |
 | Data Factory | `adf-projectcloud` | Orkestrasi pipeline | killian |
 | Consumption App | `app-consumption` | Y1 - Consumption Functions | killian |
 | Container | `bronze` | 33 file sumber mentah | ADLS |
@@ -242,7 +242,7 @@ Resource yang dibuat (nama final, bukan placeholder):
 | Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata` | - |
 | Key vault | `kv-projectcloud` | France Central |
 | Synapse workspace | `ws-projectcloud` | France Central |
-| Spark pool | `spark-projectcloud` | France Central |
+| Spark pool | `sparkpc` | France Central |
 | Data factory | `adf-projectcloud` | France Central |
 
 ### 6.1 Resource Group + Storage + Key Vault
@@ -268,7 +268,7 @@ Resource yang dibuat (nama final, bukan placeholder):
 ### 6.2 Synapse
 
 1. Create Synapse workspace > `ws-projectcloud`, di `rg-projectcloud`.
-2. Spark pool > `spark-projectcloud`:
+2. Spark pool > `sparkpc`:
    - Node size: **Small** (DS3 v2).
    - **autoScale: min 0, max 2** - matikan saat tidak dipakai biar tidak burns credit.
    - **auto-pause: ON, delay 5 menit**.
