@@ -1,0 +1,2464 @@
+{
+  "inventory": [
+    {
+      "table": "dim_geo",
+      "rows": 3235,
+      "cols": 21,
+      "size_kb": 176.69,
+      "decision_status": [
+        "provisional_pending_D1f"
+      ],
+      "null_columns": {
+        "geography_code": 2682,
+        "parent_geography_code": 43,
+        "parent_geography_name": 39,
+        "province_code": 5,
+        "province_name": 5,
+        "valid_to": 3235,
+        "master_vintage": 2682
+      }
+    },
+    {
+      "table": "dim_period",
+      "rows": 117,
+      "cols": 12,
+      "size_kb": 11.33,
+      "decision_status": [
+        "provisional_pending_D1"
+      ],
+      "null_columns": {
+        "quarter": 82,
+        "quarter_label": 82,
+        "month": 39
+      }
+    },
+    {
+      "table": "dim_wilayah_successor",
+      "rows": 32,
+      "cols": 16,
+      "size_kb": 13.87,
+      "decision_status": [
+        "provisional_pending_D1"
+      ],
+      "null_columns": {}
+    },
+    {
+      "table": "gold_price_index",
+      "rows": 2680,
+      "cols": 34,
+      "size_kb": 125.83,
+      "decision_status": [
+        "approved_contract_A"
+      ],
+      "null_columns": {
+        "area_label_variant": 2680,
+        "geography_code": 256,
+        "geography_name": 128
+      }
+    },
+    {
+      "table": "gold_price_growth",
+      "rows": 4864,
+      "cols": 42,
+      "size_kb": 270.03,
+      "decision_status": [
+        "provisional_pending_D4"
+      ],
+      "null_columns": {
+        "area_label_variant": 4608,
+        "geography_code": 512,
+        "geography_name": 256,
+        "anomaly_detail": 4848,
+        "growth_recomputed_pct": 1292,
+        "delta_pp": 1292
+      }
+    },
+    {
+      "table": "gold_housing_backlog",
+      "rows": 2212,
+      "cols": 44,
+      "size_kb": 196.9,
+      "decision_status": [
+        "provisional_pending_D2"
+      ],
+      "null_columns": {
+        "geography_code": 36,
+        "geography_name_canonical": 36,
+        "candidate_codes": 2184,
+        "backlog_pct": 36,
+        "backlog_households_thousand": 36
+      }
+    },
+    {
+      "table": "gold_housing_condition",
+      "rows": 1148,
+      "cols": 30,
+      "size_kb": 79.33,
+      "decision_status": [
+        "approved_contract_D"
+      ],
+      "null_columns": {
+        "geography_code": 3,
+        "geography_name_canonical": 3,
+        "settlement_type": 1145
+      }
+    },
+    {
+      "table": "gold_socioeconomic",
+      "rows": 623,
+      "cols": 33,
+      "size_kb": 64.86,
+      "decision_status": [
+        "approved_contract_E"
+      ],
+      "null_columns": {}
+    },
+    {
+      "table": "gold_supply_project_latest",
+      "rows": 34470,
+      "cols": 45,
+      "size_kb": 3967.22,
+      "decision_status": [
+        "provisional_pending_D3_D3g"
+      ],
+      "null_columns": {
+        "asosiasi": 475,
+        "regency_code": 10
+      }
+    },
+    {
+      "table": "gold_geography_exceptions",
+      "rows": 13,
+      "cols": 10,
+      "size_kb": 8.82,
+      "decision_status": [],
+      "null_columns": {
+        "raw_geography_code": 9
+      }
+    }
+  ],
+  "dimensions_and_exceptions": {
+    "dim_geo_by_level": [
+      {
+        "geography_level": "district",
+        "rows": 2682,
+        "official_code": 0,
+        "join_eligible": 0,
+        "code_null": 2682
+      },
+      {
+        "geography_level": "national",
+        "rows": 1,
+        "official_code": 1,
+        "join_eligible": 1,
+        "code_null": 0
+      },
+      {
+        "geography_level": "province",
+        "rows": 38,
+        "official_code": 38,
+        "join_eligible": 38,
+        "code_null": 0
+      },
+      {
+        "geography_level": "regency",
+        "rows": 514,
+        "official_code": 514,
+        "join_eligible": 514,
+        "code_null": 0
+      }
+    ],
+    "dim_geo_validation_status": {
+      "name_matched_no_official_code": 2678,
+      "verified": 553,
+      "unmatched_code": 4
+    },
+    "dim_period_summary": [
+      {
+        "period_type": "annual",
+        "count": 4,
+        "min_key": "2019",
+        "max_key": "2026",
+        "sources": [
+          "BPS"
+        ]
+      },
+      {
+        "period_type": "month",
+        "count": 78,
+        "min_key": "2020-06",
+        "max_key": "2026-11",
+        "sources": [
+          "BP Tapera"
+        ]
+      },
+      {
+        "period_type": "quarter",
+        "count": 35,
+        "min_key": "2018Q1",
+        "max_key": "2026Q3",
+        "sources": [
+          "Bank Indonesia"
+        ]
+      }
+    ],
+    "dim_wilayah_successor_rows": 32,
+    "dim_wilayah_successor_types": {
+      "ganti_kode": 26,
+      "label_pemendekan": 3,
+      "ganti_nama_gabungan_tanpa_kode_terpisah": 2,
+      "ganti_nama_metadata_saja": 1
+    },
+    "exceptions_count": 13,
+    "exceptions_total_affected_rows": 833,
+    "exceptions_rows": [
+      {
+        "source_table": "gold_housing_backlog",
+        "exception_type": "unmapped_truncated_source_label",
+        "raw_region_name": "Kab. Bolaang Mongondow",
+        "source_vintage": "2025",
+        "affected_row_count": 16
+      },
+      {
+        "source_table": "gold_housing_backlog",
+        "exception_type": "unmapped_truncated_source_label",
+        "raw_region_name": "Kab. Ogan Komering Ulu",
+        "source_vintage": "2025",
+        "affected_row_count": 12
+      },
+      {
+        "source_table": "gold_housing_backlog",
+        "exception_type": "unmapped_vintage_2026_renamed",
+        "raw_region_name": "Kab. Kepulauan Tanimbar",
+        "source_vintage": "2025",
+        "affected_row_count": 4
+      },
+      {
+        "source_table": "gold_housing_backlog",
+        "exception_type": "unmapped_vintage_2026_renamed",
+        "raw_region_name": "Kab. Pasangkayu",
+        "source_vintage": "2025",
+        "affected_row_count": 4
+      },
+      {
+        "source_table": "gold_housing_condition",
+        "exception_type": "settlement_type_not_mappable",
+        "raw_region_name": "Perdesaan; Perkotaan; Perkotaan + Perdesaan",
+        "source_vintage": "2019",
+        "affected_row_count": 3
+      },
+      {
+        "source_table": "gold_price_growth",
+        "exception_type": "aggregate_label_fragment",
+        "raw_region_name": "GABUNGAN 18 KOTA",
+        "source_vintage": "2025Q3; 2026Q3",
+        "affected_row_count": 256
+      },
+      {
+        "source_table": "gold_price_growth",
+        "exception_type": "ambiguous_multi_region",
+        "raw_region_name": "JABODEBEK-BANTEN",
+        "source_vintage": "2025Q3; 2026Q3",
+        "affected_row_count": 256
+      },
+      {
+        "source_table": "gold_price_growth",
+        "exception_type": "known_source_anomaly",
+        "raw_region_name": "SAMARINDA",
+        "source_vintage": "2025Q3; 2026Q3",
+        "affected_row_count": 8
+      },
+      {
+        "source_table": "gold_price_growth",
+        "exception_type": "known_source_anomaly",
+        "raw_region_name": "SAMARINDA",
+        "source_vintage": "2025Q3; 2026Q3",
+        "affected_row_count": 8
+      },
+      {
+        "source_table": "gold_price_index",
+        "exception_type": "aggregate_label_fragment",
+        "raw_region_name": "GABUNGAN 18 KOTA",
+        "source_vintage": "2025Q3; 2026Q3",
+        "affected_row_count": 128
+      },
+      {
+        "source_table": "gold_price_index",
+        "exception_type": "ambiguous_multi_region",
+        "raw_region_name": "JABODEBEK-BANTEN",
+        "source_vintage": "2025Q3; 2026Q3",
+        "affected_row_count": 128
+      },
+      {
+        "source_table": "gold_supply_project_latest",
+        "exception_type": "unmatched_geography",
+        "raw_region_name": "KAB KEPULAUAN TANIMBAR",
+        "source_vintage": "2026-09",
+        "affected_row_count": 1
+      },
+      {
+        "source_table": "gold_supply_project_latest",
+        "exception_type": "unmatched_geography",
+        "raw_region_name": "KAB PASANGKAYU",
+        "source_vintage": "2024-05; 2025-03; 2025-06; 2026-11",
+        "affected_row_count": 9
+      }
+    ]
+  },
+  "price_index_and_growth": {
+    "index_vintage_x_series_type": {
+      "city": {
+        "2025Q3": 952,
+        "2026Q3": 1224
+      },
+      "multi_city_aggregate": {
+        "2025Q3": 112,
+        "2026Q3": 144
+      },
+      "national": {
+        "2025Q3": 124,
+        "2026Q3": 124
+      }
+    },
+    "growth_vintage_x_series_x_type": [
+      {
+        "vintage": "2025Q3",
+        "series_type": "city",
+        "growth_type": "qoq",
+        "rows": 952
+      },
+      {
+        "vintage": "2025Q3",
+        "series_type": "city",
+        "growth_type": "yoy",
+        "rows": 952
+      },
+      {
+        "vintage": "2025Q3",
+        "series_type": "multi_city_aggregate",
+        "growth_type": "qoq",
+        "rows": 112
+      },
+      {
+        "vintage": "2025Q3",
+        "series_type": "multi_city_aggregate",
+        "growth_type": "yoy",
+        "rows": 112
+      },
+      {
+        "vintage": "2026Q3",
+        "series_type": "city",
+        "growth_type": "qoq",
+        "rows": 1224
+      },
+      {
+        "vintage": "2026Q3",
+        "series_type": "city",
+        "growth_type": "yoy",
+        "rows": 1224
+      },
+      {
+        "vintage": "2026Q3",
+        "series_type": "multi_city_aggregate",
+        "growth_type": "qoq",
+        "rows": 144
+      },
+      {
+        "vintage": "2026Q3",
+        "series_type": "multi_city_aggregate",
+        "growth_type": "yoy",
+        "rows": 144
+      }
+    ],
+    "has_national_in_growth": false,
+    "national_total_2026Q3_series": {
+      "count": 31,
+      "first_period": "2019Q1",
+      "first_value": 100.94,
+      "last_period": "2026Q3",
+      "last_value": 111.02,
+      "min_value": 100.94,
+      "max_value": 111.02,
+      "cumulative_change_pct_from_first": 9.99,
+      "yearly_q3_snapshots": [
+        {
+          "period": "2019Q3",
+          "index_value": 101.46
+        },
+        {
+          "period": "2020Q3",
+          "index_value": 102.74
+        },
+        {
+          "period": "2021Q3",
+          "index_value": 103.79
+        },
+        {
+          "period": "2022Q3",
+          "index_value": 105.8
+        },
+        {
+          "period": "2023Q3",
+          "index_value": 107.87
+        },
+        {
+          "period": "2024Q3",
+          "index_value": 109.44
+        },
+        {
+          "period": "2025Q3",
+          "index_value": 110.36
+        },
+        {
+          "period": "2026Q3",
+          "index_value": 111.02
+        }
+      ]
+    },
+    "national_latest_by_building_type": [
+      {
+        "building_type": "BESAR",
+        "building_type_label": "Rumah tipe besar",
+        "index_value": 108.5,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "KECIL",
+        "building_type_label": "Rumah tipe kecil/sederhana",
+        "index_value": 114.14,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "MENENGAH",
+        "building_type_label": "Rumah tipe menengah",
+        "index_value": 114.15,
+        "qc_flag": "ok"
+      },
+      {
+        "building_type": "TOTAL",
+        "building_type_label": "Gabungan semua tipe bangunan",
+        "index_value": 111.02,
+        "qc_flag": "ok"
+      }
+    ],
+    "cities_count_v2025Q3": 17,
+    "cities_count_v2026Q3": 17,
+    "cities_only_in_v2025Q3": [],
+    "cities_only_in_v2026Q3": [],
+    "overlap_national_2025Q3_comparison": [
+      {
+        "vintage": "2025Q3",
+        "index_value": 110.36493617089609,
+        "qc_flag": "ok"
+      },
+      {
+        "vintage": "2026Q3",
+        "index_value": 110.36,
+        "qc_flag": "ok"
+      }
+    ],
+    "cities_2026Q3_total_ranking": [
+      {
+        "area": "PONTIANAK",
+        "geography_code": "6171",
+        "geography_name": "Kota Pontianak",
+        "index_value": 121.97,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "PEKANBARU",
+        "geography_code": "1471",
+        "geography_name": "Kota Pekanbaru",
+        "index_value": 120.09,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "MEDAN",
+        "geography_code": "1275",
+        "geography_name": "Kota Medan",
+        "index_value": 117.91,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "YOGYAKARTA",
+        "geography_code": "3471",
+        "geography_name": "Kota Yogyakarta",
+        "index_value": 114.92,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "MANADO",
+        "geography_code": "7171",
+        "geography_name": "Kota Manado",
+        "index_value": 113.05,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "BATAM",
+        "geography_code": "2171",
+        "geography_name": "Kota Batam",
+        "index_value": 112.74,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "BANJARMASIN",
+        "geography_code": "6371",
+        "geography_name": "Kota Banjarmasin",
+        "index_value": 111.38,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "BANDUNG",
+        "geography_code": "3273",
+        "geography_name": "Kota Bandung",
+        "index_value": 111.28,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "MAKASSAR",
+        "geography_code": "7371",
+        "geography_name": "Kota Makassar",
+        "index_value": 111.05,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "SAMARINDA",
+        "geography_code": "6472",
+        "geography_name": "Kota Samarinda",
+        "index_value": 109.85,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "PADANG",
+        "geography_code": "1371",
+        "geography_name": "Kota Padang",
+        "index_value": 109.51,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "PALEMBANG",
+        "geography_code": "1671",
+        "geography_name": "Kota Palembang",
+        "index_value": 108.62,
+        "qc_flag": "carried_forward"
+      },
+      {
+        "area": "SURABAYA",
+        "geography_code": "3578",
+        "geography_name": "Kota Surabaya",
+        "index_value": 108.61,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "BALIKPAPAN",
+        "geography_code": "6471",
+        "geography_name": "Kota Balikpapan",
+        "index_value": 107.65,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "DENPASAR",
+        "geography_code": "5171",
+        "geography_name": "Kota Denpasar",
+        "index_value": 106.48,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "SEMARANG",
+        "geography_code": "3374",
+        "geography_name": "Kota Semarang",
+        "index_value": 106.47,
+        "qc_flag": "ok"
+      },
+      {
+        "area": "BANDAR LAMPUNG",
+        "geography_code": "1871",
+        "geography_name": "Kota Bandar Lampung",
+        "index_value": 105.63,
+        "qc_flag": "ok"
+      }
+    ],
+    "cities_2026Q3_period_coverage": [
+      {
+        "area": "BALIKPAPAN",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "BANDAR LAMPUNG",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "BANDUNG",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "BANJARMASIN",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "BATAM",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "DENPASAR",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "MAKASSAR",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "MANADO",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "MEDAN",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "PADANG",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "PALEMBANG",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "PEKANBARU",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "PONTIANAK",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "SAMARINDA",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "SEMARANG",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "SURABAYA",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      },
+      {
+        "area": "YOGYAKARTA",
+        "count": 18,
+        "min": "2022Q2",
+        "max": "2026Q3"
+      }
+    ],
+    "multi_city_aggregates_index": [
+      {
+        "area": "GABUNGAN 18 KOTA",
+        "rows": 72,
+        "min_period": "2022Q2",
+        "max_period": "2026Q3"
+      },
+      {
+        "area": "JABODEBEK-BANTEN",
+        "rows": 72,
+        "min_period": "2022Q2",
+        "max_period": "2026Q3"
+      }
+    ],
+    "multi_city_aggregates_growth": [
+      {
+        "area": "GABUNGAN 18 KOTA",
+        "growth_type": "qoq",
+        "rows": 72,
+        "min_period": "2022Q2",
+        "max_period": "2026Q3"
+      },
+      {
+        "area": "GABUNGAN 18 KOTA",
+        "growth_type": "yoy",
+        "rows": 72,
+        "min_period": "2022Q2",
+        "max_period": "2026Q3"
+      },
+      {
+        "area": "JABODEBEK-BANTEN",
+        "growth_type": "qoq",
+        "rows": 72,
+        "min_period": "2022Q2",
+        "max_period": "2026Q3"
+      },
+      {
+        "area": "JABODEBEK-BANTEN",
+        "growth_type": "yoy",
+        "rows": 72,
+        "min_period": "2022Q2",
+        "max_period": "2026Q3"
+      }
+    ],
+    "growth_2026Q3_total_yoy_ranking": [
+      {
+        "area": "PEKANBARU",
+        "geography_code": "1471",
+        "growth_value_pct": 3.64,
+        "growth_recomputed_pct": 3.6420126003279485,
+        "delta_pp": -0.002012600327948366,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BATAM",
+        "geography_code": "2171",
+        "growth_value_pct": 1.96,
+        "growth_recomputed_pct": 1.9717800289435594,
+        "delta_pp": -0.01178002894355945,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "MEDAN",
+        "geography_code": "1275",
+        "growth_value_pct": 1.57,
+        "growth_recomputed_pct": 1.5677491601343796,
+        "delta_pp": 0.0022508398656204687,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BANJARMASIN",
+        "geography_code": "6371",
+        "growth_value_pct": 1.54,
+        "growth_recomputed_pct": 1.5407056249430173,
+        "delta_pp": -0.0007056249430172912,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "PONTIANAK",
+        "geography_code": "6171",
+        "growth_value_pct": 1.49,
+        "growth_recomputed_pct": 1.4894325178898216,
+        "delta_pp": 0.00056748211017843,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BALIKPAPAN",
+        "geography_code": "6471",
+        "growth_value_pct": 1.2,
+        "growth_recomputed_pct": 1.1938334273359663,
+        "delta_pp": 0.006166572664033643,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BANDUNG",
+        "geography_code": "3273",
+        "growth_value_pct": 0.96,
+        "growth_recomputed_pct": 0.9617129377608391,
+        "delta_pp": -0.0017129377608391394,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "SAMARINDA",
+        "geography_code": "6472",
+        "growth_value_pct": 0.79,
+        "growth_recomputed_pct": 0.7890632168088718,
+        "delta_pp": 0.000936783191128221,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "DENPASAR",
+        "geography_code": "5171",
+        "growth_value_pct": 0.78,
+        "growth_recomputed_pct": 0.7760742002649978,
+        "delta_pp": 0.003925799735002178,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "PADANG",
+        "geography_code": "1371",
+        "growth_value_pct": 0.75,
+        "growth_recomputed_pct": 0.7451701931922683,
+        "delta_pp": 0.004829806807731707,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "SEMARANG",
+        "geography_code": "3374",
+        "growth_value_pct": 0.64,
+        "growth_recomputed_pct": 0.6427828717270101,
+        "delta_pp": -0.0027828717270100833,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "MAKASSAR",
+        "geography_code": "7371",
+        "growth_value_pct": 0.53,
+        "growth_recomputed_pct": 0.5341300018106176,
+        "delta_pp": -0.004130001810617623,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "SURABAYA",
+        "geography_code": "3578",
+        "growth_value_pct": 0.16,
+        "growth_recomputed_pct": 0.1567687200295209,
+        "delta_pp": 0.0032312799704790895,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BANDAR LAMPUNG",
+        "geography_code": "1871",
+        "growth_value_pct": 0.15,
+        "growth_recomputed_pct": 0.14220705346983387,
+        "delta_pp": 0.007792946530166128,
+        "qc_flag": "carried_forward",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "MANADO",
+        "geography_code": "7171",
+        "growth_value_pct": 0.15,
+        "growth_recomputed_pct": 0.1506024096385561,
+        "delta_pp": -0.0006024096385560951,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "PALEMBANG",
+        "geography_code": "1671",
+        "growth_value_pct": 0.06,
+        "growth_recomputed_pct": 0.055268975681643795,
+        "delta_pp": 0.004731024318356203,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "YOGYAKARTA",
+        "geography_code": "3471",
+        "growth_value_pct": -0.05,
+        "growth_recomputed_pct": -0.052182988345805814,
+        "delta_pp": 0.0021829883458058114,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      }
+    ],
+    "growth_2026Q3_total_qoq_ranking": [
+      {
+        "area": "PONTIANAK",
+        "geography_code": "6171",
+        "growth_value_pct": 1.01,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "SAMARINDA",
+        "geography_code": "6472",
+        "growth_value_pct": 0.67,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "DENPASAR",
+        "geography_code": "5171",
+        "growth_value_pct": 0.41,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "YOGYAKARTA",
+        "geography_code": "3471",
+        "growth_value_pct": 0.41,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "PEKANBARU",
+        "geography_code": "1471",
+        "growth_value_pct": 0.39,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BATAM",
+        "geography_code": "2171",
+        "growth_value_pct": 0.35,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "MEDAN",
+        "geography_code": "1275",
+        "growth_value_pct": 0.32,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BANDUNG",
+        "geography_code": "3273",
+        "growth_value_pct": 0.17,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "SEMARANG",
+        "geography_code": "3374",
+        "growth_value_pct": 0.16,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BANDAR LAMPUNG",
+        "geography_code": "1871",
+        "growth_value_pct": 0.15,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "MAKASSAR",
+        "geography_code": "7371",
+        "growth_value_pct": 0.11,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BANJARMASIN",
+        "geography_code": "6371",
+        "growth_value_pct": 0.07,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "BALIKPAPAN",
+        "geography_code": "6471",
+        "growth_value_pct": 0.07,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "SURABAYA",
+        "geography_code": "3578",
+        "growth_value_pct": 0.04,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "PALEMBANG",
+        "geography_code": "1671",
+        "growth_value_pct": 0.0,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "PADANG",
+        "geography_code": "1371",
+        "growth_value_pct": -0.03,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      },
+      {
+        "area": "MANADO",
+        "geography_code": "7171",
+        "growth_value_pct": -0.12,
+        "qc_flag": "ok",
+        "anomaly_flag": "none"
+      }
+    ],
+    "anomalies_total_rows": 16,
+    "anomalies_breakdown": [
+      {
+        "area": "SAMARINDA",
+        "vintage": "2025Q3",
+        "growth_type": "qoq",
+        "period": "2022Q3",
+        "anomaly_flag": "anomaly_rebase_2002_2018",
+        "rows": 4
+      },
+      {
+        "area": "SAMARINDA",
+        "vintage": "2025Q3",
+        "growth_type": "yoy",
+        "period": "2023Q2",
+        "anomaly_flag": "anomaly_rebase_2002_2018",
+        "rows": 4
+      },
+      {
+        "area": "SAMARINDA",
+        "vintage": "2026Q3",
+        "growth_type": "qoq",
+        "period": "2022Q3",
+        "anomaly_flag": "anomaly_rebase_2002_2018",
+        "rows": 4
+      },
+      {
+        "area": "SAMARINDA",
+        "vintage": "2026Q3",
+        "growth_type": "yoy",
+        "period": "2023Q2",
+        "anomaly_flag": "anomaly_rebase_2002_2018",
+        "rows": 4
+      }
+    ],
+    "anomalies_forecasting_eligible_false": 16,
+    "index_qc_flags": [
+      {
+        "vintage": "2025Q3",
+        "qc_flag": "carried_forward",
+        "rows": 164
+      },
+      {
+        "vintage": "2025Q3",
+        "qc_flag": "ok",
+        "rows": 1024
+      },
+      {
+        "vintage": "2026Q3",
+        "qc_flag": "carried_forward",
+        "rows": 253
+      },
+      {
+        "vintage": "2026Q3",
+        "qc_flag": "ok",
+        "rows": 1239
+      }
+    ],
+    "growth_qc_flags": [
+      {
+        "vintage": "2025Q3",
+        "qc_flag": "anomaly_rebase_2002_2018",
+        "rows": 8
+      },
+      {
+        "vintage": "2025Q3",
+        "qc_flag": "carried_forward",
+        "rows": 59
+      },
+      {
+        "vintage": "2025Q3",
+        "qc_flag": "ok",
+        "rows": 2061
+      },
+      {
+        "vintage": "2026Q3",
+        "qc_flag": "anomaly_rebase_2002_2018",
+        "rows": 8
+      },
+      {
+        "vintage": "2026Q3",
+        "qc_flag": "carried_forward",
+        "rows": 125
+      },
+      {
+        "vintage": "2026Q3",
+        "qc_flag": "ok",
+        "rows": 2603
+      }
+    ],
+    "index_v2026Q3_carried_forward_by_area": {
+      "BANDAR LAMPUNG": 37,
+      "SAMARINDA": 36,
+      "PEKANBARU": 27,
+      "MEDAN": 24,
+      "DENPASAR": 19,
+      "PADANG": 17,
+      "PALEMBANG": 16,
+      "MANADO": 16,
+      "BANJARMASIN": 15,
+      "BALIKPAPAN": 12,
+      "BANDUNG": 12,
+      "BATAM": 10,
+      "PONTIANAK": 4,
+      "MAKASSAR": 3,
+      "SURABAYA": 2,
+      "YOGYAKARTA": 2,
+      "SEMARANG": 1
+    },
+    "growth_delta_pp_nonzero_rows": 2825,
+    "growth_recomputed_null_rows": 1292
+  },
+  "housing_backlog": {
+    "breakdown_level_year_type": [
+      {
+        "geography_level": "national",
+        "observation_year": 2025,
+        "backlog_type": "backlog_1",
+        "rows": 1,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 1
+      },
+      {
+        "geography_level": "national",
+        "observation_year": 2025,
+        "backlog_type": "backlog_2",
+        "rows": 1,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 1
+      },
+      {
+        "geography_level": "national",
+        "observation_year": 2026,
+        "backlog_type": "backlog_1",
+        "rows": 1,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 1
+      },
+      {
+        "geography_level": "national",
+        "observation_year": 2026,
+        "backlog_type": "backlog_2",
+        "rows": 1,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 1
+      },
+      {
+        "geography_level": "province",
+        "observation_year": 2025,
+        "backlog_type": "backlog_1",
+        "rows": 38,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 38
+      },
+      {
+        "geography_level": "province",
+        "observation_year": 2025,
+        "backlog_type": "backlog_2",
+        "rows": 38,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 38
+      },
+      {
+        "geography_level": "province",
+        "observation_year": 2026,
+        "backlog_type": "backlog_1",
+        "rows": 38,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 38
+      },
+      {
+        "geography_level": "province",
+        "observation_year": 2026,
+        "backlog_type": "backlog_2",
+        "rows": 38,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 38
+      },
+      {
+        "geography_level": "regency",
+        "observation_year": 2025,
+        "backlog_type": "backlog_1",
+        "rows": 514,
+        "null_pct": 18,
+        "null_hh": 18,
+        "join_eligible": 505
+      },
+      {
+        "geography_level": "regency",
+        "observation_year": 2025,
+        "backlog_type": "backlog_2",
+        "rows": 514,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 505
+      },
+      {
+        "geography_level": "regency",
+        "observation_year": 2026,
+        "backlog_type": "backlog_1",
+        "rows": 514,
+        "null_pct": 18,
+        "null_hh": 18,
+        "join_eligible": 505
+      },
+      {
+        "geography_level": "regency",
+        "observation_year": 2026,
+        "backlog_type": "backlog_2",
+        "rows": 514,
+        "null_pct": 0,
+        "null_hh": 0,
+        "join_eligible": 505
+      }
+    ],
+    "national_aggregate": [
+      {
+        "geography_level": "national",
+        "geography_name": "Indonesia",
+        "observation_year": 2025,
+        "backlog_type": "backlog_1",
+        "backlog_pct": 13.0,
+        "backlog_households_thousand": 9637.16
+      },
+      {
+        "geography_level": "national",
+        "geography_name": "Indonesia",
+        "observation_year": 2026,
+        "backlog_type": "backlog_1",
+        "backlog_pct": 12.39,
+        "backlog_households_thousand": 9289.05
+      },
+      {
+        "geography_level": "national",
+        "geography_name": "Indonesia",
+        "observation_year": 2025,
+        "backlog_type": "backlog_2",
+        "backlog_pct": 25.33,
+        "backlog_households_thousand": 18771.91
+      },
+      {
+        "geography_level": "national",
+        "geography_name": "Indonesia",
+        "observation_year": 2026,
+        "backlog_type": "backlog_2",
+        "backlog_pct": 24.03,
+        "backlog_households_thousand": 18009.15
+      }
+    ],
+    "qc_flags": {
+      "ok": 2148,
+      "source_value_missing": 36,
+      "ambiguous_truncated_source_name": 28
+    },
+    "geography_match_status": {
+      "matched": 2176,
+      "ambiguous_truncated_name": 28,
+      "unmatched": 8
+    },
+    "province_2026": {
+      "backlog_1": {
+        "count_provinces": 38,
+        "median_pct": 10.875,
+        "min_pct": 1.39,
+        "max_pct": 39.36,
+        "top5_by_pct": [
+          {
+            "geography_code": "31",
+            "geography_name": "DKI Jakarta",
+            "backlog_pct": 39.36,
+            "backlog_households_thousand": 1160.26
+          },
+          {
+            "geography_code": "13",
+            "geography_name": "Sumatera Barat",
+            "backlog_pct": 23.82,
+            "backlog_households_thousand": 338.74
+          },
+          {
+            "geography_code": "12",
+            "geography_name": "Sumatera Utara",
+            "backlog_pct": 23.62,
+            "backlog_households_thousand": 911.78
+          },
+          {
+            "geography_code": "21",
+            "geography_name": "Kep. Riau",
+            "backlog_pct": 21.29,
+            "backlog_households_thousand": 157.57
+          },
+          {
+            "geography_code": "14",
+            "geography_name": "Riau",
+            "backlog_pct": 17.88,
+            "backlog_households_thousand": 338.24
+          }
+        ],
+        "bottom5_by_pct": [
+          {
+            "geography_code": "97",
+            "geography_name": "Papua Pegunungan",
+            "backlog_pct": 1.39,
+            "backlog_households_thousand": 4.45
+          },
+          {
+            "geography_code": "76",
+            "geography_name": "Sulawesi Barat",
+            "backlog_pct": 3.55,
+            "backlog_households_thousand": 12.09
+          },
+          {
+            "geography_code": "82",
+            "geography_name": "Maluku Utara",
+            "backlog_pct": 5.62,
+            "backlog_households_thousand": 17.4
+          },
+          {
+            "geography_code": "18",
+            "geography_name": "Lampung",
+            "backlog_pct": 5.9,
+            "backlog_households_thousand": 138.77
+          },
+          {
+            "geography_code": "74",
+            "geography_name": "Sulawesi Tenggara",
+            "backlog_pct": 5.94,
+            "backlog_households_thousand": 41.35
+          }
+        ],
+        "top5_by_households": [
+          {
+            "geography_code": "32",
+            "geography_name": "Jawa Barat",
+            "backlog_pct": 14.21,
+            "backlog_households_thousand": 2025.12
+          },
+          {
+            "geography_code": "31",
+            "geography_name": "DKI Jakarta",
+            "backlog_pct": 39.36,
+            "backlog_households_thousand": 1160.26
+          },
+          {
+            "geography_code": "12",
+            "geography_name": "Sumatera Utara",
+            "backlog_pct": 23.62,
+            "backlog_households_thousand": 911.78
+          },
+          {
+            "geography_code": "35",
+            "geography_name": "Jawa Timur",
+            "backlog_pct": 7.23,
+            "backlog_households_thousand": 829.08
+          },
+          {
+            "geography_code": "33",
+            "geography_name": "Jawa Tengah",
+            "backlog_pct": 7.63,
+            "backlog_households_thousand": 738.53
+          }
+        ]
+      },
+      "backlog_2": {
+        "count_provinces": 38,
+        "median_pct": 24.795,
+        "min_pct": 7.92,
+        "max_pct": 91.76,
+        "top5_by_pct": [
+          {
+            "geography_code": "97",
+            "geography_name": "Papua Pegunungan",
+            "backlog_pct": 91.76,
+            "backlog_households_thousand": 294.63
+          },
+          {
+            "geography_code": "96",
+            "geography_name": "Papua Tengah",
+            "backlog_pct": 63.66,
+            "backlog_households_thousand": 189.11
+          },
+          {
+            "geography_code": "19",
+            "geography_name": "Kep. Bangka Belitung",
+            "backlog_pct": 59.27,
+            "backlog_households_thousand": 245.1
+          },
+          {
+            "geography_code": "95",
+            "geography_name": "Papua Selatan",
+            "backlog_pct": 45.07,
+            "backlog_households_thousand": 61.31
+          },
+          {
+            "geography_code": "17",
+            "geography_name": "Bengkulu",
+            "backlog_pct": 36.27,
+            "backlog_households_thousand": 200.58
+          }
+        ],
+        "bottom5_by_pct": [
+          {
+            "geography_code": "34",
+            "geography_name": "DI Yogyakarta",
+            "backlog_pct": 7.92,
+            "backlog_households_thousand": 100.62
+          },
+          {
+            "geography_code": "51",
+            "geography_name": "Bali",
+            "backlog_pct": 8.34,
+            "backlog_households_thousand": 104.66
+          },
+          {
+            "geography_code": "14",
+            "geography_name": "Riau",
+            "backlog_pct": 14.99,
+            "backlog_households_thousand": 283.53
+          },
+          {
+            "geography_code": "64",
+            "geography_name": "Kalimantan Timur",
+            "backlog_pct": 15.46,
+            "backlog_households_thousand": 157.14
+          },
+          {
+            "geography_code": "12",
+            "geography_name": "Sumatera Utara",
+            "backlog_pct": 15.82,
+            "backlog_households_thousand": 610.97
+          }
+        ],
+        "top5_by_households": [
+          {
+            "geography_code": "32",
+            "geography_name": "Jawa Barat",
+            "backlog_pct": 31.77,
+            "backlog_households_thousand": 4527.67
+          },
+          {
+            "geography_code": "35",
+            "geography_name": "Jawa Timur",
+            "backlog_pct": 18.53,
+            "backlog_households_thousand": 2126.42
+          },
+          {
+            "geography_code": "33",
+            "geography_name": "Jawa Tengah",
+            "backlog_pct": 20.85,
+            "backlog_households_thousand": 2018.36
+          },
+          {
+            "geography_code": "31",
+            "geography_name": "DKI Jakarta",
+            "backlog_pct": 27.88,
+            "backlog_households_thousand": 821.84
+          },
+          {
+            "geography_code": "36",
+            "geography_name": "Banten",
+            "backlog_pct": 22.4,
+            "backlog_households_thousand": 800.75
+          }
+        ]
+      }
+    },
+    "regency_2026": {
+      "backlog_1": {
+        "total_rows": 514,
+        "valid_rows": 496,
+        "null_rows": 18,
+        "median_pct": 7.4,
+        "p25_pct": 4.64,
+        "p75_pct": 15.0,
+        "min_pct": 0.82,
+        "max_pct": 55.79,
+        "top5_by_pct": [
+          {
+            "geography_code": "1375",
+            "geography_name": "Kota Bukittinggi",
+            "backlog_pct": 55.79,
+            "backlog_households_thousand": 20.24
+          },
+          {
+            "geography_code": "3173",
+            "geography_name": "Kota Jakarta Pusat",
+            "backlog_pct": 53.24,
+            "backlog_households_thousand": 134.42
+          },
+          {
+            "geography_code": "1271",
+            "geography_name": "Kota Sibolga",
+            "backlog_pct": 50.35,
+            "backlog_households_thousand": 10.06
+          },
+          {
+            "geography_code": "3471",
+            "geography_name": "Kota Yogyakarta",
+            "backlog_pct": 41.0,
+            "backlog_households_thousand": 63.54
+          },
+          {
+            "geography_code": "1275",
+            "geography_name": "Kota Medan",
+            "backlog_pct": 40.03,
+            "backlog_households_thousand": 231.75
+          }
+        ],
+        "top5_by_households": [
+          {
+            "geography_code": "3172",
+            "geography_name": "Kota Jakarta Timur",
+            "backlog_pct": 40.0,
+            "backlog_households_thousand": 322.14
+          },
+          {
+            "geography_code": "3273",
+            "geography_name": "Kota Bandung",
+            "backlog_pct": 37.8,
+            "backlog_households_thousand": 270.65
+          },
+          {
+            "geography_code": "3174",
+            "geography_name": "Kota Jakarta Barat",
+            "backlog_pct": 34.89,
+            "backlog_households_thousand": 256.49
+          },
+          {
+            "geography_code": "3171",
+            "geography_name": "Kota Jakarta Selatan",
+            "backlog_pct": 38.03,
+            "backlog_households_thousand": 239.33
+          },
+          {
+            "geography_code": "1275",
+            "geography_name": "Kota Medan",
+            "backlog_pct": 40.03,
+            "backlog_households_thousand": 231.75
+          }
+        ]
+      },
+      "backlog_2": {
+        "total_rows": 514,
+        "valid_rows": 514,
+        "null_rows": 0,
+        "median_pct": 23.425,
+        "p25_pct": 14.1425,
+        "p75_pct": 35.5175,
+        "min_pct": 2.12,
+        "max_pct": 99.54,
+        "top5_by_pct": [
+          {
+            "geography_code": "9703",
+            "geography_name": "Kab. Lanny Jaya",
+            "backlog_pct": 99.54,
+            "backlog_households_thousand": 60.98
+          },
+          {
+            "geography_code": "9701",
+            "geography_name": "Kab. Nduga",
+            "backlog_pct": 99.48,
+            "backlog_households_thousand": 38.7
+          },
+          {
+            "geography_code": "9607",
+            "geography_name": "Kab. Puncak",
+            "backlog_pct": 99.17,
+            "backlog_households_thousand": 38.95
+          },
+          {
+            "geography_code": "9705",
+            "geography_name": "Kab. Mamberamo Tengah",
+            "backlog_pct": 99.12,
+            "backlog_households_thousand": 15.61
+          },
+          {
+            "geography_code": "9704",
+            "geography_name": "Kab. Tolikara",
+            "backlog_pct": 96.63,
+            "backlog_households_thousand": 42.79
+          }
+        ],
+        "top5_by_households": [
+          {
+            "geography_code": "3201",
+            "geography_name": "Kab. Bogor",
+            "backlog_pct": 44.71,
+            "backlog_households_thousand": 737.69
+          },
+          {
+            "geography_code": "3205",
+            "geography_name": "Kab. Garut",
+            "backlog_pct": 54.8,
+            "backlog_households_thousand": 381.87
+          },
+          {
+            "geography_code": "3202",
+            "geography_name": "Kab. Sukabumi",
+            "backlog_pct": 51.71,
+            "backlog_households_thousand": 375.17
+          },
+          {
+            "geography_code": "3203",
+            "geography_name": "Kab. Cianjur",
+            "backlog_pct": 54.87,
+            "backlog_households_thousand": 364.9
+          },
+          {
+            "geography_code": "3204",
+            "geography_name": "Kab. Bandung",
+            "backlog_pct": 31.54,
+            "backlog_households_thousand": 328.43
+          }
+        ]
+      }
+    }
+  },
+  "housing_condition": {
+    "breakdown": [
+      {
+        "indicator_code": "air_minum_layak",
+        "geography_level": "settlement_type",
+        "observation_year": 2019,
+        "rows": 3,
+        "min_val": 78.61,
+        "median_val": 84.91,
+        "max_val": 93.32,
+        "join_eligible": 0
+      },
+      {
+        "indicator_code": "hunian_layak",
+        "geography_level": "national",
+        "observation_year": 2025,
+        "rows": 1,
+        "min_val": 68.4,
+        "median_val": 68.4,
+        "max_val": 68.4,
+        "join_eligible": 1
+      },
+      {
+        "indicator_code": "hunian_layak",
+        "geography_level": "province",
+        "observation_year": 2025,
+        "rows": 38,
+        "min_val": 9.53,
+        "median_val": 68.6,
+        "max_val": 88.31,
+        "join_eligible": 38
+      },
+      {
+        "indicator_code": "hunian_layak",
+        "geography_level": "regency",
+        "observation_year": 2025,
+        "rows": 514,
+        "min_val": 0.0,
+        "median_val": 70.305,
+        "max_val": 98.41,
+        "join_eligible": 514
+      },
+      {
+        "indicator_code": "luas_lantai_ge7_2",
+        "geography_level": "regency",
+        "observation_year": 2025,
+        "rows": 514,
+        "min_val": 45.01,
+        "median_val": 95.395,
+        "max_val": 100.0,
+        "join_eligible": 514
+      },
+      {
+        "indicator_code": "sanitasi_layak",
+        "geography_level": "national",
+        "observation_year": 2025,
+        "rows": 1,
+        "min_val": 85.37,
+        "median_val": 85.37,
+        "max_val": 85.37,
+        "join_eligible": 1
+      },
+      {
+        "indicator_code": "sanitasi_layak",
+        "geography_level": "province",
+        "observation_year": 2025,
+        "rows": 38,
+        "min_val": 16.34,
+        "median_val": 85.99000000000001,
+        "max_val": 98.2,
+        "join_eligible": 38
+      },
+      {
+        "indicator_code": "status_kepemilikan_milik_sendiri",
+        "geography_level": "national",
+        "observation_year": 2025,
+        "rows": 1,
+        "min_val": 85.07,
+        "median_val": 85.07,
+        "max_val": 85.07,
+        "join_eligible": 1
+      },
+      {
+        "indicator_code": "status_kepemilikan_milik_sendiri",
+        "geography_level": "province",
+        "observation_year": 2025,
+        "rows": 38,
+        "min_val": 54.54,
+        "median_val": 85.76,
+        "max_val": 96.61,
+        "join_eligible": 38
+      }
+    ],
+    "national_rows": [
+      {
+        "indicator_code": "sanitasi_layak",
+        "geography_level": "national",
+        "geography_name": "INDONESIA",
+        "observation_year": 2025,
+        "value": 85.37
+      },
+      {
+        "indicator_code": "status_kepemilikan_milik_sendiri",
+        "geography_level": "national",
+        "geography_name": "INDONESIA",
+        "observation_year": 2025,
+        "value": 85.07
+      },
+      {
+        "indicator_code": "hunian_layak",
+        "geography_level": "national",
+        "geography_name": "INDONESIA",
+        "observation_year": 2025,
+        "value": 68.4
+      }
+    ],
+    "settlement_type_2019_rows": [
+      {
+        "indicator_code": "air_minum_layak",
+        "settlement_type": "Perkotaan + Perdesaan",
+        "observation_year": 2019,
+        "value": 84.91,
+        "is_outlier_year": true
+      },
+      {
+        "indicator_code": "air_minum_layak",
+        "settlement_type": "Perdesaan",
+        "observation_year": 2019,
+        "value": 78.61,
+        "is_outlier_year": true
+      },
+      {
+        "indicator_code": "air_minum_layak",
+        "settlement_type": "Perkotaan",
+        "observation_year": 2019,
+        "value": 93.32,
+        "is_outlier_year": true
+      }
+    ],
+    "hunian_layak_province_2025_top5": [
+      {
+        "geography_code": "34",
+        "geography_name": "DI YOGYAKARTA",
+        "value": 88.31
+      },
+      {
+        "geography_code": "51",
+        "geography_name": "BALI",
+        "value": 85.73
+      },
+      {
+        "geography_code": "14",
+        "geography_name": "RIAU",
+        "value": 80.22
+      },
+      {
+        "geography_code": "74",
+        "geography_name": "SULAWESI TENGGARA",
+        "value": 80.11
+      },
+      {
+        "geography_code": "73",
+        "geography_name": "SULAWESI SELATAN",
+        "value": 78.67
+      }
+    ],
+    "hunian_layak_province_2025_bottom5": [
+      {
+        "geography_code": "97",
+        "geography_name": "PAPUA PEGUNUNGAN",
+        "value": 9.53
+      },
+      {
+        "geography_code": "96",
+        "geography_name": "PAPUA TENGAH",
+        "value": 30.95
+      },
+      {
+        "geography_code": "19",
+        "geography_name": "KEP. BANGKA BELITUNG",
+        "value": 33.13
+      },
+      {
+        "geography_code": "31",
+        "geography_name": "DKI JAKARTA",
+        "value": 37.71
+      },
+      {
+        "geography_code": "95",
+        "geography_name": "PAPUA SELATAN",
+        "value": 43.88
+      }
+    ],
+    "luas_lantai_regency_2025_top5": [
+      {
+        "geography_code": "3521",
+        "geography_name": "Ngawi",
+        "value": 100.0
+      },
+      {
+        "geography_code": "3202",
+        "geography_name": "Sukabumi",
+        "value": 100.0
+      },
+      {
+        "geography_code": "6102",
+        "geography_name": "Bengkayang",
+        "value": 100.0
+      },
+      {
+        "geography_code": "5305",
+        "geography_name": "Timor Tengah Utara",
+        "value": 100.0
+      },
+      {
+        "geography_code": "1811",
+        "geography_name": "Mesuji",
+        "value": 100.0
+      }
+    ],
+    "luas_lantai_regency_2025_bottom5": [
+      {
+        "geography_code": "9701",
+        "geography_name": "Nduga",
+        "value": 45.01
+      },
+      {
+        "geography_code": "9608",
+        "geography_name": "Puncak Jaya",
+        "value": 49.85
+      },
+      {
+        "geography_code": "9707",
+        "geography_name": "Yahukimo",
+        "value": 52.88
+      },
+      {
+        "geography_code": "9704",
+        "geography_name": "Tolikara",
+        "value": 56.88
+      },
+      {
+        "geography_code": "9504",
+        "geography_name": "Asmat",
+        "value": 58.88
+      }
+    ]
+  },
+  "socioeconomic": {
+    "breakdown": [
+      {
+        "panel_id": "ownership_share",
+        "indicator_code": "proporsi_milik_dan_sewa",
+        "indicator_subcategory": "Milik Sendiri",
+        "geography_level": "national",
+        "observation_year": 2023,
+        "unit": "persen",
+        "rows": 1,
+        "min_val": 84.79,
+        "median_val": 84.79,
+        "max_val": 84.79
+      },
+      {
+        "panel_id": "ownership_share",
+        "indicator_code": "proporsi_milik_dan_sewa",
+        "indicator_subcategory": "Milik Sendiri",
+        "geography_level": "province",
+        "observation_year": 2023,
+        "unit": "persen",
+        "rows": 34,
+        "min_val": 56.57,
+        "median_val": 85.275,
+        "max_val": 93.35
+      },
+      {
+        "panel_id": "ownership_share",
+        "indicator_code": "proporsi_milik_dan_sewa",
+        "indicator_subcategory": "Sewa/Kontrak",
+        "geography_level": "national",
+        "observation_year": 2023,
+        "unit": "persen",
+        "rows": 1,
+        "min_val": 5.05,
+        "median_val": 5.05,
+        "max_val": 5.05
+      },
+      {
+        "panel_id": "ownership_share",
+        "indicator_code": "proporsi_milik_dan_sewa",
+        "indicator_subcategory": "Sewa/Kontrak",
+        "geography_level": "province",
+        "observation_year": 2023,
+        "unit": "persen",
+        "rows": 34,
+        "min_val": 0.87,
+        "median_val": 3.8200000000000003,
+        "max_val": 22.82
+      },
+      {
+        "panel_id": "per_capita_expenditure",
+        "indicator_code": "pengeluaran_per_kapita",
+        "indicator_subcategory": "",
+        "geography_level": "national",
+        "observation_year": 2026,
+        "unit": "ribu rupiah/orang/tahun",
+        "rows": 1,
+        "min_val": 13368.0,
+        "median_val": 13368.0,
+        "max_val": 13368.0
+      },
+      {
+        "panel_id": "per_capita_expenditure",
+        "indicator_code": "pengeluaran_per_kapita",
+        "indicator_subcategory": "",
+        "geography_level": "province",
+        "observation_year": 2026,
+        "unit": "ribu rupiah/orang/tahun",
+        "rows": 38,
+        "min_val": 6002.0,
+        "median_val": 12406.5,
+        "max_val": 21431.0
+      },
+      {
+        "panel_id": "per_capita_expenditure",
+        "indicator_code": "pengeluaran_per_kapita",
+        "indicator_subcategory": "",
+        "geography_level": "regency",
+        "observation_year": 2026,
+        "unit": "ribu rupiah/orang/tahun",
+        "rows": 514,
+        "min_val": 4950.0,
+        "median_val": 12183.5,
+        "max_val": 27182.0
+      }
+    ],
+    "expenditure_national": [
+      {
+        "geography_name": "INDONESIA",
+        "observation_year": 2026,
+        "value": 13368.0,
+        "unit": "ribu rupiah/orang/tahun"
+      }
+    ],
+    "expenditure_province_top5": [
+      {
+        "geography_code": "31",
+        "geography_name": "DKI JAKARTA",
+        "value": 21431.0
+      },
+      {
+        "geography_code": "34",
+        "geography_name": "DI YOGYAKARTA",
+        "value": 16437.0
+      },
+      {
+        "geography_code": "21",
+        "geography_name": "KEP. RIAU",
+        "value": 16372.0
+      },
+      {
+        "geography_code": "51",
+        "geography_name": "BALI",
+        "value": 15853.0
+      },
+      {
+        "geography_code": "64",
+        "geography_name": "KALIMANTAN TIMUR",
+        "value": 14720.0
+      }
+    ],
+    "expenditure_province_bottom5": [
+      {
+        "geography_code": "97",
+        "geography_name": "PAPUA PEGUNUNGAN",
+        "value": 6002.0
+      },
+      {
+        "geography_code": "96",
+        "geography_name": "PAPUA TENGAH",
+        "value": 8209.0
+      },
+      {
+        "geography_code": "53",
+        "geography_name": "NUSA TENGGARA TIMUR",
+        "value": 9038.0
+      },
+      {
+        "geography_code": "92",
+        "geography_name": "PAPUA BARAT DAYA",
+        "value": 9282.0
+      },
+      {
+        "geography_code": "91",
+        "geography_name": "PAPUA BARAT",
+        "value": 9436.0
+      }
+    ],
+    "ownership_national": [
+      {
+        "geography_name": "INDONESIA",
+        "indicator_subcategory": "Milik Sendiri",
+        "observation_year": 2023,
+        "value": 84.79,
+        "unit": "persen"
+      },
+      {
+        "geography_name": "INDONESIA",
+        "indicator_subcategory": "Sewa/Kontrak",
+        "observation_year": 2023,
+        "value": 5.05,
+        "unit": "persen"
+      }
+    ],
+    "ownership_milik_sendiri_top5": [
+      {
+        "geography_code": "76",
+        "geography_name": "SULAWESI BARAT",
+        "value": 93.35
+      },
+      {
+        "geography_code": "18",
+        "geography_name": "LAMPUNG",
+        "value": 92.4
+      },
+      {
+        "geography_code": "61",
+        "geography_name": "KALIMANTAN BARAT",
+        "value": 91.43
+      },
+      {
+        "geography_code": "52",
+        "geography_name": "NUSA TENGGARA BARAT",
+        "value": 91.35
+      },
+      {
+        "geography_code": "33",
+        "geography_name": "JAWA TENGAH",
+        "value": 91.05
+      }
+    ],
+    "ownership_sewa_kontrak_top5": [
+      {
+        "geography_code": "31",
+        "geography_name": "DKI JAKARTA",
+        "value": 22.82
+      },
+      {
+        "geography_code": "21",
+        "geography_name": "KEP. RIAU",
+        "value": 16.35
+      },
+      {
+        "geography_code": "64",
+        "geography_name": "KALIMANTAN TIMUR",
+        "value": 10.41
+      },
+      {
+        "geography_code": "12",
+        "geography_name": "SUMATERA UTARA",
+        "value": 9.72
+      },
+      {
+        "geography_code": "65",
+        "geography_name": "KALIMANTAN UTARA",
+        "value": 9.63
+      }
+    ],
+    "province_exploratory_correlations": {
+      "n_provinces_matched": 38,
+      "corr_exp2026_vs_backlog1_2026": 0.6140149641211387,
+      "corr_exp2026_vs_backlog2_2026": -0.49126745111910275,
+      "corr_exp2026_vs_hunian_layak_2025": 0.2776694517359
+    }
+  },
+  "supply_tapera": {
+    "total_projects_recorded": 34470,
+    "unique_developers": 14622,
+    "unique_provinces": 37,
+    "unique_regencies_with_code": 454,
+    "regency_code_null_rows": 10,
+    "regency_code_null_detail": [
+      {
+        "provinsi": "MALUKU",
+        "kabupaten": "KAB KEPULAUAN TANIMBAR",
+        "rows": 1
+      },
+      {
+        "provinsi": "SULAWESI BARAT",
+        "kabupaten": "KAB PASANGKAYU",
+        "rows": 9
+      }
+    ],
+    "regency_code_source": {
+      "silver_fact": 34446,
+      "gold_validated_mapping": 24
+    },
+    "tipe_rumah": {
+      "tapak": 34139,
+      "susun": 331
+    },
+    "asosiasi_null_rows": 475,
+    "asosiasi_top8": {
+      "REI": 16327,
+      "APERSI": 8112,
+      "HIMPERRA": 4151,
+      "APERNAS": 1370,
+      "PI": 1151,
+      "APPERNAS JAYA": 781,
+      "ASPRUMNAS": 630,
+      "(NULL)": 475
+    },
+    "state_as_of_min": "2020-06",
+    "state_as_of_max": "2026-11",
+    "state_as_of_distinct_months": 78,
+    "state_year_distribution": {
+      "2020": 416,
+      "2021": 1031,
+      "2022": 705,
+      "2023": 330,
+      "2024": 10292,
+      "2025": 4919,
+      "2026": 16777
+    },
+    "is_stale_distribution": {
+      "False": 18109,
+      "True": 16361
+    },
+    "age_months_median": 11.0,
+    "is_duplicate_grain_true": 1040,
+    "top10_provinces_by_projects": [
+      {
+        "province_code": "32",
+        "provinsi": "JAWA BARAT",
+        "projects": 5005,
+        "developers": 2576,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 2073
+      },
+      {
+        "province_code": "35",
+        "provinsi": "JAWA TIMUR",
+        "projects": 3140,
+        "developers": 1418,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 1352
+      },
+      {
+        "province_code": "33",
+        "provinsi": "JAWA TENGAH",
+        "projects": 2865,
+        "developers": 1248,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 1258
+      },
+      {
+        "province_code": "73",
+        "provinsi": "SULAWESI SELATAN",
+        "projects": 2344,
+        "developers": 997,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 912
+      },
+      {
+        "province_code": "12",
+        "provinsi": "SUMATERA UTARA",
+        "projects": 2259,
+        "developers": 902,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 1284
+      },
+      {
+        "province_code": "16",
+        "provinsi": "SUMATERA SELATAN",
+        "projects": 1985,
+        "developers": 746,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 942
+      },
+      {
+        "province_code": "36",
+        "provinsi": "BANTEN",
+        "projects": 1762,
+        "developers": 772,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 769
+      },
+      {
+        "province_code": "63",
+        "provinsi": "KALIMANTAN SELATAN",
+        "projects": 1665,
+        "developers": 594,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 878
+      },
+      {
+        "province_code": "14",
+        "provinsi": "RIAU",
+        "projects": 1468,
+        "developers": 677,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-07",
+        "stale_projects": 814
+      },
+      {
+        "province_code": "61",
+        "provinsi": "KALIMANTAN BARAT",
+        "projects": 1443,
+        "developers": 514,
+        "latest_state_as_of": "2026-11",
+        "earliest_state_as_of": "2020-06",
+        "stale_projects": 708
+      }
+    ],
+    "top10_regencies_by_projects": [
+      {
+        "regency_code": "1212",
+        "kabupaten": "KAB DELI SERDANG",
+        "provinsi": "SUMATERA UTARA",
+        "projects": 867,
+        "developers": 360,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "3216",
+        "kabupaten": "KAB BEKASI",
+        "provinsi": "JAWA BARAT",
+        "projects": 866,
+        "developers": 376,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "6112",
+        "kabupaten": "KAB KUBU RAYA",
+        "provinsi": "KALIMANTAN BARAT",
+        "projects": 832,
+        "developers": 283,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "1671",
+        "kabupaten": "KOTA PALEMBANG",
+        "provinsi": "SUMATERA SELATAN",
+        "projects": 809,
+        "developers": 326,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "3201",
+        "kabupaten": "KAB BOGOR",
+        "provinsi": "JAWA BARAT",
+        "projects": 728,
+        "developers": 411,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "3603",
+        "kabupaten": "KAB TANGERANG",
+        "provinsi": "BANTEN",
+        "projects": 710,
+        "developers": 266,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "1406",
+        "kabupaten": "KAB KAMPAR",
+        "provinsi": "RIAU",
+        "projects": 581,
+        "developers": 282,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "7471",
+        "kabupaten": "KOTA KENDARI",
+        "provinsi": "SULAWESI TENGGARA",
+        "projects": 542,
+        "developers": 239,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "1505",
+        "kabupaten": "KAB MUARO JAMBI",
+        "provinsi": "JAMBI",
+        "projects": 540,
+        "developers": 240,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "regency_code": "6303",
+        "kabupaten": "KAB BANJAR",
+        "provinsi": "KALIMANTAN SELATAN",
+        "projects": 514,
+        "developers": 194,
+        "latest_state_as_of": "2026-11"
+      }
+    ],
+    "top10_developers_by_projects": [
+      {
+        "pengembang": "PEMBANGUNAN PERUMAHAN NASIONAL",
+        "projects": 112,
+        "provinces": 24,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT JAYA REAL PROPERTY TBK.",
+        "projects": 81,
+        "provinces": 1,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT MARTAPURA GRIYA INDAH",
+        "projects": 62,
+        "provinces": 1,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT IRFAI BERKAH SEJAHTERA",
+        "projects": 61,
+        "provinces": 1,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT BUMI SERPONG DAMAI",
+        "projects": 54,
+        "provinces": 2,
+        "latest_state_as_of": "2026-10"
+      },
+      {
+        "pengembang": "PT RACHITA",
+        "projects": 49,
+        "provinces": 1,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT KERATON AGUNG SEJAHTERA",
+        "projects": 47,
+        "provinces": 2,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT RAJA SUKSES PROPERTINDO",
+        "projects": 46,
+        "provinces": 2,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT PUTRA BHINA KARYA",
+        "projects": 43,
+        "provinces": 1,
+        "latest_state_as_of": "2026-11"
+      },
+      {
+        "pengembang": "PT SHIFA ISTHIN NEISYA",
+        "projects": 39,
+        "provinces": 1,
+        "latest_state_as_of": "2026-11"
+      }
+    ]
+  },
+  "join_integrity": {
+    "safe_joins": [
+      {
+        "table": "gold_price_index",
+        "join_key": "geography_code",
+        "total_rows": 2680,
+        "eligible_rows_before_join": 2424,
+        "rows_after_join": 2424,
+        "fanout": 0,
+        "unmatched_after_join": 0,
+        "pass": true
+      },
+      {
+        "table": "gold_price_growth",
+        "join_key": "geography_code",
+        "total_rows": 4864,
+        "eligible_rows_before_join": 4352,
+        "rows_after_join": 4352,
+        "fanout": 0,
+        "unmatched_after_join": 0,
+        "pass": true
+      },
+      {
+        "table": "gold_housing_backlog",
+        "join_key": "geography_code",
+        "total_rows": 2212,
+        "eligible_rows_before_join": 2176,
+        "rows_after_join": 2176,
+        "fanout": 0,
+        "unmatched_after_join": 0,
+        "pass": true
+      },
+      {
+        "table": "gold_housing_condition",
+        "join_key": "geography_code",
+        "total_rows": 1148,
+        "eligible_rows_before_join": 1145,
+        "rows_after_join": 1145,
+        "fanout": 0,
+        "unmatched_after_join": 0,
+        "pass": true
+      },
+      {
+        "table": "gold_socioeconomic",
+        "join_key": "geography_code",
+        "total_rows": 623,
+        "eligible_rows_before_join": 623,
+        "rows_after_join": 623,
+        "fanout": 0,
+        "unmatched_after_join": 0,
+        "pass": true
+      },
+      {
+        "table": "gold_supply_project_latest",
+        "join_key": "regency_code",
+        "total_rows": 34470,
+        "eligible_rows_before_join": 34460,
+        "rows_after_join": 34460,
+        "fanout": 0,
+        "unmatched_after_join": 0,
+        "pass": true
+      }
+    ],
+    "unsafe_null_join_demo_supply_x_dim_geo": {
+      "rows_before": 34470,
+      "rows_after_naive_merge": 61280,
+      "extra_fanout_rows": 26810
+    }
+  }
+}
