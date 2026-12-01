@@ -237,11 +237,18 @@ def workspace_principal_id() -> str:
 
 
 def store_synapse_key() -> None:
-    """Simpan Synapse API key ke Key Vault (dipakai ADF linked service)."""
+    """Cek apakah workspace Synapse punya API key yang bisa dipakai ADF.
+
+    Linked service ADF ke Synapse memakai `AzureSynapseArtifacts` dengan
+    autentikasi MSI, jadi API key tidak dibutuhkan. Fungsi ini tetap ada
+    sebagai pemeriksaan: kalau workspace punya key, key itu tetap disimpan
+    di Key Vault (bukan di repo) supaya bisa dipakai untuk debugging.
+    """
     keys = az_json("synapse", "workspace", "key", "list",
                    "--workspace-name", WORKSPACE, "-g", RG)
     if not keys:
-        raise AzError("Synapse workspace key tidak tersedia")
+        print("  workspace tidak punya API key - tidak apa-apa, ADF pakai MSI")
+        return
     key = keys[0]["value"]
     if exists("keyvault", "secret", "show", "-n", "synapse-api-key", "--vault-name", KEYVAULT):
         print("  secret synapse-api-key sudah ada")
@@ -279,6 +286,18 @@ def arm_put(suffix: str, body: dict) -> dict:
                  "--headers", "Content-Type=application/json")
     if out.returncode != 0:
         raise AzError(f"ARM PUT {suffix}\n{out.stderr.strip()}")
+    return json.loads(out.stdout or "{}")
+
+
+def arm_post(suffix: str, body: dict | None = None) -> dict:
+    tmp = Path("/tmp/arm_post_body.json")
+    tmp.write_text(json.dumps(body if body is not None else {}))
+    out = az_run("rest", "--method", "post",
+                 "--url", arm_url(suffix),
+                 "--body", "@" + str(tmp),
+                 "--headers", "Content-Type=application/json")
+    if out.returncode != 0:
+        raise AzError(f"ARM POST {suffix}\n{out.stderr.strip()}")
     return json.loads(out.stdout or "{}")
 
 
@@ -381,6 +400,35 @@ def grant_adf_roles() -> None:
         print("  ADF MSI -> Key Vault Secrets User")
 
 
+def deploy_adf_artifacts() -> None:
+    """Deploy isi folder `adf/` ke factory ADF lewat ARM.
+
+    Urutan penting: linked service dulu (pipeline mereferensikannya),
+    lalu dataset, baru pipeline, terakhir trigger.
+
+    Trigger harus di-start eksplisit setelah di-create: ARM `PUT` hanya
+    membuat definisi, `runtimeState` tetap "Stopped" sampai operasi
+    `start` dijalankan. Tanpa itu pipeline tidak pernah terpicu.
+    """
+    root = Path(__file__).resolve().parent.parent / "adf"
+    plan = [
+        ("linkedServices", sorted((root / "linkedService").glob("*.json"))),
+        ("datasets", sorted((root / "dataset").glob("*.json"))),
+        ("pipelines", sorted((root / "pipeline").glob("*.json"))),
+        ("triggers", sorted((root / "trigger").glob("*.json"))),
+    ]
+    for kind, files in plan:
+        for path in files:
+            doc = json.loads(path.read_text())
+            name = doc["name"]
+            body = {"properties": doc["properties"]}
+            arm_put(f"{kind}/{name}", body)
+            print(f"  {kind}/{name}")
+            if kind == "triggers":
+                arm_post(f"triggers/{name}/start")
+                print(f"    started: {name}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--location", default=os.environ.get("PROJECTCLOUD_LOCATION", "francecentral"))
@@ -388,7 +436,7 @@ def main() -> int:
     ap.add_argument(
         "--only",
         default="all",
-        help="daftar langkah: rg,storage,containers,workspace,spark,keyvault,roles,secrets,adf",
+        help="daftar langkah: rg,storage,containers,workspace,spark,keyvault,roles,secrets,adf,adfartifacts",
     )
     args = ap.parse_args()
 
@@ -401,9 +449,10 @@ def main() -> int:
     print(f"user:         {account.get('user', {}).get('name', '?')}")
 
     wanted = {s.strip() for s in args.only.split(",")} if args.only != "all" else {
-        "rg", "storage", "containers", "workspace", "spark", "keyvault", "roles", "secrets", "adf",
+        "rg", "storage", "containers", "workspace", "spark", "keyvault", "roles", "secrets",
+        "adf", "adfartifacts",
     }
-    total = 9
+    total = 10
     n = 0
 
     def want(key: str) -> bool:
@@ -446,6 +495,10 @@ def main() -> int:
         step(n, total, "ADF factory")
         ensure_adf_factory()
         grant_adf_roles()
+    if want("adfartifacts"):
+        n += 1
+        step(n, total, "Deploy artefak ADF (linked service, dataset, pipeline, trigger)")
+        deploy_adf_artifacts()
 
     print("\n provisioning selesai")
     return 0

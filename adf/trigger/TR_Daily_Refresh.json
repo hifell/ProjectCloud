@@ -2,15 +2,20 @@
   "name": "TR_Daily_Refresh",
   "properties": {
     "type": "ScheduleTrigger",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "PL_Master_Orchestration",
+          "type": "PipelineReference"
+        },
+        "parameters": {}
+      }
+    ],
     "typeProperties": {
-      "pipeline": {
-        "referenceName": "PL_Master_Orchestration",
-        "type": "PipelineReference"
-      },
       "recurrence": {
         "frequency": "Day",
         "interval": 1,
-        "startTime": "2026-12-01T02:00:00+07:00",
+        "startTime": "2026-12-02T02:00:00",
         "timeZone": "SE Asia Standard Time",
         "schedule": {
           "minutes": [0],

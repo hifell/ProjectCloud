@@ -5,7 +5,11 @@
     "activities": [
       {
         "name": "Build_Silver",
-        "type": "Microsoft.DataFactory/factories/activities/Notebook",
+        "type": "SynapseNotebook",
+        "linkedServiceName": {
+          "referenceName": "LS_Synapse_Workspace",
+          "type": "LinkedServiceReference"
+        },
         "dependsOn": [],
         "policy": {
           "timeout": "0:8:00:00",
@@ -16,23 +20,20 @@
         "userProperties": [],
         "typeProperties": {
           "notebook": {
-            "notebookPath": {
-              "linkedServiceName": {
-                "referenceName": "LS_Synapse_Spark",
-                "type": "LinkedServiceReference"
-              },
-              "notebookPath": "/notebooks/nb_silver_build"
+            "referenceName": {
+              "value": "nb_silver_build",
+              "type": "Expression"
             },
-            "baseParameters": {},
-            "additionalParameters": {},
-            "executor": {
-              "pool": {
-                "referenceName": "LS_Synapse_Spark",
-                "type": "LinkedServiceReference"
-              },
-              "type": "SynapseSpark"
-            }
-          }
+            "type": "NotebookReference"
+          },
+          "sparkPool": {
+            "referenceName": {
+              "value": "sparkpc",
+              "type": "Expression"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "parameters": {}
         }
       }
     ],

@@ -141,7 +141,10 @@ def ensure_repo_on_node(spark=None) -> Path:
         mount(mount_point, mount_point, f"abfss://metadata@{account}.dfs.core.windows.net")
 
     local_tar = Path(tempfile.gettempdir()) / Path(bundle).name
-    shutil.copyfile(f"{mount_point}/{bundle.split('/repo/', 1)[-1]}", local_tar)
+    # Bundle disimpan di dalam container sebagai `repo/<nama>.tar.gz`,
+    # jadi path relatif di container harus ikut, bukan cuma nama file.
+    blob_rel = bundle.split(".dfs.core.windows.net/", 1)[-1]
+    shutil.copyfile(f"{mount_point}/{blob_rel}", local_tar)
 
     target = Path("/tmp/projectcloud")
     target.mkdir(parents=True, exist_ok=True)

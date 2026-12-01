@@ -198,18 +198,62 @@ adf/
   publish_config.json
   pipeline/     PL_*.json
   dataset/      DS_*.json
-  linkedService/LS_ADLS_Bronze.json, LS_ADLS_Silver.json, LS_ADLS_Gold.json
+  linkedService/LS_ADLS_Bronze.json, LS_ADLS_Silver.json, LS_ADLS_Gold.json,
+                  LS_Synapse_Workspace.json
   trigger/      TR_*.json
 ```
 
-`LS_Synapse_Spark.json` **tidak** ada di `adf/` - file itu dibuat satu kali
-lewat UI ADF, jadi ia diletakkan di `docs/cloud_templates/`. Nilai API key
-Spark disimpan di Key Vault, bukan di Git: file di repo ini hanya berisi
-*reference* ke secret Key Vault (`synapse-api-key` di `kv-projectcloud`),
-tanpa nilai secret-nya.
+`LS_Synapse_Workspace` bertipe `AzureSynapseArtifacts` dengan autentikasi
+`MSI`, jadi tidak ada secret sama sekali dan aman ikut Git-sync dari
+folder `adf/`.
 
-Linked service `LS_ADLS_*` berbeda: auth-nya Managed Identity, jadi tidak ada
-secret sama sekali dan aman ikut Git-sync dari folder `adf/`.
+Linked service `LS_ADLS_*` juga Managed Identity, tanpa secret.
+
+### 6.2.1 Bentuk activity Synapse Notebook di ADF
+
+ADF Studio menulis activity Synapse Notebook dengan `referenceName` dibungkus
+`{"value": ..., "type": "Expression"}`. Bentuk ini wajib: kalau `referenceName`
+ditulis sebagai string polos, ARM saat publish mencoba memvalidasinya sebagai
+artifact milik factory dan gagal dengan `invalid reference '<nama>'`.
+Template di `adf/pipeline/` sudah mengikuti bentuk resmi tersebut.
+
+Tiga bentuk yang berbeda dipakai di file `adf/`, dan ketiganya punya alasan:
+
+| Bagian | Bentuk | Kenapa |
+|---|---|---|
+| `notebook.referenceName` | `{"value": ..., "type": "Expression"}` | ARM memvalidasi string polos sebagai artifact factory, hasilnya `invalid reference '<nama>'` |
+| `sparkPool.referenceName` | `{"value": ..., "type": "Expression"}` | sama |
+| `pipeline.referenceName` (ExecutePipeline) | string polos | ARM menolak pipeline yang belum ada saat publish; string polos yang validasi ke pipeline yang benar-benar ada |
+| `triggers[].pipelineReference.referenceName` | string polos | string polos diterima; bentuk `typeProperties.pipeline` justru dianggap tidak ada ("Missing or invalid pipeline references") |
+
+`type` activity juga harus nama pendek. `Microsoft.DataFactory/factories/activities/SynapseNotebook`
+diterima ARM saat publish tapi ditolak runtime dengan
+`Activity '<nama>' has unrecognized activity type`. Yang benar: `SynapseNotebook`.
+
+### 6.2.2 Trigger harus di-start eksplisit
+
+`PUT` trigger lewat ARM hanya membuat definisi. Field `runtimeState` tetap
+`Stopped` dan pipeline tidak pernah terpicu. Dua hal yang dibutuhkan:
+
+1. Pipeline reference ditulis sebagai array `pipelines` di level `properties`,
+   bukan `typeProperties.pipeline`:
+
+   ```json
+   "pipelines": [
+     {"pipelineReference": {"referenceName": "PL_Master_Orchestration",
+                            "type": "PipelineReference"},
+      "parameters": {}}
+   ]
+   ```
+
+2. Operasi `start` dijalankan setelah deploy:
+
+   ```
+   POST {factory}/triggers/{name}/start?api-version=2018-06-01
+   ```
+
+`scripts/provision_cloud.py` sudah melakukan keduanya di `deploy_adf_artifacts()`.
+
 
 ---
 
@@ -296,10 +340,9 @@ Resource yang dibuat (nama final, bukan placeholder):
 2. Author > Git connection > `GitHub`, repo `hifell/ProjectCloud`, branch `main`,
    root folder `adf`.
 3. Publish branch: `adf_publish` (see `adf/publish_config.json`).
-4. Linked services (lewat UI, karena butuh credential):
-   - `LS_Synapse_Spark` - Azure Synapse Spark, isi dari `docs/cloud_templates/LS_Synapse_Spark.json`.
-     apiKey-nya **Key Vault reference** (`synapse-api-key` di `kv-projectcloud`),
-     bukan nilai key - jadi tidak ada secret di repo.
+4. Linked services:
+   - `LS_Synapse_Workspace` - Azure Synapse Analytics (Artifacts), Managed
+     Identity, dari `adf/linkedService/LS_Synapse_Workspace.json`.
    - `LS_ADLS_Bronze`, `LS_ADLS_Silver`, `LS_ADLS_Gold` - Azure Blob Storage,
      Managed Identity, satu per container (dari `adf/linkedService/`).
      Nama storage account sudah ter-render jadi `stgprojectcloud`.
@@ -403,14 +446,17 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
 
 ## 9. Yang belum dilakukan
 
-- Deployment nyata ke akun killian belum dijalankan. Semua JSON dan notebook
-  di repo ini sudah siap, tapi belum pernah dieksekusi di Azure - jadi
-  statusnya "template terverifikasi secara struktur", bukan "terverifikasi
-  berjalan".
-- Secrets management (Key Vault, managed identity untuk ADF ke ADLS) sudah
-  punya rancangan dan nama resource (§6), tapi belum dikonfigurasi di Azure -
-  sampai ADF linked service `LS_Synapse_Spark` dibuat, pipeline ADF belum
-  bisa jalan.
+- Pipeline **full** (Bronze unduh 33 sumber BPS -> Silver -> Gold) belum pernah
+  dijalankan end-to-end di Azure. Yang sudah terbukti: ADF factory menjalankan
+  pipeline (`PL_EMPTY` run Succeeded, dipicu ScheduleTrigger) dan activity
+  `SynapseNotebook` masuk runtime Synapse. Yang belum: Bronze mengunduh data
+  BPS sungguhan.
 - 4 keputusan Gold yang menunggu tanda tangan manusia (D1-f, D2, D3/D3-g, D4)
   belum ditutup - lihat `docs/gold_human_decision_review.md`. Ini blocker
   sebelum Gold dipublikasikan ke Consumption API.
+- `publicNetworkAccess: Disabled` untuk Synapse workspace **belum bisa** -
+  Azure menolak dengan `PublicNetworkAccessSettingsOnlyApplicableForManagedVNet`,
+  dan managed VNet tidak bisa diaktifkan setelah workspace dibuat
+  (`ManagedVnetCannotBeChanged`). Workspace yang sama perlu di-recreate kalau
+  opsi ini benar-benar dipakai. Penggantinya: firewall Synapse hanya
+  mengizinkan IP tim (`182.9.2.178`), rule `0.0.0.0/0` sudah dihapus.

@@ -1,0 +1,17 @@
+{
+  "name": "LS_Synapse_Workspace",
+  "properties": {
+    "description": "Azure Synapse Analytics (Artifacts) - workspace Synapse yang menjalankan notebook dan Spark pool. Autentikasi pakai managed identity ADF (MSI), jadi tidak ada secret di repo.",
+    "type": "AzureSynapseArtifacts",
+    "typeProperties": {
+      "endpoint": "https://ws-projectcloud.dev.azuresynapse.net",
+      "authentication": "MSI",
+      "workspaceResourceId": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.Synapse/workspaces/ws-projectcloud"
+    },
+    "annotations": [
+      "synapse",
+      "artifacts",
+      "managed-identity"
+    ]
+  }
+}
