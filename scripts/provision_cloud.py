@@ -5,7 +5,7 @@ Butuh login ke subscription Killian: `az account set --subscription "<nama>"`.
 
 Env var opsional:
   PROJECTCLOUD_SUBSCRIPTION   nama/ID subscription (default: default az)
-  PROJECTCLOUD_LOCATION       region (default: eastasia)
+  PROJECTCLOUD_LOCATION       region (default: francecentral)
 
 Semua resource dibuat di bawah resource group `rg-projectcloud`.
 """
@@ -207,7 +207,7 @@ def ensure_adf_factory() -> None:
         "contentVersion": "1.0.0.0",
         "parameters": {
             "factoryName": {"type": "string", "defaultValue": ADF_FACTORY},
-            "location": {"type": "string", "defaultValue": "eastasia"},
+            "location": {"type": "string", "defaultValue": "francecentral"},
         },
         "resources": [
             {
@@ -231,7 +231,7 @@ def ensure_adf_factory() -> None:
     out = az_json(
         "deployment", "group", "create",
         "-g", RG, "--template-file", str(tmp),
-        "--parameters", f"factoryName={ADF_FACTORY} location=eastasia",
+        "--parameters", f"factoryName={ADF_FACTORY} location=francecentral",
         "-o", "json",
     )
     pid = (out.get("properties", {}).get("outputs", {}).get("principalId", {}) or {}).get("value")
@@ -278,7 +278,7 @@ def grant_adf_roles() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--location", default=os.environ.get("PROJECTCLOUD_LOCATION", "eastasia"))
+    ap.add_argument("--location", default=os.environ.get("PROJECTCLOUD_LOCATION", "francecentral"))
     ap.add_argument("--subscription", default=os.environ.get("PROJECTCLOUD_SUBSCRIPTION"))
     ap.add_argument(
         "--only",

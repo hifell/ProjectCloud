@@ -217,35 +217,37 @@ secret sama sekali dan aman ikut Git-sync dari folder `adf/`.
 
 Semua langkah berikut butuh login ke portal Azure sebagai killian.
 
-**Region: `East Asia` untuk semua resource.** Alasannya Synapse workspace
-tidak tersedia di `Indonesia Central` (provider Synapse punya 41 region dan
-"Indonesia Central" bukan salah satunya), sedangkan storage dan ADF mendukung
-kedua region. Kalau Synapse dan storage beda region, setiap commit Delta
-melewati WAN: Spark di Hong Kong menulis ke storage di Jakarta.
-Semua resource satu region = commit cepat, tanpa egress.
+**Region: `France Central` untuk semua resource.** Alasannya bukan
+preferensi latency, tapi batasan subscription. Azure Policy
+`sys.regionrestriction` ("Allowed resource deployment regions") di subscription
+Killian punya `listOfAllowedLocations` = `italynorth`, `germanywestcentral`,
+`switzerlandnorth`, `norwayeast`, `francecentral`. `eastasia` dan
+`indonesiacentral` **tidak** diizinkan - resource di sana ditolak policy.
+Kelima region yang diizinkan semuanya support Synapse workspace, spark pool,
+storage account, dan Data Factory (dicek lewat `az provider show`), jadi tidak
+perlu request ke Azure support.
 
-**Batasan region subscription.** Subscription punya Azure Policy
-`sys.regionrestriction` ("Allowed resource deployment regions") dengan
-`listOfAllowedLocations` = `eastasia`, `indonesiacentral`, `koreacentral`,
-`malaysiawest`, `centralindia`. `East Asia` termasuk daftar, jadi aman.
-`southeastasia` **tidak** termasuk. Kalau butuh region lain, harus minta
-ke Azure support.
+`France Central` dipilih dari lima itu: terdekat dengan lokasi tim
+(Aix-Marseille), jadi akses portal dan debugging notebook paling cepat.
+
+Semua resource harus satu region. Kalau Synapse dan storage beda region, setiap
+commit Delta melewati WAN: Spark menulis ke storage di region lain.
 
 Resource yang dibuat (nama final, bukan placeholder):
 
 | Jenis | Nama | Region |
 |---|---|---|
-| Resource group | `rg-projectcloud` | East Asia |
-| Storage account | `stgprojectcloud` | East Asia |
+| Resource group | `rg-projectcloud` | France Central |
+| Storage account | `stgprojectcloud` | France Central |
 | Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata` | - |
-| Key vault | `kv-projectcloud` | East Asia |
-| Synapse workspace | `ws-projectcloud` | East Asia |
-| Spark pool | `spark-projectcloud` | East Asia |
-| Data factory | `adf-projectcloud` | East Asia |
+| Key vault | `kv-projectcloud` | France Central |
+| Synapse workspace | `ws-projectcloud` | France Central |
+| Spark pool | `spark-projectcloud` | France Central |
+| Data factory | `adf-projectcloud` | France Central |
 
 ### 6.1 Resource Group + Storage + Key Vault
 
-1. Portal > Create a resource group > `rg-projectcloud`, region `East Asia`.
+1. Portal > Create a resource group > `rg-projectcloud`, region `France Central`.
 2. Create a storage account > `stgprojectcloud`:
    - **Hierarchical namespace: ON** (wajib untuk ADLS Gen2 + Synapse mount).
    - **Versioning: ON** (perlindungan data raw).
