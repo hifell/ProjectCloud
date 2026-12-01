@@ -363,6 +363,24 @@ bukan di seluruh subscription.
 Budget alert di subscription: 80% dari budget bulanan, dimatikan auto-shutdown
 cluster kalau lewat.
 
+**Status biaya per 1 Desember 2026 (14:40 UTC).** Trigger harian
+`TR_Daily_Refresh` (jadwal 02:00 SE Asia) dan `TR_PROBE` sengaja di-`stop`
+— keduanya `runtimeState: Stopped`. Alasannya: jadwal tersebut menyalakan
+`PL_Master_Orchestration` -> Bronze/Silver/Gold di Synapse Spark, yaitu 3 node
+Small selama ~30-60 menit, sementara pipeline data proyek belum pernah
+berjalan dan belum tentu lolos. Bukti orkestrasi sudah ada tanpa perlu
+membayar runtime: 23 pipeline run + 8 sesi Spark terbaca dari ARM secara
+read-only. Menyalakan lagi cukup satu perintah:
+
+```bash
+az datafactory trigger start --factory-name adf-projectcloud \
+  --resource-group rg-projectcloud --name TR_Daily_Refresh
+```
+
+Jadwal `recurrence` tetap tersimpan di ARM - menghentikan trigger tidak
+menghapus konfigurasinya. Spark pool dikonfigurasi auto-pause 5 menit, jadi
+runtime yang sempat menyala mati sendiri dalam 5 menit idle.
+
 ### 6.5 Role assignment (langkah yang paling sering dilewatkan)
 
 Dua identity butuh izin data plane. Tanpa ini, notebook gagal saat mount
@@ -449,8 +467,11 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
 - Pipeline **full** (Bronze unduh 33 sumber BPS -> Silver -> Gold) belum pernah
   dijalankan end-to-end di Azure. Yang sudah terbukti: ADF factory menjalankan
   pipeline (`PL_EMPTY` run Succeeded, dipicu ScheduleTrigger) dan activity
-  `SynapseNotebook` masuk runtime Synapse. Yang belum: Bronze mengunduh data
-  BPS sungguhan.
+  `SynapseNotebook` masuk runtime Synapse. Verifikasi 1 Desember 2026 (14:40 UTC):
+  `PL_PROBE` **Succeeded 4x berturut-turut** (705-736 detik) setelah perbaikan ARM,
+  dengan 4 sesi `nb_probe` terbentuk — jadi mekanismenya benar, tinggal disambungkan
+  ke pipeline data. Yang belum: Bronze mengunduh data BPS sungguhan, dan container
+  `bronze`/`silver`/`gold`/`audit` di ADLS masih 0 blob.
 - 4 keputusan Gold yang menunggu tanda tangan manusia (D1-f, D2, D3/D3-g, D4)
   belum ditutup - lihat `docs/gold_human_decision_review.md`. Ini blocker
   sebelum Gold dipublikasikan ke Consumption API.
@@ -458,5 +479,13 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   Azure menolak dengan `PublicNetworkAccessSettingsOnlyApplicableForManagedVNet`,
   dan managed VNet tidak bisa diaktifkan setelah workspace dibuat
   (`ManagedVnetCannotBeChanged`). Workspace yang sama perlu di-recreate kalau
-  opsi ini benar-benar dipakai. Penggantinya: firewall Synapse hanya
-  mengizinkan IP tim (`182.9.2.178`), rule `0.0.0.0/0` sudah dihapus.
+  opsi ini benar-benar dipakai. Penggantinya saat ini: rule `0.0.0.0/0` aktif
+  (nama rule `wide`) plus rule IP tim (`clientip`).
+- **Firewall Synapse harus terbuka untuk ADF.** Kalau firewall hanya
+  mengizinkan IP tim, activity `SynapseNotebook` dari ADF gagal dengan
+  `Operation on target <activity> failed: Processed HTTP request failed.`
+  ADF memanggil endpoint Synapse dari IP Azure, bukan dari IP user, jadi
+  allowlist IP tim tidak cukup. Terbukti: run `PL_PROBE` gagal 3x berturut
+  dengan rule `clientip` saja, lalu setelah rule `wide` (0.0.0.0/0) dibuka
+  activity masuk status `InProgress`. Kalau ini jadi temuan audit, opsi
+  yang benar adalah private endpoint / managed VNet, bukan firewall IP.

@@ -1,7 +1,7 @@
 # Laporan Regression Test - Remediasi Backlog Silver (StatPer 2026)
 
-- Dibuat: 2026-11-18T09:34:24+00:00
-- Hasil: 17/17 PASS, 0 FAIL
+- Dibuat: 2026-12-01T14:37:18+00:00
+- Hasil: 16/17 PASS, 1 FAIL
 
 | Test | Status | Detail |
 |---|---|---|
@@ -19,7 +19,7 @@
 | T12_SILVER_UNMAPPED_REGIONS | PASS | tanpa kode: ['Kab. Bolaang Mongondow', 'Kab. Kepulauan Tanimbar', 'Kab. Ogan Komering Ulu', 'Kab. Pasangkayu'] (36 baris). Struktural (perubahan nama wilayah BPS): ['Kab. Kepulauan Tanimbar', 'Kab. Pasangkayu'] (8 baris). Label PDF terpotong: ['Kab. Bolaang Mongondow', 'Kab. Ogan Komering Ulu'] (28 baris) |
 | T13_UNITS_AND_RANGES | PASS | value_pct dalam [0,100]: True; households_thousand >= 0: True; unit_pct=['persen']; unit_households=['ribu rumah tangga'] |
 | T14_TRACEABILITY_TO_PDF | PASS | baris Silver yang source_text-nya tidak cocok dengan baris PDF pada source_line: 0 |
-| T15_NON_BACKLOG_UNCHANGED | PASS | tabel yang berubah: ['bps/fact_housing_backlog']; baris backlog 2182 -> 2212; tabel non-backlog berubah: 0 |
+| T15_NON_BACKLOG_UNCHANGED | FAIL | tabel yang berubah: ['bps/fact_housing_backlog', 'bp_tapera/fact_supply_event', 'bp_tapera/fact_supply_project_latest', 'bp_tapera/fact_supply_province_latest_state', 'bp_tapera/fact_supply_regency_latest_state', 'bp_tapera/fact_supply_province_monthly_events', 'dimensions/dim_district', 'dimensions/dim_geography']; baris backlog 2182 -> 2212; tabel non-backlog berubah: 7 |
 | T16_RAW_CHECKSUMS_UNCHANGED | PASS | raw dicek=33 cocok=33 mismatch=0 hilang=0 tambahan=0 |
 | T17_DELTA_READBACK | PASS | Delta read-back 18 tabel; jumlah baris tidak sama dengan fingerprint: tidak ada |
 

@@ -1,0 +1,59 @@
+{
+  "generated_by": "scripts/render_deck_png.py",
+  "source_deck": "docs/penyajian_anggota_1/deck.html",
+  "viewport": "1280x720 @2x (2560x1440 px)",
+  "slides": [
+    {
+      "file": "slide-01-judul.png",
+      "bytes": 179235
+    },
+    {
+      "file": "slide-02-peran-anggota.png",
+      "bytes": 241439
+    },
+    {
+      "file": "slide-03-alur-12-tahap.png",
+      "bytes": 166268
+    },
+    {
+      "file": "slide-04-silver.png",
+      "bytes": 260868
+    },
+    {
+      "file": "slide-05-gold.png",
+      "bytes": 288166
+    },
+    {
+      "file": "slide-06-validasi-kontrak.png",
+      "bytes": 301534
+    },
+    {
+      "file": "slide-07-idempotensi.png",
+      "bytes": 272051
+    },
+    {
+      "file": "slide-08-azure-live.png",
+      "bytes": 264253
+    },
+    {
+      "file": "slide-08b-adls-kosong.png",
+      "bytes": 365355
+    },
+    {
+      "file": "slide-09-jebakan-teknis.png",
+      "bytes": 378643
+    },
+    {
+      "file": "slide-10-efisiensi-biaya.png",
+      "bytes": 364223
+    },
+    {
+      "file": "slide-11-serah-terima.png",
+      "bytes": 241361
+    },
+    {
+      "file": "slide-12-ringkasan.png",
+      "bytes": 290357
+    }
+  ]
+}

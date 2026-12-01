@@ -1,0 +1,39 @@
+# Bukti Cloud Azure — CLI output mentah
+# Dikumpulkan: 2026-12-01T14:40:32Z
+# Subscription: Azure for Students (6a6d3716), region francecentral, RG rg-projectcloud
+# Catatan: SEMUA perintah di bawah READ-ONLY control plane. Tidak ada runtime Spark, tidak ada pipeline run baru.
+
+$ az resource list --resource-group rg-projectcloud --output table
+Name                     ResourceGroup    Location       Type                                       Status
+-----------------------  ---------------  -------------  -----------------------------------------  ---------
+stgprojectcloud          rg-projectcloud  francecentral  Microsoft.Storage/storageAccounts          Succeeded
+ws-projectcloud          rg-projectcloud  francecentral  Microsoft.Synapse/workspaces               Succeeded
+ws-projectcloud/sparkpc  rg-projectcloud  francecentral  Microsoft.Synapse/workspaces/bigDataPools  Succeeded
+kv-projectcloud          rg-projectcloud  francecentral  Microsoft.KeyVault/vaults                  Succeeded
+adf-projectcloud         rg-projectcloud  francecentral  Microsoft.DataFactory/factories            Succeeded
+
+$ az datafactory pipeline-run query-by-factory ...
+total runs: 23
+  2026-12-01T12:54:15  PL_EMPTY     Succeeded     10473 ms  triggeredBy=TR_EMPTY
+  2026-12-01T12:54:40  PL_SMOKE     Failed          997 ms  triggeredBy=TR_SMOKE
+  2026-12-01T12:55:15  PL_EMPTY     Succeeded      7886 ms  triggeredBy=TR_EMPTY
+  2026-12-01T12:55:40  PL_SMOKE     Failed          479 ms  triggeredBy=TR_SMOKE
+  2026-12-01T12:56:15  PL_EMPTY     Succeeded      7495 ms  triggeredBy=TR_EMPTY
+  2026-12-01T12:56:40  PL_SMOKE     Failed          446 ms  triggeredBy=TR_SMOKE
+  2026-12-01T12:57:16  PL_EMPTY     Succeeded      7661 ms  triggeredBy=TR_EMPTY
+  2026-12-01T12:57:40  PL_SMOKE     Failed          457 ms  triggeredBy=TR_SMOKE
+  2026-12-01T12:58:15  PL_EMPTY     Succeeded      7189 ms  triggeredBy=TR_EMPTY
+  2026-12-01T12:58:40  PL_SMOKE     Failed       179994 ms  triggeredBy=TR_SMOKE
+  2026-12-01T12:59:16  PL_EMPTY     Succeeded      7759 ms  triggeredBy=TR_EMPTY
+  2026-12-01T12:59:39  PL_SMOKE     Failed       220605 ms  triggeredBy=TR_SMOKE
+  2026-12-01T13:00:15  PL_EMPTY     Succeeded      9889 ms  triggeredBy=TR_EMPTY
+  2026-12-01T13:00:40  PL_SMOKE     Failed       240231 ms  triggeredBy=TR_SMOKE
+  2026-12-01T13:01:15  PL_EMPTY     Succeeded      8050 ms  triggeredBy=TR_EMPTY
+  2026-12-01T13:01:41  PL_SMOKE     Failed       251871 ms  triggeredBy=TR_SMOKE
+  2026-12-01T14:04:00  PL_PROBE     Failed         8975 ms  triggeredBy=TR_PROBE
+  2026-12-01T14:05:03  PL_PROBE     Failed         7854 ms  triggeredBy=TR_PROBE
+  2026-12-01T14:06:00  PL_PROBE     Failed         7736 ms  triggeredBy=TR_PROBE
+  2026-12-01T14:07:01  PL_PROBE     Succeeded    705571 ms  triggeredBy=TR_PROBE
+  2026-12-01T14:08:00  PL_PROBE     Succeeded    704971 ms  triggeredBy=TR_PROBE
+  2026-12-01T14:09:00  PL_PROBE     Succeeded    736037 ms  triggeredBy=TR_PROBE
+  2026-12-01T14:10:00  PL_PROBE     Succeeded    707770 ms  triggeredBy=TR_PROBE

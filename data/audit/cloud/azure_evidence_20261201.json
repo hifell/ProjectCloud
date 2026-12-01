@@ -1,0 +1,2370 @@
+{
+  "collected_at_utc": "2026-12-01T14:29:36.403240+00:00",
+  "subscription": {
+    "environmentName": "AzureCloud",
+    "homeTenantId": "a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea",
+    "id": "6a6d3716-66d0-4178-a69b-3f8b54e83365",
+    "isDefault": true,
+    "managedByTenants": [],
+    "name": "Azure for Students",
+    "state": "Enabled",
+    "tenantId": "a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea",
+    "user": {
+      "name": "killian.schallmeiner@etu.univ-amu.fr",
+      "type": "user"
+    }
+  },
+  "resources": [
+    {
+      "changedTime": "2026-12-01T08:45:05.415116+00:00",
+      "createdTime": "2026-12-01T08:34:41.158593+00:00",
+      "extendedLocation": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.Storage/storageAccounts/stgprojectcloud",
+      "identity": null,
+      "kind": "StorageV2",
+      "location": "francecentral",
+      "managedBy": null,
+      "name": "stgprojectcloud",
+      "plan": null,
+      "properties": null,
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-projectcloud",
+      "sku": {
+        "capacity": null,
+        "family": null,
+        "model": null,
+        "name": "Standard_LRS",
+        "size": null,
+        "tier": "Standard"
+      },
+      "tags": {},
+      "type": "Microsoft.Storage/storageAccounts"
+    },
+    {
+      "changedTime": "2026-12-01T13:42:01.813004+00:00",
+      "createdTime": "2026-12-01T08:40:37.822565+00:00",
+      "extendedLocation": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.Synapse/workspaces/ws-projectcloud",
+      "identity": {
+        "principalId": "dec2ba6a-16a8-4c93-ab2a-02dd2d324f1e",
+        "tenantId": "a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea",
+        "type": "SystemAssigned",
+        "userAssignedIdentities": null
+      },
+      "kind": null,
+      "location": "francecentral",
+      "managedBy": null,
+      "name": "ws-projectcloud",
+      "plan": null,
+      "properties": null,
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-projectcloud",
+      "sku": null,
+      "tags": null,
+      "type": "Microsoft.Synapse/workspaces"
+    },
+    {
+      "changedTime": "2026-12-01T14:10:00.825587+00:00",
+      "createdTime": "2026-12-01T13:59:41.815537+00:00",
+      "extendedLocation": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.Synapse/workspaces/ws-projectcloud/bigDataPools/sparkpc",
+      "identity": null,
+      "kind": null,
+      "location": "francecentral",
+      "managedBy": null,
+      "name": "ws-projectcloud/sparkpc",
+      "plan": null,
+      "properties": null,
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-projectcloud",
+      "sku": null,
+      "tags": null,
+      "type": "Microsoft.Synapse/workspaces/bigDataPools"
+    },
+    {
+      "changedTime": "2026-12-01T08:58:05.763150+00:00",
+      "createdTime": "2026-12-01T08:48:03.101526+00:00",
+      "extendedLocation": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.KeyVault/vaults/kv-projectcloud",
+      "identity": null,
+      "kind": null,
+      "location": "francecentral",
+      "managedBy": null,
+      "name": "kv-projectcloud",
+      "plan": null,
+      "properties": null,
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-projectcloud",
+      "sku": null,
+      "tags": {},
+      "type": "Microsoft.KeyVault/vaults"
+    },
+    {
+      "changedTime": "2026-12-01T12:59:32.694203+00:00",
+      "createdTime": "2026-12-01T08:53:02.038442+00:00",
+      "extendedLocation": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud",
+      "identity": {
+        "principalId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "tenantId": "a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea",
+        "type": "SystemAssigned",
+        "userAssignedIdentities": null
+      },
+      "kind": null,
+      "location": "francecentral",
+      "managedBy": null,
+      "name": "adf-projectcloud",
+      "plan": null,
+      "properties": null,
+      "provisioningState": "Succeeded",
+      "resourceGroup": "rg-projectcloud",
+      "sku": null,
+      "tags": null,
+      "type": "Microsoft.DataFactory/factories"
+    }
+  ],
+  "pipeline_runs": {
+    "continuationToken": null,
+    "value": [
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 10473,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/e9ea2367-0ef4-449d-b6a0-e8f7e34e5042",
+        "invokedBy": {
+          "id": "08584054772298787498879898422CU87",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:54:26.443302+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:54:26.443061+00:00",
+        "runGroupId": "e9ea2367-0ef4-449d-b6a0-e8f7e34e5042",
+        "runId": "e9ea2367-0ef4-449d-b6a0-e8f7e34e5042",
+        "runStart": "2026-12-01T12:54:15.969405+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 997,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/bb98c84f-345e-4efe-b44f-56c49dc5f047",
+        "invokedBy": {
+          "id": "08584054772058743496473294609CU65",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:54:41.220272+00:00",
+        "message": "Operation on target Run_Smoke failed: Activity 'Run_Smoke' has unrecognized activity type 'Microsoft.DataFactory/factories/activities/SynapseNotebook'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": null,
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {},
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:54:41.219993+00:00",
+        "runGroupId": "bb98c84f-345e-4efe-b44f-56c49dc5f047",
+        "runId": "bb98c84f-345e-4efe-b44f-56c49dc5f047",
+        "runStart": "2026-12-01T12:54:40.222638+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 7886,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/06b19d8a-2c4e-4438-beaa-3c8cc43265e4",
+        "invokedBy": {
+          "id": "08584054771706340795459105598CU21",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:55:23.724433+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:55:23.724181+00:00",
+        "runGroupId": "06b19d8a-2c4e-4438-beaa-3c8cc43265e4",
+        "runId": "06b19d8a-2c4e-4438-beaa-3c8cc43265e4",
+        "runStart": "2026-12-01T12:55:15.837552+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 479,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/b318deca-8f9b-403c-955a-dc8e407f800c",
+        "invokedBy": {
+          "id": "08584054771461378703514969691CU214",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:55:40.639717+00:00",
+        "message": "Operation on target Run_Smoke failed: Activity 'Run_Smoke' has unrecognized activity type 'Microsoft.DataFactory/factories/activities/SynapseNotebook'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": null,
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {},
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:55:40.639329+00:00",
+        "runGroupId": "b318deca-8f9b-403c-955a-dc8e407f800c",
+        "runId": "b318deca-8f9b-403c-955a-dc8e407f800c",
+        "runStart": "2026-12-01T12:55:40.159490+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 7495,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/2d89390e-22e8-4765-8137-9ef0c2d5cc38",
+        "invokedBy": {
+          "id": "08584054771101975617318230434CU81",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:56:23.277302+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:56:23.276988+00:00",
+        "runGroupId": "2d89390e-22e8-4765-8137-9ef0c2d5cc38",
+        "runId": "2d89390e-22e8-4765-8137-9ef0c2d5cc38",
+        "runStart": "2026-12-01T12:56:15.781443+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 446,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/31943155-b08d-4e91-8fb0-4d80144190a7",
+        "invokedBy": {
+          "id": "08584054770857884754678087165CU57",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:56:41.165500+00:00",
+        "message": "Operation on target Run_Smoke failed: Activity 'Run_Smoke' has unrecognized activity type 'Microsoft.DataFactory/factories/activities/SynapseNotebook'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": null,
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {},
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:56:41.165223+00:00",
+        "runGroupId": "31943155-b08d-4e91-8fb0-4d80144190a7",
+        "runId": "31943155-b08d-4e91-8fb0-4d80144190a7",
+        "runStart": "2026-12-01T12:56:40.718393+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 7661,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/f880a2ea-bb8a-4911-bd2e-02f1d9831a2c",
+        "invokedBy": {
+          "id": "08584054770498478157632669663CU16",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:57:23.735078+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:57:23.734705+00:00",
+        "runGroupId": "f880a2ea-bb8a-4911-bd2e-02f1d9831a2c",
+        "runId": "f880a2ea-bb8a-4911-bd2e-02f1d9831a2c",
+        "runStart": "2026-12-01T12:57:16.073605+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 457,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/11d138f1-a90d-4fb3-9965-68866fed6a81",
+        "invokedBy": {
+          "id": "08584054770263094201192774142CU209",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:57:40.480194+00:00",
+        "message": "Operation on target Run_Smoke failed: Activity 'Run_Smoke' has unrecognized activity type 'Microsoft.DataFactory/factories/activities/SynapseNotebook'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": null,
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {},
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:57:40.480011+00:00",
+        "runGroupId": "11d138f1-a90d-4fb3-9965-68866fed6a81",
+        "runId": "11d138f1-a90d-4fb3-9965-68866fed6a81",
+        "runStart": "2026-12-01T12:57:40.022042+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 7189,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/40ae2602-5dfb-4ce4-a5b1-2e893d6713ee",
+        "invokedBy": {
+          "id": "08584054769904297661052075410CU51",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:58:22.908358+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:58:22.907981+00:00",
+        "runGroupId": "40ae2602-5dfb-4ce4-a5b1-2e893d6713ee",
+        "runId": "40ae2602-5dfb-4ce4-a5b1-2e893d6713ee",
+        "runStart": "2026-12-01T12:58:15.718056+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 179994,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/15f92575-d80a-4419-9565-1646687e4efb",
+        "invokedBy": {
+          "id": "08584054769659512261176199232CU95",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T13:01:40.205747+00:00",
+        "message": "Operation on target Run_Smoke failed: ---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[5], line 4\n      2 print('hostname', os.uname().nodename)\n      3 print('python', sys.version.split()[0])\n----> 4 import synapseutils\n      5 print('spark', spark.version)\n      6 print('ACCOUNT', os.environ.get('PROJECTCLOUD_STORAGE_ACCOUNT'))\n\nModuleNotFoundError: No module named 'synapseutils'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T13:01:40.205296+00:00",
+        "runGroupId": "15f92575-d80a-4419-9565-1646687e4efb",
+        "runId": "15f92575-d80a-4419-9565-1646687e4efb",
+        "runStart": "2026-12-01T12:58:40.210926+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 7759,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/b9dc969e-3fd5-4396-831f-b9ec7e94914c",
+        "invokedBy": {
+          "id": "08584054769297641368523326704CU21",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T12:59:24.234493+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T12:59:24.234212+00:00",
+        "runGroupId": "b9dc969e-3fd5-4396-831f-b9ec7e94914c",
+        "runId": "b9dc969e-3fd5-4396-831f-b9ec7e94914c",
+        "runStart": "2026-12-01T12:59:16.475101+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 220605,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/7b7c2df0-aa72-48cf-8dfe-a992efaf47ef",
+        "invokedBy": {
+          "id": "08584054769067310384217494738CU95",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T13:03:20.366997+00:00",
+        "message": "Operation on target Run_Smoke failed: ---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[5], line 4\n      2 print('hostname', os.uname().nodename)\n      3 print('python', sys.version.split()[0])\n----> 4 import synapseutils\n      5 print('spark', spark.version)\n      6 print('ACCOUNT', os.environ.get('PROJECTCLOUD_STORAGE_ACCOUNT'))\n\nModuleNotFoundError: No module named 'synapseutils'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T13:03:20.366583+00:00",
+        "runGroupId": "7b7c2df0-aa72-48cf-8dfe-a992efaf47ef",
+        "runId": "7b7c2df0-aa72-48cf-8dfe-a992efaf47ef",
+        "runStart": "2026-12-01T12:59:39.761405+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 9889,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/6964c21c-7bef-4d69-a074-ea8340918ba6",
+        "invokedBy": {
+          "id": "08584054768704646886864020792CU86",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T13:00:25.495645+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T13:00:25.495294+00:00",
+        "runGroupId": "6964c21c-7bef-4d69-a074-ea8340918ba6",
+        "runId": "6964c21c-7bef-4d69-a074-ea8340918ba6",
+        "runStart": "2026-12-01T13:00:15.606168+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 240231,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/d4a0a66b-6ec0-4cfa-8a9a-bb232140979f",
+        "invokedBy": {
+          "id": "08584054768463090341987202705CU70",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T13:04:40.481122+00:00",
+        "message": "Operation on target Run_Smoke failed: ---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[5], line 4\n      2 print('hostname', os.uname().nodename)\n      3 print('python', sys.version.split()[0])\n----> 4 import synapseutils\n      5 print('spark', spark.version)\n      6 print('ACCOUNT', os.environ.get('PROJECTCLOUD_STORAGE_ACCOUNT'))\n\nModuleNotFoundError: No module named 'synapseutils'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T13:04:40.480832+00:00",
+        "runGroupId": "d4a0a66b-6ec0-4cfa-8a9a-bb232140979f",
+        "runId": "d4a0a66b-6ec0-4cfa-8a9a-bb232140979f",
+        "runStart": "2026-12-01T13:00:40.249371+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [],
+        "debugRunId": null,
+        "durationInMs": 8050,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/052993e1-d5b4-4e61-a97c-70ed0f10828c",
+        "invokedBy": {
+          "id": "08584054768101411409677786248CU18",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_EMPTY",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T13:01:23.916088+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_EMPTY",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T13:01:23.915854+00:00",
+        "runGroupId": "052993e1-d5b4-4e61-a97c-70ed0f10828c",
+        "runId": "052993e1-d5b4-4e61-a97c-70ed0f10828c",
+        "runStart": "2026-12-01T13:01:15.865750+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 251871,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/1aa8161b-111a-4d7d-8863-f261aa898ff3",
+        "invokedBy": {
+          "id": "08584054767858794889402318041CU69",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_SMOKE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T13:05:53.023163+00:00",
+        "message": "Operation on target Run_Smoke failed: ---------------------------------------------------------------------------\nModuleNotFoundError                       Traceback (most recent call last)\nCell In[5], line 4\n      2 print('hostname', os.uname().nodename)\n      3 print('python', sys.version.split()[0])\n----> 4 import synapseutils\n      5 print('spark', spark.version)\n      6 print('ACCOUNT', os.environ.get('PROJECTCLOUD_STORAGE_ACCOUNT'))\n\nModuleNotFoundError: No module named 'synapseutils'",
+        "parameters": {},
+        "pipelineName": "PL_SMOKE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T13:05:53.022865+00:00",
+        "runGroupId": "1aa8161b-111a-4d7d-8863-f261aa898ff3",
+        "runId": "1aa8161b-111a-4d7d-8863-f261aa898ff3",
+        "runStart": "2026-12-01T13:01:41.151438+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 8975,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/271cb18b-994a-42d3-9e54-469066b2d371",
+        "invokedBy": {
+          "id": "08584054730454178108596839112CU03",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_PROBE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T14:04:09.730903+00:00",
+        "message": "Operation on target Run_Probe failed: Processed HTTP request failed.",
+        "parameters": {},
+        "pipelineName": "PL_PROBE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T14:04:09.730448+00:00",
+        "runGroupId": "271cb18b-994a-42d3-9e54-469066b2d371",
+        "runId": "271cb18b-994a-42d3-9e54-469066b2d371",
+        "runStart": "2026-12-01T14:04:00.755185+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 7854,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/2c3c8705-581a-46aa-8f6e-c3a10a7adad9",
+        "invokedBy": {
+          "id": "08584054729845800980664873926CU192",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_PROBE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T14:05:11.206941+00:00",
+        "message": "Operation on target Run_Probe failed: Processed HTTP request failed.",
+        "parameters": {},
+        "pipelineName": "PL_PROBE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T14:05:11.202904+00:00",
+        "runGroupId": "2c3c8705-581a-46aa-8f6e-c3a10a7adad9",
+        "runId": "2c3c8705-581a-46aa-8f6e-c3a10a7adad9",
+        "runStart": "2026-12-01T14:05:03.348269+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 7736,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/a5b80cc2-5a7c-454e-8b54-91c8744b2c03",
+        "invokedBy": {
+          "id": "08584054729255159274206875344CU13",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_PROBE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T14:06:08.242252+00:00",
+        "message": "Operation on target Run_Probe failed: Processed HTTP request failed.",
+        "parameters": {},
+        "pipelineName": "PL_PROBE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T14:06:08.241946+00:00",
+        "runGroupId": "a5b80cc2-5a7c-454e-8b54-91c8744b2c03",
+        "runId": "a5b80cc2-5a7c-454e-8b54-91c8744b2c03",
+        "runStart": "2026-12-01T14:06:00.505308+00:00",
+        "status": "Failed"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 705571,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/06f56c9c-579a-4e1b-b2e6-41c5d9565d04",
+        "invokedBy": {
+          "id": "08584054728650422187441688186CU02",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_PROBE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T14:18:46.593880+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_PROBE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T14:18:46.593378+00:00",
+        "runGroupId": "06f56c9c-579a-4e1b-b2e6-41c5d9565d04",
+        "runId": "06f56c9c-579a-4e1b-b2e6-41c5d9565d04",
+        "runStart": "2026-12-01T14:07:01.021784+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 704971,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/bd3cd239-0f09-4399-975a-3b21798bba77",
+        "invokedBy": {
+          "id": "08584054728055487749361419490CU14",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_PROBE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T14:19:45.404212+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_PROBE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T14:19:45.403851+00:00",
+        "runGroupId": "bd3cd239-0f09-4399-975a-3b21798bba77",
+        "runId": "bd3cd239-0f09-4399-975a-3b21798bba77",
+        "runStart": "2026-12-01T14:08:00.432185+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 736037,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/ba582e5d-864d-4125-a532-12249f09dd3e",
+        "invokedBy": {
+          "id": "08584054727450969338375985577CU03",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_PROBE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T14:21:16.818616+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_PROBE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T14:21:16.818163+00:00",
+        "runGroupId": "ba582e5d-864d-4125-a532-12249f09dd3e",
+        "runId": "ba582e5d-864d-4125-a532-12249f09dd3e",
+        "runStart": "2026-12-01T14:09:00.780559+00:00",
+        "status": "Succeeded"
+      },
+      {
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "debugRunId": null,
+        "durationInMs": 707770,
+        "id": "/SUBSCRIPTIONS/6A6D3716-66D0-4178-A69B-3F8B54E83365/RESOURCEGROUPS/RG-PROJECTCLOUD/PROVIDERS/MICROSOFT.DATAFACTORY/FACTORIES/ADF-PROJECTCLOUD/pipelineruns/b1929bb3-cdf7-44be-94d1-cba5998c5f12",
+        "invokedBy": {
+          "id": "08584054726856771818619783353CU37",
+          "invokedByType": "ScheduleTrigger",
+          "name": "TR_PROBE",
+          "pipelineName": null,
+          "pipelineRunId": null
+        },
+        "isLatest": true,
+        "lastUpdated": "2026-12-01T14:21:48.476699+00:00",
+        "message": "",
+        "parameters": {},
+        "pipelineName": "PL_PROBE",
+        "pipelineReturnValue": {},
+        "resourceGroup": "RG-PROJECTCLOUD",
+        "runDimension": {
+          "windowEndTime": null,
+          "windowStartTime": null
+        },
+        "runDimensions": null,
+        "runEnd": "2026-12-01T14:21:48.476366+00:00",
+        "runGroupId": "b1929bb3-cdf7-44be-94d1-cba5998c5f12",
+        "runId": "b1929bb3-cdf7-44be-94d1-cba5998c5f12",
+        "runStart": "2026-12-01T14:10:00.706123+00:00",
+        "status": "Succeeded"
+      }
+    ]
+  },
+  "trigger_daily_refresh": {
+    "etag": "82082edb-0000-0e00-0000-6b0ecf960000",
+    "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/triggers/TR_Daily_Refresh",
+    "name": "TR_Daily_Refresh",
+    "properties": {
+      "additionalProperties": null,
+      "annotations": [
+        "harian",
+        "bi-shpr",
+        "bps",
+        "tapera"
+      ],
+      "description": null,
+      "pipelines": [
+        {
+          "parameters": {},
+          "pipelineReference": {
+            "name": null,
+            "referenceName": "PL_Master_Orchestration",
+            "type": "PipelineReference"
+          }
+        }
+      ],
+      "recurrence": {
+        "additionalProperties": null,
+        "endTime": null,
+        "frequency": "Day",
+        "interval": 1,
+        "schedule": {
+          "additionalProperties": null,
+          "hours": [
+            2
+          ],
+          "minutes": [
+            0
+          ],
+          "monthDays": null,
+          "monthlyOccurrences": null,
+          "weekDays": null
+        },
+        "startTime": "2026-12-02T02:00:00",
+        "timeZone": "SE Asia Standard Time"
+      },
+      "runtimeState": "Started",
+      "type": "ScheduleTrigger"
+    },
+    "resourceGroup": "rg-projectcloud",
+    "type": "Microsoft.DataFactory/factories/triggers"
+  },
+  "adf_pipeline": [
+    {
+      "activities": [
+        {
+          "additionalProperties": null,
+          "conf": null,
+          "configurationType": null,
+          "dependsOn": [],
+          "description": null,
+          "driverSize": null,
+          "executorSize": null,
+          "linkedServiceName": {
+            "parameters": null,
+            "referenceName": "LS_Synapse_Workspace",
+            "type": "LinkedServiceReference"
+          },
+          "name": "Download_All_Sources",
+          "notebook": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "nb_bronze_ingest"
+            },
+            "type": "NotebookReference"
+          },
+          "numExecutors": null,
+          "onInactiveMarkAs": null,
+          "parameters": {},
+          "policy": {
+            "additionalProperties": null,
+            "retry": 1,
+            "retryIntervalInSeconds": null,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:6:00:00"
+          },
+          "sparkConfig": null,
+          "sparkPool": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "sparkpc"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "state": null,
+          "targetSparkConfiguration": null,
+          "type": "SynapseNotebook",
+          "userProperties": []
+        },
+        {
+          "additionalProperties": null,
+          "conf": null,
+          "configurationType": null,
+          "dependsOn": [
+            {
+              "activity": "Download_All_Sources",
+              "additionalProperties": null,
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "description": null,
+          "driverSize": null,
+          "executorSize": null,
+          "linkedServiceName": {
+            "parameters": null,
+            "referenceName": "LS_Synapse_Workspace",
+            "type": "LinkedServiceReference"
+          },
+          "name": "Verify_Checksum",
+          "notebook": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "nb_bronze_verify"
+            },
+            "type": "NotebookReference"
+          },
+          "numExecutors": null,
+          "onInactiveMarkAs": null,
+          "parameters": {},
+          "policy": {
+            "additionalProperties": null,
+            "retry": 0,
+            "retryIntervalInSeconds": null,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:1:00:00"
+          },
+          "sparkConfig": null,
+          "sparkPool": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "sparkpc"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "state": null,
+          "targetSparkConfiguration": null,
+          "type": "SynapseNotebook",
+          "userProperties": []
+        }
+      ],
+      "additionalProperties": null,
+      "annotations": [
+        "raw",
+        "bronze",
+        "RPS-2.3.4",
+        "RPS-2.5.2"
+      ],
+      "concurrency": null,
+      "description": "Bronze - unduh 33 sumber resmi ke container bronze (ADLS Gen2). Menjalankan scripts/download_datasets.py di Synapse Spark pool, jadi logika token+cookie BPS tetap sama dengan pipeline lokal.",
+      "etag": "8208b6ce-0000-0e00-0000-6b0ecf8d0000",
+      "folder": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/pipelines/PL_Bronze_Ingest",
+      "name": "PL_Bronze_Ingest",
+      "parameters": null,
+      "policy": null,
+      "resourceGroup": "rg-projectcloud",
+      "runDimensions": null,
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "variables": null
+    },
+    {
+      "activities": [
+        {
+          "additionalProperties": null,
+          "conf": null,
+          "configurationType": null,
+          "dependsOn": [],
+          "description": null,
+          "driverSize": null,
+          "executorSize": null,
+          "linkedServiceName": {
+            "parameters": null,
+            "referenceName": "LS_Synapse_Workspace",
+            "type": "LinkedServiceReference"
+          },
+          "name": "Build_Gold",
+          "notebook": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "nb_gold_build"
+            },
+            "type": "NotebookReference"
+          },
+          "numExecutors": null,
+          "onInactiveMarkAs": null,
+          "parameters": {},
+          "policy": {
+            "additionalProperties": null,
+            "retry": 0,
+            "retryIntervalInSeconds": null,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:4:00:00"
+          },
+          "sparkConfig": null,
+          "sparkPool": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "sparkpc"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "state": null,
+          "targetSparkConfiguration": null,
+          "type": "SynapseNotebook",
+          "userProperties": []
+        }
+      ],
+      "additionalProperties": null,
+      "annotations": [
+        "gold",
+        "parquet",
+        "RPS-2.5.1",
+        "RPS-2.5.2"
+      ],
+      "concurrency": null,
+      "description": "Gold - 10 tabel Parquet siap pakai. Menjalankan scripts/run_gold_pipeline.py di Synapse Spark pool (stage gold + validate + finger); kode Gold identik dengan hasil lokal, hanya storage-nya yang dipindah.",
+      "etag": "82081dd1-0000-0e00-0000-6b0ecf8e0000",
+      "folder": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/pipelines/PL_Gold_Publish",
+      "name": "PL_Gold_Publish",
+      "parameters": null,
+      "policy": null,
+      "resourceGroup": "rg-projectcloud",
+      "runDimensions": null,
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "variables": null
+    },
+    {
+      "activities": [
+        {
+          "additionalProperties": null,
+          "dependsOn": [],
+          "description": null,
+          "name": "Run_Bronze",
+          "onInactiveMarkAs": null,
+          "parameters": null,
+          "pipeline": {
+            "name": null,
+            "referenceName": "PL_Bronze_Ingest",
+            "type": "PipelineReference"
+          },
+          "policy": {
+            "retry": 0,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:3:00:00"
+          },
+          "state": null,
+          "type": "ExecutePipeline",
+          "userProperties": [],
+          "waitOnCompletion": true
+        },
+        {
+          "additionalProperties": null,
+          "dependsOn": [
+            {
+              "activity": "Run_Bronze",
+              "additionalProperties": null,
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "description": null,
+          "name": "Run_Silver",
+          "onInactiveMarkAs": null,
+          "parameters": null,
+          "pipeline": {
+            "name": null,
+            "referenceName": "PL_Silver_Transform",
+            "type": "PipelineReference"
+          },
+          "policy": {
+            "retry": 0,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:8:00:00"
+          },
+          "state": null,
+          "type": "ExecutePipeline",
+          "userProperties": [],
+          "waitOnCompletion": true
+        },
+        {
+          "additionalProperties": null,
+          "dependsOn": [
+            {
+              "activity": "Run_Silver",
+              "additionalProperties": null,
+              "dependencyConditions": [
+                "Succeeded"
+              ]
+            }
+          ],
+          "description": null,
+          "name": "Run_Gold",
+          "onInactiveMarkAs": null,
+          "parameters": null,
+          "pipeline": {
+            "name": null,
+            "referenceName": "PL_Gold_Publish",
+            "type": "PipelineReference"
+          },
+          "policy": {
+            "retry": 0,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:4:00:00"
+          },
+          "state": null,
+          "type": "ExecutePipeline",
+          "userProperties": [],
+          "waitOnCompletion": true
+        }
+      ],
+      "additionalProperties": null,
+      "annotations": [
+        "orchestrator",
+        "medallion",
+        "RPS-2.3.4",
+        "RPS-2.5.2"
+      ],
+      "concurrency": null,
+      "description": "Orkestrator utama - menjalankan Bronze -> Silver -> Gold berurutan. Silver hanya jalan kalau Bronze sukses, Gold hanya jalan kalau Silver sukses.",
+      "etag": "8208fdd2-0000-0e00-0000-6b0ecf900000",
+      "folder": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/pipelines/PL_Master_Orchestration",
+      "name": "PL_Master_Orchestration",
+      "parameters": null,
+      "policy": null,
+      "resourceGroup": "rg-projectcloud",
+      "runDimensions": null,
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "variables": null
+    },
+    {
+      "activities": [
+        {
+          "additionalProperties": null,
+          "conf": null,
+          "configurationType": null,
+          "dependsOn": [],
+          "description": null,
+          "driverSize": null,
+          "executorSize": null,
+          "linkedServiceName": {
+            "parameters": null,
+            "referenceName": "LS_Synapse_Workspace",
+            "type": "LinkedServiceReference"
+          },
+          "name": "Build_Silver",
+          "notebook": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "nb_silver_build"
+            },
+            "type": "NotebookReference"
+          },
+          "numExecutors": null,
+          "onInactiveMarkAs": null,
+          "parameters": {},
+          "policy": {
+            "additionalProperties": null,
+            "retry": 0,
+            "retryIntervalInSeconds": null,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:8:00:00"
+          },
+          "sparkConfig": null,
+          "sparkPool": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "sparkpc"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "state": null,
+          "targetSparkConfiguration": null,
+          "type": "SynapseNotebook",
+          "userProperties": []
+        }
+      ],
+      "additionalProperties": null,
+      "annotations": [
+        "silver",
+        "delta",
+        "RPS-2.3.5"
+      ],
+      "concurrency": null,
+      "description": "Silver - 18 tabel Delta dari Bronze. Menjalankan scripts/run_silver_pipeline.py di Synapse Spark pool; kode Silver sama persis dengan pipeline lokal, storage hanya dipindah ke ADLS. validate_silver adalah langkah terakhir pipeline, jadi gate ada di dalam pipeline ini.",
+      "etag": "8208c0d5-0000-0e00-0000-6b0ecf920000",
+      "folder": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/pipelines/PL_Silver_Transform",
+      "name": "PL_Silver_Transform",
+      "parameters": null,
+      "policy": null,
+      "resourceGroup": "rg-projectcloud",
+      "runDimensions": null,
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "variables": null
+    },
+    {
+      "activities": [
+        {
+          "additionalProperties": null,
+          "conf": null,
+          "configurationType": null,
+          "dependsOn": [],
+          "description": null,
+          "driverSize": null,
+          "executorSize": null,
+          "linkedServiceName": {
+            "parameters": null,
+            "referenceName": "LS_Synapse_Workspace",
+            "type": "LinkedServiceReference"
+          },
+          "name": "Run_Probe",
+          "notebook": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "nb_probe"
+            },
+            "type": "NotebookReference"
+          },
+          "numExecutors": null,
+          "onInactiveMarkAs": null,
+          "parameters": {},
+          "policy": {
+            "additionalProperties": null,
+            "retry": 0,
+            "retryIntervalInSeconds": null,
+            "secureInput": false,
+            "secureOutput": false,
+            "timeout": "0:0:20:00"
+          },
+          "sparkConfig": null,
+          "sparkPool": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "sparkpc"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "state": null,
+          "targetSparkConfiguration": null,
+          "type": "SynapseNotebook",
+          "userProperties": []
+        }
+      ],
+      "additionalProperties": null,
+      "annotations": null,
+      "concurrency": null,
+      "description": null,
+      "etag": "8808b896-0000-0e00-0000-6b0ed3ba0000",
+      "folder": null,
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/pipelines/PL_PROBE",
+      "name": "PL_PROBE",
+      "parameters": null,
+      "policy": null,
+      "resourceGroup": "rg-projectcloud",
+      "runDimensions": null,
+      "type": "Microsoft.DataFactory/factories/pipelines",
+      "variables": null
+    }
+  ],
+  "adf_dataset": [
+    {
+      "etag": "6a08023b-0000-0e00-0000-6b0ebca90000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/datasets/DS_Bronze_Raw",
+      "name": "DS_Bronze_Raw",
+      "properties": {
+        "additionalProperties": null,
+        "annotations": [
+          "bronze",
+          "immutable"
+        ],
+        "compression": null,
+        "description": "Dataset Bronze - file sumber mentah (33 file) di container `bronze` ADLS Gen2.",
+        "folder": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_ADLS_Bronze",
+          "type": "LinkedServiceReference"
+        },
+        "location": null,
+        "parameters": null,
+        "schema": null,
+        "structure": null,
+        "type": "Binary"
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/datasets"
+    },
+    {
+      "etag": "6a08903d-0000-0e00-0000-6b0ebcab0000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/datasets/DS_Gold_Parquet",
+      "name": "DS_Gold_Parquet",
+      "properties": {
+        "additionalProperties": null,
+        "annotations": [
+          "gold",
+          "parquet",
+          "RPS-2.3.5"
+        ],
+        "compression": null,
+        "description": "Dataset Gold - tabel Parquet siap pakai di container `gold` ADLS Gen2.",
+        "folder": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_ADLS_Gold",
+          "type": "LinkedServiceReference"
+        },
+        "location": null,
+        "parameters": null,
+        "schema": null,
+        "structure": null,
+        "type": "Binary"
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/datasets"
+    },
+    {
+      "etag": "6a081540-0000-0e00-0000-6b0ebcad0000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/datasets/DS_Silver_Delta",
+      "name": "DS_Silver_Delta",
+      "properties": {
+        "additionalProperties": null,
+        "annotations": [
+          "silver",
+          "delta"
+        ],
+        "compression": null,
+        "description": "Dataset Silver - tabel Delta di container `silver` ADLS Gen2.",
+        "folder": null,
+        "linkedServiceName": {
+          "parameters": null,
+          "referenceName": "LS_ADLS_Silver",
+          "type": "LinkedServiceReference"
+        },
+        "location": null,
+        "parameters": null,
+        "schema": null,
+        "structure": null,
+        "type": "Binary"
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/datasets"
+    }
+  ],
+  "adf_linked_service": [
+    {
+      "etag": "6a089a2f-0000-0e00-0000-6b0ebca00000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/linkedservices/LS_ADLS_Bronze",
+      "name": "LS_ADLS_Bronze",
+      "properties": {
+        "accountKey": null,
+        "accountKind": null,
+        "additionalProperties": null,
+        "annotations": [
+          "adls-gen2",
+          "managed-identity",
+          "bronze"
+        ],
+        "authenticationType": "ManagedIdentity",
+        "azureCloudType": null,
+        "connectVia": null,
+        "connectionString": null,
+        "containerUri": null,
+        "credential": null,
+        "description": null,
+        "encryptedCredential": null,
+        "parameters": null,
+        "sasToken": null,
+        "sasUri": null,
+        "serviceEndpoint": "https://stgprojectcloud.dfs.core.windows.net/",
+        "servicePrincipalId": null,
+        "servicePrincipalKey": null,
+        "tenant": null,
+        "type": "AzureBlobStorage",
+        "version": null
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/linkedservices"
+    },
+    {
+      "etag": "6a08ae36-0000-0e00-0000-6b0ebca50000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/linkedservices/LS_ADLS_Silver",
+      "name": "LS_ADLS_Silver",
+      "properties": {
+        "accountKey": null,
+        "accountKind": null,
+        "additionalProperties": null,
+        "annotations": [
+          "adls-gen2",
+          "managed-identity",
+          "silver"
+        ],
+        "authenticationType": "ManagedIdentity",
+        "azureCloudType": null,
+        "connectVia": null,
+        "connectionString": null,
+        "containerUri": null,
+        "credential": null,
+        "description": null,
+        "encryptedCredential": null,
+        "parameters": null,
+        "sasToken": null,
+        "sasUri": null,
+        "serviceEndpoint": "https://stgprojectcloud.dfs.core.windows.net/",
+        "servicePrincipalId": null,
+        "servicePrincipalKey": null,
+        "tenant": null,
+        "type": "AzureBlobStorage",
+        "version": null
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/linkedservices"
+    },
+    {
+      "etag": "6a084d33-0000-0e00-0000-6b0ebca30000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/linkedservices/LS_ADLS_Gold",
+      "name": "LS_ADLS_Gold",
+      "properties": {
+        "accountKey": null,
+        "accountKind": null,
+        "additionalProperties": null,
+        "annotations": [
+          "adls-gen2",
+          "managed-identity",
+          "gold"
+        ],
+        "authenticationType": "ManagedIdentity",
+        "azureCloudType": null,
+        "connectVia": null,
+        "connectionString": null,
+        "containerUri": null,
+        "credential": null,
+        "description": null,
+        "encryptedCredential": null,
+        "parameters": null,
+        "sasToken": null,
+        "sasUri": null,
+        "serviceEndpoint": "https://stgprojectcloud.dfs.core.windows.net/",
+        "servicePrincipalId": null,
+        "servicePrincipalKey": null,
+        "tenant": null,
+        "type": "AzureBlobStorage",
+        "version": null
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/linkedservices"
+    },
+    {
+      "etag": "6a088538-0000-0e00-0000-6b0ebca70000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/linkedservices/LS_Synapse_Workspace",
+      "name": "LS_Synapse_Workspace",
+      "properties": {
+        "additionalProperties": null,
+        "annotations": [
+          "synapse",
+          "artifacts",
+          "managed-identity"
+        ],
+        "authentication": "MSI",
+        "connectVia": null,
+        "description": "Azure Synapse Analytics (Artifacts) - workspace Synapse yang menjalankan notebook dan Spark pool. Autentikasi pakai managed identity ADF (MSI), jadi tidak ada secret di repo.",
+        "endpoint": "https://ws-projectcloud.dev.azuresynapse.net",
+        "parameters": null,
+        "type": "AzureSynapseArtifacts",
+        "version": null,
+        "workspaceResourceId": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.Synapse/workspaces/ws-projectcloud"
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/linkedservices"
+    }
+  ],
+  "adf_trigger": [
+    {
+      "etag": "82082edb-0000-0e00-0000-6b0ecf960000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/triggers/TR_Daily_Refresh",
+      "name": "TR_Daily_Refresh",
+      "properties": {
+        "additionalProperties": null,
+        "annotations": [
+          "harian",
+          "bi-shpr",
+          "bps",
+          "tapera"
+        ],
+        "description": null,
+        "pipelines": [
+          {
+            "parameters": {},
+            "pipelineReference": {
+              "name": null,
+              "referenceName": "PL_Master_Orchestration",
+              "type": "PipelineReference"
+            }
+          }
+        ],
+        "recurrence": {
+          "additionalProperties": null,
+          "endTime": null,
+          "frequency": "Day",
+          "interval": 1,
+          "schedule": {
+            "additionalProperties": null,
+            "hours": [
+              2
+            ],
+            "minutes": [
+              0
+            ],
+            "monthDays": null,
+            "monthlyOccurrences": null,
+            "weekDays": null
+          },
+          "startTime": "2026-12-02T02:00:00",
+          "timeZone": "SE Asia Standard Time"
+        },
+        "runtimeState": "Started",
+        "type": "ScheduleTrigger"
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/triggers"
+    },
+    {
+      "etag": "8a08e6c1-0000-0e00-0000-6b0ed55c0000",
+      "id": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.DataFactory/factories/adf-projectcloud/triggers/TR_PROBE",
+      "name": "TR_PROBE",
+      "properties": {
+        "additionalProperties": null,
+        "annotations": null,
+        "description": null,
+        "pipelines": [
+          {
+            "parameters": {},
+            "pipelineReference": {
+              "name": null,
+              "referenceName": "PL_PROBE",
+              "type": "PipelineReference"
+            }
+          }
+        ],
+        "recurrence": {
+          "additionalProperties": null,
+          "endTime": null,
+          "frequency": "Minute",
+          "interval": 1,
+          "schedule": null,
+          "startTime": "2026-12-01T14:04:00+00:00",
+          "timeZone": "UTC"
+        },
+        "runtimeState": "Stopped",
+        "type": "ScheduleTrigger"
+      },
+      "resourceGroup": "rg-projectcloud",
+      "type": "Microsoft.DataFactory/factories/triggers"
+    }
+  ],
+  "spark_sessions": {
+    "fromProperty": 0,
+    "sessions": [
+      {
+        "appId": "application_1796130024161_0001",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/0/applications/application_1796130024161_0001/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": "false",
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/0/applications/application_1796130024161_0001"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 0,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T13:01:24.361577+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T13:01:09.288118+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Smoke",
+              "spark.synapse.context.activityrunid": "42624756-13b8-429d-8a14-cf649c577237",
+              "spark.synapse.context.notebookname": "nb_smoke",
+              "spark.synapse.context.pipelinejobid": "15f92575-d80a-4419-9565-1646687e4efb",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "42624756-13b8-429d-8a14-cf649c577237"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 2,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_smoke_sparkpc_1796129927",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T13:00:34.074414+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_smoke_sparkpc_1796129927",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T13:01:39.418135+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T13:00:39.102172+00:00",
+          "preparationStartedAt": "2026-12-01T12:59:06.834864+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T12:59:11.847058+00:00",
+          "submissionStartedAt": "2026-12-01T13:00:32.129145+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T13:01:39.412642+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T13:01:41.334985+00:00",
+          "queuedAt": "2026-12-01T12:58:48.3377892+00:00",
+          "scheduledAt": "2026-12-01T12:59:01.821112+00:00",
+          "submittedAt": "2026-12-01T12:58:47.892115+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      },
+      {
+        "appId": "application_1796130024161_0002",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/1/applications/application_1796130024161_0002/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": "false",
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/1/applications/application_1796130024161_0002"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 1,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T13:02:52.358599+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T13:02:37.281174+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Smoke",
+              "spark.synapse.context.activityrunid": "8f876649-aa1d-4a8c-951d-d7a7c80f6dee",
+              "spark.synapse.context.notebookname": "nb_smoke",
+              "spark.synapse.context.pipelinejobid": "7b7c2df0-aa72-48cf-8dfe-a992efaf47ef",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "8f876649-aa1d-4a8c-951d-d7a7c80f6dee"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 2,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_smoke_sparkpc_1796129983",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T13:02:12.166402+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_smoke_sparkpc_1796129983",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T13:03:07.416493+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T13:02:17.177331+00:00",
+          "preparationStartedAt": "2026-12-01T13:01:56.832397+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T13:02:01.842459+00:00",
+          "submissionStartedAt": "2026-12-01T13:02:12.056216+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T13:03:07.410191+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T13:03:10.004847+00:00",
+          "queuedAt": "2026-12-01T12:59:43.1451703+00:00",
+          "scheduledAt": "2026-12-01T13:01:51.827264+00:00",
+          "submittedAt": "2026-12-01T12:59:43.138496+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      },
+      {
+        "appId": "application_1796130024161_0003",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/2/applications/application_1796130024161_0003/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": "false",
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/2/applications/application_1796130024161_0003"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 2,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T13:04:20.967775+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T13:04:05.877965+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Smoke",
+              "spark.synapse.context.activityrunid": "50b0156a-474d-437a-81d9-bb357b03bc1c",
+              "spark.synapse.context.notebookname": "nb_smoke",
+              "spark.synapse.context.pipelinejobid": "d4a0a66b-6ec0-4cfa-8a9a-bb232140979f",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "50b0156a-474d-437a-81d9-bb357b03bc1c"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 2,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_smoke_sparkpc_1796130048",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T13:03:40.763139+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_smoke_sparkpc_1796130048",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T13:04:31.033338+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T13:03:45.770542+00:00",
+          "preparationStartedAt": "2026-12-01T13:03:25.266750+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T13:03:30.286162+00:00",
+          "submissionStartedAt": "2026-12-01T13:03:40.645846+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T13:04:31.027470+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T13:04:32.674488+00:00",
+          "queuedAt": "2026-12-01T13:00:48.8692489+00:00",
+          "scheduledAt": "2026-12-01T13:03:20.244177+00:00",
+          "submittedAt": "2026-12-01T13:00:48.835857+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      },
+      {
+        "appId": "application_1796130024161_0004",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/3/applications/application_1796130024161_0004/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": null,
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/3/applications/application_1796130024161_0004"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 3,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T13:05:36.216244+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T13:05:31.162368+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Smoke",
+              "spark.synapse.context.activityrunid": "9e638cb4-9fa3-4abb-8b82-d24320e43782",
+              "spark.synapse.context.notebookname": "nb_smoke",
+              "spark.synapse.context.pipelinejobid": "1aa8161b-111a-4d7d-8863-f261aa898ff3",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "9e638cb4-9fa3-4abb-8b82-d24320e43782"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 2,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_smoke_sparkpc_1796130105",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T13:05:06.073066+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_smoke_sparkpc_1796130105",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T13:05:41.235503+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T13:05:11.075083+00:00",
+          "preparationStartedAt": "2026-12-01T13:04:50.711061+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T13:04:55.718335+00:00",
+          "submissionStartedAt": "2026-12-01T13:05:05.969685+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T13:05:41.230417+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T13:05:43.590270+00:00",
+          "queuedAt": "2026-12-01T13:01:45.6793487+00:00",
+          "scheduledAt": "2026-12-01T13:04:45.704612+00:00",
+          "submittedAt": "2026-12-01T13:01:45.674332+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      },
+      {
+        "appId": "application_1796134627297_0001",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/8/applications/application_1796134627297_0001/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": "false",
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/8/applications/application_1796134627297_0001"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 8,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T14:18:27.001192+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T14:18:11.903329+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Probe",
+              "spark.synapse.context.activityrunid": "40336550-830b-4e29-8b88-88da61a0ba55",
+              "spark.synapse.context.notebookname": "nb_probe",
+              "spark.synapse.context.pipelinejobid": "06f56c9c-579a-4e1b-b2e6-41c5d9565d04",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "40336550-830b-4e29-8b88-88da61a0ba55"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 1,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_probe_sparkpc_1796134025",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T14:17:26.643519+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_probe_sparkpc_1796134025",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T14:18:37.082870+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T14:17:31.658760+00:00",
+          "preparationStartedAt": "2026-12-01T14:14:04.733941+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T14:14:09.748203+00:00",
+          "submissionStartedAt": "2026-12-01T14:17:25.036329+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T14:18:37.077540+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T14:18:38.396621+00:00",
+          "queuedAt": "2026-12-01T14:07:05.6917027+00:00",
+          "scheduledAt": "2026-12-01T14:13:59.711195+00:00",
+          "submittedAt": "2026-12-01T14:07:05.684642+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      },
+      {
+        "appId": "application_1796134627297_0002",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/9/applications/application_1796134627297_0002/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": null,
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/9/applications/application_1796134627297_0002"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 9,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T14:19:34.954084+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T14:19:29.899418+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Probe",
+              "spark.synapse.context.activityrunid": "a023d4fa-2548-4fea-8e80-055f3b1c2be1",
+              "spark.synapse.context.notebookname": "nb_probe",
+              "spark.synapse.context.pipelinejobid": "bd3cd239-0f09-4399-975a-3b21798bba77",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "a023d4fa-2548-4fea-8e80-055f3b1c2be1"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 1,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_probe_sparkpc_1796134084",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T14:19:04.757323+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_probe_sparkpc_1796134084",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T14:19:39.980175+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T14:19:09.777307+00:00",
+          "preparationStartedAt": "2026-12-01T14:18:49.431377+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T14:18:54.435549+00:00",
+          "submissionStartedAt": "2026-12-01T14:19:04.608340+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T14:19:39.971441+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T14:19:41.773237+00:00",
+          "queuedAt": "2026-12-01T14:08:04.2835338+00:00",
+          "scheduledAt": "2026-12-01T14:18:44.408510+00:00",
+          "submittedAt": "2026-12-01T14:08:04.180574+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      },
+      {
+        "appId": "application_1796134627297_0003",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/10/applications/application_1796134627297_0003/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": null,
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/10/applications/application_1796134627297_0003"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 10,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T14:20:39.983765+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T14:20:34.907390+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Probe",
+              "spark.synapse.context.activityrunid": "dcf89f18-ce20-47fd-ab19-7893b73d1d21",
+              "spark.synapse.context.notebookname": "nb_probe",
+              "spark.synapse.context.pipelinejobid": "ba582e5d-864d-4125-a532-12249f09dd3e",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "dcf89f18-ce20-47fd-ab19-7893b73d1d21"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 1,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_probe_sparkpc_1796134145",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T14:20:09.820190+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_probe_sparkpc_1796134145",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T14:20:45.006859+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T14:20:14.825488+00:00",
+          "preparationStartedAt": "2026-12-01T14:19:54.480214+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T14:19:59.483866+00:00",
+          "submissionStartedAt": "2026-12-01T14:20:09.703418+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T14:20:45.001956+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T14:20:46.736817+00:00",
+          "queuedAt": "2026-12-01T14:09:05.4376765+00:00",
+          "scheduledAt": "2026-12-01T14:19:49.457371+00:00",
+          "submittedAt": "2026-12-01T14:09:05.373445+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      },
+      {
+        "appId": "application_1796134627297_0004",
+        "appInfo": {
+          "driverLogUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/api/v1/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/11/applications/application_1796134627297_0004/driverlog/stderr",
+          "impulseClassification": null,
+          "impulseErrorCode": null,
+          "impulseTsg": null,
+          "isSessionTimedOut": "false",
+          "isStreamingQueryExists": null,
+          "sparkUiUrl": "https://web.azuresynapse.net/sparkui/a9f1c4f7-38f4-4d38-8a3c-4b6dbe981cea/workspaces/ws-projectcloud/sparkpools/sparkpc/sessions/11/applications/application_1796134627297_0004"
+        },
+        "artifactId": "Livy",
+        "computeName": "sparkpc",
+        "errors": null,
+        "id": 11,
+        "jobType": "SparkSession",
+        "livyInfo": {
+          "busyAt": "2026-12-01T14:21:40.846322+00:00",
+          "currentState": "killed",
+          "deadAt": null,
+          "errorAt": null,
+          "idleAt": "2026-12-01T14:21:35.805365+00:00",
+          "jobCreationRequest": {
+            "archives": [],
+            "arguments": null,
+            "className": null,
+            "configuration": {
+              "livy.rsc.synapse.ipython-interpreter.options.ZMQInteractiveShell.display_page": "True",
+              "livy.rsc.synapse.statement-output-for-error.enabled": "true",
+              "spark.livy.synapse.ipythonInterpreter.enabled": "true",
+              "spark.livy.synapse.skipSplitCodeExecution.enabled": "true",
+              "spark.synapse.context.activityname": "Run_Probe",
+              "spark.synapse.context.activityrunid": "33e1bd8f-c3cb-4249-ad51-afee310ef18e",
+              "spark.synapse.context.notebookname": "nb_probe",
+              "spark.synapse.context.pipelinejobid": "b1929bb3-cdf7-44be-94d1-cba5998c5f12",
+              "spark.synapse.nbs.kernelid": "",
+              "spark.synapse.nbs.runid": "33e1bd8f-c3cb-4249-ad51-afee310ef18e"
+            },
+            "driverCores": 4,
+            "driverMemory": "28g",
+            "executorCores": 4,
+            "executorCount": 1,
+            "executorMemory": "28g",
+            "file": null,
+            "files": [],
+            "jars": [],
+            "name": "nb_probe_sparkpc_1796134206",
+            "pythonFiles": []
+          },
+          "notStartedAt": null,
+          "recoveringAt": null,
+          "shuttingDownAt": null,
+          "startingAt": "2026-12-01T14:21:10.687097+00:00",
+          "terminatedAt": null
+        },
+        "logLines": [
+          "stdout: ",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "Picked up _JAVA_OPTIONS: -Djava.io.tmpdir=/mnt/tmp",
+          "\nstderr: ",
+          "\nYARN Diagnostics: "
+        ],
+        "name": "nb_probe_sparkpc_1796134206",
+        "plugin": {
+          "cleanupStartedAt": "2026-12-01T14:21:45.865522+00:00",
+          "currentState": "Ended",
+          "monitoringStartedAt": "2026-12-01T14:21:15.706906+00:00",
+          "preparationStartedAt": "2026-12-01T14:20:55.456335+00:00",
+          "resourceAcquisitionStartedAt": "2026-12-01T14:21:00.468483+00:00",
+          "submissionStartedAt": "2026-12-01T14:21:10.577534+00:00"
+        },
+        "registeredSources": [
+          "default"
+        ],
+        "result": "Cancelled",
+        "scheduler": {
+          "cancellationRequestedAt": "2026-12-01T14:21:45.860752+00:00",
+          "currentState": "Ended",
+          "endedAt": "2026-12-01T14:21:48.012727+00:00",
+          "queuedAt": "2026-12-01T14:10:06.6401231+00:00",
+          "scheduledAt": "2026-12-01T14:20:50.425907+00:00",
+          "submittedAt": "2026-12-01T14:10:06.518593+00:00"
+        },
+        "sessionType": "Spark",
+        "sparkPoolName": "sparkpc",
+        "state": "killed",
+        "submitterId": "1f2c3564-378b-42cb-a51b-87972e859516",
+        "submitterName": null,
+        "tags": {},
+        "workspaceName": "ws-projectcloud"
+      }
+    ],
+    "total": 8
+  },
+  "container_blob_counts": {
+    "bronze": 0,
+    "silver": 0,
+    "gold": 0,
+    "audit": 0,
+    "metadata": 4
+  },
+  "spark_pool": {
+    "_error": "ERROR: unrecognized arguments: --spark-pool-name sparkpc\n\nhttps://aka.ms/cli_ref\nRead more about the command in reference docs"
+  }
+}

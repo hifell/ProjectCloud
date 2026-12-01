@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-11-18T09:34:24+00:00",
+  "generated_at_utc": "2026-12-01T14:37:18+00:00",
   "total": 17,
-  "passed": 17,
-  "failed": 0,
+  "passed": 16,
+  "failed": 1,
   "golden_values": {
     "rows_tabel_2_1": 39,
     "rows_tabel_2_2": 514,
@@ -191,8 +191,8 @@
     },
     {
       "test": "T15_NON_BACKLOG_UNCHANGED",
-      "status": "PASS",
-      "detail": "tabel yang berubah: ['bps/fact_housing_backlog']; baris backlog 2182 -> 2212; tabel non-backlog berubah: 0",
+      "status": "FAIL",
+      "detail": "tabel yang berubah: ['bps/fact_housing_backlog', 'bp_tapera/fact_supply_event', 'bp_tapera/fact_supply_project_latest', 'bp_tapera/fact_supply_province_latest_state', 'bp_tapera/fact_supply_regency_latest_state', 'bp_tapera/fact_supply_province_monthly_events', 'dimensions/dim_district', 'dimensions/dim_geography']; baris backlog 2182 -> 2212; tabel non-backlog berubah: 7",
       "nilai": [
         {
           "tabel": "bps/fact_housing_backlog",
@@ -200,6 +200,55 @@
           "baris_sesudah": 2212,
           "hash_sebelum": "968251455a09",
           "hash_sesudah": "c6e656b12d62"
+        },
+        {
+          "tabel": "bp_tapera/fact_supply_event",
+          "baris_sebelum": 274825,
+          "baris_sesudah": 274825,
+          "hash_sebelum": "7fc7c87a359b",
+          "hash_sesudah": "156fcf1c1f1a"
+        },
+        {
+          "tabel": "bp_tapera/fact_supply_project_latest",
+          "baris_sebelum": 34470,
+          "baris_sesudah": 34470,
+          "hash_sebelum": "d4e70f6fac57",
+          "hash_sesudah": "4e1fac93a99d"
+        },
+        {
+          "tabel": "bp_tapera/fact_supply_province_latest_state",
+          "baris_sebelum": 287,
+          "baris_sesudah": 287,
+          "hash_sebelum": "cf5614804ec3",
+          "hash_sesudah": "f0bf89767bf6"
+        },
+        {
+          "tabel": "bp_tapera/fact_supply_regency_latest_state",
+          "baris_sebelum": 2014,
+          "baris_sesudah": 2019,
+          "hash_sebelum": "924766e4a71f",
+          "hash_sesudah": "7b3b25134492"
+        },
+        {
+          "tabel": "bp_tapera/fact_supply_province_monthly_events",
+          "baris_sebelum": 3238,
+          "baris_sesudah": 3238,
+          "hash_sebelum": "1e8119b74bd1",
+          "hash_sesudah": "096cf4a103a5"
+        },
+        {
+          "tabel": "dimensions/dim_district",
+          "baris_sebelum": 2682,
+          "baris_sesudah": 2682,
+          "hash_sebelum": "b2e0c23cc2bc",
+          "hash_sesudah": "0e79eebae123"
+        },
+        {
+          "tabel": "dimensions/dim_geography",
+          "baris_sebelum": 3235,
+          "baris_sesudah": 3235,
+          "hash_sebelum": "ece292a20956",
+          "hash_sesudah": "c72de018157c"
         }
       ]
     },

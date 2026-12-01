@@ -1,0 +1,51 @@
+# Bukti Container ADLS kosong — 1 Desember 2026
+# Semua perintah READ-ONLY. Tanpa runtime Spark, tanpa credit terpakai.
+
+$ az storage container list --account-name stgprojectcloud --auth-mode login
+Name      Lease Status    Last Modified
+--------  --------------  -------------------------
+audit                     2026-12-01T08:36:12+00:00
+bronze                    2026-12-01T08:35:48+00:00
+gold                      2026-12-01T08:36:03+00:00
+metadata                  2026-12-01T08:36:22+00:00
+silver                    2026-12-01T08:35:56+00:00
+synapse                   2026-12-01T08:40:08+00:00
+
+$ for c in bronze silver gold audit metadata; do az storage blob list --include m; done
+  bronze: 0 blob (termasuk metadata/versi lama)
+  silver: 0 blob (termasuk metadata/versi lama)
+  gold: 0 blob (termasuk metadata/versi lama)
+  audit: 0 blob (termasuk metadata/versi lama)
+  metadata: 4 blob (termasuk metadata/versi lama)
+
+$ az storage fs list --account-name stgprojectcloud   # filesystem = padanan container di HNS
+  filesystem: audit | lastModified 2026-12-01T08:36:12+00:00
+  filesystem: bronze | lastModified 2026-12-01T08:35:48+00:00
+  filesystem: gold | lastModified 2026-12-01T08:36:03+00:00
+  filesystem: metadata | lastModified 2026-12-01T08:36:22+00:00
+  filesystem: silver | lastModified 2026-12-01T08:35:56+00:00
+  filesystem: synapse | lastModified 2026-12-01T08:40:08+00:00
+
+$ az storage fs directory list --file-system bronze   # isi filesystem bronze
+  (kosong)
+
+$ az datafactory pipeline-run query-by-factory ...  # pipeline Bronze 0 run
+  PL_EMPTY                   8 run
+  PL_PROBE                   7 run
+  PL_SMOKE                   8 run
+
+  PL_Bronze_Ingest      : 0 run
+  PL_Silver_Transform   : 0 run
+  PL_Gold_Publish       : 0 run
+  PL_Master_Orchestration: 0 run
+
+$ az synapse spark session list --workspace-name ws-projectcloud --spark-pool-name sparkpc
+  total sesi: 8
+    nb_smoke: 4 sesi
+    nb_probe: 4 sesi
+
+  nb_bronze_ingest pernah jalan? TIDAK (0 sesi)
+
+KESIMPULAN: container bronze kosong karena BELUM PERNAH DIISI.
+  0 blob + 0 run PL_Bronze_Ingest + 0 sesi nb_bronze_ingest
+  = notebook Bronze tidak pernah dieksekusi, bukan 'dicoba lalu gagal'.
