@@ -169,7 +169,9 @@ Apapun hasilnya, script yang dijalankan adalah file yang sama persis dengan
 yang ada di GitHub.
 
 > Secret (BPS API key, Synapse Spark API key) **tidak** ada di repo. Semuanya
-> di Key Vault, di-reference sebagai SecureString.
+> di Key Vault. Di ADF, linked service mereferensikan secret Key Vault
+> (tipe `AzureKeyVault`), jadi nilai secret-nya tidak pernah muncul di file
+> repo maupun di Git - ADF yang membacanya saat runtime.
 
 ---
 
@@ -200,10 +202,14 @@ adf/
   trigger/      TR_*.json
 ```
 
-`LS_Synapse_Spark.json` **tidak** ada di `adf/` - file itu berisi
-placeholder untuk API key Spark, jadi ia diletakkan di
-`docs/cloud_templates/` dan link service-nya dibuat satu kali lewat UI ADF.
-Nilai key disimpan di Key Vault, bukan di Git.
+`LS_Synapse_Spark.json` **tidak** ada di `adf/` - file itu dibuat satu kali
+lewat UI ADF, jadi ia diletakkan di `docs/cloud_templates/`. Nilai API key
+Spark disimpan di Key Vault, bukan di Git: file di repo ini hanya berisi
+*reference* ke secret Key Vault (`synapse-api-key` di `kv-projectcloud`),
+tanpa nilai secret-nya.
+
+Linked service `LS_ADLS_*` berbeda: auth-nya Managed Identity, jadi tidak ada
+secret sama sekali dan aman ikut Git-sync dari folder `adf/`.
 
 ---
 
@@ -211,16 +217,47 @@ Nilai key disimpan di Key Vault, bukan di Git.
 
 Semua langkah berikut butuh login ke portal Azure sebagai killian.
 
-### 6.1 Resource Group + Storage
+**Region: `East Asia` untuk semua resource.** Alasannya Synapse workspace
+tidak tersedia di `Indonesia Central` (provider Synapse punya 41 region dan
+"Indonesia Central" bukan salah satunya), sedangkan storage dan ADF mendukung
+kedua region. Kalau Synapse dan storage beda region, setiap commit Delta
+melewati WAN: Spark di Hong Kong menulis ke storage di Jakarta.
+Semua resource satu region = commit cepat, tanpa egress.
 
-1. Portal > Create a resource group > `rg-projectcloud`, region `Southeast Asia` (Jakarta) atau `East Asia`.
+**Batasan region subscription.** Subscription punya Azure Policy
+`sys.regionrestriction` ("Allowed resource deployment regions") dengan
+`listOfAllowedLocations` = `eastasia`, `indonesiacentral`, `koreacentral`,
+`malaysiawest`, `centralindia`. `East Asia` termasuk daftar, jadi aman.
+`southeastasia` **tidak** termasuk. Kalau butuh region lain, harus minta
+ke Azure support.
+
+Resource yang dibuat (nama final, bukan placeholder):
+
+| Jenis | Nama | Region |
+|---|---|---|
+| Resource group | `rg-projectcloud` | East Asia |
+| Storage account | `stgprojectcloud` | East Asia |
+| Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata` | - |
+| Key vault | `kv-projectcloud` | East Asia |
+| Synapse workspace | `ws-projectcloud` | East Asia |
+| Spark pool | `spark-projectcloud` | East Asia |
+| Data factory | `adf-projectcloud` | East Asia |
+
+### 6.1 Resource Group + Storage + Key Vault
+
+1. Portal > Create a resource group > `rg-projectcloud`, region `East Asia`.
 2. Create a storage account > `stgprojectcloud`:
    - **Hierarchical namespace: ON** (wajib untuk ADLS Gen2 + Synapse mount).
    - **Versioning: ON** (perlindungan data raw).
    - **Secure transfer required: ON** (TLS 1.2+).
-   - **Public network access: Disabled** - hanya private endpoint dari Synapse.
-   - **Public blob access: Disabled**.
+   - **Public network access: Enabled** - private endpoint bikin verifikasi
+     lewat `az` mustahil dan biaya naik. Yang dilindungi tetap sama:
+     **Public blob access: Disabled**, jadi tidak ada blob yang bisa diambil
+     dengan URL anonim.
+   - Redundancy: LRS.
 3. Storage > Containers > buat 5: `bronze`, `silver`, `gold`, `audit`, `metadata`.
+4. Create key vault > `kv-projectcloud`, **RBAC enabled** (bukan vault access policy).
+   - Secret: `synapse-api-key` = Primary key Synapse workspace (lihat 6.2).
 
 > Kenapa public blob access dimatikan: data turunan SHPR tidak boleh bisa
 > diakses lewat URL blob publik. Ini bukan sekadar formalitas untuk
@@ -229,22 +266,27 @@ Semua langkah berikut butuh login ke portal Azure sebagai killian.
 ### 6.2 Synapse
 
 1. Create Synapse workspace > `ws-projectcloud`, di `rg-projectcloud`.
-2. Security > Networking > allow traffic dari `Azure Synapse Workspace` saja.
-3. Spark pool > `spark-projectcloud`:
-   - Node size: Small (DS3 v2) atau Medium.
+2. Spark pool > `spark-projectcloud`:
+   - Node size: **Small** (DS3 v2).
    - **autoScale: min 0, max 2** - matikan saat tidak dipakai biar tidak burns credit.
+   - **auto-pause: ON, delay 5 menit**.
+   - Spark version: **3.4**.
    - Delta Lake: aktif (default di image Synapse).
+3. Workspace > **Managed keys and API keys** > salin Primary key -> simpan
+   sebagai secret `synapse-api-key` di `kv-projectcloud` (lihat 6.1).
 4. Workspace > Git > link ke `hifell/ProjectCloud`, branch `main`.
    - **Root folder: biarkan kosong (repo root)** - jangan diisi `synapse/`.
      Kalau hanya `synapse/` yang di-sync, folder `scripts/` tidak ada di node
      Spark dan pipeline tidak punya kode yang bisa dipanggil.
-   - Kalau `scripts/` ternyata tidak tersedia, isi `PROJECTCLOUD_REPO_ROOT`
-     di konfigurasi Spark pool dengan path repo di node.
+   - **Opsional.** Kalau Git link tidak dipakai, pipeline tetap jalan lewat
+     bundle repo (lihat 6.5) - tidak butuh kredensial GitHub di Azure.
 5. Notebook > buat 4 dari `synapse/notebooks/`.
    - Notebook Synapse dibuat lewat UI Synapse Studio, bukan Syn git sync.
      `synapse/notebooks/*.ipynb` di repo adalah sumber isinya - salin
-     manual, atau pakai `az synapse spark notebook import` yang membaca
+     manual, atau pakai `az synapse notebook import` yang membaca
      file .ipynb yang sama.
+   - **Cell pertama setiap notebook adalah bootstrap** yang menarik bundle repo
+     dari container `metadata` kalau repo tidak ada di node. Jangan dihapus.
 
 ### 6.3 ADF
 
@@ -254,8 +296,11 @@ Semua langkah berikut butuh login ke portal Azure sebagai killian.
 3. Publish branch: `adf_publish` (see `adf/publish_config.json`).
 4. Linked services (lewat UI, karena butuh credential):
    - `LS_Synapse_Spark` - Azure Synapse Spark, isi dari `docs/cloud_templates/LS_Synapse_Spark.json`.
+     apiKey-nya **Key Vault reference** (`synapse-api-key` di `kv-projectcloud`),
+     bukan nilai key - jadi tidak ada secret di repo.
    - `LS_ADLS_Bronze`, `LS_ADLS_Silver`, `LS_ADLS_Gold` - Azure Blob Storage,
      Managed Identity, satu per container (dari `adf/linkedService/`).
+     Nama storage account sudah ter-render jadi `stgprojectcloud`.
 
 ### 6.4 Akses dan biaya
 
@@ -272,6 +317,45 @@ bukan di seluruh subscription.
 
 Budget alert di subscription: 80% dari budget bulanan, dimatikan auto-shutdown
 cluster kalau lewat.
+
+### 6.5 Role assignment (langkah yang paling sering dilewatkan)
+
+Dua identity butuh izin data plane. Tanpa ini, notebook gagal saat mount
+atau saat menulis Delta.
+
+**A. Synapse workspace MSI**
+
+1. Synapse `ws-projectcloud` > **Identity** > salin **Object ID** (Principal ID).
+2. Storage `stgprojectcloud` > **Access control (IAM)** > Add role assignment.
+3. Role: **Storage Blob Data Contributor**.
+4. **Scope: pilih tiap container satu-satu** - `bronze`, `silver`, `gold`,
+   `audit`, `metadata`. Jangan pilih storage account, jangan pilih subscription.
+
+**B. ADF factory MSI**
+
+1. ADF `adf-projectcloud` > Identity > salin Object ID.
+2. Storage `stgprojectcloud` > IAM > Storage Blob Data Contributor, scope per
+   5 container (sama seperti A).
+3. Key vault `kv-projectcloud` > Access control > **Key Vault Secrets User**
+   (ADF butuh baca `synapse-api-key` untuk linked service).
+
+### 6.6 Bundle repo ke node Spark (biar Git link tidak wajib)
+
+Pipeline butuh folder `scripts/` ada di node Spark. Kalau workspace Synapse
+tidak di-link ke GitHub, repo dikirim sebagai tar.gz ke container `metadata`.
+
+```bash
+# Dari mesin lokal, setelah login ke subscription killian:
+python3 scripts/publish_repo_bundle.py --account stgprojectcloud
+```
+
+Bundle berisi `scripts/`, `config/`, `synapse/notebooks/` - tanpa file
+rahasia. Cell bootstrap pertama di setiap notebook menarik dan mengekstrak
+bundle ke `/tmp/projectcloud` kalau repo tidak ditemukan di node.
+
+Konfigurasi cloud non-secret ada di `config/cloud.json` (nama storage,
+data root, container map). Env var tetap menang kalau di-set, jadi
+`PROJECTCLOUD_STORAGE_ACCOUNT` di konfigurasi Spark pool opsional.
 
 ---
 
@@ -321,8 +405,10 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   di repo ini sudah siap, tapi belum pernah dieksekusi di Azure - jadi
   statusnya "template terverifikasi secara struktur", bukan "terverifikasi
   berjalan".
-- Secrets management (Key Vault, managed identity untuk ADF ke ADLS) belum
-  dikonfigurasi.
+- Secrets management (Key Vault, managed identity untuk ADF ke ADLS) sudah
+  punya rancangan dan nama resource (§6), tapi belum dikonfigurasi di Azure -
+  sampai ADF linked service `LS_Synapse_Spark` dibuat, pipeline ADF belum
+  bisa jalan.
 - 4 keputusan Gold yang menunggu tanda tangan manusia (D1-f, D2, D3/D3-g, D4)
   belum ditutup - lihat `docs/gold_human_decision_review.md`. Ini blocker
   sebelum Gold dipublikasikan ke Consumption API.

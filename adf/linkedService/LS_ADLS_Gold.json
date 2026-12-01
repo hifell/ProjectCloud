@@ -3,12 +3,12 @@
   "properties": {
     "type": "AzureBlobStorage",
     "typeProperties": {
-      "serviceEndpoint": "https://<storage-account>.dfs.core.windows.net/",
-      "accountName": "<storage-account>",
+      "serviceEndpoint": "https://stgprojectcloud.dfs.core.windows.net/",
+      "accountName": "stgprojectcloud",
       "containerName": "gold",
       "authenticationType": "ManagedIdentity",
-      "blobServiceEndpoint": "https://<storage-account>.blob.core.windows.net/",
-      "httpsEndpoint": "https://<storage-account>.blob.core.windows.net/"
+      "blobServiceEndpoint": "https://stgprojectcloud.blob.core.windows.net/",
+      "httpsEndpoint": "https://stgprojectcloud.blob.core.windows.net/"
     },
     "annotations": [
       "adls-gen2",

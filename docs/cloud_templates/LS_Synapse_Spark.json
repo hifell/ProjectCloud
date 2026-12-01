@@ -7,10 +7,16 @@
       "resourceGroupName": "rg-projectcloud",
       "clusterName": "spark-projectcloud",
       "apiKey": {
-        "type": "SecureString",
-        "value": "{{linkedService secrets}}"
+        "type": "AzureKeyVault",
+        "keyName": "synapse-api-key",
+        "vaultName": "kv-projectcloud"
       },
       "testConnect": false
-    }
+    },
+    "annotations": [
+      "synapse",
+      "spark",
+      "managed-identity"
+    ]
   }
 }

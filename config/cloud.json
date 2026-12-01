@@ -1,0 +1,12 @@
+{
+  "storage_account": "stgprojectcloud",
+  "data_root": "/mnt/projectcloud/data",
+  "repo_bundle": "abfss://metadata@stgprojectcloud.dfs.core.windows.net/repo/projectcloud.tar.gz",
+  "containers": {
+    "bronze": "raw",
+    "silver": "silver",
+    "gold": "gold",
+    "audit": "audit",
+    "metadata": "metadata"
+  }
+}
