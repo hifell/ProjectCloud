@@ -21,6 +21,7 @@ Referensi kontrak data dari Anggota 1 & Anggota 3:
 | **Tahap 3** | Penentuan Indikator Harga, Tren & Spesifikasi KPI | **Selesai** | [laporan_tahap_3_indikator_dan_kpi.md](laporan_tahap_3_indikator_dan_kpi.md), [kontrak_api_prediksi_anggota_3.md](kontrak_api_prediksi_anggota_3.md) | [compute_indicators.py](../../analysis/compute_indicators.py), [indicators_tahap_3.json](../../analysis/indicators_tahap_3.json) |
 | **Tahap 4** | Desain Visualisasi, Dashboard & Frontend Website | **Selesai** | [laporan_tahap_4_frontend_dashboard.md](laporan_tahap_4_frontend_dashboard.md) | [frontend/](../../frontend/), [export_dashboard_aggregates.py](../../analysis/export_dashboard_aggregates.py) |
 | **Tahap 5** | Integrasi API Data & API Prediksi Azure Functions | **Selesai** | [laporan_tahap_5_integrasi_api.md](laporan_tahap_5_integrasi_api.md) | [verify_stage5_integration.py](../../analysis/verify_stage5_integration.py), [staticwebapp.config.json](../../frontend/public/staticwebapp.config.json) |
+| **Integrasi** | Penggabungan Live 3 Layanan (Gold + ML Anggota 3 + Frontend) | **Selesai** | [laporan_integrasi_dashboard_ml.md](laporan_integrasi_dashboard_ml.md) | [verify_full_integration_3services.py](../../analysis/verify_full_integration_3services.py), [integration_3services_report.json](../../analysis/integration_3services_report.json) |
 
 ---
 

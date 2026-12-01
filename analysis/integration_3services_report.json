@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "services_tested": [
+    "gold_api:8080",
+    "prediction_api:8081",
+    "vite_frontend:5173"
+  ],
+  "gold_health": {
+    "status": "ok",
+    "service": "gold-api-local",
+    "tables": [
+      "dim_geo",
+      "dim_period",
+      "dim_wilayah_successor",
+      "gold_geography_exceptions",
+      "gold_housing_backlog",
+      "gold_housing_condition",
+      "gold_price_growth",
+      "gold_price_index",
+      "gold_socioeconomic",
+      "gold_supply_project_latest"
+    ]
+  },
+  "predict_health": {
+    "status": "ok",
+    "service": "ihpr-prediction-api",
+    "models_loaded": {
+      "h1": true,
+      "h2": true,
+      "h4": true
+    },
+    "features_available": true,
+    "valid_cities_count": 17,
+    "errors": []
+  },
+  "bandung_forecasts": [
+    {
+      "geography_code": "3273",
+      "geography_name": "Kota Bandung",
+      "area": "BANDUNG",
+      "building_type": "TOTAL",
+      "horizon": 1,
+      "forecast_index": 111.5097,
+      "index_base": "2018=100",
+      "unit": "IHPR index points (base 2018=100, not IDR)",
+      "forecast_period": "2026Q4",
+      "source_period": "2026Q3",
+      "latest_dataset_period": "2026Q3",
+      "is_stale_origin": false,
+      "has_imputed_rolling_feature": false,
+      "vintage": "2026Q3",
+      "model_version": "h1__exp2_compact_broad__direct_level__Ridge_a1",
+      "model_name": "Ridge_a1",
+      "baseline_naive_index": 111.28,
+      "decision_status": "provisional_pending_D4",
+      "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
+      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+    },
+    {
+      "geography_code": "3273",
+      "geography_name": "Kota Bandung",
+      "area": "BANDUNG",
+      "building_type": "TOTAL",
+      "horizon": 2,
+      "forecast_index": 111.725,
+      "index_base": "2018=100",
+      "unit": "IHPR index points (base 2018=100, not IDR)",
+      "forecast_period": "2027Q1",
+      "source_period": "2026Q3",
+      "latest_dataset_period": "2026Q3",
+      "is_stale_origin": false,
+      "has_imputed_rolling_feature": false,
+      "vintage": "2026Q3",
+      "model_version": "h2__exp2_compact_broad__direct_level__Ridge_a10",
+      "model_name": "Ridge_a10",
+      "baseline_naive_index": 111.28,
+      "decision_status": "provisional_pending_D4",
+      "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
+      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+    },
+    {
+      "geography_code": "3273",
+      "geography_name": "Kota Bandung",
+      "area": "BANDUNG",
+      "building_type": "TOTAL",
+      "horizon": 4,
+      "forecast_index": 112.1463,
+      "index_base": "2018=100",
+      "unit": "IHPR index points (base 2018=100, not IDR)",
+      "forecast_period": "2027Q3",
+      "source_period": "2026Q3",
+      "latest_dataset_period": "2026Q3",
+      "is_stale_origin": false,
+      "has_imputed_rolling_feature": false,
+      "vintage": "2026Q3",
+      "model_version": "h4__exp2_compact_broad__direct_level__Ridge_a10",
+      "model_name": "Ridge_a10",
+      "baseline_naive_index": 111.28,
+      "decision_status": "provisional_pending_D4",
+      "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
+      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+    }
+  ],
+  "samarinda_h4": {
+    "geography_code": "6472",
+    "geography_name": "Kota Samarinda",
+    "area": "SAMARINDA",
+    "building_type": "TOTAL",
+    "horizon": 4,
+    "forecast_index": 110.981,
+    "index_base": "2018=100",
+    "unit": "IHPR index points (base 2018=100, not IDR)",
+    "forecast_period": "2027Q3",
+    "source_period": "2026Q3",
+    "latest_dataset_period": "2026Q3",
+    "is_stale_origin": false,
+    "has_imputed_rolling_feature": false,
+    "vintage": "2026Q3",
+    "model_version": "h4__exp2_compact_broad__direct_level__Ridge_a10",
+    "model_name": "Ridge_a10",
+    "baseline_naive_index": 109.85,
+    "decision_status": "provisional_pending_D4",
+    "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
+    "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+  },
+  "palembang_h1": {
+    "geography_code": "1671",
+    "geography_name": "Kota Palembang",
+    "area": "PALEMBANG",
+    "building_type": "TOTAL",
+    "horizon": 1,
+    "forecast_index": 108.9705,
+    "index_base": "2018=100",
+    "unit": "IHPR index points (base 2018=100, not IDR)",
+    "forecast_period": "2026Q3",
+    "source_period": "2026Q2",
+    "latest_dataset_period": "2026Q3",
+    "is_stale_origin": true,
+    "has_imputed_rolling_feature": false,
+    "vintage": "2026Q3",
+    "model_version": "h1__exp2_compact_broad__direct_level__Ridge_a1",
+    "model_name": "Ridge_a1",
+    "baseline_naive_index": 108.62,
+    "decision_status": "provisional_pending_D4",
+    "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q2)",
+    "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+  },
+  "model_info_summary": {
+    "1": {
+      "config_id": "Ridge_a1",
+      "test_mae": 0.496604,
+      "test_rmse": 0.780964,
+      "naive_mae": 0.465238,
+      "beats_naive_mae": false,
+      "beats_naive_rmse": true
+    },
+    "2": {
+      "config_id": "Ridge_a10",
+      "test_mae": 0.740806,
+      "test_rmse": 1.073481,
+      "naive_mae": 0.772521,
+      "beats_naive_mae": true,
+      "beats_naive_rmse": true
+    },
+    "4": {
+      "config_id": "Ridge_a10",
+      "test_mae": 0.982884,
+      "test_rmse": 1.358124,
+      "naive_mae": 1.305603,
+      "beats_naive_mae": true,
+      "beats_naive_rmse": true
+    }
+  },
+  "monitoring_actual_summary": {
+    "feature_drift_status": "drift_detected",
+    "performance_monitoring_status": "warning",
+    "retraining_recommendation": "keep_champion_no_new_vintage"
+  }
+}
