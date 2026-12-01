@@ -180,7 +180,7 @@ Tabel `gold_supply_project_latest` mencatat **34.470 proyek** dari **14.622 peng
   - Status keusangan (`is_stale`, ambang 12 bulan): **18.109 segar (`52,5%`)** vs **16.361 stale (`47,5%`)**, median umur `age_months = 11` bulan.
   - Oleh karena itu, dashboard wajib menyediakan filter `is_stale` / `state_year` dan selalu menampilkan informasi `state_as_of`.
 - **Kualitas Geografi & Grain:**
-  - `regency_code_source`: `34.446` dari `silver_fact` + `24` dari `gold_validated_mapping` (Kab. Kotabaru → `6302`).
+  - `regency_code_source`: seluruh `34.470` baris berasal dari `silver_fact` *(pasca rebuild Silver 30 Nov yang membawa kode tervalidasi Kab. Kotabaru → `6302` langsung dari layer Silver)*.
   - `10` baris `regency_code=NULL` (Kab. Pasangkayu: 9, Kab. Kepulauan Tanimbar: 1) dikecualikan dari agregasi kabupaten.
   - Terdapat `1.040` baris dengan `is_duplicate_grain=True` yang perlu diberi catatan/tooltip transparansi data.
 - **Top 5 Provinsi berdasarkan Jumlah Proyek Tercatat:**

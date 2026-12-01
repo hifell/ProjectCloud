@@ -77,7 +77,7 @@
       "table": "gold_housing_backlog",
       "rows": 2212,
       "cols": 44,
-      "size_kb": 196.9,
+      "size_kb": 197.42,
       "decision_status": [
         "provisional_pending_D2"
       ],
@@ -93,7 +93,7 @@
       "table": "gold_housing_condition",
       "rows": 1148,
       "cols": 30,
-      "size_kb": 79.33,
+      "size_kb": 79.15,
       "decision_status": [
         "approved_contract_D"
       ],
@@ -117,7 +117,7 @@
       "table": "gold_supply_project_latest",
       "rows": 34470,
       "cols": 45,
-      "size_kb": 3967.22,
+      "size_kb": 3967.05,
       "decision_status": [
         "provisional_pending_D3_D3g"
       ],
@@ -2119,8 +2119,7 @@
       }
     ],
     "regency_code_source": {
-      "silver_fact": 34446,
-      "gold_validated_mapping": 24
+      "silver_fact": 34470
     },
     "tipe_rumah": {
       "tapak": 34139,
