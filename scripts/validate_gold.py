@@ -452,11 +452,13 @@ def validate_supply_project_latest(pl: pd.DataFrame, geo: pd.DataFrame) -> None:
           and bool((pl.loc[pl.groupby("perumahan")["perumahan"].transform("size") > 1,
                            "is_duplicate_grain"]).all()),
           "duplicate_group_size terisi >= 1; semua baris dalam grup nama >1 ditandai duplikat")
-    # Remediasi KAB KOTABARU: 24 baris diisi dari registry CACM tervalidasi
-    filled = pl[pl["regency_code_source"] == "gold_validated_mapping"] \
-        if "regency_code_source" in pl.columns else pl.iloc[0:0]
+    # Remediasi KAB KOTABARU: 24 baris harus punya kode kabupaten tervalidasi.
+    # Asal pengisian bisa silver_fact (Silver sudah membawa kode sejak registry
+    # CACM punya entri manual_verified) atau gold_validated_mapping (remediasi
+    # layer Gold). Yang dijamin adalah HASILNYA, bukan layer mana yang mengisi.
+    filled = pl[pl["kabupaten"] == "KAB KOTABARU"] if "kabupaten" in pl.columns else pl.iloc[0:0]
     check("T-SPL-15_kotabaru_filled", len(filled) == 24,
-          f"baris diisi dari registry CACM tervalidasi = {len(filled)}", 24)
+          f"baris KAB KOTABARU dengan kode tervalidasi = {len(filled)}", 24)
     check("T-SPL-16_kotabaru_code", bool((filled["regency_code"] == "6302").all())
           and bool((filled["kabupaten"] == "KAB KOTABARU").all()),
           "semua baris terisi memakai kode 6302 (KAB KOTABARU)")
