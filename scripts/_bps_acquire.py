@@ -45,6 +45,8 @@ def _run(cmd: list[str], timeout: int) -> tuple[int, bytes, str]:
 
 
 def _curl_bytes(url: str, jar: Path | None, timeout: int) -> tuple[bool, bytes, str]:
+    if shutil.which("curl") is None:
+        return _urllib_bytes(url, jar, timeout)
     cmd = ["curl", "-sS", "--http1.1", "-L", "-A", UA, "--max-time", str(timeout)]
     if jar is not None:
         cmd += ["-b", str(jar), "-c", str(jar)]
@@ -53,6 +55,57 @@ def _curl_bytes(url: str, jar: Path | None, timeout: int) -> tuple[bool, bytes, 
     if rc != 0:
         return False, b"", err.strip().splitlines()[-1] if err.strip() else f"curl exit {rc}"
     return True, out, "ok"
+
+
+def _urllib_bytes(url: str, jar: Path | None, timeout: int) -> tuple[bool, bytes, str]:
+    """Fallback tanpa binary curl, dengan cookie jar yang sama."""
+    import urllib.error
+    import urllib.request
+
+    opener = _urllib_opener(jar)
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            return True, resp.read(), "ok"
+    except urllib.error.HTTPError as exc:
+        return False, b"", f"HTTP {exc.code}"
+    except Exception as exc:  # noqa: BLE001
+        return False, b"", f"{type(exc).__name__}: {exc}"
+
+
+def _urllib_opener(jar: Path | None):
+    """Opener dengan cookie jar - untuk flow token+session BPS."""
+    import http.cookiejar
+    import urllib.request
+
+    if jar is None:
+        return urllib.request.build_opener()
+    cookie_jar = http.cookiejar.MozillaCookieJar(str(jar))
+    try:
+        cookie_jar.load(ignore_discard=True, ignore_expires=True)
+    except FileNotFoundError:
+        pass
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(cookie_jar),
+        _CookieSaver(cookie_jar),
+    )
+    return opener
+
+
+class _CookieSaver(urllib.request.HTTPCookieProcessor):
+    """Simpan cookie ke jar setelah setiap respons."""
+
+    def __init__(self, cookie_jar):
+        super().__init__(cookie_jar)
+        self._jar = cookie_jar
+
+    def http_response(self, request, response):
+        super().http_response(request, response)
+        try:
+            self._jar.save(ignore_discard=True, ignore_expires=True)
+        except OSError:
+            pass
+        return response
 
 
 def repair_mojibake(text: str) -> str:
