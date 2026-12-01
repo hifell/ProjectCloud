@@ -1,0 +1,52 @@
+name: CI
+
+# Gate ringan untuk setiap push dan PR. Tidak ada job Silver penuh di sini:
+# build Silver butuh pyspark + JDK 17 + Delta jar + download dari BPS/BI, dan
+# gagal bukan karena kode tapi karena jaringan. Jalur itu milik ADF di Azure.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test suite (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-api.txt
+          # ml/evaluate.py mengimpor matplotlib di level modul, tapi
+          # requirements-api.txt tidak mendaftarkannya.
+          pip install matplotlib==3.11.0
+      - name: Run tests
+        run: pytest tests/ -q
+
+  validate-gold:
+    name: Validator Gold (kontrak T-*)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Validate Gold
+        # Exit code != 0 kalau ada FAIL. 4 WARNING yang diketahui (keputusan
+        # D1-f, D2, D3/D3-g, D4 yang menunggu tanda tangan) tidak menggagalkan.
+        run: python scripts/run_gold_pipeline.py --stages validate
