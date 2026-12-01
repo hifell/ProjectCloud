@@ -1,0 +1,11 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsFeatureFlags": "EnableWorkerIndexing",
+    "IHPR_MODELS_DIR": "../models/ihpr",
+    "IHPR_ML_DATA_DIR": "../data/ml",
+    "IHPR_LOG_LEVEL": "INFO"
+  }
+}

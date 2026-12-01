@@ -1,0 +1,346 @@
+{
+  "generated_at_utc": "2026-11-29T17:37:32+00:00",
+  "monitoring_type": "pre_target_feature_drift_and_gold_vintage",
+  "baseline_definition": {
+    "source": "data/ml/features_lag_only.parquet",
+    "rule": "h=1 training split (period_h1 <= 2025Q4; origin <= 2025Q3)",
+    "rows": 650
+  },
+  "current_window_definition": {
+    "rule": "post-training origin quarters (period >= 2025Q4)",
+    "periods": [
+      "2025Q4",
+      "2026Q1",
+      "2026Q2",
+      "2026Q3"
+    ],
+    "rows": 197
+  },
+  "actual_feature_drift": {
+    "overall_status": "drift_detected",
+    "config": {
+      "n_bins": 10,
+      "min_samples": 30,
+      "psi_warning": 0.1,
+      "psi_drift": 0.25,
+      "ks_alpha_warning": 0.05,
+      "ks_alpha_drift": 0.01,
+      "ks_min_stat_for_drift": 0.15
+    },
+    "features": {
+      "index_value": {
+        "status": "drift_detected",
+        "n_baseline": 650,
+        "n_current": 197,
+        "baseline_mean": 108.8477,
+        "baseline_std": 4.7231,
+        "current_mean": 112.4163,
+        "current_std": 5.8734,
+        "current_null_count": 0,
+        "current_inf_count": 0,
+        "psi": 0.542671,
+        "ks_statistic": 0.293893,
+        "ks_pvalue": 0.0
+      },
+      "bi_qoq_pct": {
+        "status": "drift_detected",
+        "n_baseline": 650,
+        "n_current": 197,
+        "baseline_mean": 0.4532,
+        "baseline_std": 0.7852,
+        "current_mean": 0.3084,
+        "current_std": 0.7268,
+        "current_null_count": 0,
+        "current_inf_count": 0,
+        "psi": 0.221604,
+        "ks_statistic": 0.194697,
+        "ks_pvalue": 1.7e-05
+      },
+      "bi_yoy_pct": {
+        "status": "drift_detected",
+        "n_baseline": 650,
+        "n_current": 197,
+        "baseline_mean": 1.6949,
+        "baseline_std": 1.6148,
+        "current_mean": 1.0559,
+        "current_std": 1.3576,
+        "current_null_count": 0,
+        "current_inf_count": 0,
+        "psi": 0.419586,
+        "ks_statistic": 0.26777,
+        "ks_pvalue": 0.0
+      },
+      "rolling_mean_bi_qoq_4q": {
+        "status": "drift_detected",
+        "n_baseline": 587,
+        "n_current": 190,
+        "baseline_mean": 0.4585,
+        "baseline_std": 0.4637,
+        "current_mean": 0.3136,
+        "current_std": 0.3988,
+        "current_null_count": 7,
+        "current_inf_count": 0,
+        "psi": 0.354341,
+        "ks_statistic": 0.229974,
+        "ks_pvalue": 0.0
+      }
+    }
+  },
+  "gold_vintage_status": {
+    "fingerprint_available": true,
+    "fingerprint_match": {
+      "gold_price_index": true,
+      "gold_price_growth": true,
+      "any_changed": false
+    },
+    "previous_vintage": "2026Q3",
+    "previous_registry_created_at_utc": "2026-11-29T17:24:32+00:00",
+    "latest_vintage": "2026Q3",
+    "available_vintages": [
+      "2025Q3",
+      "2026Q3"
+    ],
+    "new_vintages_detected": [],
+    "previous_period_max": "2026Q3",
+    "latest_period": "2026Q3",
+    "new_periods_detected": [],
+    "new_city_observations": 0,
+    "row_counts": {
+      "gold_price_index_actual": 2680,
+      "gold_price_index_fingerprint": 2680,
+      "gold_price_index_delta": 0,
+      "gold_price_growth_actual": 4864,
+      "gold_price_growth_fingerprint": 4864,
+      "gold_price_growth_delta": 0
+    },
+    "data_quality_latest_vintage_city": {
+      "qc_flag_counts": {
+        "ok": 971,
+        "carried_forward": 253
+      },
+      "growth_anomaly_rows": 8
+    },
+    "governance_status": {
+      "decision_statuses": {
+        "gold_price_index": [
+          "approved_contract_A"
+        ],
+        "gold_price_growth": [
+          "provisional_pending_D4"
+        ]
+      },
+      "provisional_impact_note": "gold_price_growth carries provisional_pending_D4 (Samarinda rebase anomaly flag). Automatic champion replacement remains disabled; manual governance sign-off is required."
+    },
+    "retraining_eligibility": "not_required_no_new_vintage_or_period"
+  },
+  "controlled_simulations": {
+    "is_simulation": true,
+    "simulation_reason": "No Gold vintage newer than 2026Q3 exists yet; simulations verify detector behavior under controlled normal, shifted, and small-sample conditions.",
+    "scenario_normal": {
+      "overall_status": "normal",
+      "config": {
+        "n_bins": 10,
+        "min_samples": 30,
+        "psi_warning": 0.1,
+        "psi_drift": 0.25,
+        "ks_alpha_warning": 0.05,
+        "ks_alpha_drift": 0.01,
+        "ks_min_stat_for_drift": 0.15
+      },
+      "features": {
+        "index_value": {
+          "status": "normal",
+          "n_baseline": 650,
+          "n_current": 120,
+          "baseline_mean": 108.8477,
+          "baseline_std": 4.7231,
+          "current_mean": 109.808,
+          "current_std": 5.3197,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "psi": 0.061134,
+          "ks_statistic": 0.114872,
+          "ks_pvalue": 0.126693
+        },
+        "bi_qoq_pct": {
+          "status": "normal",
+          "n_baseline": 650,
+          "n_current": 120,
+          "baseline_mean": 0.4532,
+          "baseline_std": 0.7852,
+          "current_mean": 0.5679,
+          "current_std": 1.1165,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "psi": 0.029439,
+          "ks_statistic": 0.075385,
+          "ks_pvalue": 0.583151
+        },
+        "bi_yoy_pct": {
+          "status": "normal",
+          "n_baseline": 650,
+          "n_current": 120,
+          "baseline_mean": 1.6949,
+          "baseline_std": 1.6148,
+          "current_mean": 1.9333,
+          "current_std": 2.0125,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "psi": 0.065544,
+          "ks_statistic": 0.06641,
+          "ks_pvalue": 0.734679
+        },
+        "rolling_mean_bi_qoq_4q": {
+          "status": "normal",
+          "n_baseline": 587,
+          "n_current": 114,
+          "baseline_mean": 0.4585,
+          "baseline_std": 0.4637,
+          "current_mean": 0.518,
+          "current_std": 0.5347,
+          "current_null_count": 6,
+          "current_inf_count": 0,
+          "psi": 0.039667,
+          "ks_statistic": 0.092441,
+          "ks_pvalue": 0.362878
+        }
+      }
+    },
+    "scenario_drift": {
+      "overall_status": "drift_detected",
+      "config": {
+        "n_bins": 10,
+        "min_samples": 30,
+        "psi_warning": 0.1,
+        "psi_drift": 0.25,
+        "ks_alpha_warning": 0.05,
+        "ks_alpha_drift": 0.01,
+        "ks_min_stat_for_drift": 0.15
+      },
+      "features": {
+        "index_value": {
+          "status": "drift_detected",
+          "n_baseline": 650,
+          "n_current": 120,
+          "baseline_mean": 108.8477,
+          "baseline_std": 4.7231,
+          "current_mean": 115.808,
+          "current_std": 5.3197,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "psi": 2.642497,
+          "ks_statistic": 0.533846,
+          "ks_pvalue": 0.0
+        },
+        "bi_qoq_pct": {
+          "status": "drift_detected",
+          "n_baseline": 650,
+          "n_current": 120,
+          "baseline_mean": 0.4532,
+          "baseline_std": 0.7852,
+          "current_mean": 2.0679,
+          "current_std": 1.1165,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "psi": 11.414998,
+          "ks_statistic": 0.895897,
+          "ks_pvalue": 0.0
+        },
+        "bi_yoy_pct": {
+          "status": "drift_detected",
+          "n_baseline": 650,
+          "n_current": 120,
+          "baseline_mean": 1.6949,
+          "baseline_std": 1.6148,
+          "current_mean": 4.9333,
+          "current_std": 2.0125,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "psi": 9.542347,
+          "ks_statistic": 0.806026,
+          "ks_pvalue": 0.0
+        },
+        "rolling_mean_bi_qoq_4q": {
+          "status": "drift_detected",
+          "n_baseline": 587,
+          "n_current": 114,
+          "baseline_mean": 0.4585,
+          "baseline_std": 0.4637,
+          "current_mean": 1.718,
+          "current_std": 0.5347,
+          "current_null_count": 6,
+          "current_inf_count": 0,
+          "psi": 10.375634,
+          "ks_statistic": 0.913551,
+          "ks_pvalue": 0.0
+        }
+      }
+    },
+    "scenario_insufficient_data": {
+      "overall_status": "insufficient_data",
+      "config": {
+        "n_bins": 10,
+        "min_samples": 30,
+        "psi_warning": 0.1,
+        "psi_drift": 0.25,
+        "ks_alpha_warning": 0.05,
+        "ks_alpha_drift": 0.01,
+        "ks_min_stat_for_drift": 0.15
+      },
+      "features": {
+        "index_value": {
+          "status": "insufficient_data",
+          "reason": "Sample size below min_samples=30 (baseline=650, current=10)",
+          "n_baseline": 650,
+          "n_current": 10,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "baseline_null_count": 0,
+          "baseline_inf_count": 0,
+          "psi": null,
+          "ks_statistic": null,
+          "ks_pvalue": null
+        },
+        "bi_qoq_pct": {
+          "status": "insufficient_data",
+          "reason": "Sample size below min_samples=30 (baseline=650, current=10)",
+          "n_baseline": 650,
+          "n_current": 10,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "baseline_null_count": 0,
+          "baseline_inf_count": 0,
+          "psi": null,
+          "ks_statistic": null,
+          "ks_pvalue": null
+        },
+        "bi_yoy_pct": {
+          "status": "insufficient_data",
+          "reason": "Sample size below min_samples=30 (baseline=650, current=10)",
+          "n_baseline": 650,
+          "n_current": 10,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "baseline_null_count": 0,
+          "baseline_inf_count": 0,
+          "psi": null,
+          "ks_statistic": null,
+          "ks_pvalue": null
+        },
+        "rolling_mean_bi_qoq_4q": {
+          "status": "insufficient_data",
+          "reason": "Sample size below min_samples=30 (baseline=587, current=10)",
+          "n_baseline": 587,
+          "n_current": 10,
+          "current_null_count": 0,
+          "current_inf_count": 0,
+          "baseline_null_count": 63,
+          "baseline_inf_count": 0,
+          "psi": null,
+          "ks_statistic": null,
+          "ks_pvalue": null
+        }
+      }
+    }
+  }
+}
