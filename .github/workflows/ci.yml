@@ -30,9 +30,9 @@ jobs:
           pip install -r requirements-api.txt
           # ml/evaluate.py mengimpor matplotlib di level modul, tapi
           # requirements-api.txt tidak mendaftarkannya.
-          pip install matplotlib==3.11.0
+          pip install matplotlib==3.11.0 pytest
       - name: Run tests
-        run: pytest tests/ -q
+        run: python -m pytest tests/ -q
 
   validate-gold:
     name: Validator Gold (kontrak T-*)
