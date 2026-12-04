@@ -11,21 +11,31 @@ Platform intelijen pasar perumahan Indonesia berbasis **Medallion Architecture (
 ## 1. Status Keseluruhan Proyek (Apakah Anggota 1–3 Sudah Selesai?)
 
 > **Ringkasan Jujur:**  
-> - **Seluruh komponen lokal & integrasi end-to-end Anggota 1, 2, dan 3 sudah SELESAI (100% terverifikasi jalan bersama).**  
-> - **Yang BELUM selesai (PR Utama Tim):** **Deployment ke Azure Cloud** (ADLS Gen2, ADF, Azure Functions Data, Azure Functions Prediksi, Azure Static Web Apps + CORS produksi) serta **4 tanda tangan keputusan governance data** dan **1 perbaikan QA kode provinsi Kepulauan Riau**.
+> - **Seluruh komponen lokal & integrasi end-to-end Anggota 1, 2, dan 3 sudah SELESAI (100% terverifikasi jalan bersama) + GitHub Actions CI aktif (3 job: `pytest`, `validate-gold`, `frontend-build`).**  
+> - **Progres Azure Cloud:** Infrastruktur data cloud (ADLS Gen2 `stgprojectcloud` 5 container, Synapse `ws-projectcloud`, Spark Pool `sparkpc`, Key Vault `kv-projectcloud`, dan ADF `adf-projectcloud` di region `France Central`) **sudah di-provision** di Azure.  
+> - **Yang BELUM selesai (PR Utama Tim):** Deploy **Consumption API (`app-consumption`)**, **ML Prediction Functions (`azure_prediction_api`)**, **Azure Static Web Apps (`frontend/`)** + CORS produksi, serta **4 tanda tangan keputusan governance data** dan **1 perbaikan QA kode provinsi Kepulauan Riau**.
 
 | Anggota | Peran | Letak Folder / File Utama | Apa yang Sudah Dilakukan | Status Lokal | Status Azure Cloud |
 |---|---|---|---|---|---|
-| **Anggota 1** | Data Engineer & Cloud Engineer | `data/gold/`, `data/audit/`, `data/metadata/`, `scripts/`, `libs/`, `docs/*.md` | Akuisisi & audit data (BI, BPS, Tapera), pipeline Raw→Silver→Gold (Parquet snappy), 10 tabel Gold tervalidasi (**124 PASS / 4 WARN / 0 FAIL**), kamus data, dan API lokal read-only (`scripts/gold_api.py`, 14 rute). | **Selesai** | **Sebagian** *(ADLS Gen2 + Synapse Spark + ADF factory + trigger harian sudah deployed, tetapi pipeline full Bronze→Silver→Gold **belum pernah dieksekusi di Azure** — container `bronze`/`silver`/`gold` masih kosong dan trigger `TR_Daily_Refresh` berstatus `Stopped`; Azure Functions Data & CI/CD belum)* |
-| **Anggota 2** | Data Analyst & Frontend Developer | `analysis/`, `frontend/`, `docs/anggota_2/` | EDA 10 tabel Gold + uji anti-fanout (6/6 PASS), katalog 25 KPI & 4 kuadran kebijakan 38 provinsi, website dashboard interaktif 5 modul + modal Audit Governance (`React + TypeScript + Vite + Tailwind + Recharts`), integrasi live ke Gold API & Prediction API Anggota 3 (uji 3 layanan **ALL PASS**), serta konfigurasi `staticwebapp.config.json`. | **Selesai** | **Siap Deploy** *(menunggu URL Azure Functions Anggota 1 & 3)* |
-| **Anggota 3** | Data Scientist & Backend/ML Engineer | `ml/`, `models/ihpr/`, `data/ml/`, `prediction_api/`, `azure_prediction_api/`, `tests/` | Dataset builder & feature engineering (8 fitur bersih, 17 kota BI), training & seleksi model *expanding-window CV* (champion `Ridge_a1` h=1, `Ridge_a10` h=2 & h=4), evaluasi vs Naive Persistence, deteksi drift & monitoring retraining, retraining walk-forward multi-siklus (5 origin quarter 2024Q3–2025Q3, artefak parquet + ORC, tanpa auto-promosi), FastAPI `prediction_api/` (`:8081`), adapter Azure Functions Python v2 (`azure_prediction_api/`), dan suite unit test (`tests/`). | **Selesai** | **Belum** *(terkemas di `azure_prediction_api/`, belum deploy ke Azure)* |
+| **Anggota 1** | Data Engineer & Cloud Engineer | `data/gold/`, `data/audit/`, `data/metadata/`, `scripts/`, `libs/`, `adf/`, `synapse/`, `config/`, `.github/workflows/ci.yml`, `docs/*.md` | Akuisisi reproducible 33 sumber (BI, BPS, Tapera), pipeline Raw→Silver→Gold (Parquet snappy), 10 tabel Gold tervalidasi (**124 PASS / 4 WARN / 0 FAIL**), kamus data, Gold API lokal (`scripts/gold_api.py`, 14 rute), CI/CD, dan provisioning Azure (`ADLS Gen2`, `Synapse`, `Spark Pool`, `Key Vault`, `ADF` di `France Central`). | **Selesai** | **Infra Data Provisioned** *(tinggal deploy Consumption API `app-consumption` & run pipeline ADF; pipeline full Bronze→Silver→Gold belum pernah dieksekusi di Azure — container `bronze`/`silver`/`gold` masih kosong)* |
+| **Anggota 2** | Data Analyst & Frontend Developer | `analysis/`, `frontend/`, `docs/anggota_2/` | EDA 10 tabel Gold + uji anti-fanout (6/6 PASS), katalog 25 KPI & 4 kuadran kebijakan 38 provinsi, website dashboard interaktif 5 modul + modal Audit Governance (`React + TypeScript + Vite + Tailwind + Recharts`), integrasi live ke Gold API & Prediction API Anggota 3 (uji 3 layanan **ALL PASS**), diagram arsitektur end-to-end, serta konfigurasi `staticwebapp.config.json`. | **Selesai** | **Siap Deploy** *(menunggu URL Azure Functions Anggota 1 & 3)* |
+| **Anggota 3** | Data Scientist & Backend/ML Engineer | `ml/`, `models/ihpr/`, `data/ml/`, `prediction_api/`, `azure_prediction_api/`, `tests/` | Dataset builder & feature engineering (8 fitur bersih, 17 kota BI), training & seleksi model *expanding-window CV* (champion `Ridge_a1` h=1, `Ridge_a10` h=2 & h=4), evaluasi vs Naive Persistence, deteksi drift & monitoring retraining, FastAPI `prediction_api/` (`:8081`), adapter Azure Functions Python v2 (`azure_prediction_api/`), retraining walk-forward multi-siklus (5 origin quarter 2024Q3–2025Q3, artefak parquet + ORC, tanpa auto-promosi), dan suite unit test (`tests/`). | **Selesai** | **Terkemas (`azure_prediction_api/`)** *(belum deploy ke Azure Functions)* |
 
+---
+
+## 1.1 Diagram Arsitektur Sistem End-to-End
+
+Visualisasi lengkap alur sistem dari akuisisi sumber data hingga lapisan layanan API, dashboard interaktif, dan infrastruktur Microsoft Azure (`France Central`):
+
+![Arsitektur End-to-End IHMI](docs/anggota_2/figures/arsitektur_end_to_end_ihmi.jpg)
+
+*(Dihasilkan secara reproducible melalui [analysis/generate_architecture_diagram.py](analysis/generate_architecture_diagram.py).)*
 ---
 
 ## 2. Daftar PR & Hal Urgent (Prioritas Tim Berikutnya)
 
-### Prioritas 1 — URGENT (Deployment Azure Cloud & CORS)
-1. **[Anggota 1 — Cloud Data]** Deploy `scripts/gold_api.py` (inti `route(method, path, params)`) ke **Azure Functions** + migrasi storage Parquet ke **ADLS Gen2** / orkestrasi **Azure Data Factory** (lihat [docs/person_1_completion_report.md](docs/person_1_completion_report.md)).
+### Prioritas 1 — URGENT (Deployment Layer Aplikasi ke Azure & CORS)
+1. **[Anggota 1 — Cloud Consumption API]** Infrastruktur data (`ADLS Gen2`, `Synapse`, `ADF`, `Key Vault`) sudah ter-provision di `France Central`; langkah berikutnya adalah menjalankan uji pipeline ADF end-to-end serta men-deploy `scripts/gold_api.py` (`route()`) ke **Azure Functions (`app-consumption`)** (lihat [docs/cloud_architecture.md](docs/cloud_architecture.md)).
 2. **[Anggota 3 — Cloud ML API]** Deploy bundle `azure_prediction_api/` (`stage_bundle.py`) ke **Azure Functions Python v2** dengan versi runtime tepat `scikit-learn==1.9.1` sesuai `azure_prediction_api/requirements.txt`.
 3. **[Anggota 1 & 3 — CORS Produksi]** Saat ini baik `scripts/gold_api.py` maupun `prediction_api/app.py` **belum menyertakan header/middleware CORS** *(di lokal ditangani oleh Vite proxy)*. Sebelum disambung ke frontend cloud, aktifkan **CORS** di Azure Portal Function App (atau tambahkan `CORSMiddleware` di FastAPI) untuk origin domain Azure Static Web Apps.
 4. **[Anggota 2 — Cloud Frontend]** Deploy folder `frontend/` ke **Azure Static Web Apps** (App location: `frontend`, Output location: `dist`, routing sudah siap via `frontend/public/staticwebapp.config.json`) lalu isi environment variable `VITE_DATA_API_URL` dan `VITE_PREDICT_API_URL`.
@@ -52,16 +62,21 @@ ProjectCloud/
 │   ├── metadata/                      #   Source registry & checksum raw
 │   └── ml/                            #   [Anggota 3] Dataset fitur ML, model_metrics.json, drift/retraining report, grafik evaluasi
 │
-├── scripts/                           # [Anggota 1] Pipeline data Raw->Silver->Gold, validator kontrak, & Gold API lokal (gold_api.py)
+├── scripts/                           # [Anggota 1] Pipeline Raw->Silver->Gold, akuisisi BPS/BI/Tapera, validator, provisioning Azure, & Gold API lokal
 ├── libs/                              # [Anggota 1] JAR Delta Lake (hanya diperlukan bila menjalankan ulang pipeline PySpark penuh)
+├── adf/                               # [Anggota 1] Artefak Azure Data Factory (factory, 4 pipeline, 3 dataset, linked service ADLS, trigger harian)
+├── synapse/                           # [Anggota 1] 4 notebook Azure Synapse Spark (bronze ingest/verify, silver build, gold build)
+├── config/                            # [Anggota 1] Konfigurasi cloud non-secret (`cloud.json`: storage account, data root, container map)
+├── .github/workflows/                 # [Tim] GitHub Actions CI (`ci.yml`: `pytest`, `validate-gold`, `frontend-build`)
 │
-├── analysis/                          # [Anggota 2] Skrip eksplorasi data, kalkulasi KPI, ekspor agregat & uji integrasi E2E
+├── analysis/                          # [Anggota 2] Skrip eksplorasi data, kalkulasi KPI, ekspor agregat, generator diagram, & uji integrasi E2E
 │   ├── verify_api_live.py             #   Tahap 1: uji HTTP live 12 endpoint Gold API
 │   ├── eda_gold_layer.py              #   Tahap 2: EDA menyeluruh 10 tabel Gold + uji anti-fanout
 │   ├── compute_indicators.py          #   Tahap 3: kalkulasi 25 KPI, momentum 17 kota, & 4 kuadran 38 provinsi
 │   ├── export_dashboard_aggregates.py #   Tahap 4: ekspor agregat JSON terverifikasi untuk frontend
 │   ├── verify_stage5_integration.py   #   Tahap 5: uji E2E Gold API <-> Vite Proxy <-> Frontend
 │   ├── verify_full_integration_3services.py # Uji live 3 layanan sekaligus (Gold + ML + Frontend)
+│   ├── generate_architecture_diagram.py     # Generator diagram arsitektur sistem end-to-end (.jpg 300 DPI)
 │   └── outputs/                       #   Output JSON terstruktur hasil EDA, indikator Tahap 3, & bukti uji 3 layanan
 │
 ├── frontend/                          # [Anggota 2] Website Dashboard Interaktif (React 18 + TypeScript + Vite 6 + Tailwind v4 + Recharts)
@@ -81,11 +96,15 @@ ProjectCloud/
 │
 ├── docs/                              # [Tim] Seluruh dokumentasi proyek — lihat indeks lengkap di docs/README.md
 │   ├── README.md                      #   Indeks master dokumentasi Anggota 1, 2, dan 3
-│   ├── anggota_2/                     #   Laporan lengkap Tahap 1–5 Anggota 2, kontrak API prediksi, & laporan integrasi 3 layanan
+│   ├── cloud_architecture.md          #   Arsitektur & panduan deployment Azure (ADLS Gen2, Synapse, ADF, Key Vault)
+│   ├── cloud_templates/               #   Template JSON linked service Azure bebas secret
+│   ├── anggota_2/                     #   Laporan Tahap 1–5 Anggota 2, kontrak API prediksi, laporan integrasi, & diagram arsitektur
 │   ├── penyajian_tim/                  #   Deck presentasi tim 16 slide + naskah pembicara + simulasi Tanya Jawab
 │   └── *.md                           #   Handoff Anggota 2 & 3, kamus data Gold, desain & audit Silver/Gold (Anggota 1)
 │
 ├── Tujuan.md                          # Ringkasan visi & 3 fokus bisnis/sosial proyek
+├── Laporan Akhir.md                   # Draft bab latar belakang & teori laporan akhir tim (+ versi PDF)
+├── pytest.ini                         # Konfigurasi pythonpath pytest untuk CI & lokal
 ├── requirements.txt                   # Dependensi inti Python data layer (pandas, pyarrow, numpy)
 ├── requirements-api.txt               # Dependensi Python Prediction API lokal (fastapi, uvicorn, pydantic, scikit-learn, joblib)
 ├── requirements-pipeline.txt          # Dependensi opsional pipeline penuh (pyspark)

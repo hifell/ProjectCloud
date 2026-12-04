@@ -19,7 +19,9 @@ karena direferensikan langsung oleh skrip validator dan pipeline di `scripts/` d
 
 ## 2. Dokumentasi Anggota 1 — Data Engineering (Raw → Bronze → Silver → Gold)
 
-- **Ringkasan & Panduan Pipeline:**
+- **Ringkasan, Arsitektur Cloud & Panduan Pipeline:**
+  - [cloud_architecture.md](cloud_architecture.md) — Arsitektur Azure Cloud (ADLS Gen2 5 container, Synapse Spark `sparkpc`, ADF, Key Vault, Consumption API) di region `France Central`
+  - `cloud_templates/` — Template linked service Azure (`LS_Synapse_Spark.json`) tanpa secret
   - [person_1_completion_report.md](person_1_completion_report.md) — Ringkasan penyelesaian Anggota 1 & item deferred ke Azure cloud
   - [local_pipeline_guide.md](local_pipeline_guide.md) — Cara menjalankan pipeline lokal, idempotensi, backup
   - [local_pipeline_test_report.md](local_pipeline_test_report.md) — Laporan pengujian pipeline end-to-end
@@ -46,6 +48,7 @@ Seluruh dokumen kerja Anggota 2 tersusun rapi di subfolder [anggota_2/](anggota_
 - [anggota_2/laporan_tahap_4_frontend_dashboard.md](anggota_2/laporan_tahap_4_frontend_dashboard.md) — Arsitektur frontend website & 5 modul dashboard
 - [anggota_2/laporan_tahap_5_integrasi_api.md](anggota_2/laporan_tahap_5_integrasi_api.md) — Integrasi API Gold & Prediksi, uji E2E, kesiapan Azure Static Web Apps
 - [anggota_2/laporan_integrasi_dashboard_ml.md](anggota_2/laporan_integrasi_dashboard_ml.md) — Laporan uji live 3 layanan sekaligus (Gold + ML + Frontend)
+- [anggota_2/figures/arsitektur_end_to_end_ihmi.jpg](anggota_2/figures/arsitektur_end_to_end_ihmi.jpg) — Diagram arsitektur sistem end-to-end (Lokal hingga Azure Cloud)
 
 ---
 
@@ -58,3 +61,9 @@ Dokumentasi ML & Prediction API tersimpan berdekatan dengan artefak ML dan adapt
 - [../data/ml/model_summary.md](../data/ml/model_summary.md) — Ringkasan training, perbandingan model, evaluasi final test vs Naive Persistence
 - [../data/ml/retraining_summary.md](../data/ml/retraining_summary.md) — Ringkasan evaluasi drift & rekomendasi retraining
 - [../data/ml/retraining_cycles/cycles_summary.md](../data/ml/retraining_cycles/cycles_summary.md) — Ringkasan retraining walk-forward multi-siklus (5 origin quarter, metrik per siklus per horizon)
+
+---
+
+## 5. Dokumen Laporan Akhir Tim
+
+- [../Laporan Akhir.md](../Laporan%20Akhir.md) & `../FinalProject_2026ganjil_Background-Theory_A_6.pdf` — Draft bab latar belakang & teori laporan akhir tim.

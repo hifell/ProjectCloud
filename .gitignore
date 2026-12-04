@@ -57,3 +57,6 @@ frontend/dist/
 frontend-public/node_modules/
 frontend-public/dist/
 *.tsbuildinfo
+
+# Office temporary lock files
+~$*
