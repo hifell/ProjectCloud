@@ -54,4 +54,6 @@ Thumbs.db
 # Frontend build & dependencies
 frontend/node_modules/
 frontend/dist/
+frontend-public/node_modules/
+frontend-public/dist/
 *.tsbuildinfo

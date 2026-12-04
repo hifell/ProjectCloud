@@ -18,6 +18,7 @@ from prediction_api.schemas import (
     MonitoringResponse,
     PredictRequest,
     PredictResponse,
+    RetrainingCyclesResponse,
 )
 from prediction_api.service import ArtifactUnavailableError, ForecastService, ValidationFailure
 
@@ -73,6 +74,10 @@ def create_app(settings: ApiSettings | None = None) -> FastAPI:
     @app.get("/forecast/monitoring", response_model=MonitoringResponse)
     async def forecast_monitoring() -> MonitoringResponse:
         return service.get_monitoring()
+
+    @app.get("/forecast/retraining-cycles", response_model=RetrainingCyclesResponse)
+    async def forecast_retraining_cycles() -> RetrainingCyclesResponse:
+        return service.get_retraining_cycles()
 
     return app
 

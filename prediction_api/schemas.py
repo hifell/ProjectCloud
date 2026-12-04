@@ -97,3 +97,45 @@ class MonitoringResponse(BaseModel):
     service: str
     actual_observations: dict[str, Any]
     simulations_and_dry_runs: dict[str, Any]
+
+
+class RetrainingCycleMetric(BaseModel):
+    """Metric hasil evaluasi satu horizon dalam satu siklus walk-forward retraining."""
+
+    horizon: int
+    selected_config_id: str
+    challenger_mae: float | None = None
+    naive_mae: float | None = None
+    beats_naive_baseline: bool | None = None
+    n_eval: int | None = None
+
+
+class RetrainingCycle(BaseModel):
+    """Satu siklus walk-forward retraining beserta metrik per horizon."""
+
+    cycle_origin: str
+    n_horizons_evaluated: int
+    metrics: list[RetrainingCycleMetric] = Field(default_factory=list)
+
+
+class RetrainingHorizonAggregate(BaseModel):
+    """Agregat lintas siklus untuk satu horizon (challenger vs naive)."""
+
+    horizon: int
+    n_cycles: int
+    mean_challenger_mae: float | None = None
+    mean_naive_mae: float | None = None
+    n_cycles_beating_naive: int | None = None
+
+
+class RetrainingCyclesResponse(BaseModel):
+    """Response schema for GET /forecast/retraining-cycles (bukti walk-forward multi-siklus)."""
+
+    available: bool
+    generated_at_utc: str | None = None
+    n_cycles: int = 0
+    origins: list[str] = Field(default_factory=list)
+    champion_untouched: bool | None = None
+    auto_promoted: bool | None = None
+    by_horizon: list[RetrainingHorizonAggregate] = Field(default_factory=list)
+    cycles: list[RetrainingCycle] = Field(default_factory=list)

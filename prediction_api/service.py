@@ -18,6 +18,7 @@ from prediction_api.config import (
     FORECAST_UNIT,
     INDEX_BASE,
     MODEL_FEATURE_COLS,
+    RETRAINING_CYCLES_ARTIFACT_REL_PATH,
     VALID_BUILDING_TYPES,
     VALID_HORIZONS,
     ApiSettings,
@@ -30,6 +31,10 @@ from prediction_api.schemas import (
     MonitoringResponse,
     PredictRequest,
     PredictResponse,
+    RetrainingCycle,
+    RetrainingCycleMetric,
+    RetrainingCyclesResponse,
+    RetrainingHorizonAggregate,
 )
 
 logger = logging.getLogger("prediction_api.service")
@@ -95,6 +100,85 @@ class ForecastService:
             return json.loads(path.read_text(encoding="utf-8"))
         except Exception as exc:
             raise ArtifactUnavailableError(f"Gagal membaca artefak {filename}: {exc}") from exc
+
+    def get_retraining_cycles(self) -> RetrainingCyclesResponse:
+        """Serve the multi-cycle walk-forward retraining evidence (read-only, never raises).
+
+        Mengembalikan ``available=False`` dengan koleksi kosong bila artefak
+        ``retraining_cycles/cycles_summary.json`` tidak ada atau tidak terbaca, sehingga
+        endpoint tidak pernah menghasilkan HTTP 500.
+        """
+        path = self.settings.ml_data_dir / RETRAINING_CYCLES_ARTIFACT_REL_PATH
+        if not path.exists():
+            logger.warning("Artefak siklus retraining tidak ditemukan: %s", path.as_posix())
+            return RetrainingCyclesResponse(available=False)
+
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            logger.warning("Gagal membaca artefak siklus retraining: %s", exc)
+            return RetrainingCyclesResponse(available=False)
+
+        by_horizon_raw = raw.get("by_horizon") or {}
+        by_horizon: list[RetrainingHorizonAggregate] = []
+        for h_key, h_val in by_horizon_raw.items():
+            try:
+                h_int = int(h_key)
+            except (TypeError, ValueError):
+                continue
+            by_horizon.append(
+                RetrainingHorizonAggregate(
+                    horizon=h_int,
+                    n_cycles=int(h_val.get("n_cycles", 0) or 0),
+                    mean_challenger_mae=h_val.get("mean_challenger_mae"),
+                    mean_naive_mae=h_val.get("mean_naive_mae"),
+                    n_cycles_beating_naive=h_val.get("n_cycles_beating_naive"),
+                )
+            )
+        by_horizon.sort(key=lambda a: a.horizon)
+
+        # horizon_metrics adalah daftar datar (satu baris per origin x horizon)
+        metrics_by_origin: dict[str, list[RetrainingCycleMetric]] = {}
+        for row in raw.get("horizon_metrics") or []:
+            origin = str(row.get("cycle_origin", ""))
+            metric = RetrainingCycleMetric(
+                horizon=int(row.get("horizon", 0) or 0),
+                selected_config_id=str(row.get("selected_config_id", "")),
+                challenger_mae=row.get("challenger_mae"),
+                naive_mae=row.get("naive_mae"),
+                beats_naive_baseline=row.get("beats_naive_baseline"),
+                n_eval=row.get("n_eval"),
+            )
+            metrics_by_origin.setdefault(origin, []).append(metric)
+
+        cycles: list[RetrainingCycle] = []
+        for c in raw.get("cycles") or []:
+            origin = str(c.get("cycle_origin", ""))
+            metrics = metrics_by_origin.get(origin, [])
+            metrics.sort(key=lambda m: m.horizon)
+            cycles.append(
+                RetrainingCycle(
+                    cycle_origin=origin,
+                    n_horizons_evaluated=int(c.get("n_horizons_evaluated", len(metrics)) or 0),
+                    metrics=metrics,
+                )
+            )
+        cycles.sort(key=lambda c: c.cycle_origin)
+
+        origins = [str(o) for o in (raw.get("origins") or [])]
+        if not origins:
+            origins = [c.cycle_origin for c in cycles]
+
+        return RetrainingCyclesResponse(
+            available=True,
+            generated_at_utc=raw.get("generated_at_utc"),
+            n_cycles=int(raw.get("n_cycles", len(cycles)) or 0),
+            origins=origins,
+            champion_untouched=raw.get("champion_untouched"),
+            auto_promoted=raw.get("auto_promoted"),
+            by_horizon=by_horizon,
+            cycles=cycles,
+        )
 
     def get_health(self) -> tuple[int, HealthResponse]:
         """Verify all champion models load cleanly and feature dataset is readable."""

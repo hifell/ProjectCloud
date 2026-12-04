@@ -378,6 +378,40 @@ export interface MonitoringApiResponse {
   }
 }
 
+export interface RetrainingCycleMetric {
+  horizon: number
+  selected_config_id: string
+  challenger_mae: number | null
+  naive_mae: number | null
+  beats_naive_baseline: boolean | null
+  n_eval: number | null
+}
+
+export interface RetrainingCycle {
+  cycle_origin: string
+  n_horizons_evaluated: number
+  metrics: RetrainingCycleMetric[]
+}
+
+export interface RetrainingHorizonAggregate {
+  horizon: number
+  n_cycles: number
+  mean_challenger_mae: number | null
+  mean_naive_mae: number | null
+  n_cycles_beating_naive: number | null
+}
+
+export interface RetrainingCyclesApiResponse {
+  available: boolean
+  generated_at_utc: string | null
+  n_cycles: number
+  origins: string[]
+  champion_untouched: boolean | null
+  auto_promoted: boolean | null
+  by_horizon: RetrainingHorizonAggregate[]
+  cycles: RetrainingCycle[]
+}
+
 export interface MultiHorizonForecastBundle {
   mode: 'live' | 'contract_preview'
   geography_code: string
@@ -387,4 +421,5 @@ export interface MultiHorizonForecastBundle {
   forecasts: PredictApiResponse[]
   modelInfo: ModelInfoApiResponse
   monitoring: MonitoringApiResponse | null
+  retrainingCycles: RetrainingCyclesApiResponse | null
 }

@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   Cpu,
   Info,
+  RefreshCw,
   ShieldAlert,
   Sparkles,
 } from 'lucide-react'
@@ -91,6 +92,7 @@ export function PredictPage({ bundle, goldOnline, predictOnline }: PredictPagePr
 
   const focusForecast = activeForecasts[activeForecasts.length - 1]
   const sourceOriginPeriod = focusForecast?.source_period ?? '2026Q3'
+  const retrainingCycles = forecastBundle?.retrainingCycles ?? null
 
   const chartData = useMemo(() => {
     const histMap = new Map(historical.map((r) => [r.period, r.index_value]))
@@ -134,7 +136,8 @@ export function PredictPage({ bundle, goldOnline, predictOnline }: PredictPagePr
             <p className="mt-0.5 opacity-90">
               Base URL: <code>{apiInfo.predictApiBase}</code> · Endpoint:{' '}
               <code>POST /forecast/predict</code>, <code>GET /forecast/model-info</code>,{' '}
-              <code>GET /forecast/monitoring</code> · Target:{' '}
+              <code>GET /forecast/monitoring</code>,{' '}
+              <code>GET /forecast/retraining-cycles</code> · Target:{' '}
               <strong>Indeks IHPR (2018=100), bukan Rupiah</strong>.
             </p>
           </div>
@@ -527,6 +530,161 @@ export function PredictPage({ bundle, goldOnline, predictOnline }: PredictPagePr
             menampilkan status aktual <strong>Feature Drift</strong>,{' '}
             <strong>Performance Monitoring</strong>, dan{' '}
             <strong>Rekomendasi Retraining</strong> secara live.
+          </div>
+        )}
+      </div>
+
+      {/* Multi-Siklus Walk-Forward Retraining (GET /forecast/retraining-cycles) */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div className="flex items-center gap-2">
+            <RefreshCw className="w-4 h-4 text-indigo-600" />
+            <h3 className="text-sm font-bold text-slate-900">
+              Bukti Walk-Forward Retraining Multi-Siklus (`GET /forecast/retraining-cycles`)
+            </h3>
+          </div>
+          <span className="text-[11px] text-slate-500">
+            {retrainingCycles?.available
+              ? `Live dari Prediction API · ${retrainingCycles.n_cycles} siklus · ${retrainingCycles.origins.join(', ')}`
+              : 'Tersedia saat Prediction API (:8081 / Azure Functions) berjalan'}
+          </span>
+        </div>
+
+        {retrainingCycles?.available ? (
+          <div className="space-y-4">
+            {/* Catatan eksplisit: Champion tidak dipromosikan otomatis */}
+            <div className="flex items-start gap-2 text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl px-3.5 py-2">
+              <ShieldAlert className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <span>
+                <strong>Champion TIDAK dipromosikan otomatis.</strong>{' '}
+                <code>champion_untouched={String(retrainingCycles.champion_untouched)}</code> ·{' '}
+                <code>auto_promoted={String(retrainingCycles.auto_promoted)}</code> — seluruh{' '}
+                {retrainingCycles.n_cycles} siklus di bawah adalah{' '}
+                <strong>walk-forward</strong> (train di origin, evaluasi pada periode berikutnya),
+                bukan hasil tuning pada test set. Winner tiap siklus tetap memerlukan persetujuan
+                manual; tidak ada model yang menggantikan Champion.
+                {retrainingCycles.generated_at_utc && (
+                  <> · Dibuat: <code>{retrainingCycles.generated_at_utc}</code></>
+                )}
+              </span>
+            </div>
+
+            {/* Tabel 1: agregat per horizon */}
+            <div>
+              <h4 className="text-xs font-bold text-slate-700 mb-1.5">
+                Tabel 1 — Agregat per Horizon (rata-rata lintas siklus)
+              </h4>
+              <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <tr>
+                      <th className="px-3 py-2 font-semibold">Horizon</th>
+                      <th className="px-3 py-2 font-semibold text-right">Jumlah Siklus</th>
+                      <th className="px-3 py-2 font-semibold text-right">MAE Challenger</th>
+                      <th className="px-3 py-2 font-semibold text-right">MAE Naive</th>
+                      <th className="px-3 py-2 font-semibold text-right">Siklus Menang vs Naive</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {retrainingCycles.by_horizon.map((h) => (
+                      <tr key={h.horizon} className="hover:bg-slate-50">
+                        <td className="px-3 py-2.5 font-semibold text-slate-700">h={h.horizon}</td>
+                        <td className="px-3 py-2.5 text-right tabular-nums text-slate-700">
+                          {h.n_cycles}
+                        </td>
+                        <td className="px-3 py-2.5 text-right tabular-nums font-bold text-indigo-700">
+                          {fmtNum(h.mean_challenger_mae ?? 0, 4)}
+                        </td>
+                        <td className="px-3 py-2.5 text-right tabular-nums text-slate-500">
+                          {fmtNum(h.mean_naive_mae ?? 0, 4)}
+                        </td>
+                        <td className="px-3 py-2.5 text-right tabular-nums font-medium text-emerald-700">
+                          {h.n_cycles_beating_naive ?? 0} / {h.n_cycles}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Tabel 2: detail per siklus x horizon */}
+            <div>
+              <h4 className="text-xs font-bold text-slate-700 mb-1.5">
+                Tabel 2 — Detail per Siklus &times; Horizon (walk-forward)
+              </h4>
+              <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <tr>
+                      <th className="px-3 py-2 font-semibold">Origin</th>
+                      <th className="px-3 py-2 font-semibold">Horizon</th>
+                      <th className="px-3 py-2 font-semibold">Config</th>
+                      <th className="px-3 py-2 font-semibold text-right">MAE Challenger</th>
+                      <th className="px-3 py-2 font-semibold text-right">MAE Naive</th>
+                      <th className="px-3 py-2 font-semibold">vs Naive</th>
+                      <th className="px-3 py-2 font-semibold text-right">n_eval</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {retrainingCycles.cycles.flatMap((c) =>
+                      c.metrics.map((m) => (
+                        <tr key={`${c.cycle_origin}-${m.horizon}`} className="hover:bg-slate-50">
+                          <td className="px-3 py-2.5 font-mono font-semibold text-slate-900">
+                            {c.cycle_origin}
+                          </td>
+                          <td className="px-3 py-2.5 font-semibold text-slate-700">h={m.horizon}</td>
+                          <td className="px-3 py-2.5 font-mono text-[11px] text-slate-700">
+                            {m.selected_config_id}
+                          </td>
+                          <td className="px-3 py-2.5 text-right tabular-nums font-bold text-indigo-700">
+                            {fmtNum(m.challenger_mae ?? 0, 4)}
+                          </td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-slate-500">
+                            {fmtNum(m.naive_mae ?? 0, 4)}
+                          </td>
+                          <td className="px-3 py-2.5">
+                            {m.beats_naive_baseline ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">
+                                <CheckCircle2 className="w-3 h-3" /> Menang
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-semibold">
+                                <Info className="w-3 h-3" /> Kalah
+                              </span>
+                            )}
+                          </td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-slate-700">
+                            {m.n_eval ?? '—'}
+                          </td>
+                        </tr>
+                      )),
+                    )}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-[11px] text-slate-500">
+                MAE dihitung pada data di luar origin (out-of-sample walk-forward). Baris di atas
+                adalah output evaluasi pipeline ML, bukan forecast per kota — nilai ini mengikuti
+                benchmark naive persistence pada horizon yang sama.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600">
+            {forecastBundle?.mode === 'live' ? (
+              <>
+                Artefak bukti walk-forward retraining (<code>data/ml/retraining_cycles/cycles_summary.json</code>)
+                tidak tersedia di Prediction API saat ini, sehingga tabel siklus tidak ditampilkan.
+                Tidak ada angka nol tebakan di sini.
+              </>
+            ) : (
+              <>
+                Jalankan layanan prediksi Anggota 3 (<code>python -m prediction_api.app --port 8081</code>{' '}
+                atau set <code>VITE_PREDICT_API_URL</code> ke URL Azure Functions Anggota 3) untuk
+                menampilkan tabel bukti walk-forward retraining multi-siklus secara live.
+              </>
+            )}
           </div>
         )}
       </div>

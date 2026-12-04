@@ -32,6 +32,10 @@ CORE_REQUIRED_NUM_COLS: tuple[str, ...] = (
 
 INDEX_BASE = "2018=100"
 FORECAST_UNIT = "IHPR index points (base 2018=100, not IDR)"
+# Ringkasan bukti walk-forward retraining multi-siklus, relatif terhadap ``ml_data_dir``.
+# Lokal: data/ml/retraining_cycles/cycles_summary.json
+# Azure Functions: <app_root>/data/ml/retraining_cycles/cycles_summary.json
+RETRAINING_CYCLES_ARTIFACT_REL_PATH = Path("retraining_cycles") / "cycles_summary.json"
 BI_PROVENANCE_TEMPLATE = (
     "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), "
     "dataset vintage {vintage} (observasi seri bersih terakhir: {source_period})"

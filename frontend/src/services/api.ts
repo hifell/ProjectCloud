@@ -10,6 +10,7 @@ import type {
   PredictHealthResponse,
   PriceGrowthRow,
   PriceIndexRow,
+  RetrainingCyclesApiResponse,
   SupplyProjectRow,
   Vintage,
 } from '../types/housing'
@@ -268,6 +269,20 @@ const REGISTRY_PREVIEW_MODEL_INFO: ModelInfoApiResponse = {
   ],
 }
 
+export async function fetchRetrainingCycles(): Promise<RetrainingCyclesApiResponse | null> {
+  if (!PREDICT_API_BASE) return null
+  try {
+    return await fetchJsonWithTimeout<RetrainingCyclesApiResponse>(
+      `${PREDICT_API_BASE}/forecast/retraining-cycles`,
+      undefined,
+      6000,
+    )
+  } catch {
+    // Prediction API tidak terjangkau / endpoint tidak tersedia.
+    return null
+  }
+}
+
 export async function fetchMultiHorizonForecast(params: {
   geographyCode: string
   area: string
@@ -281,7 +296,7 @@ export async function fetchMultiHorizonForecast(params: {
 
   if (predictOnline && PREDICT_API_BASE) {
     try {
-      const [forecasts, modelInfo, monitoring] = await Promise.all([
+      const [forecasts, modelInfo, monitoring, retrainingCycles] = await Promise.all([
         Promise.all(
           horizons.map((h) =>
             fetchJsonWithTimeout<PredictApiResponse>(
@@ -303,6 +318,7 @@ export async function fetchMultiHorizonForecast(params: {
         fetchJsonWithTimeout<MonitoringApiResponse>(`${PREDICT_API_BASE}/forecast/monitoring`).catch(
           () => null,
         ),
+        fetchRetrainingCycles(),
       ])
 
       return {
@@ -314,6 +330,7 @@ export async function fetchMultiHorizonForecast(params: {
         forecasts,
         modelInfo,
         monitoring,
+        retrainingCycles,
       }
     } catch {
       // Fallback to contract preview below
@@ -374,6 +391,7 @@ export async function fetchMultiHorizonForecast(params: {
     forecasts,
     modelInfo: REGISTRY_PREVIEW_MODEL_INFO,
     monitoring: null,
+    retrainingCycles: null,
   }
 }
 

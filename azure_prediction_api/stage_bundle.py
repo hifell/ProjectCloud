@@ -32,6 +32,11 @@ REQUIRED_ML_DATA_FILES = (
     "retraining_report.json",
 )
 
+# Nested ML runtime artifacts, expressed relative to ``data/ml/``.
+REQUIRED_ML_DATA_NESTED_FILES = (
+    ("retraining_cycles", "cycles_summary.json"),
+)
+
 ADAPTER_FILES = (
     "function_app.py",
     "host.json",
@@ -108,6 +113,16 @@ def stage_bundle(
             raise FileNotFoundError(f"Missing ML runtime file: {src}")
         shutil.copy2(src, ml_dst / fname)
         copied_files.append(f"data/ml/{fname}")
+
+    # 4b. Copy nested ML runtime artifacts (e.g. retraining_cycles/cycles_summary.json)
+    for rel_dir, fname in REQUIRED_ML_DATA_NESTED_FILES:
+        src = ml_data_src_dir / rel_dir / fname
+        if not src.exists():
+            raise FileNotFoundError(f"Missing ML runtime file: {src}")
+        nested_dst = ml_dst / rel_dir
+        nested_dst.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, nested_dst / fname)
+        copied_files.append(f"data/ml/{rel_dir}/{fname}")
 
     # 5. Add .funcignore to keep local artifacts clean during zip deploy
     funcignore = output_dir / ".funcignore"
