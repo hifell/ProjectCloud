@@ -518,6 +518,6 @@ Kandidat resmi yang **belum terverifikasi / belum diunduh**:
 
 ## 11. Kesimpulan
 
-Data **sudah cukup** untuk membangun dan mendemonstrasikan: dashboard indeks harga regional (18 kota), perbandingan antarkota dan tipe rumah, pipeline ingestion otomatis (Bronze-Silver-Gold Delta di ADLS/Spark/ADF), aplikasi web dengan Azure Function API, serta model forecasting indeks harga dengan 3 siklus retraining walk-forward.
+Data **sudah cukup** untuk membangun dan mendemonstrasikan: dashboard indeks harga regional (18 kota), perbandingan antarkota dan tipe rumah, pipeline ingestion otomatis (Bronze-Silver-Gold Delta di ADLS/Spark/ADF), aplikasi web dengan API analitik (API Gold dan API Prediksi berjalan lokal; adapter Azure Functions sudah disiapkan tetapi belum ter-deploy ke subscription), serta model forecasting indeks harga dengan 5 siklus retraining walk-forward multi-origin (`ml/retraining_cycles.py`, artefak parquet/ORC di `data/ml/retraining_cycles/`; tidak ada model yang dipromosikan otomatis). Yang berjalan di sisi cloud baru sebatas artefak yang ter-deploy: pipeline ADF dan notebook Synapse belum pernah dieksekusi, sehingga container `bronze`, `silver`, dan `gold` di ADLS masih kosong.
 
 Data **belum cukup** untuk: fitur Housing Conditions (backlog/kelayakan), indikasi supply Developer Market Insights, affordability index, dan prediksi harga rumah individual. Fitur-fitur ini bergantung pada dataset BPS dan BP Tapera yang statusnya masih menunggu verifikasi.
