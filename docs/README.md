@@ -57,3 +57,4 @@ Dokumentasi ML & Prediction API tersimpan berdekatan dengan artefak ML dan adapt
 - [../data/ml/dataset_summary.md](../data/ml/dataset_summary.md) — Ringkasan dataset fitur & panel bersih
 - [../data/ml/model_summary.md](../data/ml/model_summary.md) — Ringkasan training, perbandingan model, evaluasi final test vs Naive Persistence
 - [../data/ml/retraining_summary.md](../data/ml/retraining_summary.md) — Ringkasan evaluasi drift & rekomendasi retraining
+- [../data/ml/retraining_cycles/cycles_summary.md](../data/ml/retraining_cycles/cycles_summary.md) — Ringkasan retraining walk-forward multi-siklus (5 origin quarter, metrik per siklus per horizon)

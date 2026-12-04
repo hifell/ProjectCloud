@@ -16,9 +16,9 @@ Platform intelijen pasar perumahan Indonesia berbasis **Medallion Architecture (
 
 | Anggota | Peran | Letak Folder / File Utama | Apa yang Sudah Dilakukan | Status Lokal | Status Azure Cloud |
 |---|---|---|---|---|---|
-| **Anggota 1** | Data Engineer & Cloud Engineer | `data/gold/`, `data/audit/`, `data/metadata/`, `scripts/`, `libs/`, `docs/*.md` | Akuisisi & audit data (BI, BPS, Tapera), pipeline Raw→Silver→Gold (Parquet snappy), 10 tabel Gold tervalidasi (**124 PASS / 4 WARN / 0 FAIL**), kamus data, dan API lokal read-only (`scripts/gold_api.py`, 14 rute). | **Selesai** | **Sebagian** *(ADLS Gen2 + Synapse Spark + ADF factory + trigger harian sudah deployed dan pipeline proven jalan di Azure; pipeline full Bronze→Silver→Gold belum dieksekusi end-to-end, Azure Functions Data & CI/CD belum)* |
+| **Anggota 1** | Data Engineer & Cloud Engineer | `data/gold/`, `data/audit/`, `data/metadata/`, `scripts/`, `libs/`, `docs/*.md` | Akuisisi & audit data (BI, BPS, Tapera), pipeline Raw→Silver→Gold (Parquet snappy), 10 tabel Gold tervalidasi (**124 PASS / 4 WARN / 0 FAIL**), kamus data, dan API lokal read-only (`scripts/gold_api.py`, 14 rute). | **Selesai** | **Sebagian** *(ADLS Gen2 + Synapse Spark + ADF factory + trigger harian sudah deployed, tetapi pipeline full Bronze→Silver→Gold **belum pernah dieksekusi di Azure** — container `bronze`/`silver`/`gold` masih kosong dan trigger `TR_Daily_Refresh` berstatus `Stopped`; Azure Functions Data & CI/CD belum)* |
 | **Anggota 2** | Data Analyst & Frontend Developer | `analysis/`, `frontend/`, `docs/anggota_2/` | EDA 10 tabel Gold + uji anti-fanout (6/6 PASS), katalog 25 KPI & 4 kuadran kebijakan 38 provinsi, website dashboard interaktif 5 modul + modal Audit Governance (`React + TypeScript + Vite + Tailwind + Recharts`), integrasi live ke Gold API & Prediction API Anggota 3 (uji 3 layanan **ALL PASS**), serta konfigurasi `staticwebapp.config.json`. | **Selesai** | **Siap Deploy** *(menunggu URL Azure Functions Anggota 1 & 3)* |
-| **Anggota 3** | Data Scientist & Backend/ML Engineer | `ml/`, `models/ihpr/`, `data/ml/`, `prediction_api/`, `azure_prediction_api/`, `tests/` | Dataset builder & feature engineering (8 fitur bersih, 17 kota BI), training & seleksi model *expanding-window CV* (champion `Ridge_a1` h=1, `Ridge_a10` h=2 & h=4), evaluasi vs Naive Persistence, deteksi drift & monitoring retraining, FastAPI `prediction_api/` (`:8081`), adapter Azure Functions Python v2 (`azure_prediction_api/`), dan suite unit test (`tests/`). | **Selesai** | **Belum** *(terkemas di `azure_prediction_api/`, belum deploy ke Azure)* |
+| **Anggota 3** | Data Scientist & Backend/ML Engineer | `ml/`, `models/ihpr/`, `data/ml/`, `prediction_api/`, `azure_prediction_api/`, `tests/` | Dataset builder & feature engineering (8 fitur bersih, 17 kota BI), training & seleksi model *expanding-window CV* (champion `Ridge_a1` h=1, `Ridge_a10` h=2 & h=4), evaluasi vs Naive Persistence, deteksi drift & monitoring retraining, retraining walk-forward multi-siklus (5 origin quarter 2024Q3–2025Q3, artefak parquet + ORC, tanpa auto-promosi), FastAPI `prediction_api/` (`:8081`), adapter Azure Functions Python v2 (`azure_prediction_api/`), dan suite unit test (`tests/`). | **Selesai** | **Belum** *(terkemas di `azure_prediction_api/`, belum deploy ke Azure)* |
 
 ---
 
@@ -36,7 +36,7 @@ Platform intelijen pasar perumahan Indonesia berbasis **Medallion Architecture (
 
 ### Prioritas 3 — PR Lanjutan (MLOps & API Enhancement)
 7. **[Anggota 1 — API Enhancement]** Endpoint `/price-trend` pada `scripts/gold_api.py` belum memfilter parameter `vintage` (menggabungkan `2025Q3` & `2026Q3`), dan `/supply` dibatasi maks `limit=5000` untuk tabel 34.470 baris *(sudah dimitigasi di frontend, idealnya disempurnakan di Azure Functions Data)*.
-8. **[Anggota 3 — Drift & Retraining]** Status monitoring aktual saat ini mencatat `feature_drift = drift_detected` dan `performance_monitoring = warning` dengan rekomendasi `keep_champion_no_new_vintage`. Lakukan evaluasi retraining terkontrol begitu vintage BI baru (`2026Q4+`) tersedia.
+8. **[Anggota 3 — Drift & Retraining]** Status monitoring aktual saat ini mencatat `feature_drift = drift_detected` dan `performance_monitoring = warning` dengan rekomendasi `keep_champion_no_new_vintage`. Evaluasi retraining terkontrol **sudah dijalankan lokal** lewat `ml/retraining_cycles.py` (5 siklus walk-forward, artefak parquet/ORC di `data/ml/retraining_cycles/`, tanpa auto-promosi); yang tersisa adalah menjalankan siklus yang sama otomatis terhadap vintage BI baru (`2026Q4+`) begitu tersedia.
 
 ---
 
@@ -82,6 +82,7 @@ ProjectCloud/
 ├── docs/                              # [Tim] Seluruh dokumentasi proyek — lihat indeks lengkap di docs/README.md
 │   ├── README.md                      #   Indeks master dokumentasi Anggota 1, 2, dan 3
 │   ├── anggota_2/                     #   Laporan lengkap Tahap 1–5 Anggota 2, kontrak API prediksi, & laporan integrasi 3 layanan
+│   ├── penyajian_tim/                  #   Deck presentasi tim 16 slide + naskah pembicara + simulasi Tanya Jawab
 │   └── *.md                           #   Handoff Anggota 2 & 3, kamus data Gold, desain & audit Silver/Gold (Anggota 1)
 │
 ├── Tujuan.md                          # Ringkasan visi & 3 fokus bisnis/sosial proyek

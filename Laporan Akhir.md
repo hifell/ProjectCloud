@@ -505,9 +505,256 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
 1. ## Arsitektur Modul {#arsitektur-modul}
 
-   Diagram arsitektur end-to-end lengkap & tiap komponen dijelaskan fungsinya  
-     
-   
+   Arsitektur platform dibangun dengan satu prinsip yang berlaku di semua modul: **data mengalir satu arah dan tidak pernah ditulis ulang di hulu**. Setiap modul punya satu tanggung jawab, dan keluarannya menjadi masukan tunggal modul berikutnya. Prinsip ini yang membuat pipeline bisa dijalankan ulang (idempoten), hasilnya bisa dibandingkan antar run, dan setiap angka di dashboard bisa ditelusuri sampai ke file sumber aslinya.
+
+   Arsitektur ini bertumpu pada tiga lapis yang lazim dipakai untuk menyatukan data lake dan data warehouse, yaitu **Medallion Architecture** (Bronze → Silver → Gold), ditambah lapisan operasional **Audit** dan **Metadata** yang menyimpan bukti setiap proses. Lapis data (Bronze, Silver, Gold) bersifat immutable: setelah sebuah baris masuk ke Silver, ia tidak pernah diubah lagi; koreksi selalu dilakukan dengan menulis versi baru di lapis yang lebih rendah. Lapis Audit dan Metadata berbeda sifatnya, keduanya ditulis ulang setiap kali pipeline berjalan.
+
+   Di atas lapis data berdiri dua lapis layanan: **lapis konsumsi** yang menyajikan data siap pakai ke pengguna (API Gold, API Prediksi, dashboard), dan **lapis orkestrasi** yang menjalankan pipeline secara terjadwal, baik di mesin lokal maupun di cloud Azure.
+
+   ### 3.1.1 Diagram Arsitektur End-to-End
+
+   Diagram berikut menunjukkan keseluruhan alur, dari sumber data resmi sampai lapisan yang dilihat pengguna akhir.
+
+   ```
+   SUMBER RESMI (eksternal)
+     Bank Indonesia (SHPR→IHPR, 5 file)   BPS (4 PDF + 10 tabel)   BP Tapera (14 file)
+                 │                              │                        │
+                 └──────────────────────────────┴────────────────────────┘
+                                                │  unduh + checksum sha256
+                                                ▼
+   BRONZE — container `bronze`, 33 file, 167 MB, tidak pernah diubah
+     data/raw/bank_indonesia/ (5) · data/raw/bps/ (14) · data/raw/bp_tapera/ (14)
+     data/metadata/checksums.csv (33 entri)
+     data/processed/  ← hasil parsing (CSV turunan) dari PDF, XLSX, dan ZIP
+                                                │  8 langkah transformasi (PySpark + Delta Lake)
+                                                ▼
+   SILVER — container `silver`, 18 tabel Delta, 42 MB
+     12 fact : fact_price_index, fact_price_growth, fact_housing_backlog,
+               fact_housing_condition, fact_socioeconomic, fact_supply_event,
+               fact_supply_project_latest, fact_supply_province_latest_state,
+               fact_supply_regency_latest_state, fact_supply_developer_latest_state,
+               fact_supply_province_monthly_events, fact_supply_type_monthly_events
+      6 dim  : dim_province, dim_regency, dim_district, dim_geography,
+               dim_period, dim_property_type
+                                                │  build + backup otomatis
+                                                ▼
+   GOLD — container `gold`, 10 tabel Parquet, 4,9 MB, 49.394 baris
+     dim_geo 3.235 · dim_wilayah_successor 32 · dim_period 117
+     gold_price_index 2.680 · gold_price_growth 4.864
+     gold_housing_backlog 2.212 · gold_housing_condition 1.148
+     gold_socioeconomic 623 · gold_supply_project_latest 34.470
+     gold_geography_exceptions 13
+                                                │
+                ┌───────────────────────────────┼───────────────────────────────┐
+                ▼                               ▼                               ▼
+   LAPIS KONSUMSI                       LAPIS AUDIT                    LAPIS ORKESTRASI
+   • Gold API (14 rute)                 • gold_pipeline.log            • Lokal: run_gold_pipeline.py
+   • Prediction API (4 endpoint,         • gold_pipeline_runs.csv       • Cloud: ADF trigger 02:00 WIB
+     Anggota 3)                         • gold_validation.json           → Synapse Spark pool
+   • Dashboard web (5 modul,             • gold_fingerprint.json        │
+     Anggota 2)                         • gold_build_audit.json        │
+   • ML Ridge h=1, h=2, h=4             • silver_digest.json          │
+   ```
+
+   ### 3.1.2 Ringkasan Modul dan Tanggung Jawabnya
+
+   | # | Modul | Lokasi di repo | Tanggung jawab | Output |
+   |---|---|---|---|---|
+   | 1 | Akuisisi | `scripts/download_datasets.py`, `scripts/_bps_acquire.py` | Mengunduh 33 file sumber resmi dari BI, BPS, dan BP Tapera; mencatat token, cookie, dan URL kanonik ke `download_log.csv` | File mentah di `data/raw/`, log unduhan |
+   | 2 | Bronze | `data/raw/`, `data/metadata/checksums.csv` | Menyimpan data apa adanya; menghasilkan manifest checksum sha256 sebagai bukti integritas | 33 file immutable + manifest |
+   | 3 | Bronze (parsing) | `scripts/audit_shpr.py`, `scripts/parse_bps_statistics_tables.py`, `scripts/extract_sp2026_backlog.py` | Mengekstrak tabel dari PDF, XLSX, dan ZIP menjadi CSV turunan yang bisa dibaca mesin | `data/processed/` |
+   | 4 | Silver | `scripts/run_silver_pipeline.py` + 8 skrip builder | Membersihkan, memvalidasi, dan menstandardkan data; menyamakan kode wilayah antar lembaga | 18 tabel Delta |
+   | 5 | Gold | `scripts/_gold_build.py`, `scripts/build_gold.py`, `scripts/run_gold_pipeline.py` | Menyusun tabel siap analisis dengan grain dan kontrak yang sudah pasti; mencadangkan artefak lama sebelum menimpa | 10 tabel Parquet |
+   | 6 | Validasi | `scripts/validate_gold.py` | Menjalankan 128 uji kontrak (T-*) terhadap tabel Gold: jumlah baris, key, join, dan nilai anomali | `gold_validation.json` |
+   | 7 | Jejak audit | `scripts/silver_fingerprint.py`, `data/audit/gold/` | Merekam sha256 tiap tabel, mendeteksi perubahan, dan menyatakan apakah run ini identik dengan run sebelumnya | Log, fingerprint, build audit |
+   | 8 | Konsumsi data | `scripts/gold_api.py` | Menyajikan data Gold lewat 14 rute REST read-only | JSON |
+   | 9 | Prediksi | `ml/`, `prediction_api/` (Anggota 3) | Membangun model prediksi IHPR multi-horizon dan menyajikan hasil prediksi | `models/ihpr/*.joblib`, JSON prediksi |
+   | 10 | Penyajian | `frontend/` (Anggota 2) | Dashboard web interaktif 5 modul yangzieh membaca API Gold dan API Prediksi | Aplikasi web |
+   | 11 | Orkestrasi | `scripts/run_gold_pipeline.py` (lokal), `adf/` + `synapse/` (cloud) | Menjalankan pipeline terjadwal dengan urutan ketergantungan yang tegas | Status run, log |
+
+   ### 3.1.3 Modul Akuisisi dan Bronze
+
+   Modul akuisisi bekerja pada tiga sumber resmi, masing-masing dengan karakter teknis yang berbeda sehingga butuh penanganan berbeda pula.
+
+   **Bank Indonesia — SHPR/IHPR.** Bukan API, melainkan arsip ZIP berisi satu workbook Excel dengan tiga sheet: indeks nasional per tipe bangunan, indeks per kota per tipe, dan pertumbuhan QoQ serta YoY. URL-nya berpola per triwulan, jadi bisa dipetakan ke trigger terjadwal. Ada satu jebakan teknis yang sudah tertangani: `bi.go.id` memutus koneksi bila request memakai HTTP/2 tanpa *user agent* browser, sehingga request harus dipaksa memakai HTTP/1.1 dan *user agent* tersebut.
+
+   **BPS — publikasi PDF dan tabel statistik.** Publikasi diambil lewat `webapi.bps.go.id` dengan token unduhan yang bersifat *session-scoped* dan wajib disertai cookie; token itu tidak pernah disimpan ke repo, melainkan diperoleh ulang di setiap unduhan. Tabel statistik BPS diambil dari payload JSON yang disematkan di halaman HTML, bukan dari endpoint JSON terpisah. Karena slug halaman tidak konsisten, bentuk kanonik `https://www.bps.go.id/id/statistics-table/2/<id>/index.html` dipakai sebagai basis — bentuk tanpa slug (`/2/<id>/`) justru mengembalikan 404. Ada satu batasan yang belum terpecahkan: Web API BPS secara resmi memerlukan *API key* yang belum dimiliki, sehingga jalur resmi itu belum dipakai dan seluruh BPS diambil lewat jalur unduhan publik.
+
+   **BP Tapera — supply proyek perumahan.** Bebas API, 14 file CSV dan XLSX. Sifat datanya berbeda dari dua sumber lain: BI dan BPS bersifat *immutable* terhadap *vintage* tertentu, sedangkan Tapera bersifat *mutable* karena merekam kondisi supply terkini yang berubah setiap rilis. Konsekuensinya, manifest checksum diperbarui otomatis setiap unduhan Tapera sukses, sementara checksum BI dan BPS tetap dijaga.
+
+   Bronze sendiri tidak melakukan apa pun selain menyimpan dan memverifikasi. Aturan yang dipegang: **file raw tidak pernah diubah, tidak pernah dihapus, dan tidak pernah ditulis ulang oleh tahap mana pun.** Yang tersedia hanyalah manifest `checksums.csv` berisi 33 entri (nama file, ukuran, sha256, waktu unduhan), dan fungsi `verify_raw_checksums()` yang dipakai sebagai gerbang sebelum Silver boleh jalan.
+
+   ### 3.1.4 Modul Silver
+
+   Silver adalah tempat seluruh rekonsiliasi antar lembaga terjadi. Pipeline Silver dijalankan lewat satu entry point, `scripts/run_silver_pipeline.py`, yang menjalankan delapan langkah berurutan:
+
+   | # | Langkah | Isi |
+   |---|---|---|
+   | 1 | `build_geography_master` | Master geografi: kode resmi BPS + nama kecamatan |
+   | 2 | `audit_shpr` | Ekstraksi workbook BI SHPR menjadi CSV turunan |
+   | 3 | `map_tapera_geography` | Pemetaan nama wilayah Tapera → kode wilayah |
+   | 4 | `analyze_tapera_semantics` | Penetapan semantik + tabel fact supply Tapera |
+   | 5 | `build_silver_bi` | Tabel Silver Bank Indonesia |
+   | 6 | `build_silver_bps` | Tabel Silver BPS |
+   | 7 | `build_silver_tapera` | Agregasi Silver Tapera |
+   | 8 | `validate_silver` | Validasi Silver |
+
+   Hasilnya 18 tabel Delta: 12 tabel *fact* dan 6 tabel *dimension*. Penyimpanan memakai Delta Lake karena format ini menyimpan riwayat perubahan (tabel `_delta_log`) sehingga spark bisa melakukan *upsert* dan *time travel*, dan karena Delta membaca Parquet sebagai format fisiknya sehingga tabel Silver tetap bisa dibaca langsung dengan pandas tanpa Spark.
+
+   Dua keputusan arsitektur Silver yang penting untuk dipahami:
+
+   **Pertama, Silver adalah sumber baca-saja bagi Gold.** Silver tidak pernah ditulis ulang oleh proses Gold. Semua perbaikan atau penyesuaian hemat dilakukan di lapisan Gold, dan setiap penyesuaian itu dicatat di kolom provenance seperti `regency_code_source` sehingga bisa diaudit apakah nilai tersebut berasal dari Silver atau dari koreksi yang sah. Pada build terbaru, seluruh 34.470 baris `gold_supply_project_latest` ditandai `silver_fact`, karena registry pemetaan wilayah tervalidasi sudah masuk ke Silver dan seluruh kode wilayah tervalidasi berasal dari sana.
+
+   **Kedua, Silver hanya berisi data yang sudah disepakati definisinya.**Ambil contoh, `gold_supply_project_latest` bukan "stok rumah tersedia". Kolom `metric_basis` diisi literal `latest_recorded_state_not_stock` untuk menegaskan bahwa isinya adalah status terakhir per proyek, bukan inventaris. keputusan ini diambil karena sumber Tapera memang hanya mencatat status proyek, sehingga membacanya sebagai stok akan menghasilkan kesimpulan yang salah.
+
+   ### 3.1.5 Modul Gold
+
+   Gold adalah lapis yang dirancang untuk langsung dikonsumsi. Setiap tabel Gold punya tiga hal yang terkunci: *grain* (satu baris berarti apa), daftar kolom, dan aturan validasi. Kontrak ini ditulis di `docs/gold_data_contracts.md`, `docs/gold_join_matrix.md`, dan `docs/gold_quality_rules.md`, lalu diuji ulang secara otomatis oleh validator.
+
+   Untuk menjaga Silver tetap utuh, tabel Gold dibangun ke Parquet (bukan Delta) di direktori `data/gold/parquet/`.
+
+   Sepuluh tabel Gold beserta jumlah baris hasil build 1 Desember 2026:
+
+   | Tabel | Baris | Fungsi |
+   |---|---|---|
+   | `dim_geo` | 3.235 | Dimensi wilayah seragam seluruh Indonesia, satu baris per wilayah |
+   | `dim_wilayah_successor` | 32 | Pemetaan nama/kode wilayah lama → baru (26 perubahan kode, 3 pemendekan label, 2 penggabungan nama tanpa kode terpisah, 1 perubahan metadata saja) |
+   | `dim_period` | 117 | Dimensi waktu (kuartal, bulan) |
+   | `gold_price_index` | 2.680 | Indeks harga properti residensial primer per wilayah, tipe bangunan, periode, dan *vintage* |
+   | `gold_price_growth` | 4.864 | Pertumbuhan indeks QoQ dan YoY beserta atribut anomali |
+   | `gold_housing_backlog` | 2.212 | Kebutuhan perumahan (backlog kepemilikan dan kelayakan) |
+   | `gold_housing_condition` | 1.148 | Kondisi perumahan |
+   | `gold_socioeconomic` | 623 | Konteks sosial ekonomi |
+   | `gold_supply_project_latest` | 34.470 | Status terakhir tiap proyek perumahan tercatat |
+   | `gold_geography_exceptions` | 13 | Karantina: baris wilayah yang belum bisa dipetakan ke kode resmi |
+
+   Yang tidak boleh hilang dari tabel Gold adalah *traceability*. Setiap tabel membawa kolom `decision_status` yang menandai apakah substansinya sudah final atau masih menunggu tanda tangan manusia. Empat keputusan governance (D1-f primary key `dim_geo`, D2 kontrak backlog, D3/D3-g tabel proyek dan kosakata `metric_basis`, D4 aturan anomali rebase 2002–2018) masih berstatus *provisional*, dan tabel ditandai demikian, bukan diisi dengan tebakan.
+
+   ### 3.1.6 Modul Validasi dan Jejak Audit
+
+   Modul ini menjawab satu pertanyaan: "apakah data yang keluar dari pipeline ini boleh dipercaya, dan apakah hasilnya berubah sejak run lalu?".
+
+   Validator Gold menjalankan **128 uji kontrak** dengan hasil **124 PASS, 4 WARNING, 0 FAIL** pada build terakhir. Uji ini mencakup jumlah baris per tabel, keunikan surrogate key, kelengkapan join antar tabel, konsistensi nilai anomali, dan kesesuaian dengan atribut `decision_status`. Empat warning yang tersisa bukan kegagalan data, melainkan pengingat bahwa empat keputusan governance yang disebut di atas belum ditutup.
+
+   Jejak audit memakai enam berkas di `data/audit/gold/`:
+
+   | Berkas | Isi | Dipakai untuk |
+   |---|---|---|
+   | `gold_pipeline.log` | Log seluruh tahap: timestamp, status, durasi | Melacak urutan dan lama tiap tahap |
+   | `gold_pipeline_runs.csv` | Satu baris per tahap per run | Statistik dan histori kegagalan |
+   | `gold_validation.json` | Hasil 128 uji kontrak | Membuktikan kualitas data |
+   | `gold_fingerprint.json` | sha256 file Parquet + sha256 konten stabil + penanda identik/tidak | Membuktikan idempotensi |
+   | `gold_build_audit.json` | Jumlah baris, jumlah kolom, sha256, dan lama build per tabel | Melacak perubahan struktural |
+   | `silver_digest.json` | sha256 per file Silver | Mendeteksi Silver berubah sehingga Gold perlu dibangun ulang |
+
+   Konsistensi dijalankan dengan cara yang saling terkait: `silver_digest.json` mendeteksi apakah Silver berubah, `gold_fingerprint.json` membandingkan konten stabil tabel Gold dengan run sebelumnya (kolom waktu build dikecualikan, agar dua build tetap dianggap identik walau jam eksekusi berbeda), dan `gold_build_audit.json` mencatat apa yang benar-benar berubah. ID yang dipakai adalah sha256, dengan *stable content hash* yang mengecualikan kolom volatil seperti `exception_detected_at_utc`.
+
+   ### 3.1.7 Modul Konsumsi Data
+
+   Modul konsumsi mengubah tabel Gold menjadi layanan yang bisa dipanggil tanpa perlu tahu detail penyimpanan. Inti API Gold adalah satu fungsi murni:
+
+   ```python
+   route(method, path, params) -> (status_code, payload_dict)
+   ```
+
+   Fungsi ini sengaja dipisah dari HTTP server-nya. Secara lokal dipakai server stdlib Python (`python3 scripts/gold_api.py --serve --port 8080`), sedangkan di cloud setiap rute menjadi satu Azure Function yang memanggil fungsi `route()` yang sama persis. Dengan begitu frontend tidak pernah berubah akibat perpindahan transport, dan logika bisnis API tidak terduplikasi.
+
+   Empat belas rute yang tersedia mencakup `/health`, `/tables`, `/price-index`, `/price-growth`, `/price-trend`, `/city-comparison`, `/backlog`, `/housing-condition`, `/socioeconomic`, `/supply`, `/geo`, `/periods`, dan `/exceptions`. Semua bersifat *read-only*; tidak ada rute yang menulis, mengubah, atau menghapus data.
+
+   Di atas Gold API berdiri dua layanan yang menjadi jobdesk anggota tim lain, tetapi arsitekturnya berada dalam alur yang sama:
+
+   - **API Prediksi (Anggota 3)** — FastAPI dengan empat endpoint (`/health`, `/forecast/predict`, `/forecast/model-info`, `/forecast/monitoring`) di atas model Ridge multi-horizon (`h=1`, `h=2`, `h=4`) yang dipilih lewat *expanding-window cross-validation*. Adaptor Azure Functions-nya sudah disiapkan di `azure_prediction_api/`.
+   - **Dashboard web (Anggota 2)** — aplikasi React + TypeScript + Vite dengan lima modul (Ringkasan, Pasar, Kebijakan, Supply, Prediksi) plus modal Audit Governance. Frontend membaca Gold API dan API Prediksi secara langsung, dengan *fallback* ke bundel agregat statis saat API sedang tidak terjangkau.
+
+   ### 3.1.8 Arsitektur Cloud Azure
+
+   Arsitektur cloud **bukan penulisan ulang** dari pipeline lokal. Prinsip yang dipegang: **ADF adalah port dari pipeline lokal.** Script Python yang sama dijalankan di Synapse Spark; yang berubah hanya lokasi folder data. Konsekuensinya, kalau ada bug transformasi, perbaikannya selalu di `scripts/`, bukan di notebook — dan ADF tetap sinkron dengan pipeline lokal secara struktural.
+
+   Komponen cloud yang benar-benar sudah dibuat dan terverifikasi (subscription Azure for Students, tenant `a9f1c4f7`, region `France Central`):
+
+   | Komponen | Nama | Peran | Status terverifikasi |
+   |---|---|---|---|
+   | Resource Group | `rg-projectcloud` | Wadah semua sumber daya | Sudah ada |
+   | Storage Account | `stgprojectcloud` | ADLS Gen2, hierarchical namespace aktif, TLS 1.2, public blob access dimatikan | Sudah ada |
+   | Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata`, `synapse` | Satu container per lapis data + operasional | 6 container sudah ada |
+   | Synapse Workspace | `ws-projectcloud` | Host Spark pool dan notebook | Sudah ada |
+   | Spark Pool | `sparkpc` | Small, fixed 3 node, auto-pause 5 menit, Spark 3.4, Delta aktif | Sudah ada |
+   | Key Vault | `kv-projectcloud` | RBAC enabled, penyimpanan secret | Sudah ada |
+   | Data Factory | `adf-projectcloud` | Orkestrasi pipeline | Sudah ada |
+   | ADF linked service | `LS_ADLS_Bronze/Silver/Gold`, `LS_Synapse_Workspace` | Koneksi storage (MSI) dan workspace Synapse (MSI, tipe `AzureSynapseArtifacts`) | 4 sudah ter-deploy |
+   | ADF pipeline | `PL_EndToEnd` | Orkestrasi end-to-end Bronze → Silver → Gold dalam satu pipeline | 1 sudah ter-deploy |
+   | ADF pipeline (smoke test) | `PL_SMOKE` | Menguji wiring ADF → notebook → Spark pool → ADLS | **Pernah ada dan dieksekusi 8× pada 2026-12-01, seluruhnya `Failed`.** Pipeline smoke/probe/empty beserta trigger-nya lalu dihapus; per 2026-12-04 factory hanya memuat `PL_EndToEnd` (`az datafactory pipeline show --name PL_SMOKE` → `NotFound`). Bukti: `data/audit/cloud/azure_evidence_20261201.json` |
+   | ADF dataset | `DS_Bronze_Raw`, `DS_Silver_Delta`, `DS_Gold_Parquet` | Definisi himpunan data | 3 sudah ter-deploy |
+   | ADF trigger | `TR_Daily_Refresh` | Penjadwalan harian pukul 02.00 WIB | Sudah ter-deploy, belum pernah aktif |
+   | Synapse notebook | `nb_bronze_ingest`, `nb_bronze_verify`, `nb_silver_build`, `nb_gold_build` | Pembungkus pemanggilan script di Spark pool | 4 sudah ter-import |
+   | Synapse notebook (smoke test) | `nb_smoke`, `nb_root_test` | Menguji mount container dan penemuan folder repo di node Spark | **Pernah ada, dan `nb_smoke` benar-benar dieksekusi** (Spark session `application_1796130024161_0001` dsb. tercatat di `data/audit/cloud/azure_evidence_20261201.json`). Per 2026-12-04 workspace hanya memuat 4 notebook (`nb_bronze_ingest`, `nb_bronze_verify`, `nb_silver_build`, `nb_gold_build`) |
+
+   **Region dipilih karena batasan policy, bukan preferensi.** Azure Policy `sys.regionrestriction` pada subscription ini hanya mengizinkan lima region: `italynorth`, `germanywestcentral`, `switzerlandnorth`, `norwayeast`, dan `francecentral`. `eastasia` maupun `indonesiacentral` ditolak policy, dan kelima region yang diizinkan semuanya mendukung Synapse, Spark, Storage, dan ADF. France Central dipilih di antara lima itu sebagai yang terdekat dengan lokasi tim.
+
+   **Pemetaan path lokal-ke-cloud.** Script Python menghitung path dari satu variabel lingkungan, `PROJECTCLOUD_DATA_ROOT`:
+
+   ```
+   Lokal                          Cloud
+   <repo>/data/raw         ←→     /mnt/projectcloud/data/raw      → abfss://bronze@stgprojectcloud.dfs.core.windows.net
+   <repo>/data/silver      ←→     /mnt/projectcloud/data/silver   → abfss://silver@...
+   <repo>/data/gold        ←→     /mnt/projectcloud/data/gold     → abfss://gold@...
+   <repo>/data/audit       ←→     /mnt/projectcloud/data/audit    → abfss://audit@...
+   <repo>/data/metadata    ←→     /mnt/projectcloud/data/metadata → abfss://metadata@...
+   ```
+
+   Karena Bronze dibaca Python (bukan hanya Spark), container harus *mount* ke filesystem node — path `abfss://` langsung hanya bisa dibaca Spark, sedangkan Bronze berisi XLSX, ZIP, dan PDF yang diparse `openpyxl`/`pandas`.
+
+   **Empat jebakan teknis yang sudah tertangani:**
+   - *Subproses = sesi Spark baru tanpa master.* Session Spark Synapse hanya hidup di proses notebook. Kalau pipeline memanggil skrip builder lewat `subprocess`, subproses itu membuat session sendiri, tidak menemukan master, dan gagal. Solusinya: jalankan langkah *in-process* (`_run_step_inprocess()` di Silver, `_run_script()` di Gold).
+   - *`relative_to(ROOT)` melempar ValueError.* Path data di cloud berada di luar repo, jadi `path.relative_to(ROOT)` gagal. Helper `rel()` mengembalikan path penuh dalam kasus itu.
+   - *Image Synapse tanpa binary `curl`.* Fungsi `curl()` di `_pipeline_lib.py` punya fallback ke `urllib`.
+   - *Delta di image Synapse sudah aktif.* Session lokal butuh jar Delta dari `libs/` (delta-core 2.12-2.4.0 dan delta-storage 2.4.0) plus JDK 17; di cloud session diambil dari pool yang sudah membawa Delta, sehingga jar lokal tidak dipakai.
+
+   **Otorisasi memakai Managed Identity, bukan key.** Semua linked service ADF memakai MSI, sehingga tidak ada secret sama sekali di repo — aman untuk Git-sync. Yang memerlukan dua role assignment per container (bukan di seluruh subscription): Synapse workspace MSI dan ADF factory MSI masing-masing mendapat `Storage Blob Data Contributor` pada kelima container, dan ADF MSI mendapat `Key Vault Secrets User` pada `kv-projectcloud`.
+
+   ### 3.1.9 Urutan Orkestrasi
+
+   ```
+   TR_Daily_Refresh  (harian 02.00 WIB)
+     └─ PL_EndToEnd
+          ├─ Download_All_Sources  → nb_bronze_ingest   (unduh 33 sumber)
+          ├─ Verify_Checksum       → nb_bronze_verify   (gerbang checksum 33 file)
+          ├─ Build_Silver          → nb_silver_build     (18 tabel Delta + validate_silver)
+          └─ Build_Gold            → nb_gold_build       (10 tabel Parquet + 128 uji + fingerprint)
+   ```
+
+   Ketergantungan antar tahap ditegakkan eksplisit lewat `dependsOn` dengan kondisi `Succeeded`, sehingga Silver hanya jalan bila Bronze sukses, dan Gold hanya jalan bila Silver sukses. Notebook Synapse tidak memuat logika bisnis sama sekali — isinya hanya *mount* container, set environment variable, dan memanggil script. Empat notebook memuat sel bootstrap yang menarik bundle repo dari container `metadata` bila folder repo tidak ada di node, sehingga Synapse tidak wajib di-*link* ke GitHub.
+
+   ### 3.1.10 Batas Arsitektur dan Status Eksekusi Nyata
+
+   Arsitektur di atas adalah kondisi yang benar-benar ada, bukan rencana. Hanya saja perlu disebut dengan jujur apa yang **sudah** dan apa yang **belum**:
+
+   | Komponen | Status terverifikasi |
+   |---|---|
+   | Pipeline lokal Bronze → Silver → Gold | **Berjalan dan terverifikasi.** Build terakhir menghasilkan 10 tabel Gold dengan 49.394 baris; validator 124 PASS / 4 WARNING / 0 FAIL |
+   | Idempotensi pipeline | **Terbukti.** Tiga run berturut-turut: dua build ulang menghasilkan konten 10 tabel yang identik, run ketiga tanpa `--force` melewati build (SKIP) |
+   | Bronze → Silver → Gold di Azure | **Artefak ter-deploy, tetapi pipeline full belum pernah menghasilkan data.** Pada 2026-12-01 factory menjalankan pipeline diagnostik: `PL_EMPTY` 8× `Succeeded`, `PL_SMOKE` 8× `Failed`, `PL_PROBE` 7× (3 `Failed` → 4 `Succeeded`) — semuanya `pipelineName` smoke/probe/empty, bukan pipeline Bronze→Silver→Gold. Hitungan blob ADLS pada saat itu bronze/silver/gold = 0, dan per 2026-12-04 tetap 0. Query ulang `pipelineRuns` kini ditolak ARM (`UnallowedApiVersion` untuk api-version `2018-06-01`), jadi status eksekusi terakhir hanya bisa dibuktikan dari file bukti `data/audit/cloud/azure_evidence_20261201.json` |
+   | Trigger `TR_Daily_Refresh` | **Ter-deploy, belum pernah aktif** (`runtimeState: Stopped` — sengaja dimatikan untuk menekan biaya credit subscription) |
+   | Azure Functions untuk API Prediksi | **Belum ter-deploy.** Adapter Python v2 sudah siap di `azure_prediction_api/`, tetapi subscription ini belum punya Function App untuk Housing Market Intelligence, sehingga endpoint prediksi baru bisa dijalankan lokal (`python -m prediction_api.app`, port 8081) |
+   | Retraining multi-siklus | **Berjalan lokal, belum terjadwal di cloud.** `ml/retraining_cycles.py` mereplay 5 siklus walk-forward (origin 2024Q3–2025Q3) dan menyimpan artefak parquet/ORC di `data/ml/retraining_cycles/`; ADF belum punya langkah retraining, dan tidak ada model yang dipromosikan otomatis |
+   | Secret dan role assignment | Role assignment sudah terpasang per container untuk kedua MSI. Pembacaan secret Key Vault dari mesin lokal masih ditolak (RBAC), namun ADF tidak bergantung pada itu karena linked service-nya memakai MSI |
+   | Backup blob versioning | **Tidak bisa diaktifkan** pada akun ini. Error `FeatureNotSupportedForAccount: Versioning is not supported for the account`. Terbukti empiris: akun tanpa hierarchical namespace di subscription yang sama versioning-nya berhasil. Mitigasi belum dicari |
+
+   Satu celah arsitektural juga perlu dicatat terbuka: **`data/processed/` belum punya container sendiri** dan dua langkah penghasilannya (`parse_bps_statistics_tables.py` untuk 10 tabel statistik BPS, `extract_sp2026_backlog.py` untuk backlog Statistik Perumahan 2026) belum termasuk dalam 8 langkah pipeline Silver. Artefak CSV hasil parsing itu pun tidak ikut ter-commit karena `data/processed/` ada di `.gitignore`. Akibatnya, pipeline Silver di Azure belum bisa dibangun dari kondisi kosong: langkah Silver ke-6 (`build_silver_bps`) membaca CSV turunan yang di cloud belum ada. Pada pipeline lokal hal ini tersembunyi karena artefak tersebut sudah tersedia di mesin. Perbaikannya berada pada dua opsi: menambah container `processed` ke peta container, atau memasukkan kedua skrip parsing sebagai langkah Silver tersendiri — keduanya keputusan yang masuk lingkup `docs/cloud_architecture.md` dan `config/cloud.json`.
+
+   Batasan lain yang sudah teridentifikasi dan belum terpecahkan: ADF tidak dapat membuat linked service bertipe `AzureSynapseSpark` (ARM api-version 2018-06-01 tidak mengenal tipe tersebut), dan jalur ADF data plane ditolak token karena audience `https://datafactory.azure.net` tidak terdaftar di tenant ini. Solusi yang sudah diterapkan adalah berganti ke tipe `AzureSynapseArtifacts` dengan autentikasi MSI, dan artefak ADF sekarang berhasil ter-deploy lewat ARM `PUT` dengan urutan linked service → dataset → pipeline → trigger.
+
+   ### 3.1.11 Retraining Walk-Forward Multi-Siklus (Anggota 3)
+
+  MlOps di proyek ini bukan klaim belaka. `ml/retraining_cycles.py` mereplay sebuah siklus retraining berkala pada lima origin quarter berurutan (2024Q3 → 2025Q3). Aturan tiap siklus: baris latih hanya boleh memakai label yang **sudah teramati** pada origin tersebut (`period_h{h} <= origin`), evaluasi dilakukan ke depan pada baris dengan feature period sama dengan origin, dan pemilihan konfigurasi memakai *expanding-window cross-validation* di dalam baris latih siklus itu sendiri. Artefak tiap siklus ditulis terpisah dalam format **Parquet dan ORC** (`data/ml/retraining_cycles/cycle_<origin>/`), dan tidak ada satu pun siklus yang menulis ke artefak Champion.
+
+   | Horizon | Siklus | Rata-rata MAE Challenger | Rata-rata MAE Naive Persistence | Siklus menang atas Naive |
+   |---|---|---|---|---|
+   | h=1 | 5 | 0.4248 | 0.4397 | 4 dari 5 |
+   | h=2 | 5 | 0.7328 | 0.7810 | 2 dari 5 |
+   | h=4 | 5 | 1.0954 | 1.3793 | 4 dari 5 |
+
+   Kesimpulan yang jujur dari tabel tersebut: pada horizon pendek (h=1) dan panjang (h=4), konfigurasi yang dipilih ulang pada tiap origin menang atas *naive persistence* pada mayoritas siklus, sedangkan h=2 hanya menang pada 2 dari 5 siklus sehingga horizon itu paling rapuh. Semua model tetap berstatus Champion sampai ada persetujuan manual-promosi; status governance `gold_price_growth` juga masih `provisional_pending_D4`. Yang belum ada adalah penjadwalan siklus ini di cloud — ADF belum memuat langkah retraining, dan siklus produksi terhadap vintage BI baru (`2026Q4+`) menunggu rilis data berikutnya.
 
 2. ## Alur dan Penjelasan Tiap Langkah {#alur-dan-penjelasan-tiap-langkah}
 
