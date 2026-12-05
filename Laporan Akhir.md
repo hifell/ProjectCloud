@@ -676,16 +676,17 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    |---|---|---|---|
    | Resource Group | `rg-projectcloud` | Wadah semua sumber daya | Sudah ada |
    | Storage Account | `stgprojectcloud` | ADLS Gen2, hierarchical namespace aktif, TLS 1.2, public blob access dimatikan | Sudah ada |
-   | Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata`, `synapse` | Satu container per lapis data + operasional | 6 container sudah ada |
+   | Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata`, `processed`, `synapse` | Satu container per lapis data + operasional | 7 container sudah ada |
    | Synapse Workspace | `ws-projectcloud` | Host Spark pool dan notebook | Sudah ada |
    | Spark Pool | `sparkpc` | Small, fixed 3 node, auto-pause 5 menit, Spark 3.4, Delta aktif | Sudah ada |
    | Key Vault | `kv-projectcloud` | RBAC enabled, penyimpanan secret | Sudah ada |
    | Data Factory | `adf-projectcloud` | Orkestrasi pipeline | Sudah ada |
    | ADF linked service | `LS_ADLS_Bronze/Silver/Gold`, `LS_Synapse_Workspace` | Koneksi storage (MSI) dan workspace Synapse (MSI, tipe `AzureSynapseArtifacts`) | 4 sudah ter-deploy |
    | ADF pipeline | `PL_EndToEnd` | Orkestrasi end-to-end Bronze → Silver → Gold dalam satu pipeline | 1 sudah ter-deploy |
+   | ADF pipeline (helper) | `PL_GoldOnly` | Menjalankan tahap Gold saja, memakai Silver yang sudah ada di ADLS. Dipakai untuk mengulang tahap Gold tanpa membayar Bronze + Silver lagi | 1 sudah ter-deploy (2026-12-05) |
    | ADF pipeline (smoke test) | `PL_SMOKE` | Menguji wiring ADF → notebook → Spark pool → ADLS | **Pernah ada dan dieksekusi 8× pada 2026-12-01, seluruhnya `Failed`.** Pipeline smoke/probe/empty beserta trigger-nya lalu dihapus; per 2026-12-04 factory hanya memuat `PL_EndToEnd` (`az datafactory pipeline show --name PL_SMOKE` → `NotFound`). Bukti: `data/audit/cloud/azure_evidence_20261201.json` |
    | ADF dataset | `DS_Bronze_Raw`, `DS_Silver_Delta`, `DS_Gold_Parquet` | Definisi himpunan data | 3 sudah ter-deploy |
-   | ADF trigger | `TR_Daily_Refresh` | Penjadwalan harian pukul 02.00 WIB | Sudah ter-deploy, belum pernah aktif |
+   | ADF trigger | `TR_Daily_Refresh` | Penjadwalan harian pukul 02.00 WIB | Sudah ter-deploy, `runtimeState: Stopped` (dicek ulang 2026-12-05 — sengaja dimatikan untuk menekan biaya credit subscription) |
    | Synapse notebook | `nb_bronze_ingest`, `nb_bronze_verify`, `nb_silver_build`, `nb_gold_build` | Pembungkus pemanggilan script di Spark pool | 4 sudah ter-import |
    | Synapse notebook (smoke test) | `nb_smoke`, `nb_root_test` | Menguji mount container dan penemuan folder repo di node Spark | **Pernah ada, dan `nb_smoke` benar-benar dieksekusi** (Spark session `application_1796130024161_0001` dsb. tercatat di `data/audit/cloud/azure_evidence_20261201.json`). Per 2026-12-04 workspace hanya memuat 4 notebook (`nb_bronze_ingest`, `nb_bronze_verify`, `nb_silver_build`, `nb_gold_build`) |
 
@@ -695,20 +696,21 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
    ```
    Lokal                          Cloud
-   <repo>/data/raw         ←→     /mnt/projectcloud/data/raw      → abfss://bronze@stgprojectcloud.dfs.core.windows.net
-   <repo>/data/silver      ←→     /mnt/projectcloud/data/silver   → abfss://silver@...
-   <repo>/data/gold        ←→     /mnt/projectcloud/data/gold     → abfss://gold@...
-   <repo>/data/audit       ←→     /mnt/projectcloud/data/audit    → abfss://audit@...
-   <repo>/data/metadata    ←→     /mnt/projectcloud/data/metadata → abfss://metadata@...
+   <repo>/data/raw         ←→     /tmp/projectcloud/data/raw      → abfss://bronze@stgprojectcloud.dfs.core.windows.net
+   <repo>/data/processed   ←→     /tmp/projectcloud/data/processed → abfss://processed@...
+   <repo>/data/silver      ←→     /tmp/projectcloud/data/silver   → abfss://silver@...
+   <repo>/data/gold        ←→     /tmp/projectcloud/data/gold     → abfss://gold@...
+   <repo>/data/audit       ←→     /tmp/projectcloud/data/audit    → abfss://audit@...
+   <repo>/data/metadata    ←→     /tmp/projectcloud/data/metadata → abfss://metadata@...
    ```
 
-   Karena Bronze dibaca Python (bukan hanya Spark), container harus *mount* ke filesystem node — path `abfss://` langsung hanya bisa dibaca Spark, sedangkan Bronze berisi XLSX, ZIP, dan PDF yang diparse `openpyxl`/`pandas`.
+   **Container tidak di-mount; file-nya disalin.** Awalnya rancangan awal memakai `mount` FUSE lewat `synapseutils`. Kenyataannya `synapseutils` tidak pernah ada di PyPI publik dan tidak tersedia di feed Synapse, jadi `pip install synapseutils` selalu gagal — dan `az synapse spark pool update --library-requirements` yang gagal justru membuat pool berstatus `Failed`. Solusi yang dipakai sekarang: file disalin antara ADLS dan disk lokal node memakai Spark lewat *Hadoop FileSystem API* (JVM), tanpa perlu paket tambahan. Bronze yang berisi XLSX, ZIP, dan PDF tetap terbaca normal karena `openpyxl`/`pandas` membaca file lokal hasil salinan itu.
 
    **Empat jebakan teknis yang sudah tertangani:**
-   - *Subproses = sesi Spark baru tanpa master.* Session Spark Synapse hanya hidup di proses notebook. Kalau pipeline memanggil skrip builder lewat `subprocess`, subproses itu membuat session sendiri, tidak menemukan master, dan gagal. Solusinya: jalankan langkah *in-process* (`_run_step_inprocess()` di Silver, `_run_script()` di Gold).
-   - *`relative_to(ROOT)` melempar ValueError.* Path data di cloud berada di luar repo, jadi `path.relative_to(ROOT)` gagal. Helper `rel()` mengembalikan path penuh dalam kasus itu.
-   - *Image Synapse tanpa binary `curl`.* Fungsi `curl()` di `_pipeline_lib.py` punya fallback ke `urllib`.
-   - *Delta di image Synapse sudah aktif.* Session lokal butuh jar Delta dari `libs/` (delta-core 2.12-2.4.0 dan delta-storage 2.4.0) plus JDK 17; di cloud session diambil dari pool yang sudah membawa Delta, sehingga jar lokal tidak dipakai.
+   - *Session Spark Synapse tidak bisa dipakai bareng dengan subproses.* Session Spark hanya hidup di proses notebook. Kalau pipeline memanggil skrip builder lewat `subprocess`, subproses itu membuat session sendiri dan gagal tanpa master. Silver dan Gold kini dijalankan sebagai **subproses Spark sendiri dengan mode `local`**, supaya driver dan executor berada di proses yang sama dan file yang ditulis benar-benar terlihat oleh driver.
+   - *Variabel gateway PySpark harus dibuang.* Subproses mewarisi `PYSPARK_GATEWAY_PORT` dan `PYSPARK_GATEWAY_SECRET`, sehingga ia tersambung ke JVM notebook dan `SparkContext` kedua ditolak. Semua variabel berawalan `PYSPARK_` dibuang sebelum subproses dijalankan.
+   - *`SPARK_HOME` dan `fs.defaultFS` bawaan node Synapse.* `pyspark` mencari `spark-submit` lewat `SPARK_HOME`; kalau kosong atau salah, JVM tidak pernah start (`FileNotFoundError: ././bin/spark-submit`).Node Synapse juga menyetel `fs.defaultFS=abfss://`, sehingga file CSV yang ditulis Spark mendarat di ADLS, bukan di `/tmp` — driver lalu melaporkan "tidak ada file csv hasil tulis". Keduanya di-override eksplisit: `SPARK_HOME=/opt/spark` dan `spark.hadoop.fs.defaultFS=file:///`.
+   - *Versi pandas di node Synapse lebih lama.* Argumen `include_groups` pada `groupby.apply()` hanya ada di pandas 2.2+. Hitungan pada validator Gold ditulis ulang tanpa argumen itu agar jalan di kedua versi pandas.
 
    **Otorisasi memakai Managed Identity, bukan key.** Semua linked service ADF memakai MSI, sehingga tidak ada secret sama sekali di repo — aman untuk Git-sync. Yang memerlukan dua role assignment per container (bukan di seluruh subscription): Synapse workspace MSI dan ADF factory MSI masing-masing mendapat `Storage Blob Data Contributor` pada kelima container, dan ADF MSI mendapat `Key Vault Secrets User` pada `kv-projectcloud`.
 
@@ -733,14 +735,14 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    |---|---|
    | Pipeline lokal Bronze → Silver → Gold | **Berjalan dan terverifikasi.** Build terakhir menghasilkan 10 tabel Gold dengan 49.394 baris; validator 124 PASS / 4 WARNING / 0 FAIL |
    | Idempotensi pipeline | **Terbukti.** Tiga run berturut-turut: dua build ulang menghasilkan konten 10 tabel yang identik, run ketiga tanpa `--force` melewati build (SKIP) |
-   | Bronze → Silver → Gold di Azure | **Artefak ter-deploy, tetapi pipeline full belum pernah menghasilkan data.** Pada 2026-12-01 factory menjalankan pipeline diagnostik: `PL_EMPTY` 8× `Succeeded`, `PL_SMOKE` 8× `Failed`, `PL_PROBE` 7× (3 `Failed` → 4 `Succeeded`) — semuanya `pipelineName` smoke/probe/empty, bukan pipeline Bronze→Silver→Gold. Hitungan blob ADLS pada saat itu bronze/silver/gold = 0, dan per 2026-12-04 tetap 0. Query ulang `pipelineRuns` kini ditolak ARM (`UnallowedApiVersion` untuk api-version `2018-06-01`), jadi status eksekusi terakhir hanya bisa dibuktikan dari file bukti `data/audit/cloud/azure_evidence_20261201.json` |
-   | Trigger `TR_Daily_Refresh` | **Ter-deploy, belum pernah aktif** (`runtimeState: Stopped` — sengaja dimatikan untuk menekan biaya credit subscription) |
+   | Bronze → Silver → Gold di Azure | **Berjalan dan terverifikasi per 2026-12-05.** Pada run `7cf2ff46-f07f-11f1-a1b7-105107154b0e` activity `Download_All_Sources`, `Verify_Checksum`, dan `Build_Silver` semuanya `Succeeded`; tahap Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e` (pipeline `PL_GoldOnly`, memakai Silver yang sudah ada di ADLS). Isi ADLS sekarang: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11 (10 tabel Parquet + 1 penanda direktori), audit 23. Bukti lengkap: `data/audit/cloud/azure_evidence_20261205.json` |
+   | Trigger `TR_Daily_Refresh` | **Ter-deploy, `runtimeState: Stopped`** (dicek ulang 2026-12-05 — sengaja dimatikan untuk menekan biaya credit subscription) |
    | Azure Functions untuk API Prediksi | **Belum ter-deploy.** Adapter Python v2 sudah siap di `azure_prediction_api/`, tetapi subscription ini belum punya Function App untuk Housing Market Intelligence, sehingga endpoint prediksi baru bisa dijalankan lokal (`python -m prediction_api.app`, port 8081) |
    | Retraining multi-siklus | **Berjalan lokal, belum terjadwal di cloud.** `ml/retraining_cycles.py` mereplay 5 siklus walk-forward (origin 2024Q3–2025Q3) dan menyimpan artefak parquet/ORC di `data/ml/retraining_cycles/`; ADF belum punya langkah retraining, dan tidak ada model yang dipromosikan otomatis |
    | Secret dan role assignment | Role assignment sudah terpasang per container untuk kedua MSI. Pembacaan secret Key Vault dari mesin lokal masih ditolak (RBAC), namun ADF tidak bergantung pada itu karena linked service-nya memakai MSI |
    | Backup blob versioning | **Tidak bisa diaktifkan** pada akun ini. Error `FeatureNotSupportedForAccount: Versioning is not supported for the account`. Terbukti empiris: akun tanpa hierarchical namespace di subscription yang sama versioning-nya berhasil. Mitigasi belum dicari |
 
-   Satu celah arsitektural juga perlu dicatat terbuka: **`data/processed/` belum punya container sendiri** dan dua langkah penghasilannya (`parse_bps_statistics_tables.py` untuk 10 tabel statistik BPS, `extract_sp2026_backlog.py` untuk backlog Statistik Perumahan 2026) belum termasuk dalam 8 langkah pipeline Silver. Artefak CSV hasil parsing itu pun tidak ikut ter-commit karena `data/processed/` ada di `.gitignore`. Akibatnya, pipeline Silver di Azure belum bisa dibangun dari kondisi kosong: langkah Silver ke-6 (`build_silver_bps`) membaca CSV turunan yang di cloud belum ada. Pada pipeline lokal hal ini tersembunyi karena artefak tersebut sudah tersedia di mesin. Perbaikannya berada pada dua opsi: menambah container `processed` ke peta container, atau memasukkan kedua skrip parsing sebagai langkah Silver tersendiri — keduanya keputusan yang masuk lingkup `docs/cloud_architecture.md` dan `config/cloud.json`.
+   Celah arsitektural yang dulu terbuka soal `data/processed/` **sudah tertutup**: container `processed` kini ada di ADLS (33 blob CSV turunan) dan sudah dipetakan di `config/cloud.json`. Notebook Silver menarik container itu ke disk node sebelum pipeline dijalankan, sehingga langkah Silver yang membaca CSV turunan BPS dan backlog SP2026 punya datanya di cloud. Yang masih tersisa adalah langkah penghasil CSV itu sendiri (`parse_bps_statistics_tables.py` dan `extract_sp2026_backlog.py`) belum otomatis dijalankan di cloud — sekarang isinya diunggah dari mesin lokal, dan penjadwalannya belum dibuat.
 
    Batasan lain yang sudah teridentifikasi dan belum terpecahkan: ADF tidak dapat membuat linked service bertipe `AzureSynapseSpark` (ARM api-version 2018-06-01 tidak mengenal tipe tersebut), dan jalur ADF data plane ditolak token karena audience `https://datafactory.azure.net` tidak terdaftar di tenant ini. Solusi yang sudah diterapkan adalah berganti ke tipe `AzureSynapseArtifacts` dengan autentikasi MSI, dan artefak ADF sekarang berhasil ter-deploy lewat ARM `PUT` dengan urutan linked service → dataset → pipeline → trigger.
 

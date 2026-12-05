@@ -101,13 +101,19 @@ biasa tidak cukup karena Spark/Synapse menulis Delta dan Parquet butuh izin
 
 ## 4. Status Eksekusi Cloud
 
-Dua hal harus disebut terpisah, karena menggabungkannya akan lewat di
-pemeriksaan. Angka di bagian ini diverifikasi ulang pada **1 Desember 2026
-14:40 UTC** lewat `az` CLI read-only; snapshotnya tersimpan di
-`data/audit/cloud/azure_evidence_20261201.json`.
+Angka di bagian ini diverifikasi ulang pada **5 Desember 2026** lewat `az`
+CLI read-only; snapshotnya tersimpan di
+`data/audit/cloud/azure_evidence_20261205.json` (snapshot sebelumnya:
+`data/audit/cloud/azure_evidence_20261201.json`).
 
-**Sudah terbukti berjalan — mekanisme orkestrasi.** 23 pipeline run pada
-1 Desember 2026:
+**Sudah terbukti berjalan — pipeline data proyek, bukan hanya mekanisme.**
+Pada 2026-12-05 pipeline `PL_EndToEnd` menjalankan Bronze, gate checksum, dan
+Silver sampai `Succeeded` (run `7cf2ff46-f07f-11f1-a1b7-105107154b0e`), lalu
+tahap Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e`.
+Isi ADLS sekarang: bronze 38 blob, processed 33, metadata 13, silver 160,
+gold 11, audit 23.
+
+Riwayat 23 pipeline run pada 1 Desember 2026 (mekanisme orkestrasi):
 
 | Pipeline | Run | Status | Bukti |
 |---|---|---|---|
@@ -120,21 +126,19 @@ pipeline dijalankan, activity menuju runtime Spark, dan `PL_PROBE` **Succeeded
 4× berturut-turut** — akar masalah `type` activity dan `referenceName` sudah
 terbatas benar oleh eksekusi nyata, bukan hanya klaim.
 
-**Belum — pipeline data proyek.** `PL_Bronze_Ingest`, `PL_Silver_Transform`,
-`PL_Gold_Publish`, dan `PL_Master_Orchestration` belum punya run; container
-`bronze`, `silver`, `gold`, dan `audit` di ADLS masih kosong (0 blob;
-`metadata` berisi 4 blob bundle repo). Perbaikan yang ditemukan lewat smoke
-run sudah ter-deploy ke Azure — activity terverifikasi memakai nama pendek
-`SynapseNotebook` dan `ExecutePipeline`, dan `referenceName` sudah dibungkus
-Expression.
+**Tiga jebakan cloud yang baru ditemukan 5 Desember 2026.** Semuanya sudah
+diperbaiki dan tercatat di `docs/cloud_architecture.md`: `synapseutils` tidak
+pernah ada di PyPI publik sehingga container tidak bisa di-mount (file
+disalin lewat Hadoop FileSystem API), `SPARK_HOME`/`fs.defaultFS` bawaan node
+Synapse membuat file hasil tulis mendarat di ADLS, dan pandas di node lebih
+lama sehingga `groupby.apply(include_groups=...)` ditolak.
 
-**Trigger harian sengaja dihentikan (1 Desember 2026).** `TR_Daily_Refresh` dan
-`TR_PROBE` sekarang ber-`runtimeState: Stopped`. Alasannya economics: jadwal
+**Trigger harian tetap dihentikan.** `TR_Daily_Refresh` ber-`runtimeState:
+Stopped` (dicek ulang 2026-12-05). Alasannya economics: jadwal
 `TR_Daily_Refresh` (harian 02:00 SE Asia) akan menyalakan
-`PL_Master_Orchestration` → Bronze/Silver/Gold di Synapse Spark, yaitu 3 node
-Small selama ~30–60 menit, sementara pipeline data proyek belum pernah
-berjalan dan belum tentu lolos. Jadwal tetap tersimpan di ARM, jadi bisa
-dinyalakan lagi kapan saja:
+`PL_EndToEnd` → Bronze/Silver/Gold di Synapse Spark, yaitu 3 node
+Small selama ~30–60 menit setiap hari, dan jadwal itu belum disetujui.
+Jadwal tetap tersimpan di ARM, jadi bisa dinyalakan lagi kapan saja:
 
 ```bash
 az datafactory trigger start --factory-name adf-projectcloud \
@@ -229,8 +233,8 @@ agar uji ini kembali hijau.
 | 23 pipeline run | `az datafactory pipeline-run query-by-factory --resource-group rg-projectcloud` |
 | Trigger berhenti | ARM `GET` trigger → `runtimeState: Stopped`, `startTime: 2026-12-02T02:00:00` tersimpan |
 | 8 sesi Spark | `az synapse spark session list --spark-pool-name sparkpc` → 4 `nb_smoke` + 4 `nb_probe` |
-| Kontainer kosong | `az storage blob list` → bronze/silver/gold/audit = 0 blob, metadata = 4 blob |
+| Isi ADLS | `az storage blob list` → bronze 38, processed 33, metadata 13, silver 160, gold 11, audit 23 blob |
 | 5 resource Azure | `az resource list --resource-group rg-projectcloud` |
 | Git history 12 tahap | `git log --date=short` repo `hifell/ProjectCloud` |
-| Snapshot bukti cloud | `data/audit/cloud/azure_evidence_20261201.json` |
+| Snapshot bukti cloud | `data/audit/cloud/azure_evidence_20261205.json` |
 | Penyajian hasil | `docs/penyajian_anggota_1/` — deck 12 slide, `BUKTI.md`, 12 PNG |

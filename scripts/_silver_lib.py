@@ -101,6 +101,10 @@ def spark_session(app_name: str):
         SparkSession.builder.appName(app_name)
         .master("local[2]")
         .config("spark.jars", ",".join(DELTA_JARS))
+        # Node Synapse punya fs.defaultFS=abfss:// di konfigurasi Hadoop-nya.
+        # Tanpa override ini, file yang ditulis Spark mendarat di ADLS dan
+        # driver tidak menemukannya di path lokal.
+        .config("spark.hadoop.fs.defaultFS", "file:///")
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
         .config(
             "spark.sql.catalog.spark_catalog",

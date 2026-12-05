@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-05T08:30:00Z",
+  "note": "CLI az 2.93 tidak punya `datafactory pipeline-run list` dan ARM menolak api-version pipelineRuns untuk subscription ini, jadi run id dicatat manual lalu diverifikasi lewat `activity-run query-by-pipeline-run`.",
+  "runs": [
+    {
+      "pipeline": "PL_EndToEnd",
+      "run_id": "ba8aaf50-f07c-11f1-813d-105107154b0e",
+      "note": "Silver gagal: SPARK_HOME tidak menunjuk spark-submit"
+    },
+    {
+      "pipeline": "PL_EndToEnd",
+      "run_id": "43c6e238-f07e-11f1-8be8-105107154b0e",
+      "note": "Silver gagal: fs.defaultFS Synapse menulis ke ADLS"
+    },
+    {
+      "pipeline": "PL_EndToEnd",
+      "run_id": "7cf2ff46-f07f-11f1-a1b7-105107154b0e",
+      "note": "Silver Sukses, Gold gagal: pandas node tak kenal include_groups"
+    },
+    {
+      "pipeline": "PL_GoldOnly",
+      "run_id": "9e62b730-f083-11f1-9c7c-105107154b0e",
+      "note": "Gold Sukses (Silver dipakai dari ADLS)"
+    }
+  ]
+}

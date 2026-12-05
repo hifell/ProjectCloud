@@ -21,7 +21,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-INCLUDE_DIRS = ("scripts", "config", "synapse")
+INCLUDE_DIRS = ("scripts", "config", "synapse", "libs")
 INCLUDE_FILES = ("requirements.txt", "requirements-pipeline.txt", "README.md")
 BLOB_NAME = "repo/projectcloud.tar.gz"
 

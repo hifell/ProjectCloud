@@ -25,7 +25,7 @@ WORKSPACE = "ws-projectcloud"
 SPARK_POOL = "sparkpc"
 KEYVAULT = "kv-projectcloud"
 ADF_FACTORY = "adf-projectcloud"
-CONTAINERS = ("bronze", "silver", "gold", "audit", "metadata", "processed")
+CONTAINERS = ("bronze", "silver", "gold", "audit", "metadata", "processed", "synapse")
 SPARK_VERSION = "3.4"
 
 
@@ -210,7 +210,8 @@ def grant_storage_roles() -> None:
     """Workspace MSI -> Storage Blob Data Contributor, di-scope per container.
 
     Contributor biasa tidak cukup: Spark/Synapse menulis Delta dan Parquet
-    butuh izin data plane, bukan control plane.
+    butuh izin data plane, bukan control plane. ADF MSI ditangani sendiri di
+    `grant_adf_roles`.
     """
     pid = workspace_principal_id()
     for c in CONTAINERS:

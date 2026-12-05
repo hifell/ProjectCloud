@@ -13,7 +13,7 @@ sama dijalankan di Synapse Spark; yang berubah hanya lokasi folder data.
 | Resource Group | `rg-projectcloud` | Semua sumber daya | killian |
 | Storage Account | `stgprojectcloud` | ADLS Gen2, HNS aktif | killian |
 | Synapse Workspace | `ws-projectcloud` | Spark pool + notebook | killian |
-| Spark Pool | `sparkpc` | autoScale 0-2, Delta aktif | killian |
+| Spark Pool | `sparkpc` | fixed 3 node Small, auto-pause 5 menit, Delta aktif | killian |
 | Data Factory | `adf-projectcloud` | Orkestrasi pipeline | killian |
 | Consumption App | `app-consumption` | Y1 - Consumption Functions | killian |
 | Container | `bronze` | 33 file sumber mentah | ADLS |
@@ -21,11 +21,16 @@ sama dijalankan di Synapse Spark; yang berubah hanya lokasi folder data.
 | Container | `gold` | 10 tabel Parquet | ADLS |
 | Container | `audit` | Log, fingerprint, laporan validasi | ADLS |
 | Container | `metadata` | source registry + manifest checksum | ADLS |
+| Container | `processed` | CSV turunan hasil parsing workbook | ADLS |
+| Container | `synapse` | filesystem default workspace Synapse | ADLS |
 
-Kenapa 5 container, bukan 3: Bronze/Silver/Gold adalah layer Medallion (§2.3.4),
-sedangkan `audit` dan `metadata` adalah artefak operasional. Pemisahan ini
-membuat lifecycle policy bisa diterapkan terpisah - layer data immutable
-membeku setelah 90 hari, sementara `audit`/`metadata` tetap ditulis setiap run.
+Kenapa 7 container, bukan 3: Bronze/Silver/Gold adalah layer Medallion (§2.3.4),
+sedangkan `audit` dan `metadata` adalah artefak operasional, `processed` menampung
+CSV turunan yang tidak bisa direkonstruksi dari file mentah (hasil parsing
+workbook BPS dan backlog SP2026), dan `synapse` dipakai Synapse sebagai
+filesystem default workspace. Pemisahan ini membuat lifecycle policy bisa
+diterapkan terpisah - layer data immutable membeku setelah 90 hari, sementara
+`audit`/`metadata`/`processed` tetap ditulis setiap run.
 
 > Catatan: Spark pool, bukan Databricks. Keputusan ini sudah final dan
 > sudah dipakai di JSON ADF di repo ini.
@@ -47,7 +52,8 @@ BP Tapera (14)     ──┘      + checksums.csv            + mirror CSV       
 ```
 
 Bronze dibaca Python (openpyxl/pandas untuk XLSX & ZIP), Silver/Gold ditulis
-Spark. Karena itu Bronze perlu mount filesystem, bukan hanya `abfss://`.
+Spark. Karena Bronze dibaca library file biasa, file-nya disalin dari ADLS ke
+disk lokal node lebih dulu - bukan dibaca langsung lewat `abfss://` (lihat §2).
 
 ---
 
@@ -63,16 +69,21 @@ Di lokal, semua script menghitung path dari `ROOT`:
 <repo>/data/metadata  -> data/metadata
 ```
 
-Di cloud, folder data di-mount dari ADLS dan posisi lokalnya di-override lewat
-environment variable `PROJECTCLOUD_DATA_ROOT`:
+Di cloud, posisi folder data di-override lewat environment variable
+`PROJECTCLOUD_DATA_ROOT`, dan isinya disalin dua arah antara ADLS dan disk
+lokal node:
 
 ```
-/mnt/projectcloud/data/raw       -> abfss://bronze@stgprojectcloud.dfs.core.windows.net
-/mnt/projectcloud/data/silver    -> abfss://silver@...
-/mnt/projectcloud/data/gold      -> abfss://gold@...
-/mnt/projectcloud/data/audit     -> abfss://audit@...
-/mnt/projectcloud/data/metadata  -> abfss://metadata@...
+/tmp/projectcloud/data/raw       <-> abfss://bronze@stgprojectcloud.dfs.core.windows.net
+/tmp/projectcloud/data/processed <-> abfss://processed@...
+/tmp/projectcloud/data/silver    <-> abfss://silver@...
+/tmp/projectcloud/data/gold      <-> abfss://gold@...
+/tmp/projectcloud/data/audit     <-> abfss://audit@...
+/tmp/projectcloud/data/metadata  <-> abfss://metadata@...
 ```
+
+Penyalinan dilakukan oleh `scripts/_adls_io.py` (helper Hadoop FileSystem API
+di dalam JVM, dipanggil lewat py4j), bukan lewat mount FUSE.
 
 Perubahan di kode hanya 3 baris per file library:
 
@@ -84,16 +95,25 @@ DATA = Path(os.environ.get("PROJECTCLOUD_DATA_ROOT") or (ROOT / "data"))
 Lokal tetap `<repo>/data` karena env var tidak di-set. Tidak ada `if cloud`
 di mana pun - logika bisnis identik.
 
-### Kenapa tidak pakai `abfss://` langsung sebagai path?
+### Kenapa file disalin, bukan di-mount?
 
-Script Python memakai `pathlib` untuk membaca file raw (XLSX, ZIP, JSON) dan
-`openpyxl`/`pandas` untuk mem-parsingnya. Path `abfss://` hanya bisa dibaca
-oleh Spark, bukan oleh library file biasa. Karena Bronze berisi file yang
-dibaca Python (bukan hanya Spark), container harus di-mount ke filesystem
-node Synapse.
+Dua alasan, keduanya berakar pada JAVA di image Spark Synapse.
 
-Konsekuensinya: script Silver/Gold yang menulis lewat Spark langsung ke
-path mount tetap aman, karena Spark menulis lewat driver node yang sama.
+**Alasan pertama: `synapseutils` tidak ada.** Rancangan awal memakai mount
+FUSE lewat `synapseutils`. Package itu tidak pernah ada di PyPI publik dan
+tidak tersedia di feed Synapse, jadi `pip install synapseutils` selalu gagal.
+Mencoba memasangkannya lewat `az synapse spark pool update --library-requirements`
+justru membuat pool berstatus `Failed`. Since itu mount FUSE ditinggalkan,
+dan file disalin lewat Hadoop FileSystem API yang memang sudah tersedia
+di dalam Spark.
+
+**Alasan kedua: Spark menulis di node yang berbeda.** Kalau Silver/Gold
+menulis lewat Spark ke path mount, file part-nya muncul di node executor,
+sedangkan driver mencarinya di disk sendiri - driver lalu melaporkan
+"tidak ada file csv hasil tulis". Copy-in/copy-out lewat driver menyelesaikan
+masalah itu: pipeline Silver/Gold dijalankan sebagai **subproses Spark mode
+`local`**, jadi driver dan executor satu proses dan file part-nya langsung
+terlihat.
 
 ---
 
@@ -104,10 +124,13 @@ path mount tetap aman, karena Spark menulis lewat driver node yang sama.
 | File | Perubahan | Alasan |
 |---|---|---|
 | `scripts/_pipeline_lib.py` | `DATA` dari env var; `curl()` punya fallback `urllib` | Image Synapse Spark mungkin tanpa binary `curl` |
-| `scripts/_silver_lib.py` | `DATA` dari env var; helper `rel()`; `spark_session()` punya cabang Synapse | Path di luar repo; session Spark sudah ada |
+| `scripts/_silver_lib.py` | `DATA` dari env var; `spark_session()` memaksa `spark.hadoop.fs.defaultFS=file:///` | Node Synapse menyetel `fs.defaultFS=abfss://`, sehingga file yang ditulis Spark mendarat di ADLS dan tidak terlihat driver |
 | `scripts/_gold_lib.py` | `DATA` dari env var; helper `rel()` | Path di luar repo |
-| `scripts/run_silver_pipeline.py` | `_run_step_inprocess()` | Subproses baru tidak punya session Spark |
-| `scripts/run_gold_pipeline.py` | `_run_script()` punya cabang in-process | Sama |
+| `scripts/run_silver_pipeline.py` | Langkah Silver dijalankan sebagai subproses Spark mode `local` | Driver dan executor harus satu proses supaya file part yang ditulis terlihat driver |
+| `scripts/run_gold_pipeline.py` | Sama | Sama |
+| `scripts/validate_gold.py` | Hitungan backlog tanpa `groupby.apply(include_groups=...)` | Pandas di node Synapse lebih lama dan tidak mengenal argumen itu |
+| `scripts/_adls_io.py` (baru) | Salin file ADLS <-> disk node lewat Hadoop FileSystem API | Menggantikan mount `synapseutils` yang tidak tersedia |
+| `scripts/capture_cloud_evidence.py` (baru) | Kumpulkan status run ADF, isi container, config pool | Bukti eksekusi cloud yang bisa diaudit ulang |
 | `scripts/audit_shpr.py` | Ditambah fungsi `main()` | Semua langkah harus punya entry point seragam |
 
 ### Tidak berubah
@@ -116,18 +139,32 @@ Seluruh logika bisnis: parsing SHPR, mapping geografi Tapera, agregasi
 supply, kontrak tabel Gold, 127 uji validator. Berkas raw tidak pernah
 diubah (§2.3.4).
 
-### Dua jebakan yang sudah ditangani
+### Empat jebakan yang sudah ditangani
 
 **1. Subproses = session Spark baru tanpa master.**
 Spark session Synapse hanya ada di proses notebook. Kalau `run_silver_pipeline.py`
 memanggil `build_silver_bi.py` lewat `subprocess`, subproses itu akan membuat
-session sendiri, tidak menemukan master, dan gagal. Solusinya: jalankan
-langkah in-process (`_run_step_inprocess`).
+session sendiri, tidak menemukan master, dan gagal. Silver dan Gold sekarang
+dijalankan sebagai subproses Spark mode `local`, sehingga driver dan executor
+berada di proses yang sama.
 
-**2. `relative_to(ROOT)` melempar ValueError.**
-Kalau `PROJECTCLOUD_DATA_ROOT` menunjuk ke `/mnt/...` (di luar repo),
-`path.relative_to(ROOT)` gagal. Helper `rel()` mengembalikan path penuh
-dalam kasus itu, path relatif kalau masih di dalam repo.
+**2. Gateway PySpark diwarisi ke subproses.**
+Subproses mewarisi `PYSPARK_GATEWAY_PORT` dan `PYSPARK_GATEWAY_SECRET`, lalu
+tersambung ke JVM notebook dan ditolak dengan
+`SparkContext.assertNoOtherContextIsRunning`. Semua variabel berawalan
+`PYSPARK_` dibuang sebelum subproses dijalankan.
+
+**3. `SPARK_HOME` dan `fs.defaultFS` bawaan node.**
+`pyspark` mencari `spark-submit` lewat `SPARK_HOME`; kalau kosong, JVM tidak
+pernah start (`FileNotFoundError: ././bin/spark-submit`). Node Synapse juga
+menyetel `fs.defaultFS=abfss://`, sehingga file CSV hasil tulis mendarat di
+ADLS dan driver melaporkan "tidak ada file csv hasil tulis". Keduanya di-override:
+`SPARK_HOME=/opt/spark` dan `spark.hadoop.fs.defaultFS=file:///`.
+
+**4. Versi pandas di node lebih lama.**
+Argumen `include_groups` pada `groupby.apply()` hanya ada di pandas 2.2+.
+Validator Gold ditulis ulang tanpa argumen itu supaya jalan di pandas lokal
+(2.3.3) maupun pandas node.
 
 ---
 
@@ -135,22 +172,22 @@ dalam kasus itu, path relatif kalau masih di dalam repo.
 
 Empat notebook di `synapse/notebooks/`:
 
-| Notebook | Pipeline ADF | Isi |
+| Notebook | Activity di `PL_EndToEnd` | Isi |
 |---|---|---|
-| `nb_bronze_ingest.ipynb` | `PL_Bronze_Ingest` | Unduh 33 sumber -> container `bronze` |
-| `nb_bronze_verify.ipynb` | `PL_Bronze_Ingest` | Gate checksum 33 file raw |
-| `nb_silver_build.ipynb` | `PL_Silver_Transform` | 18 tabel Delta + `validate_silver` |
-| `nb_gold_build.ipynb` | `PL_Gold_Publish` | 10 tabel Parquet + validator 127 uji |
+| `nb_bronze_ingest.ipynb` | `Download_All_Sources` | Unduh 33 sumber -> container `bronze` |
+| `nb_bronze_verify.ipynb` | `Verify_Checksum` | Gate checksum 33 file raw |
+| `nb_silver_build.ipynb` | `Build_Silver` | 18 tabel Delta + `validate_silver` |
+| `nb_gold_build.ipynb` | `Build_Gold` | 10 tabel Parquet + validator 127 uji |
 
-Notebook **tidak** berisi logika bisnis - hanya mount, set env var, panggil
-script. Kalau ada bug transformasi, perbaikannya di `scripts/`, bukan di
+Notebook **tidak** berisi logika bisnis - hanya menyalin file antara ADLS dan
+disk node, set env var, dan memanggil script. Kalau ada bug transformasi, perbaikannya di `scripts/`, bukan di
 notebook. Ini yang membuat ADF tetap sinkron dengan pipeline lokal.
 
 ### Environment variable di Synapse
 
 | Variable | Nilai | Sumber |
 |---|---|---|
-| `PROJECTCLOUD_DATA_ROOT` | `/mnt/projectcloud/data` | Pipeline Spark (Configuration) |
+| `PROJECTCLOUD_DATA_ROOT` | `/tmp/projectcloud/data` | Pipeline Spark (Configuration) |
 | `PROJECTCLOUD_SPARK_MODE` | `synapse` | Pipeline Spark (Configuration) |
 | `PROJECTCLOUD_STORAGE_ACCOUNT` | `stgprojectcloud` | Pipeline Spark (Configuration) |
 | `PROJECTCLOUD_REPO_ROOT` | (opsional) | Pipeline Spark (Configuration) |
@@ -159,6 +196,9 @@ notebook. Ini yang membuat ADF tetap sinkron dengan pipeline lokal.
 Kalau tidak, notebook mencari sendiri: ia menelusuri direktori kerja dan
 parent-nya untuk marker `scripts/_cloud_lib.py`, dengan kandidat
 `/mnt/projectcloud/repo`, `/workspace/ProjectCloud`, `/home/code/projectcloud`.
+
+Kalau repo tidak ditemukan, bundle `projectcloud.tar.gz` di container
+`metadata` diambil dan diekstrak ke `/tmp/projectcloud`.
 
 Kenapa tidak hardcode satu path: workspace Synapse yang ter-link ke GitHub
 menaruh isi repo di workspace storage, dan lokasinya bergantung cara link-nya
@@ -178,17 +218,25 @@ yang ada di GitHub.
 ## 5. Pipeline ADF
 
 ```
-PL_Master_Orchestration
-  |- Run_Bronze  -> PL_Bronze_Ingest
-  |                  |- nb_bronze_ingest
-  |                  |- nb_bronze_verify   (gate: checksum)
-  |- Run_Silver  -> PL_Silver_Transform
-  |                  |- nb_silver_build     (termasuk validate_silver)
-  |- Run_Gold    -> PL_Gold_Publish
-                     |- nb_gold_build       (termasuk validator 127 uji)
+PL_EndToEnd
+  |- Download_All_Sources  -> nb_bronze_ingest
+  |- Verify_Checksum       -> nb_bronze_verify   (gate: checksum)
+  |- Build_Silver          -> nb_silver_build     (termasuk validate_silver)
+  |- Build_Gold            -> nb_gold_build       (termasuk validator 127 uji)
 
-TR_Daily_Refresh -> PL_Master_Orchestration (harian 02:00 Asia/Jakarta)
+PL_GoldOnly
+  |- Build_Gold            -> nb_gold_build
+
+TR_Daily_Refresh -> PL_EndToEnd (harian 02:00 Asia/Jakarta)
 ```
+
+`PL_GoldOnly` adalah pipeline bantu: hanya menjalankan tahap Gold dengan
+memakai Silver yang sudah ada di ADLS. Dipakai saat tahap Gold perlu diulang
+tanpa membayar Bronze dan Silver lagi.
+
+Empat activity itu berantai lewat `dependsOn` dengan `dependencyConditions:
+Succeeded`, jadi gate ada di dalam pipeline: Silver hanya jalan kalau checksum
+Bronze cocok, Gold hanya jalan kalau Silver sukses.
 
 Struktur folder `adf/` mengikuti layout git ADF:
 
@@ -240,7 +288,7 @@ diterima ARM saat publish tapi ditolak runtime dengan
 
    ```json
    "pipelines": [
-     {"pipelineReference": {"referenceName": "PL_Master_Orchestration",
+     {"pipelineReference": {"referenceName": "PL_EndToEnd",
                             "type": "PipelineReference"},
       "parameters": {}}
    ]
@@ -283,7 +331,7 @@ Resource yang dibuat (nama final, bukan placeholder):
 |---|---|---|
 | Resource group | `rg-projectcloud` | France Central |
 | Storage account | `stgprojectcloud` | France Central |
-| Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata` | - |
+| Blob container | `bronze`, `silver`, `gold`, `audit`, `metadata`, `processed`, `synapse` | - |
 | Key vault | `kv-projectcloud` | France Central |
 | Synapse workspace | `ws-projectcloud` | France Central |
 | Spark pool | `sparkpc` | France Central |
@@ -301,7 +349,8 @@ Resource yang dibuat (nama final, bukan placeholder):
      **Public blob access: Disabled**, jadi tidak ada blob yang bisa diambil
      dengan URL anonim.
    - Redundancy: LRS.
-3. Storage > Containers > buat 5: `bronze`, `silver`, `gold`, `audit`, `metadata`.
+3. Storage > Containers > buat 7: `bronze`, `silver`, `gold`, `audit`, `metadata`,
+   `processed`, `synapse`.
 4. Create key vault > `kv-projectcloud`, **RBAC enabled** (bukan vault access policy).
    - Secret: `synapse-api-key` = Primary key Synapse workspace (lihat 6.2).
 
@@ -314,7 +363,8 @@ Resource yang dibuat (nama final, bukan placeholder):
 1. Create Synapse workspace > `ws-projectcloud`, di `rg-projectcloud`.
 2. Spark pool > `sparkpc`:
    - Node size: **Small** (DS3 v2).
-   - **autoScale: min 0, max 2** - matikan saat tidak dipakai biar tidak burns credit.
+   - **Fixed 3 node** (Azure menolak autoScale dengan min 0, dan min 3
+     membuat pool terus hidup). Yang menekan biaya adalah auto-pause.
    - **auto-pause: ON, delay 5 menit**.
    - Spark version: **3.4**.
    - Delta Lake: aktif (default di image Synapse).
@@ -357,20 +407,19 @@ Resource yang dibuat (nama final, bukan placeholder):
 
 Alasan peran khusus: untuk Spark/Synapse menulis Delta dan Parquet ke ADLS,
 `Storage Blob Data Contributor` diperlukan di luar `Contributor` biasa.
-Pemberian `Storage Blob Data Contributor` **hanya** di 5 container di atas,
+Pemberian `Storage Blob Data Contributor` **hanya** di 7 container di atas,
 bukan di seluruh subscription.
 
 Budget alert di subscription: 80% dari budget bulanan, dimatikan auto-shutdown
 cluster kalau lewat.
 
-**Status biaya per 1 Desember 2026 (14:40 UTC).** Trigger harian
-`TR_Daily_Refresh` (jadwal 02:00 SE Asia) dan `TR_PROBE` sengaja di-`stop`
-— keduanya `runtimeState: Stopped`. Alasannya: jadwal tersebut menyalakan
-`PL_Master_Orchestration` -> Bronze/Silver/Gold di Synapse Spark, yaitu 3 node
-Small selama ~30-60 menit, sementara pipeline data proyek belum pernah
-berjalan dan belum tentu lolos. Bukti orkestrasi sudah ada tanpa perlu
-membayar runtime: 23 pipeline run + 8 sesi Spark terbaca dari ARM secara
-read-only. Menyalakan lagi cukup satu perintah:
+**Status biaya per 5 Desember 2026.** Trigger harian `TR_Daily_Refresh`
+(jadwal 02:00 SE Asia) tetap di-`stop` — `runtimeState: Stopped` (dicek ulang
+per 2026-12-05). Alasannya: jadwal tersebut menyalakan `PL_EndToEnd` ->
+Bronze/Silver/Gold di Synapse Spark, yaitu 3 node Small selama ~30-60 menit
+setiap hari, dan pipeline baru terbukti berhasil pada 2026-12-05, jadi
+menyalakannya rutin belum diambil. Bukti orkestrasi sudah ada tanpa perlu
+membayar runtime. Menyalakan lagi cukup satu perintah:
 
 ```bash
 az datafactory trigger start --factory-name adf-projectcloud \
@@ -392,13 +441,21 @@ atau saat menulis Delta.
 2. Storage `stgprojectcloud` > **Access control (IAM)** > Add role assignment.
 3. Role: **Storage Blob Data Contributor**.
 4. **Scope: pilih tiap container satu-satu** - `bronze`, `silver`, `gold`,
-   `audit`, `metadata`. Jangan pilih storage account, jangan pilih subscription.
+   `audit`, `metadata`, `processed`, `synapse`. Jangan pilih storage account,
+   jangan pilih subscription.
 
 **B. ADF factory MSI**
 
 1. ADF `adf-projectcloud` > Identity > salin Object ID.
 2. Storage `stgprojectcloud` > IAM > Storage Blob Data Contributor, scope per
-   5 container (sama seperti A).
+   7 container (sama seperti A).
+
+> **Penting: identitas Spark di dalam activity ADF adalah MSI ADF, bukan MSI
+> workspace.** Session Spark yang dibuat activity `SynapseNotebook` ikut
+> memakai identitas ADF. Kalau role ADF MSI belum ada di sebuah container,
+> activity gagal dengan `403 AuthorizationPermissionMismatch`. Container
+> `processed` dan `synapse` (`spark.sql.warehouse.dir` default Synapse)
+> keduanya perlu role dari ADF MSI.
 3. Key vault `kv-projectcloud` > Access control > **Key Vault Secrets User**
    (ADF butuh baca `synapse-api-key` untuk linked service).
 
@@ -446,7 +503,7 @@ memakai mount yang sama dengan Synapse).
 | Aspek | Lokal | Cloud |
 |---|---|---|
 | Pemicu | `python3 scripts/run_silver_pipeline.py` | ADF trigger harian 02:00 |
-| Penyimpanan | `<repo>/data` | ADLS Gen2 5 container |
+| Penyimpanan | `<repo>/data` | ADLS Gen2 7 container |
 | Spark | `local[2]`, JDK 17 + jar Delta di `libs/` | Spark pool Synapse |
 | Kode | identik | identik |
 | Output Silver | 18 tabel Delta | 18 tabel Delta, byte berbeda ( Delta versioning internal) |
@@ -464,14 +521,15 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
 
 ## 9. Yang belum dilakukan
 
-- Pipeline **full** (Bronze unduh 33 sumber BPS -> Silver -> Gold) belum pernah
-  dijalankan end-to-end di Azure. Yang sudah terbukti: ADF factory menjalankan
-  pipeline (`PL_EMPTY` run Succeeded, dipicu ScheduleTrigger) dan activity
-  `SynapseNotebook` masuk runtime Synapse. Verifikasi 1 Desember 2026 (14:40 UTC):
-  `PL_PROBE` **Succeeded 4x berturut-turut** (705-736 detik) setelah perbaikan ARM,
-  dengan 4 sesi `nb_probe` terbentuk — jadi mekanismenya benar, tinggal disambungkan
-  ke pipeline data. Yang belum: Bronze mengunduh data BPS sungguhan, dan container
-  `bronze`/`silver`/`gold`/`audit` di ADLS masih 0 blob.
+- Pipeline **full** sudah berjalan end-to-end di Azure (2026-12-05). Run
+  `7cf2ff46-f07f-11f1-a1b7-105107154b0e`: `Download_All_Sources`,
+  `Verify_Checksum`, dan `Build_Silver` `Succeeded`. Run
+  `9e62b730-f083-11f1-9c7c-105107154b0e` (`PL_GoldOnly`): `Build_Gold`
+  `Succeeded`. Isi ADLS: bronze 38 blob, processed 33, metadata 13, silver 160,
+  gold 11, audit 23. Bukti: `data/audit/cloud/azure_evidence_20261205.json`.
+- Yang belum: langkah penghasil CSV `processed` (parsing workbook BPS dan
+  backlog SP2026) belum otomatis jalan di cloud; sekarang diunggah dari mesin
+  lokal. Dan trigger harian tetap `Stopped` sampai biayanya disetujui.
 - 4 keputusan Gold yang menunggu tanda tangan manusia (D1-f, D2, D3/D3-g, D4)
   belum ditutup - lihat `docs/gold_human_decision_review.md`. Ini blocker
   sebelum Gold dipublikasikan ke Consumption API.

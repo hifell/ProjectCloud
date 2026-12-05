@@ -261,10 +261,10 @@ def validate_backlog(bl: pd.DataFrame, geo: pd.DataFrame) -> None:
     bt = bl["backlog_type"].value_counts().to_dict()
     check("T-HB-03_backlog_type", bt == {"backlog_1": 1106, "backlog_2": 1106}, f"distribusi = {bt}")
     reg = bl[bl["geography_level"] == "regency"]
-    per_type = reg.groupby("backlog_type").apply(
-        lambda g: g[["geography_name", "geography_name_occurrence"]].drop_duplicates().shape[0],
-        include_groups=False,
-    ).to_dict()
+    # Dihitung tanpa groupby.apply: pandas di node Synapse lebih lama dan
+    # tidak mengenal argumen `include_groups`.
+    distinct = reg[["backlog_type", "geography_name", "geography_name_occurrence"]]
+    per_type = distinct.drop_duplicates().groupby("backlog_type").size().to_dict()
     check("T-HB-04_coverage", all(v == 514 for v in per_type.values()),
           f"wilayah kab/kota per tipe (nama+occurrence) = {per_type}; "
           f"distinct nama saja = {reg.groupby('backlog_type')['geography_name'].nunique().to_dict()} "

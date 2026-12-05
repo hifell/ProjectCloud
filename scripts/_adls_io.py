@@ -105,6 +105,10 @@ def publish_dir(spark, account: str, container: str, local_dir: str, remote_pref
     for path in sorted(local.rglob("*")):
         if not path.is_file():
             continue
+        # File .crc adalah sidecar checksum Hadoop untuk filesystem lokal.
+        # Tidak ada artinya di ADLS dan hanya mengotori layer Bronze.
+        if path.name.endswith(".crc"):
+            continue
         rel = path.relative_to(local).as_posix()
         remote_path = f"{uri}/{rel}"
         parent = remote_path.rsplit("/", 1)[0]
