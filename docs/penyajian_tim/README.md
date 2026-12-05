@@ -70,14 +70,19 @@ python3 scripts/validate_gold.py            # 124 PASS / 4 WARNING / 0 FAIL
 > `scripts/render_deck_tim_png.py` mencetak `[WARN]` kalau konten suatu slide menabrak footer.
 > Deck sekarang bersih dari warning.
 
-## Demo live — urutan
+## Demo live — dua cara
+
+**Cara produksi (dipakai saat presentasi, tanpa biaya tambahan):** dashboard, Gold API, dan Prediction
+API sudah satu origin di Azure Functions — https://func-ihmi.azurewebsites.net/ . Buka URL itu,
+lalu pastikan dua badge di pojok kanan atas hijau: **`Gold API: Live`** dan **`ML API: Live`**.
+
+**Cara lokal (kalau jaringan ke Azure sedang bermasalah):**
 
 1. Terminal 1 — `python3 scripts/gold_api.py --serve --port 8090`
 2. Terminal 2 — `python3 -m prediction_api.app --host 127.0.0.1 --port 8081`
 3. Terminal 3 — `cd frontend && npx vite --config vite.deck.config.ts --port 5173`
 
-Buka `http://127.0.0.1:5173/`. Pastikan dua badge di pojok kanan atas hijau:
-**`Gold API: Live`** dan **`ML API: Live`**.
+Buka `http://127.0.0.1:5173/`.
 
 > `frontend/vite.deck.config.ts` = salinan `vite.config.ts` dengan proxy `/api-gold` diarahkan ke 8090
 > (port 8080 dipakai proses lain di mesin lokal ini). Tanpa file ini, badge dashboard jatuh ke
@@ -93,13 +98,14 @@ Buka `http://127.0.0.1:5173/`. Pastikan dua badge di pojok kanan atas hijau:
 - **Pipeline Azure sudah jalan (5 Desember 2026)** — Bronze, gate checksum, dan Silver `Succeeded` pada run
   `7cf2ff46-f07f-11f1-a1b7-105107154b0e`; Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e`
 - **Isi ADLS sekarang**: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11, audit 23
-- **Nol credit Azure terpakai** untuk pengumpulan bukti: pipeline data jalan di lokal, query cloud read-only
+- **Dashboard + Gold API + Prediction API live** di satu Azure Functions (https://func-ihmi.azurewebsites.net/) — sudah diverifikasi 5 Desember 2026
 
 ## Hal yang perlu jujur disebut
 
 Tiga hal ini **sengaja ditampilkan terbuka** di deck (slide 10, 14, 16) — lebih baik kami
 sebut sendiri soal kekurangan daripada ketahuan saat ditanya:
 
-1. Pipeline data di Azure **belum** dieksekusi end-to-end (butuh Spark runtime berbayar).
+1. Pipeline data di Azure sudah dieksekusi end-to-end sekali (5 Desember 2026), tapi trigger harian
+   masih `Stopped` demi menekan biaya credit subscription.
 2. h=1 model **kalah MAE** dari baseline naive — menang di RMSE.
 3. 4 keputusan governance **belum ditandatangani** → 4 WARNING permanen di validator.

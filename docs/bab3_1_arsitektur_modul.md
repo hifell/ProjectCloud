@@ -589,7 +589,7 @@ Ditambah komponen `GovernanceModal.tsx` (modal Audit Governance), `KpiCard.tsx`,
 `ProvenanceFooter.tsx`. Frontend membaca Gold API dan Prediction API secara langsung,
 dengan *fallback* ke bundel agregat statis (`/data/dashboard_aggregates.json`) saat API
 tidak terjangkau. Konfigurasi env: `VITE_DATA_API_URL`, `VITE_PREDICT_API_URL`, dan
-`frontend/public/staticwebapp.config.json` untuk Azure Static Web Apps.
+`frontend/public/staticwebapp.config.json` untuk routing SPA.
 
 #### Modul Orkestrasi
 

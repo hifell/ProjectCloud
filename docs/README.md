@@ -46,7 +46,7 @@ Seluruh dokumen kerja Anggota 2 tersusun rapi di subfolder [anggota_2/](anggota_
 - [anggota_2/laporan_tahap_3_indikator_dan_kpi.md](anggota_2/laporan_tahap_3_indikator_dan_kpi.md) — Katalog 25 KPI, momentum 17 kota, 4 kuadran 38 provinsi, & temuan QA Kep. Riau
 - [anggota_2/kontrak_api_prediksi_anggota_3.md](anggota_2/kontrak_api_prediksi_anggota_3.md) — Kontrak final API Prediksi Anggota 2 ↔ Anggota 3
 - [anggota_2/laporan_tahap_4_frontend_dashboard.md](anggota_2/laporan_tahap_4_frontend_dashboard.md) — Arsitektur frontend website & 5 modul dashboard
-- [anggota_2/laporan_tahap_5_integrasi_api.md](anggota_2/laporan_tahap_5_integrasi_api.md) — Integrasi API Gold & Prediksi, uji E2E, kesiapan Azure Static Web Apps
+- [anggota_2/laporan_tahap_5_integrasi_api.md](anggota_2/laporan_tahap_5_integrasi_api.md) — Integrasi API Gold & Prediksi, uji E2E, dan catatan rencana deploy yang dikoreksi setelahnya
 - [anggota_2/laporan_integrasi_dashboard_ml.md](anggota_2/laporan_integrasi_dashboard_ml.md) — Laporan uji live 3 layanan sekaligus (Gold + ML + Frontend)
 - [anggota_2/figures/arsitektur_end_to_end_ihmi.jpg](anggota_2/figures/arsitektur_end_to_end_ihmi.jpg) — Diagram arsitektur sistem end-to-end (Lokal hingga Azure Cloud)
 

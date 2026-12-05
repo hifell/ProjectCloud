@@ -255,17 +255,38 @@ tervalidasi di ARM.
 
 Keduanya sengaja **dihentikan** pada 1 Desember 2026 untuk menghemat credit Azure:
 `TR_Daily_Refresh` akan menyalakan `PL_EndToEnd` → Bronze/Silver/Gold di
-Synapse Spark (3 node Small, ~30–60 menit), padahal pipeline data proyek belum pernah
-berjalan dan belum tentu lolos. Jadwal 02:00 tetap tersimpan di ARM; menyalakannya lagi:
+Synapse Spark (3 node Small, ~30–60 menit). Jadwal 02:00 tetap tersimpan di ARM;
+menyalakannya lagi:
 
 ```bash
 az datafactory trigger start --factory-name adf-projectcloud \
   --resource-group rg-projectcloud --name TR_Daily_Refresh
 ```
 
-### 7.5 Container ADLS — data proyek belum naik
+### 7.5 Container ADLS — sudah terisi (koreksi 5 Desember 2026)
 
-| Container | Jumlah blob | Filesystem ADLS (nama sama) |
+Status di atas dibuat saat deck masih disusun, sebelum pipeline data proyek dijalankan.
+Koreksi 5 Desember 2026: `PL_EndToEnd` sudah dieksekusi end-to-end di Azure, jadi ketiga
+container utama sudah berisi.
+
+| Container | Jumlah blob (5 Des 2026) |
+|---|---|
+| `bronze` | 38 |
+| `processed` | 33 |
+| `metadata` | 13 |
+| `silver` | 160 |
+| `gold` | 11 |
+| `audit` | 23 |
+
+Bukti eksekusi: run ADF `7cf2ff46-f07f-11f1-a1b7-105107154b0e` (Bronze, gate checksum,
+dan Silver `Succeeded`) dan `9e62b730-f083-11f1-9c7c-105107154b0e` (Gold `Succeeded`).
+Perintah verifikasi: `az datafactory activity-run query-by-pipeline-run --factory-name
+adf-projectcloud --resource-group rg-projectcloud --run-id <id>` dan
+`az storage blob list --container-name <container>`.
+
+Riwayat status lama (1 Desember 2026), disimpan sebagai jejak audit:
+
+| Container | Jumlah blob (1 Des 2026) | Filesystem ADLS (nama sama) |
 |---|---|---|
 | `bronze` | 0 | kosong |
 | `silver` | 0 | kosong |
@@ -278,7 +299,8 @@ API `az storage fs`. Keduanya bukan duplikasi data — `bronze` sebagai containe
 dan filesystem `bronze` menunjuk entri yang sama, dan keduanya kosong.
 
 **Container `bronze` kosong karena belum pernah diisi — bukan karena gagal diam-diam.**
-Tiga bukti independen:
+(HASIL INI SUDAH KEDALUWANSAHARI — lihat tabel koreksi di atas. Bukti berikut adalah
+rekaman kondisi 1 Desember 2026.) Tiga bukti independen:
 
 | Bukti | Angka | Perintah |
 |---|---|---|
@@ -292,11 +314,15 @@ berbeda dengan "sudah dicoba lalu gagal". Yang sudah jalan di Azure hanya pipeli
 data. Bronze baru terisi kalau `PL_EndToEnd` berjalan, yang membutuhkan Spark
 runtime (3 node Small).
 
-Ini status yang jujur: **mekanisme orkestrasi terbukti jalan, pipeline data proyek
+Status 1 Desember 2026 yang jujur: **mekanisme orkestrasi terbukti jalan, pipeline data proyek
 belum punya run.** Yang terbukti: trigger terpicu, pipeline dijalankan, activity menuju
 runtime Spark, sesi Spark terbentuk, dan `PL_PROBE` Succeeded 4× berturut-turut.
 Yang belum: Bronze/Silver/Gold di Azure — seluruh pipeline data sudah berjalan dan
 terverifikasi di lokal.
+
+Per 5 Desember 2026, pipeline data proyek sudah berjalan di Azure juga, sehingga
+status terakhirnya: orkestrasi dan data sudah terbukti, yang tersisa baru menjadwalkan
+ulang agar berjalan rutin.
 
 ---
 

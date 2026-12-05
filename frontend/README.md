@@ -38,11 +38,13 @@ VITE_DATA_API_URL=https://<gold-data-func>.azurewebsites.net
 VITE_PREDICT_API_URL=https://<ihpr-predict-func>.azurewebsites.net
 ```
 
-## Build Produksi (Azure Static Web Apps)
+## Build Produksi
 
 ```powershell
 cd frontend
 npm run build
 ```
 
-Output siap deploy berada di `frontend/dist/` (termasuk `staticwebapp.config.json`).
+Output build berada di `frontend/dist/` (termasuk `staticwebapp.config.json`). Berkas itu
+dilayani sebagai statis dari Azure Functions yang sama dengan Gold API dan Prediction API,
+jadi satu origin dan tanpa CORS.

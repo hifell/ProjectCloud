@@ -51,4 +51,4 @@ python3 scripts/preview_penyajian.py        # cek responsif + overflow, output k
 - **Azure live**: 5 resource Succeeded, 23 pipeline run, 8 sesi Spark, `PL_PROBE` Succeeded 4× berturut-turut
 - **Pipeline Azure sudah jalan (5 Desember 2026)** — Bronze, gate checksum, dan Silver `Succeeded` pada run `7cf2ff46-f07f-11f1-a1b7-105107154b0e`; Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e`
 - **Isi ADLS sekarang**: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11, audit 23
-- **Nol credit Azure terpakai** untuk pengumpulan bukti: semua pipeline data jalan di lokal, semua query cloud read-only
+- **Dashboard + Gold API + Prediction API live** di satu Azure Functions (https://func-ihmi.azurewebsites.net/) — diverifikasi 5 Desember 2026

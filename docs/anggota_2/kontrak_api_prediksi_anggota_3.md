@@ -79,5 +79,5 @@ Response (`200 OK`, `PredictResponse`):
 2. **Anomali Samarinda (`6472`):** Banner informasi otomatis ditampilkan bahwa 16 baris anomali rebase `2002→2018` dikecualikan dari pelatihan model.
 3. **CORS:**
    - Lokal: diselesaikan sepenuhnya oleh Vite proxy `/api-predict → http://127.0.0.1:8081` tanpa perlu memodifikasi kode `prediction_api/app.py`.
-   - Cloud Azure: aktifkan origin Azure Static Web Apps pada **Azure Portal → Function App → API → CORS** (atau tambahkan `CORSMiddleware` di `prediction_api/app.py`).
+   - Cloud Azure: **Koreksi 5 Desember 2026** — dashboard dan API memang akhirnya dilayani satu Azure Functions (https://func-ihmi.azurewebsites.net/), jadi tidak ada origin berbeda dan CORS tidak perlu diaktifkan.
 4. **Error Handling (`422` / `503`):** Jika endpoint tidak tersedia, frontend otomatis fallback ke *Contract Preview* tanpa crash dan memberi tanda visual eksplisit.

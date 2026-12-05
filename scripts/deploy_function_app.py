@@ -16,6 +16,8 @@ import argparse
 import json
 import shutil
 import subprocess
+import urllib.error
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -45,9 +47,22 @@ def build_package(frontend_dist: Path) -> Path:
     for path in sorted(parquet_src.glob("*.parquet")):
         shutil.copy2(path, parquet_dst / path.name)
 
+    # API Prediksi jalan in-process di app yang sama, jadi paketnya ikut.
+    shutil.copytree(ROOT / "prediction_api", PKG_DIR / "prediction_api",
+                    ignore=shutil.ignore_patterns("__pycache__"))
+    models_dst = PKG_DIR / "models" / "ihpr"
+    models_dst.mkdir(parents=True)
+    for path in sorted((ROOT / "models" / "ihpr").glob("*")):
+        if path.is_file():
+            shutil.copy2(path, models_dst / path.name)
+    # API prediksi butuh dataset fitur (parquet) dan laporan (json).
+    shutil.copytree(ROOT / "data" / "ml", PKG_DIR / "data" / "ml",
+                    ignore=shutil.ignore_patterns("__pycache__", "figures"))
+
     manifest = {
         "static_files": sum(1 for _ in static_dir.rglob("*") if _.is_file()),
         "parquet_files": len(list(parquet_dst.glob("*.parquet"))),
+        "model_files": len(list(models_dst.glob("*"))),
     }
     (PKG_DIR / "package_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return PKG_DIR
@@ -62,21 +77,53 @@ def zip_package(pkg_dir: Path) -> Path:
     return zip_path
 
 
-def deploy(zip_path: Path, app_name: str) -> None:
-    cmd = [
-        "az", "functionapp", "deployment", "source", "config-zip",
-        "--resource-group", RG,
-        "--name", app_name,
-        "--src", str(zip_path),
-        "--type", "zip",
-        "--timeout", "900",
-        "--verbose",
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    tail = "\n".join((proc.stdout + proc.stderr).splitlines()[-25:])
-    print(tail)
+def clear_run_from_package(app_name: str) -> None:
+    """Matikan mode run-from-package sebelum deploy.
+
+    Kudu menulis `SCM_RUN_FROM_PACKAGE` setiap kali zipdeploy sukses, dan
+    selama setting itu aktif Kudu menolak deployment berikutnya dengan 400.
+    """
+    proc = subprocess.run(
+        [
+            "az", "functionapp", "config", "appsettings", "delete",
+            "--resource-group", RG,
+            "--name", app_name,
+            "--setting-names", "SCM_RUN_FROM_PACKAGE", "WEBSITE_RUN_FROM_PACKAGE",
+            "--output", "none",
+        ],
+        capture_output=True, text=True,
+    )
     if proc.returncode != 0:
-        raise RuntimeError(f"deploy gagal (exit {proc.returncode})")
+        print("peringatan: gagal membersihkan run-from-package:",
+              (proc.stderr or "").strip()[:200])
+
+
+def deploy(zip_path: Path, app_name: str) -> None:
+    """Unggah paket lewat Kudu API memakai token AAD.
+
+    `az functionapp deployment source config-zip` tidak dipakai: di CLI 2.93
+    perintah itu diam-diam memasang mode run-from-package tanpa mengunggah
+    isi paket, jadi situs tetap memakai halaman bawaan Azure.
+    """
+    clear_run_from_package(app_name)
+
+    token = subprocess.run(
+        ["az", "account", "get-access-token", "--resource",
+         "https://management.azure.com", "--query", "accessToken", "-o", "tsv"],
+        capture_output=True, text=True,
+    ).stdout.strip()
+    if not token:
+        raise RuntimeError("gagal ambil token AAD")
+
+    scm = f"https://{app_name}.scm.azurewebsites.net/api/zipdeploy"
+    request = urllib.request.Request(scm, data=zip_path.read_bytes(), method="POST")
+    request.add_header("Authorization", f"Bearer {token}")
+    request.add_header("Content-Type", "application/zip")
+    try:
+        with urllib.request.urlopen(request, timeout=900) as response:
+            print("zipdeploy:", response.status)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"zipdeploy gagal: HTTP {exc.code} {exc.read()[:200]!r}")
 
 
 def main() -> int:

@@ -24,7 +24,7 @@ SLUGS = {
     "s6": "validasi-kontrak",
     "s7": "idempotensi",
     "s8": "azure-live",
-    "s8b": "adls-kosong",
+    "s8b": "adls-terisi",
     "s9": "jebakan-teknis",
     "s10": "efisiensi-biaya",
     "s11": "serah-terima",

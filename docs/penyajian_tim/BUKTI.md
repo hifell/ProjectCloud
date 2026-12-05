@@ -332,8 +332,8 @@ Regenerasi: `python3 scripts/shoot_dashboard.py`.
 | # | Item | Status | Tindakan |
 |---|---|---|---|
 | 1 | Pipeline data end-to-end di Azure ADLS | sudah jalan (Bronze → checksum → Silver → Gold `Succeeded` pada 2026-12-05) | bandingkan fingerprint hasil cloud dengan lokal |
-| 2 | Gold API & Prediction API → Azure Functions | belum deploy | deploy + aktifkan CORS produksi |
-| 3 | Dashboard → Azure Static Web Apps | belum deploy | set `VITE_DATA_API_URL` & `VITE_PREDICT_API_URL` |
+| 2 | Gold API & Prediction API → Azure Functions | sudah live di `func-ihmi` (https://func-ihmi.azurewebsites.net/) | satu origin bersama dashboard, tanpa CORS |
+| 3 | Dashboard → Azure Static Web Apps | tidak dipakai — dashboard dilayani Function App yang sama | hemat biaya, satu origin |
 | 4 | Baseline regresi backlog | 16/17 (1 FAIL) | perbarui baseline pasca-CACM |
 | 5 | 4 keputusan governance | provisional → 4 WARNING | tanda tangan manusia, lalu `run_gold_pipeline.py --force` |
 | 6 | `province_code` Kepulauan Riau di `gold_supply_project_latest` | 461 baris masih `'14'` | sudah dimitigasi di dashboard (join `regency_code → dim_geo.province_code`, 38/38 provinsi akurat); perbaiki di build Gold |

@@ -92,11 +92,21 @@ Buka `http://localhost:5173`:
 
 ## 5. Checklist Deployment Azure (Koordinasi Tim)
 
+Rencana awal (1 Desember 2026) adalah tiga layanan terpisah: dashboard di Azure Static Web Apps,
+Gold API dan Prediction API di dua Azure Functions berbeda, dengan CORS diaktifkan untuk origin
+Static Web Apps.
+
 | Layanan | Platform Azure | Konfigurasi Wajib |
 |---|---|---|
 | Frontend Dashboard (Anggota 2) | **Azure Static Web Apps** | App location: `frontend`, Output location: `dist`; set build env `VITE_DATA_API_URL` & `VITE_PREDICT_API_URL` |
 | Data API Gold (Anggota 1) | **Azure Functions (Python)** | Aktifkan **CORS** untuk domain Azure Static Web Apps |
 | Prediction API IHPR (Anggota 3) | **Azure Functions Python v2** (`azure_prediction_api/`, `routePrefix: ""`) | Aktifkan **CORS** untuk domain Azure Static Web Apps (karena `prediction_api/app.py` belum menyertakan `CORSMiddleware`) |
+
+**Koreksi 5 Desember 2026.** Rencana di atas tidak dijalankan apa adanya. Policy subscription
+tidak mengizinkan region Azure Static Web Apps, jadi dashboard tidak bisa berdiri sendiri.
+Dashboard, Gold API, dan Prediction API kini dilayani satu Azure Functions
+(https://func-ihmi.azurewebsites.net/) dari satu origin, sehingga CORS tidak diperlukan sama
+sekali. Endpoint prediksi tersedia di `/api-predict/*`, endpoint Gold di `/api-gold/*`.
 
 ---
 

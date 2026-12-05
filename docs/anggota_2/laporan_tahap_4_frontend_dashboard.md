@@ -22,7 +22,7 @@ Membangun aplikasi website dashboard interaktif (**IHMI — Indonesia Housing Ma
 | Komponen | Pilihan Teknologi | Alasan |
 |---|---|---|
 | Framework UI | **React 18 + TypeScript (strict)** | Komponen modular, *type-safe* terhadap skema kolom Gold layer |
-| Build Tool & Dev Server | **Vite 6** | Build cepat, dukungan proxy `/api-gold` ke `gold_api.py:8080`, siap deploy Azure Static Web Apps |
+| Build Tool & Dev Server | **Vite 6** | Build cepat, dukungan proxy `/api-gold` ke `gold_api.py:8080` |
 | Styling | **Tailwind CSS v4** | Responsif desktop & mobile, desain editorial analitik bersih (`tabular-nums`) |
 | Visualisasi Grafik | **Recharts** | Area chart, Composed bar+line chart, Horizontal bar comparison, Scatter kuadran & Confidence band |
 | Ikon | **Lucide React** | Ringan, konsisten, bersih |
@@ -98,7 +98,8 @@ frontend/
 1. **Instalasi Dependensi (`npm install`):** 124 paket terpasang, **0 vulnerabilities**.
 2. **Type-Checking & Production Build (`tsc -b && vite build`):**
    - **Lulus penuh (exit code 0)** dengan TypeScript `strict: true`, `noUnusedLocals: true`, dan `noUnusedParameters: true`.
-   - Optimasi *code-splitting* vendor (`react`, `charts`, `icons`) diterapkan di `vite.config.ts` sehingga output `frontend/dist/` siap dideploy ke Azure Static Web Apps.
+   - Optimasi *code-splitting* vendor (`react`, `charts`, `icons`) diterapkan di `vite.config.ts` sehingga output `frontend/dist/` siap dipakai di server web mana pun.
+   - **Koreksi 5 Desember 2026:** deploy aktualnya lewat Azure Functions, bukan Azure Static Web Apps — output `frontend/dist/` dilayani sebagai berkas statis dari Function App yang sama dengan Gold API dan Prediction API (https://func-ihmi.azurewebsites.net/).
 3. **Verifikasi Kepatuhan Aturan Data:**
    - Seluruh 6 kategori KPI terlarang terblokir secara desain.
    - Seluruh angka KPI di dashboard berasal langsung dari 10 file Gold Parquet dan sinkron dengan `analysis/indicators_tahap_3.json`.

@@ -303,12 +303,14 @@ Jawab jujur, daftar ini aman:
 
 1. Pipeline data di Azure ADLS sudah dieksekusi end-to-end sekali (5 Desember 2026), tapi **belum
    dijadwalkan rutin**: trigger harian masih `Stopped` demi menekan biaya credit subscription.
-2. Gold API & Prediction API belum deploy ke Azure Functions; CORS produksi belum aktif.
-3. Dashboard belum deploy ke Azure Static Web Apps.
-4. Baseline regresi backlog belum diperbarui pasca-CACM (1 dari 17 uji masih FAIL karena baseline usang).
-5. 4 keputusan governance belum ditandatangani.
-6. 461 proyek Kepulauan Riau masih punya `province_code='14'` di tabel Gold — sudah dimitigasi di
+2. Baseline regresi backlog belum diperbarui pasca-CACM (1 dari 17 uji masih FAIL karena baseline usang).
+3. 4 keputusan governance belum ditandatangani.
+4. 461 proyek Kepulauan Riau masih punya `province_code='14'` di tabel Gold — sudah dimitigasi di
    dashboard lewat join `regency_code → dim_geo.province_code`, tapi belum diperbaiki di build Gold.
 
-> Poin 6: **jangan** sebut sebagai "bug yang belum ketahuan" — itu kelemahan. Sebut sebagai temuan
+> Poin 4: **jangan** sebut sebagai "bug yang belum ketahuan" — itu kelemahan. Sebut sebagai temuan
 > yang sudah dimitigasi di sisi konsumsi, dengan backlog perbaikan yang terjadwal.
+
+> Yang sudah beres dan boleh diklaim: dashboard, Gold API, dan Prediction API sudah live di Azure
+> Functions (https://func-ihmi.azurewebsites.net/), dan pipeline Bronze–Silver–Gold sudah terbukti
+> jalan di Azure.

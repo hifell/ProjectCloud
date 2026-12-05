@@ -156,7 +156,7 @@ Di sisi lokal, pipeline Bronze → Silver → Gold **berjalan dan terverifikasi*
 |---|---|---|
 | Frontend dan dashboard | Anggota 2 | API Gold inti portabel (`route()`), handoff kontrak akses 10 tabel |
 | Model prediksi, evaluasi, drift, retraining | Anggota 3 | Kontrak fitur, target, 6 jebakan filter wajib |
-| Deployment komponen non-pipeline di cloud | Anggota 2/3 | `route()` dipetakan ke Azure Functions; adaptor sudah disiapkan |
+| Deployment komponen non-pipeline di cloud | Anggota 2/3 | `route()` dipetakan ke Azure Functions. Per 2026-12-05, deploy dikerjakan bersama: satu Function App `func-ihmi` melayani dashboard, API Gold, dan API Prediksi dari satu origin (`https://func-ihmi.azurewebsites.net/`), detail di `docs/cloud_architecture.md` §8 |
 
 ---
 

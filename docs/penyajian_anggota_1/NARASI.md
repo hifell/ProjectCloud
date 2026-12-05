@@ -187,18 +187,19 @@ menyambungkannya ke pipeline data proyek — dan itu slide berikutnya."
 
 ---
 
-## Slide 09 — Container bronze kosong · 0,75 mnt — **JANGAN SHORTEN**
+## Slide 09 — Container ADLS sudah terisi · 0,75 mnt — **JANGAN SHORTEN**
 
 > "Dan ini yang kami nyatakan terbuka."
 
-**»** "Container **bronze, silver, gold, dan audit kosong** — nol blob."
+**»** "Container ADLS **sudah terisi** sekarang: bronze 38 blob, processed 33, metadata 13,
+silver 160, gold 11, dan audit 23."
 
-**»** "Tapi ini **belum pernah dieksekusi, bukan gagal**. Dibuktikan tiga hal independen:
-**0 run** `PL_Bronze_Ingest`, **0 sesi** `nb_bronze_ingest`, dan nol run berstatus Failed.
-Pola '0 run + 0 sesi' = belum pernah dicoba. Pola 'gagal' = ada run Failed."
+**»** "Pipeline Bronze→Silver→Gold **sudah jalan end-to-end di Azure**. Bronze, gate checksum,
+dan Silver `Succeeded` pada run `7cf2ff46`; Gold `Succeeded` pada run `9e62b730`."
 
-**»** "Dan trigger harian saya **sengaja di-stop** — menyalakan 3 node Small selama
-30–60 menit itu credit berbayar, sementara pipeline data proyek belum pernah jalan.
+**»** "Yang saya stop hanya **trigger harian** — menyalakan 3 node Small selama 30–60 menit
+itu credit berbayar, dan saya tidak ingin membakar credit tanpa hasil yang terjadwal —
+jadwalnya tetap disimpan supaya bisa di-start ulang kapan saja.
 Jadwal 02:00 WIB tetap tersimpan di ARM, bisa di-start ulang dengan satu perintah."
 
 *Slide wajib jujur. Kalau ditanya "kenapa tidak dijalankan saja?" → sudah dijawab.
@@ -280,21 +281,24 @@ D4 aturan anomali rebase 2002–2018."
 
 Jawab jujur, daftar ini aman:
 
-1. Pipeline data di Azure ADLS belum dieksekusi end-to-end (butuh Spark runtime berbayar).
-2. Gold API & Prediction API belum deploy ke Azure Functions; CORS produksi belum aktif.
-3. Dashboard belum deploy ke Azure Static Web Apps.
-4. Baseline regresi backlog belum diperbarui pasca-CACM (1 dari 17 uji masih FAIL, karena
+1. Pipeline data di Azure ADLS sudah dieksekusi end-to-end sekali (5 Desember 2026), tapi **belum
+   dijadwalkan rutin**: trigger harian masih `Stopped` demi menekan biaya credit subscription.
+2. Baseline regresi backlog belum diperbarui pasca-CACM (1 dari 17 uji masih FAIL, karena
    baseline dibuat sebelum remediasi CACM — **bukan data yang salah**).
-5. 4 keputusan governance belum ditandatangani.
-6. 461 proyek Kepulauan Riau masih punya `province_code='14'` di tabel Gold — sudah dimitigasi
+3. 4 keputusan governance belum ditandatangani.
+4. 461 proyek Kepulauan Riau masih punya `province_code='14'` di tabel Gold — sudah dimitigasi
    di dashboard lewat join `regency_code → dim_geo.province_code`, tapi belum diperbaiki di
    build Gold.
-7. **Belum ada deteksi "vintage terbaru"** — URL sumber di-hardcode per vintage, jadi trigger
+5. **Belum ada deteksi "vintage terbaru"** — URL sumber di-hardcode per vintage, jadi trigger
    hanya mem-poll sumber yang sama.
 
-> Poin 6: jangan sebut "bug yang belum ketahuan" — sebut temuan yang sudah dimitigasi di sisi
+> Poin 4: jangan sebut "bug yang belum ketahuan" — sebut temuan yang sudah dimitigasi di sisi
 > konsumsi, dengan backlog perbaikan terjadwal.
-> Poin 7: sebut sendiri kalau Trigger ditanya, jangan tunggu ditanya.
+> Poin 5: sebut sendiri kalau Trigger ditanya, jangan tunggu ditanya.
+
+> Yang sudah beres dan boleh diklaim: dashboard, Gold API, dan Prediction API sudah live di Azure
+> Functions (https://func-ihmi.azurewebsites.net/), dan pipeline Bronze–Silver–Gold sudah terbukti
+> jalan di Azure.
 
 ---
 

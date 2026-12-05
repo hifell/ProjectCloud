@@ -498,7 +498,59 @@ memakai mount yang sama dengan Synapse).
 
 ---
 
-## 8. Reproduksi lokal vs cloud
+## 8. Deploy web: dashboard + API Gold + API Prediksi
+
+Sejak 5 Des 2026 satu Azure Function App `func-ihmi` (Consumption plan,
+francecentral, resource group `rg-projectcloud`) melayani tiga hal dari satu
+origin:
+
+```
+https://func-ihmi.azurewebsites.net/
+  /api-gold/*        -> route() milik scripts/gold_api.py
+  /api-predict/*     -> ForecastService milik prediction_api/
+  /<lainnya>         -> berkas statis dashboard (frontend-public/dist)
+```
+
+Frontend dan API satu origin, jadi browser tidak pernah kena CORS. Isi paket
+(`scripts/deploy_function_app.py`): `host.json`, `function_app.py`, `gold_api.py`,
+`_gold_lib.py`, `prediction_api/`, `static/`, `data/gold/parquet/*.parquet`,
+`data/ml/`, dan `models/ihpr/`.
+
+**Kenapa bukan Azure Static Web Apps.** Subscription ini punya policy
+`sys.regionrestriction` yang hanya mengizinkan francecentral, germanywestcentral,
+italynorth, switzerlandnorth, dan norwayeast. Region Static Web Apps yang
+tersedia (centralus, eastus2, westus2, westeurope, eastasia) tidak ada di
+daftar itu, jadi pembuatan app ditolak.
+
+**Kenapa API Prediksi in-process, bukan Function App kedua.** Plan
+`FranceCentralLinuxDynamicPlan` yang ada rusak dari sisi ARM
+(`Cannot find ServerFarm with name FranceCentralLinuxDynamicPlan`), dan
+pembuatan plan baru ditolak dengan `Operation cannot be completed without
+additional quota`. Daripada menambah satu app lagi, logika `prediction_api/`
+dipanggil langsung di dalam `azure_gold_api/function_app.py`. Efek sampingnya
+bagus: satu origin, tanpa CORS, tanpa resource tambahan.
+
+**Cara deploy.** Paket diunggah lewat Kudu API
+(`POST https://func-ihmi.scm.azurewebsites.net/api/zipdeploy`) dengan header
+`Authorization: Bearer <token AAD>`. `az functionapp deployment source
+config-zip` **tidak boleh dipakai**: di CLI 2.93 perintah itu memasang
+`WEBSITE_RUN_FROM_PACKAGE` ke URL blob tanpa mengunggah isi paket, dan hasilnya
+diam-diam tidak jalan.
+
+**Jebakan saat deploy.** Kudu membalas HTTP 400 dengan body kosong kalau remote
+build Oryx gagal. Penyebabnya hampir selalu ada di `requirements.txt` — satu
+versi paket yang tidak ada untuk Python 3.11 membuat `pip install` berhenti dan
+seluruh deploy ditolak. Log build bisa dibaca di
+`/api/deployments/<id>/log/<build-id>` pada Kudu. Contoh nyata: pin
+`scipy==1.18.1` ditolak karena versi itu tidak ada untuk platform tersebut;
+scikit-learn menarik scipy sendiri, jadi pin-nya cukup dihapus.
+
+Setelah tiap deploy sukses, Kudu menulis `SCM_RUN_FROM_PACKAGE`. Setting itu
+menolak deployment berikutnya, jadi hapus dulu sebelum mengunggah paket baru.
+
+---
+
+## 9. Reproduksi lokal vs cloud
 
 | Aspek | Lokal | Cloud |
 |---|---|---|
@@ -519,7 +571,7 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
 
 ---
 
-## 9. Yang belum dilakukan
+## 10. Yang belum dilakukan
 
 - Pipeline **full** sudah berjalan end-to-end di Azure (2026-12-05). Run
   `7cf2ff46-f07f-11f1-a1b7-105107154b0e`: `Download_All_Sources`,
@@ -527,7 +579,8 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   `9e62b730-f083-11f1-9c7c-105107154b0e` (`PL_GoldOnly`): `Build_Gold`
   `Succeeded`. Isi ADLS: bronze 38 blob, processed 33, metadata 13, silver 160,
   gold 11, audit 23. Bukti: `data/audit/cloud/azure_evidence_20261205.json`.
-- Yang belum: langkah penghasil CSV `processed` (parsing workbook BPS dan
+- Dashboard + API Gold + API Prediksi sudah live di satu Function App (§8).
+  Yang belum: langkah penghasil CSV `processed` (parsing workbook BPS dan
   backlog SP2026) belum otomatis jalan di cloud; sekarang diunggah dari mesin
   lokal. Dan trigger harian tetap `Stopped` sampai biayanya disetujui.
 - 4 keputusan Gold yang menunggu tanda tangan manusia (D1-f, D2, D3/D3-g, D4)

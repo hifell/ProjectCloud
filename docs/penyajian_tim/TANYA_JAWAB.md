@@ -434,8 +434,8 @@ Urutan bynilai:
    perbandingan isi tabel Gold cloud vs lokal belum dilakukan. Estimasi: 1 hari.
 3. **Perbarui baseline regresi pasca-CACM** → 17/17. Estimasi: 1 jam.
 4. **Perbaiki `province_code` Kepulauan Riau di build Gold** → 461 baris. Estimasi: 2 jam.
-5. **Deploy 3 komponen ke Azure** (Gold API & Prediction API ke Functions + CORS, dashboard ke
-   Static Web Apps). Estimasi: 2 hari.
+5. **Perbarui pipeline harian** — trigger sudah tersimpan di ARM, tapi masih `Stopped` demi menekan
+   biaya credit. Estimasi: 1 jam, plus biaya Spark runtime saat dijalankan.
 
 Semua ada di daftar PR tim di `README.md` §2, sudah diprioritaskan.
 
@@ -458,9 +458,9 @@ Data danAudiencenya Indonesia, dan domain terminologinya spesifik (backlog 1/2, 
 mengikuinya dalam bahasa yang sama mengurangi risiko salah tafsir. Istilah teknis (IHPR, Delta Lake,
 expanding-window CV) tetap dalam bahasa Inggris sesuai standar.
 
-Dashboard ini **Layer Gold tervalidasi** — dibuka ke publik (Static Web Apps), dengan modal
-**Audit Governance & QA** yang menampilkan provenance 10 tabel dan 13 exception. Setiap angka
-punya sumbernya.
+Dashboard ini **Layer Gold tervalidasi** — sudah live di Azure Functions
+(https://func-ihmi.azurewebsites.net/), dengan modal **Audit Governance & QA** yang menampilkan
+provenance 10 tabel dan 13 exception. Setiap angka punya sumbernya.
 
 ---
 

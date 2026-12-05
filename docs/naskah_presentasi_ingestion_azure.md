@@ -35,7 +35,7 @@
 | 2. Bronze | Terminal: `head -3 data/metadata/checksums.csv` + `du -sh data/raw/*` | — |
 | 3. Silver | Slide `docs/penyajian_anggota_1/slides/slide-04-silver.png` | deck anggota 1 |
 | 4. Gold | Slide `slide-05-gold.png` + `slide-06-validasi-kontrak.png` | deck anggota 1 |
-| 5. Azure | Slide `slide-08-azure-live.png` + `slide-08b-adls-kosong.png` | deck anggota 1 |
+| 5. Azure | Slide `slide-08-azure-live.png` + `slide-08b-adls-terisi.png` | deck anggota 1 |
 | Penutup | Slide `slide-12-ringkasan.png` | deck anggota 1 |
 
 > Deck anggota 1 **tidak punya slide ingestion**. Kalau presentasi bareng tim,
@@ -259,15 +259,20 @@ ketahuan cepat begitu terbit."
 live** — storage account, workspace Synapse, Spark pool, Key Vault, dan ADF factory,
 semua di region `francecentral`, status `Succeeded`."
 
-**»** "**Tapi pipeline penuh belum pernah jalan end-to-end di cloud.** Yang tertera
-di log Azure adalah run-run uji: `PL_EMPTY`, `PL_PROBE`, `PL_SMOKE`. Dan **container
-bronze, silver, gold masih kosong**."
+**»** "**Pipeline penuh sudah jalan end-to-end di cloud.** `PL_EndToEnd` pernah
+dieksekusi: Bronze, gate checksum, dan Silver `Succeeded` pada run `7cf2ff46`, lalu Gold
+`Succeeded` pada run `9e62b730`. **Container ADLS sekarang terisi**: bronze 38 blob,
+processed 33, metadata 13, silver 160, gold 11, audit 23."
 
 **»** "Yang sudah terbukti di cloud: **Spark session benar-benar jalan di Synapse**,
-mount ADLS via blobfuse2 berhasil, dan Key Vault aktif untuk menyimpan kredensial.
-Yang belum: eksekusi `PL_EndToEnd` penuh."
+mount ADLS via blobfuse2 berhasil, Key Vault aktif untuk menyimpan kredensial, dan
+dashboard plus Gold API serta Prediction API sudah live di Azure Functions
+(https://func-ihmi.azurewebsites.net/)."
 
-`[?]` **Kalau ditanya "kenapa belum jalan di cloud?"**
+> **Koreksi 5 Desember 2026.** Naskah versi sebelumnya menyatakan pipeline penuh belum pernah
+> jalan dan container bronze/silver/gold masih kosong. Keduanya sudah tidak berlaku.
+
+`[?]` **Kalau ditanya "kenapa dulu pipeline-nya belum jalan di cloud?"**
 > "Karena saya menemukan **jebakan teknis** yang perlu diperbaiki lebih dulu di script:
 > Spark di Synapse **tidak bisa** membaca lewat FUSE mount — harus pakai alamat
 > `abfss://`. Itu perbaikan di `scripts/`, dan saya sengaja tidak menulis logika

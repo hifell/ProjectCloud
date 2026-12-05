@@ -242,8 +242,8 @@ ul.clean li b{color:var(--tx)}
           <thead><tr><th style="width:40%">Tabel Gold</th><th style="text-align:right">Baris</th><th style="width:38%">Status keputusan</th></tr></thead>
           <tbody>
             <tr><td class="k">dim_geo</td><td class="num">3.235</td><td><span class="tag warn">pending D1-f</span></td></tr>
-            <tr><td class="k">dim_wilayah_successor</td><td class="num">32</td><td><span class="tag mut">approved D1</span></td></tr>
-            <tr><td class="k">dim_period</td><td class="num">117</td><td><span class="tag mut">approved D1</span></td></tr>
+            <tr><td class="k">dim_wilayah_successor</td><td class="num">32</td><td><span class="tag warn">pending D1</span></td></tr>
+            <tr><td class="k">dim_period</td><td class="num">117</td><td><span class="tag warn">pending D1</span></td></tr>
             <tr><td class="k">gold_price_index</td><td class="num">2.680</td><td><span class="tag ok">approved A</span></td></tr>
             <tr><td class="k">gold_price_growth</td><td class="num">4.864</td><td><span class="tag warn">pending D4</span></td></tr>
             <tr><td class="k">gold_housing_backlog</td><td class="num">2.212</td><td><span class="tag warn">pending D2</span></td></tr>
@@ -392,14 +392,15 @@ ul.clean li b{color:var(--tx)}
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
         <div class="chartbox" style="flex:1">
-          <h3>23 pipeline run, 1Des 2026</h3>
+          <h3>Pipeline run — status per 5 Des 2026</h3>
           <div class="cwrap"><canvas id="cRuns"></canvas></div>
         </div>
         <div class="note"><b>Status eksekusi — dua hal dipisah, tidak dicampur.</b>
           <span class="hlb">Terbukti:</span> trigger terpicu, pipeline dijalankan, activity menuju runtime Spark,
           4 sesi Spark terbentuk, <span class="hlb">PL_PROBE Succeeded 4× berturut-turut</span> setelah perbaikan.
-          <span class="hl">Belum:</span> pipeline data proyek (Bronze/Silver/Gold) belum punya run; container
-          bronze/silver/gold masih kosong.</div>
+          <span class="hl">Terbukti per 5 Des 2026:</span> pipeline data proyek (Bronze/Silver/Gold) sudah jalan —
+          run <span class="hl">7cf2ff46</span> (Bronze + gate checksum + Silver <span class="hl">Succeeded</span>) dan run
+          <span class="hl">9e62b730</span> (Gold <span class="hl">Succeeded</span>). Container silver 160 blob, gold 11 blob.</div>
       </div>
     </div>
   </div>
@@ -410,51 +411,53 @@ ul.clean li b{color:var(--tx)}
 <section class="slide compact" id="s8b">
   <div class="pad">
     <div class="eyebrow">Status Container ADLS</div>
-    <h2>Container bronze kosong — karena belum pernah diisi, bukan gagal diam-diam</h2>
+    <h2>Container ADLS terisi — pipeline data proyek sudah jalan di Azure</h2>
     <div class="grid2" style="margin-top:14px">
       <div>
         <table>
           <thead><tr><th style="width:40%">Container</th><th style="text-align:right">Blob</th><th>Filesystem ADLS</th></tr></thead>
           <tbody>
-            <tr><td class="k">bronze</td><td class="num">0</td><td><span class="tag mut">kosong</span></td></tr>
-            <tr><td class="k">silver</td><td class="num">0</td><td><span class="tag mut">kosong</span></td></tr>
-            <tr><td class="k">gold</td><td class="num">0</td><td><span class="tag mut">kosong</span></td></tr>
-            <tr><td class="k">audit</td><td class="num">0</td><td><span class="tag mut">kosong</span></td></tr>
-            <tr><td class="k">metadata</td><td class="num">4</td><td><span class="tag ok">bundle repo</span></td></tr>
+            <tr><td class="k">bronze</td><td class="num">38</td><td><span class="tag ok">terisi</span></td></tr>
+            <tr><td class="k">silver</td><td class="num">160</td><td><span class="tag ok">terisi</span></td></tr>
+            <tr><td class="k">gold</td><td class="num">11</td><td><span class="tag ok">terisi</span></td></tr>
+            <tr><td class="k">audit</td><td class="num">23</td><td><span class="tag ok">terisi</span></td></tr>
+            <tr><td class="k">metadata</td><td class="num">13</td><td><span class="tag ok">bundle repo</span></td></tr>
+            <tr><td class="k">processed</td><td class="num">33</td><td><span class="tag ok">CSV turunan</span></td></tr>
           </tbody>
         </table>
-        <div class="note warn" style="margin-top:12px"><b>Tiga bukti independen, semuanya nol:</b>
-          0 blob di container <span class="hl">bronze</span> (termasuk versi lama/deleted) ·
-          <b>0 run</b> <span class="hl">PL_Bronze_Ingest</span> · <b>0 sesi</b> <span class="hl">nb_bronze_ingest</span>
-          dari 8 sesi Spark yang ada (4 <span class="hl">nb_smoke</span> + 4 <span class="hl">nb_probe</span>).</div>
-        <div class="note" style="margin-top:12px"><b>Pola 0 run + 0 sesi = belum pernah dicoba.</b>
-          Berbeda dengan "sudah dicoba lalu gagal". Yang jalan di Azure hanya pipeline
-          <i>smoke/probe</i> — tujuannya menguji Activity ADF dan runtime Spark, bukan memindahkan data.</div>
+        <div class="note warn" style="margin-top:12px"><b>Tiga bukti independen, semuanya positif:</b>
+          38 blob di container <span class="hl">bronze</span> · <b>1 run</b> <span class="hl">PL_EndToEnd</span>
+          (<span class="hl">7cf2ff46</span>) plus 1 run <span class="hl">PL_GoldOnly</span> (<span class="hl">9e62b730</span>) ·
+          sesi Spark terbentuk untuk tahap Bronze, Silver, dan Gold.</div>
+        <div class="note" style="margin-top:12px"><b>Snapshot lama tetap disimpan sebagai jejak audit.</b>
+          Pada 1 Des 2026 semua container masih nol — pola "0 run + 0 sesi" berarti belum pernah dicoba.
+          Contoh itu sekarang tertutup: pipeline data proyek benar-benar dieksekusi di Azure.</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <div class="note"><b>Filesystem bukan duplikasi.</b> Storage account ini HNS, jadi tiap container punya
           padanan <i>filesystem</i> di API <span class="hl">az storage fs</span>. Keduanya menunjuk entri yang
           sama — <span class="hl">bronze</span> sebagai container dan filesystem <span class="hl">bronze</span>
-          sama-sama kosong.</div>
-        <div class="note" style="margin-top:12px"><b>Bronze terisi kapan?</b> Kalau <span class="hl">PL_Bronze_Ingest</span> berjalan —
-          butuh Spark runtime 3 node Small. Itu biaya yang sengaja ditunda, karena seluruh pipeline
-          data sudah terverifikasi di lokal dan belum tentu perlu dibayar dua kali.</div>
-        <div class="card g-ok"><div class="num" style="font-size:26px">23 run</div>
-          <div class="lbl">yang sudah ada tetap terbaca gratis kapan saja — tidak perlu run baru untuk bukti</div>
-          <div class="src">bukti/adls_kosong_evidence.txt</div></div>
+          menunjuk isi yang sama.</div>
+        <div class="note" style="margin-top:12px"><b>Biaya dijaga tetap rendah.</b> Spark pool 3 node Small
+          dipakai hanya saat pipeline berjalan, lalu auto-pause 5 menit. Trigger harian
+          <span class="hl">TR_Daily_Refresh</span> sengaja dibiarkan <span class="hl">Stopped</span> sampai
+          biaya disetujui.</div>
+        <div class="card g-ok"><div class="num" style="font-size:26px">2 run</div>
+          <div class="lbl">pipeline data proyek yang benar-benar memindahkan data: Bronze→Silver dan Gold</div>
+          <div class="src">data/audit/cloud/azure_evidence_20261205.json</div></div>
         <div class="note warn"><b>Kalau ditanya "jadi gagal nggak?":</b> tidak ada satu pun run
-          <span class="hl">PL_Bronze_Ingest</span> yang berstatus Failed. Status Failed pada ADF berarti
-          pipeline jalan tapi activity di dalamnya gagal. Di sini nol run, nol Failed — artinya
-          pipeline itu memang belum pernah dieksekusi.</div>
+          <span class="hl">PL_EndToEnd</span> yang berstatus Failed. Status Failed pada ADF berarti
+          pipeline jalan tapi activity di dalamnya gagal. Dua run yang ada berstatus
+          <span class="hl">Succeeded</span>.</div>
         <div class="note"><b>Yang sudah jalan di Azure dan bisa dipertunjukkan:</b> 8 pipeline run
           (PL_EMPTY) sebagai pipeline kosong yang memicu trigger ·
           8 run PL_SMOKE yang membuktikan activity mencapai runtime Spark dan membentuk 4 sesi
-          Spark · 7 run PL_PROBE yang membuktikan perbaikan ARM benar, dengan 4 run Succeeded
-          berturut-turut setelah 3 run gagal.</div>
+          Spark · 7 run PL_PROBE yang membuktikan perbaikan ARM benar · <b>2 run pipeline data proyek
+          yang memindahkan data sungguhan</b>.</div>
       </div>
     </div>
   </div>
-  <div class="footer"><span>Source: bukti/adls_kosong_evidence.txt · data/audit/cloud/azure_evidence_20261201.json</span><span>08b / 12</span></div>
+  <div class="footer"><span>Source: data/audit/cloud/azure_evidence_20261205.json · snapshot 1 Des 2026: bukti/adls_kosong_evidence.txt</span><span>08b / 12</span></div>
 </section>
 
 <!-- S9 JEBRAKAN -->
@@ -500,7 +503,7 @@ ul.clean li b{color:var(--tx)}
           <thead><tr><th style="width:44%">Perintah</th><th>Efek</th></tr></thead>
           <tbody>
             <tr><td class="k" style="font-size:11px">az resource list</td><td><span class="tag ok">gratis</span> daftar resource</td></tr>
-            <tr><td class="k" style="font-size:11px">az datafactory pipeline-run query-by-factory</td><td><span class="tag ok">gratis</span> 23 run</td></tr>
+            <tr><td class="k" style="font-size:11px">az datafactory pipeline-run query-by-factory</td><td><span class="tag ok">gratis</span> 76 run</td></tr>
             <tr><td class="k" style="font-size:11px">az datafactory trigger show</td><td><span class="tag ok">gratis</span> runtimeState</td></tr>
             <tr><td class="k" style="font-size:11px">az storage blob list</td><td><span class="tag ok">gratis</span> hitungan blob</td></tr>
             <tr><td class="k" style="font-size:11px">az synapse spark session list</td><td><span class="tag ok">gratis</span> 8 sesi</td></tr>
@@ -520,11 +523,11 @@ ul.clean li b{color:var(--tx)}
       <div style="display:flex;flex-direction:column;gap:13px">
         <div class="card g-ok"><div class="num">0</div><div class="lbl">pipeline run baru dipicu saat pengumpulan bukti</div><div class="src">semua run berasal dari 1 Des 2026</div></div>
         <div class="note warn"><b>Trigger harian dimatikan.</b> TR_Daily_Refresh dijadwalkan 02:00 WIB
-          (= 19:00Z) dan akan menyalakan PL_Master_Orchestration → Bronze/Silver/Gold di Synapse:
+          (= 19:00Z) dan akan menyalakan PL_EndToEnd → Bronze/Silver/Gold di Synapse:
           3 node Small selama ~30–60 menit = credit terpakai, dan belum tentu lolos.
           <b>Trigger di-</b><span class="hlb">stop</span><b> (runtimeState: Stopped) — jadwal 02:00 tetap
           tersimpan di ARM, bisa di-start ulang kapan saja dengan satu perintah.</b></div>
-        <div class="note"><b>Bukti yang sudah ada tidak butuh credit tambahan.</b> 23 pipeline run,
+        <div class="note"><b>Bukti yang sudah ada tidak butuh credit tambahan.</b> 76 pipeline run,
           8 sesi Spark, dan 5 resource semuanya bisa dibaca ulang kapan saja dari ARM — gratis.</div>
         <div class="card g-accent"><div class="num" style="font-size:26px">91 KB</div><div class="lbl">JSON bukti cloud tersimpan di repo: <span class="hl">data/audit/cloud/azure_evidence_20261201.json</span> — plus log CLI mentah di <span class="hl">bukti/azure_cli_evidence.txt</span></div></div>
       </div>
@@ -664,14 +667,14 @@ new Chart(document.getElementById('cGold'),{
 
 new Chart(document.getElementById('cRuns'),{
   type:'bar',
-  data:{labels:['PL_EMPTY','PL_SMOKE','PL_PROBE'],
+  data:{labels:['PL_EMPTY','PL_SMOKE','PL_PROBE*'],
     datasets:[
-      {label:'Succeeded',data:[8,0,4],backgroundColor:C_OK,borderRadius:3,barPercentage:.55},
-      {label:'Failed',data:[0,8,3],backgroundColor:C_BAD,borderRadius:3,barPercentage:.55}]},
+      {label:'Succeeded',data:[8,0,45],backgroundColor:C_OK,borderRadius:3,barPercentage:.55},
+      {label:'Failed',data:[0,8,15],backgroundColor:C_BAD,borderRadius:3,barPercentage:.55}]},
   options:{responsive:true,maintainAspectRatio:false,
     plugins:{legend:{position:'top',labels:{boxWidth:10,boxHeight:10,color:AX,padding:14}}},
     scales:{x:{grid:{display:false},ticks:{color:AX}},
-            y:{grid:{color:GRID},ticks:{color:AX,stepSize:2},title:{display:true,text:'jumlah run',color:AX}}}}
+            y:{grid:{color:GRID},ticks:{color:AX,stepSize:10},title:{display:true,text:'jumlah run',color:AX}}}}
 });
 </script>
 </body>
