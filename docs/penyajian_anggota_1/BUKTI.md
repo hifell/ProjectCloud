@@ -250,11 +250,11 @@ tervalidasi di ARM.
 
 | Trigger | Pipeline | Recurrence | runtimeState (1 Des, sebelum deck) | runtimeState (sekarang) |
 |---|---|---|---|---|
-| `TR_Daily_Refresh` | `PL_Master_Orchestration` | Harian 02:00 SE Asia, start `2026-12-02T02:00:00` | Started | **Stopped** |
+| `TR_Daily_Refresh` | `PL_EndToEnd` | Harian 02:00 SE Asia, start `2026-12-02T02:00:00` | Started | **Stopped** |
 | `TR_PROBE` | `PL_PROBE` | — | Started | **Stopped** |
 
 Keduanya sengaja **dihentikan** pada 1 Desember 2026 untuk menghemat credit Azure:
-`TR_Daily_Refresh` akan menyalakan `PL_Master_Orchestration` → Bronze/Silver/Gold di
+`TR_Daily_Refresh` akan menyalakan `PL_EndToEnd` → Bronze/Silver/Gold di
 Synapse Spark (3 node Small, ~30–60 menit), padahal pipeline data proyek belum pernah
 berjalan dan belum tentu lolos. Jadwal 02:00 tetap tersimpan di ARM; menyalakannya lagi:
 
@@ -283,13 +283,13 @@ Tiga bukti independen:
 | Bukti | Angka | Perintah |
 |---|---|---|
 | Blob di container `bronze` (termasuk versi lama/deleted) | **0** | `az storage blob list --container-name bronze --include m` |
-| Run pipeline `PL_Bronze_Ingest` (pipeline yang mengisinya) | **0** | `az datafactory pipeline-run query-by-factory` |
+| Run pipeline `PL_EndToEnd` (pipeline yang mengisinya) | **0** | `az datafactory pipeline-run query-by-factory` |
 | Sesi Spark dari notebook `nb_bronze_ingest` | **0** | `az synapse spark session list` → 8 sesi: `nb_smoke` 4 + `nb_probe` 4 |
 
 Pola `0 run + 0 sesi` berarti notebook Bronze **tidak pernah dieksekusi sama sekali**,
 berbeda dengan "sudah dicoba lalu gagal". Yang sudah jalan di Azure hanya pipeline
 *smoke/probe* — tujuannya menguji Activity ADF dan runtime Spark, bukan memindahkan
-data. Bronze baru terisi kalau `PL_Bronze_Ingest` berjalan, yang membutuhkan Spark
+data. Bronze baru terisi kalau `PL_EndToEnd` berjalan, yang membutuhkan Spark
 runtime (3 node Small).
 
 Ini status yang jujur: **mekanisme orkestrasi terbukti jalan, pipeline data proyek

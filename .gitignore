@@ -64,3 +64,6 @@ frontend-public/dist/
 
 # Office temporary lock files
 ~$*
+
+# paket deploy Azure Functions (hasil staging, bukan sumber)
+build/

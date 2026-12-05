@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penyajian Tim — Indonesia Housing Market Intelligence</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0B1220; --bg-soft:#111A2E; --panel:#16213A; --panel-2:#1B2942;
+  --line:#253A5C;
+  --tx:#E8EEF7; --tx-dim:#93A4BE; --tx-mute:#64748B;
+  --accent:#38BDF8; --accent-2:#22D3EE; --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+  --violet:#A78BFA; --amber:#F59E0B;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#05090F;color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 64px}
+.slide{
+  position:relative;width:1280px;height:720px;flex:0 0 auto;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.slide::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2) 45%,var(--violet) 100%);opacity:.85}
+.pad{padding:44px 56px 62px;display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+h2{font-size:35px;line-height:1.14;font-weight:700;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.lead{font-size:18px;line-height:1.6;color:var(--tx-dim);max-width:72ch}
+.sub{font-size:13.5px;color:var(--tx-mute);font-family:var(--mono)}
+.footer{position:absolute;left:56px;right:56px;bottom:20px;display:flex;justify-content:space-between;
+  align-items:center;font:500 11px/1 var(--mono);color:var(--tx-mute);border-top:1px solid var(--line);padding-top:12px}
+.pill{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--tx-dim);background:var(--panel)}
+.pill.ok{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.10)}
+.pill.warn{color:var(--warn);border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.10)}
+.pill.bad{color:var(--bad);border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.10)}
+.pill.info{color:var(--accent);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.10)}
+.pill.violet{color:var(--violet);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.10)}
+.pill.amber{color:var(--amber);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10)}
+
+.metrics{display:grid;gap:14px}
+.m4{grid-template-columns:repeat(4,1fr)}
+.m3{grid-template-columns:repeat(3,1fr)}
+.m2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:20px 22px}
+.card .num{font:700 36px/1 var(--sans);letter-spacing:-.02em}
+.card .lbl{font-size:14px;color:var(--tx-dim);margin-top:9px;line-height:1.45}
+.card .src{font:500 11px/1.35 var(--mono);color:var(--tx-mute);margin-top:11px;word-break:break-all}
+.g-accent .num{color:var(--accent)} .g-ok .num{color:var(--ok)}
+.g-warn .num{color:var(--warn)} .g-violet .num{color:var(--violet)}
+.g-amber .num{color:var(--amber)} .g-bad .num{color:var(--bad)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--tx-mute);padding:10px 13px;border-bottom:1px solid var(--line)}
+td{padding:10px 13px;border-bottom:1px solid rgba(37,58,92,.55);color:var(--tx-dim);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.k{color:var(--tx);font-family:var(--mono);font-size:12.5px}
+td.num{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--tx)}
+.tag{font:600 11px/1 var(--mono);letter-spacing:.05em;padding:4px 8px;border-radius:4px;text-transform:uppercase}
+.tag.ok{background:rgba(52,211,153,.13);color:var(--ok)}
+.tag.warn{background:rgba(251,191,36,.13);color:var(--warn)}
+.tag.bad{background:rgba(248,113,113,.13);color:var(--bad)}
+.tag.info{background:rgba(56,189,248,.13);color:var(--accent)}
+.tag.mut{background:rgba(148,163,184,.12);color:var(--tx-mute)}
+.tag.violet{background:rgba(167,139,250,.13);color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:16px 18px;display:flex;flex-direction:column}
+.chartbox h3{margin-bottom:10px}
+.cwrap{flex:1;position:relative;min-height:0}
+.note{background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.28);border-left:3px solid var(--accent);
+  border-radius:6px;padding:15px 18px;font-size:14.5px;line-height:1.6;color:var(--tx-dim)}
+.note.warn{border-color:rgba(251,191,36,.3);border-left-color:var(--warn);background:rgba(251,191,36,.06)}
+.note.bad{border-color:rgba(248,113,113,.3);border-left-color:var(--bad);background:rgba(248,113,113,.06)}
+.note.ok{border-color:rgba(52,211,153,.3);border-left-color:var(--ok);background:rgba(52,211,153,.06)}
+.note.violet{border-color:rgba(167,139,250,.3);border-left-color:var(--violet);background:rgba(167,139,250,.06)}
+.note b{color:var(--tx)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+.step .n{font:700 11.5px/1 var(--mono);color:var(--accent);margin-bottom:8px}
+.step .t{font-size:13.5px;font-weight:600;line-height:1.35}
+.step .d{font-size:11.5px;color:var(--tx-mute);margin-top:6px;line-height:1.4}
+.title-slide{justify-content:center;padding:0 76px}
+.title-slide h1{font-size:54px;max-width:20ch}
+.title-slide .lead{font-size:18px;max-width:64ch;margin-top:20px}
+.kpi-strip{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.kpi-strip .k{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:10px 14px}
+.kpi-strip .k b{display:block;font:700 19px/1 var(--sans);margin-bottom:5px}
+.kpi-strip .k span{font:500 10.5px/1 var(--mono);color:var(--tx-mute);letter-spacing:.05em;text-transform:uppercase}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;flex:1;min-height:0}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:11px}
+ul.clean li{font-size:15px;line-height:1.5;color:var(--tx-dim);padding-left:22px;position:relative}
+ul.clean li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+ul.clean li b{color:var(--tx)}
+ul.clean li.ok::before{background:var(--ok)}
+ul.clean li.warn::before{background:var(--warn)}
+ul.clean li.bad::before{background:var(--bad)}
+.hl{color:var(--accent);font-weight:600}
+.hlb{color:var(--ok);font-weight:600}
+.hlr{color:var(--warn);font-weight:600}
+.compact .card{padding:14px 16px}
+.compact .card .num{font-size:28px}
+.compact .card .lbl{font-size:11.5px;margin-top:6px}
+.compact .card .src{margin-top:7px}
+.compact .note{padding:10px 13px;font-size:12px;line-height:1.45}
+.compact table{font-size:12px}
+.compact td{padding:6px 10px}
+.compact th{padding:7px 10px}
+.compact h2{font-size:31px}
+/* Slide tetap 1280x720; di layar sempit seluruh deck di-scale down
+   supaya tetap terbaca tanpa scroll horizontal. */
+@media (max-width:1340px){
+  .deck{gap:16px;padding:16px 8px 40px}
+  .slide{transform-origin:top center;transform:scale(calc((100vw - 24px)/1280));margin-bottom:calc(-720px * (1 - (100vw - 24px)/1280))}
+}
+@media (max-width:640px){
+  .slide{transform:scale(calc((100vw - 16px)/1280));margin-bottom:calc(-720px * (1 - (100vw - 16px)/1280))}
+}
+/* screenshot dashboard */
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0F172A;display:block}
+.shotwrap{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel);
+  display:flex;flex-direction:column;min-height:0}
+.shotwrap .cap{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-mute);
+  padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.shotwrap .cap b{color:var(--accent);font-weight:600}
+.shotwrap .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shotwrap .img img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+/* pembicara */
+.speaker{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.speaker .who{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:5px;border:1px solid var(--line);background:var(--panel-2);color:var(--tx-dim)}
+.speaker .who.a1{color:var(--accent);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.1)}
+.speaker .who.a2{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
+.speaker .who.a3{color:var(--violet);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.1)}
+.speaker .tm{font:500 11px/1 var(--mono);color:var(--tx-mute)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- S1 JUDUL -->
+<section class="slide" id="s1">
+  <div class="pad title-slide">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">pembuka · 30 detik</span></div>
+    <div class="eyebrow">Penyajian Tim · Indonesia Housing Market Intelligence &amp; Decision Support</div>
+    <h1>Dari 33 file mentah ke 10 tabel Gold yang governed</h1>
+    <p class="lead">Platform intelijen pasar perumahan Indonesia: pipeline <b>Medallion</b> (Bronze → Silver → Gold)
+      dari Bank Indonesia, BPS, dan BP Tapera, dashboard interaktif 5 modul, dan model prediksi IHPR
+      multi-horizon — semua angka bisa ditelusuri ke file sumber aslinya.</p>
+    <div class="kpi-strip">
+      <div class="k"><b>49.394</b><span>baris Gold</span></div>
+      <div class="k"><b>10</b><span>tabel Gold</span></div>
+      <div class="k"><b>124 / 0</b><span>uji kontrak · gagal</span></div>
+      <div class="k"><b>17</b><span>kota BI dilayani</span></div>
+      <div class="k"><b>38</b><span>provinsi dipetakan</span></div>
+    </div>
+    <p class="sub" style="margin-top:24px">Tim 3 anggota · repo <span style="color:var(--accent)">hifell/ProjectCloud</span> · bukti diverifikasi 2 Desember 2026</p>
+  </div>
+  <div class="footer"><span>Indonesia Housing Market Intelligence</span><span>01 / 16</span></div>
+</section>
+
+<!-- S2 MASALAH + 3 RQ -->
+<section class="slide" id="s2">
+  <div class="pad">
+    <div class="speaker"><span class="who a2">Anggota 2</span><span class="tm">1 menit</span></div>
+    <div class="eyebrow">Latar Belakang</div>
+    <h2>Tiga lembaga, tiga sudut pandang — dan tiga pertanyaan penelitian</h2>
+    <div class="metrics m3" style="margin-top:20px">
+      <div class="card"><h3 style="color:var(--accent);margin-bottom:9px">Market Intelligence</h3>
+        <p style="font-size:14px;color:var(--tx-dim);line-height:1.5">Indeks harga properti primer
+          (SHPR/IHPR, basis <b>2018=100</b>) per kota, periode, dan tipe bangunan.</p></div>
+      <div class="card"><h3 style="color:var(--ok);margin-bottom:9px">Housing Policy Intelligence</h3>
+        <p style="font-size:14px;color:var(--tx-dim);line-height:1.5">Kebutuhan homeownership: <span class="hl">backlog_1</span>
+          (kepemilikan) &amp; <span class="hl">backlog_2</span> (kelayakan), kondisi hunian, status proyek Tapera.</p></div>
+      <div class="card"><h3 style="color:var(--violet);margin-bottom:9px">Predictive Analytics</h3>
+        <p style="font-size:14px;color:var(--tx-dim);line-height:1.5">Proyeksi indeks harga regional
+          h=1, 2, 4 triwulan untuk 17 kota BI × 4 tipe bangunan.</p></div>
+    </div>
+    <h3 style="margin:24px 0 12px">Tiga pertanyaan penelitian</h3>
+    <table>
+      <thead><tr><th style="width:10%">ID</th><th style="width:36%">Rumusan</th><th>Yang dibangun</th><th style="width:16%">Dosen</th></tr></thead>
+      <tbody>
+        <tr><td class="k" style="color:var(--accent)">RQ1</td><td>Data Engineering dan pengelolaan data</td>
+          <td>Pipeline Bronze/Silver/Gold, validasi, idempotensi</td><td><span class="tag mut">Anggota 1</span></td></tr>
+        <tr><td class="k" style="color:var(--ok)">RQ2</td><td>Analisis indikator pasar perumahan</td>
+          <td>Tren indeks, kuadran kebijakan 38 provinsi</td><td><span class="tag mut">Anggota 2</span></td></tr>
+        <tr><td class="k" style="color:var(--violet)">RQ3</td><td>Integrasi dan penyajian informasi analitik</td>
+          <td>API Gold + Prediction API, dashboard 5 modul</td><td><span class="tag mut">Anggota 2 &amp; 3</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:18px"><b>Kenapa satu sumber saja tidak cukup?</b> Harga = indeks, backlog = satuan
+      jumlah rumah tangga, Tapera = status proyek. Unit, cakupan, dan penamaan wilayah tiap lembaga berbeda —
+     akhirnya butuh kerja standardisasi, dan itu jadi inti proyek ini.</div>
+  </div>
+  <div class="footer"><span>Source: Tujuan.md · Laporan Akhir.md BAB I §1.3–1.4</span><span>02 / 16</span></div>
+</section>
+
+<!-- S3 PERAN ANGGOTA -->
+<section class="slide" id="s3">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">45 detik</span></div>
+    <div class="eyebrow">Pembagian Tugas</div>
+    <h2>Tiga anggota, tiga pemilik file</h2>
+    <table style="margin-top:20px">
+      <thead><tr><th style="width:12%">Anggota</th><th style="width:22%">Jobdesk</th><th style="width:36%">Keluaran utama</th><th>Bukti serah terima</th></tr></thead>
+      <tbody>
+        <tr><td class="k" style="color:var(--accent)">Anggota 1</td><td>Data Engineering &amp; Cloud Engineer</td>
+          <td>Bronze, Silver, Gold, validator, Gold API (14 rute), pipeline cloud</td>
+          <td class="k" style="font-size:11.5px">docs/anggota_2_data_handoff.md<br>docs/anggota_3_ml_handoff.md</td></tr>
+        <tr><td class="k" style="color:var(--ok)">Anggota 2</td><td>Data Analyst &amp; Frontend Developer</td>
+          <td>EDA 10 tabel Gold, 25 KPI, kuadran 38 provinsi, dashboard 5 modul</td>
+          <td class="k" style="font-size:11.5px">docs/anggota_2/ (5 laporan tahap)</td></tr>
+        <tr><td class="k" style="color:var(--violet)">Anggota 3</td><td>Data Scientist &amp; ML/Backend Engineer</td>
+          <td>Model prediksi IHPR, Prediction API, drift &amp; retraining</td>
+          <td class="k" style="font-size:11.5px">docs/anggota_3_ml_handoff.md<br>docs/kontrak_api_prediksi_anggota_3.md</td></tr>
+      </tbody>
+    </table>
+    <div class="two-col" style="margin-top:22px;flex:0 0 auto">
+      <div class="note"><b>Tidak ada pekerjaan yang dikerjakan dua kali.</b> Anggota 1 tidak membangun frontend dan
+        tidak membangun model prediksi. Anggota 2 dan 3 tidak membangun pipeline dan tidak menyentuh Silver/Gold.
+        Batas inilah yang membuat 12 tahap bisa jalan paralel tanpa konflik merge.</div>
+      <div class="note violet"><b>Dua handoff tertulis, bukan file yang di-share diam-diam.</b> Bug pandas
+        <span class="hl">merge</span> yang mencocokkan NULL dengan NULL (fan-out), filter <span class="hl">vintage</span>
+        tunggal untuk data non-additif, dan aturan karantina anomali — ketiganya tertulis eksplisit di kedua dokumen handoff.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: docs/alur_pengerjaan_anggota_1.md §1, §5</span><span>03 / 16</span></div>
+</section>
+
+<!-- S4 ARSITEKTUR -->
+<section class="slide" id="s4">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit 15 detik</span></div>
+    <div class="eyebrow">Arsitektur</div>
+    <h2>Satu arah: data mengalir turun, tidak pernah ditulis ulang di hulu</h2>
+    <div class="chartbox" style="margin-top:18px;flex:0 0 auto">
+      <pre style="font:500 12px/1.62 var(--mono);color:var(--tx-dim);white-space:pre;overflow:hidden">SUMBER RESMI            Bank Indonesia (SHPR→IHPR, 5 file)   BPS (4 PDF + 10 tabel)   BP Tapera (14 file)
+        │                                             │                            │
+        └────────────────────────── unduh + checksum sha256 ────────────────────────┘
+                                     ▼
+BRONZE    33 file · 167 MB · tidak pernah diubah        data/raw/  +  data/metadata/checksums.csv
+                                     ▼  8 langkah transformasi (PySpark + Delta Lake)
+SILVER    18 tabel Delta · 348.117 baris · 42 MB          12 fact + 6 dim
+                                     ▼  build + backup otomatis
+GOLD      10 tabel Parquet · 49.394 baris · 4,9 MB        dim_geo 3.235 · price_index 2.680 · supply 34.470
+        ┌────────────────────────────┴────────────────────────────┐
+        ▼                            ▼                             ▼
+KONSUMSI                    AUDIT                         ORKESTRASI
+Gold API (14 rute)    gold_pipeline_runs.csv            Lokal: run_gold_pipeline.py
+Prediction API (4)    gold_validation.json             Cloud: ADF trigger 02:00 WIB
+Dashboard web (5)     gold_fingerprint.json                     ▼
+ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
+    </div>
+    <div class="metrics m4" style="margin-top:14px;flex:0 0 auto">
+      <div class="card g-accent"><div class="num" style="font-size:25px">Immutable</div><div class="lbl">Koreksi selalu tulis versi baru di lapis bawah — bukan ubah data yang sudah jadi</div></div>
+      <div class="card g-accent"><div class="num" style="font-size:25px">Read-only</div><div class="lbl">Tidak ada skrip Gold yang menulis ke Silver atau raw</div></div>
+      <div class="card g-violet"><div class="num" style="font-size:25px">Port</div><div class="lbl">Cloud bukan tulis ulang — script sama, folder data yang berubah</div></div>
+      <div class="card g-ok"><div class="num" style="font-size:25px">Audit</div><div class="lbl">Bukti tiap proses tersimpan dan bisa dibaca ulang kapan saja</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: Laporan Akhir.md BAB III §3.1.1 · docs/bab3_1_arsitektur_modul.md</span><span>04 / 16</span></div>
+</section>
+
+<!-- S5 ALUR 12 TAHAP -->
+<section class="slide" id="s5">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit</span></div>
+    <div class="eyebrow">Alur Kerja</div>
+    <h2>12 tahap, dari pemetaan sumber sampai gerbang otomatis di CI</h2>
+    <div class="steps" style="margin-top:20px">
+      <div class="step"><div class="n">01</div><div class="t">Pemetaan sumber</div><div class="d">33 entri Source_Registry</div></div>
+      <div class="step"><div class="n">02</div><div class="t">Akuisisi &amp; Bronze</div><div class="d">33 file, 167 MB, checksum</div></div>
+      <div class="step"><div class="n">03</div><div class="t">Silver</div><div class="d">8 langkah, 18 tabel Delta</div></div>
+      <div class="step"><div class="n">04</div><div class="t">Remediasi Silver</div><div class="d">7 bug transformasi + CACM</div></div>
+      <div class="step"><div class="n">05</div><div class="t">Desain &amp; freeze Gold</div><div class="d">kontrak ditulis dulu</div></div>
+      <div class="step"><div class="n">06</div><div class="t">Build &amp; validasi</div><div class="d">10 tabel, 128 uji</div></div>
+      <div class="step"><div class="n">07</div><div class="t">Bukti idempotensi</div><div class="d">3 run berurutan</div></div>
+      <div class="step"><div class="n">08</div><div class="t">Pipeline lokal &amp; API</div><div class="d">5 tahap, 14 rute</div></div>
+      <div class="step"><div class="n">09</div><div class="t">Serah terima</div><div class="d">2 dokumen handoff</div></div>
+      <div class="step"><div class="n">10</div><div class="t">Port ke Azure</div><div class="d">script sama, env var</div></div>
+      <div class="step"><div class="n">11</div><div class="t">Provisioning &amp; ADF</div><div class="d">5 resource, 5 pipeline</div></div>
+      <div class="step"><div class="n">12</div><div class="t">CI/CD gate</div><div class="d">pytest + validator</div></div>
+    </div>
+    <div class="two-col" style="margin-top:22px;flex:0 0 auto">
+      <div class="note"><b>Tahap 05 kunci: kontrak ditulis sebelum tabel dibangun.</b> Empat dokumen —
+        <span class="hl">gold_data_contracts.md</span>, <span class="hl">gold_join_matrix.md</span>,
+        <span class="hl">gold_quality_rules.md</span>, <span class="hl">gold_decision_freeze.md</span> —
+        dirujuk validator otomatis. Keputusan yang ditutup tidak butuh bangun ulang Silver.</div>
+      <div class="note warn"><b>Tahap 04: Silver punya versi remediasi sendiri.</b> Silver v1 dibangun 15 November,
+        ditemukan 7 bug transformasi, lalu dibangun ulang 17 November dengan registry CACM tertanam.</div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: docs/alur_pengerjaan_anggota_1.md §2 · docs/silver_remediation_report.md</span><span>05 / 16</span></div>
+</section>
+
+<!-- S6 SUMBER DATA -->
+<section class="slide compact" id="s6">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">45 detik</span></div>
+    <div class="eyebrow">Data</div>
+    <h2>33 file dari 3 lembaga resmi — semua terdaftar, semua punya checksum</h2>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <table>
+          <thead><tr><th style="width:26%">Lembaga</th><th style="width:14%">File</th><th>Isi &amp; periode</th><th style="width:20%">Peran</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Bank Indonesia</td><td class="num">5</td>
+              <td>SHPR → IHPR. Nasional 2019Q1–2026Q3, kota 2022Q2–2026Q3, 3 tipe</td>
+              <td><span class="tag info">harga</span></td></tr>
+            <tr><td class="k">BPS</td><td class="num">14</td>
+              <td>4 PDF + 10 tabel. Backlog 2026, kondisi hunian, sosial ekonomi</td>
+              <td><span class="tag ok">kebijakan</span></td></tr>
+            <tr><td class="k">BP Tapera</td><td class="num">14</td>
+              <td>Status proyek 2020-06 s.d. 2026-11, 34.470 proyek, 14.622 pengembang</td>
+              <td><span class="tag violet">supply</span></td></tr>
+          </tbody>
+        </table>
+        <div class="metrics m3" style="margin-top:16px">
+          <div class="card g-accent"><div class="num" style="font-size:28px">33</div><div class="lbl">entri di Source_Registry + checksums.csv</div></div>
+          <div class="card g-accent"><div class="num" style="font-size:28px">167 MB</div><div class="lbl">ukuran raw, tidak pernah diubah</div></div>
+          <div class="card g-ok"><div class="num" style="font-size:28px">sha256</div><div class="lbl">checksum tiap file, dicek tiap run</div></div>
+        </div>
+        <div class="note" style="margin-top:14px"><b>Registri sumber bukan formalitas.</b> Tiap entri mencatat URL, format,
+          periode, cakupan, <b>lisensi</b>, dan metode ingestion — termasuk catatan bahwa bulk ZIP lama Bank
+          Indonesia tidak boleh dipakai.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="chartbox" style="flex:1">
+          <h3>Volume per sumber (baris Silver)</h3>
+          <div class="cwrap"><canvas id="cDomain"></canvas></div>
+        </div>
+        <div class="note warn"><b>Angka Tapera bukan stok rumah.</b> Itu <i>status terakhir tercatat per proyek</i>
+          (<span class="hl">is_stock_snapshot=False</span>) — tidak boleh dibagi terhadap backlog rumah tangga.
+          Aturan ini dibawa ke dashboard lewat banner.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: docs/Source_Registry.md · data/metadata/checksums.csv · docs/bab3_3_data.md</span><span>06 / 16</span></div>
+</section>
+
+<!-- S7 SILVER -->
+<section class="slide compact" id="s7">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit</span></div>
+    <div class="eyebrow">Silver — Lapisan Curasi</div>
+    <h2>18 tabel Delta, 348.117 baris — rekonsiliasi geografi jadi bagian tersulit</h2>
+    <div class="grid2" style="margin-top:18px">
+      <div class="chartbox">
+        <h3>Baris Silver per tabel</h3>
+        <div class="cwrap"><canvas id="cSilver"></canvas></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="card g-accent"><div class="num">348.117</div>
+          <div class="lbl">baris di 18 tabel Delta, dibaca ulang di Spark session baru (30 Nov 2026)</div>
+          <div class="src">data/silver/validation/silver_validation_summary.md</div></div>
+        <div class="note"><b>Delapan langkah transformasi Silver.</b> Parsing PDF/XLSX/ZIP → normalisasi nama wilayah
+          → pencocokan kode → rekonsiliasi geografi (CACM) → deduplikasi → pivot ke fact/dim → validasi → fingerprint.</div>
+        <div class="note warn"><b>Rekonsiliasi geografi (CACM).</b> Nama wilayah di BI, BPS, dan Tapera tidak sama, dan
+          kode BPS tidak dipakai semua lembaga. Kode hanya dari registry master; pencocokan ketat → longgar → prefiks;
+          status <span class="hl">matched</span> hanya bila confidence 1,0.</div>
+        <div class="note ok"><b>Gagal tidak dibuang.</b> 13 baris dikarantina ke
+          <span class="hl">gold_geography_exceptions</span> (833 baris terdampak) — bukan dipaksa terpetakan.
+          38 provinsi + 514 kab/kota terpetakan kode resmi, 2.682 kecamatan via nama + parent.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: data/silver/validation/silver_validation_summary.md · data/audit/silver_bps_validation.json</span><span>07 / 16</span></div>
+</section>
+
+<!-- S8 GOLD -->
+<section class="slide compact" id="s8">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit</span></div>
+    <div class="eyebrow">Gold — Lapisan Publish</div>
+    <h2>10 tabel, 49.394 baris — kontrak ditulis sebelum tabel dibangun</h2>
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <table>
+          <thead><tr><th style="width:38%">Tabel Gold</th><th style="text-align:right">Baris</th><th style="width:30%">Kolom</th><th style="width:26%">Status keputusan</th></tr></thead>
+          <tbody>
+            <tr><td class="k">dim_geo</td><td class="num">3.235</td><td class="num">21</td><td><span class="tag warn">pending D1-f</span></td></tr>
+            <tr><td class="k">dim_wilayah_successor</td><td class="num">32</td><td class="num">16</td><td><span class="tag mut">approved D1</span></td></tr>
+            <tr><td class="k">dim_period</td><td class="num">117</td><td class="num">12</td><td><span class="tag mut">approved D1</span></td></tr>
+            <tr><td class="k">gold_price_index</td><td class="num">2.680</td><td class="num">—</td><td><span class="tag ok">approved A</span></td></tr>
+            <tr><td class="k">gold_price_growth</td><td class="num">4.864</td><td class="num">—</td><td><span class="tag warn">pending D4</span></td></tr>
+            <tr><td class="k">gold_housing_backlog</td><td class="num">2.212</td><td class="num">—</td><td><span class="tag warn">pending D2</span></td></tr>
+            <tr><td class="k">gold_housing_condition</td><td class="num">1.148</td><td class="num">—</td><td><span class="tag ok">approved D</span></td></tr>
+            <tr><td class="k">gold_socioeconomic</td><td class="num">623</td><td class="num">—</td><td><span class="tag ok">approved E</span></td></tr>
+            <tr><td class="k">gold_supply_project_latest</td><td class="num">34.470</td><td class="num">34</td><td><span class="tag warn">pending D3/D3-g</span></td></tr>
+            <tr><td class="k">gold_geography_exceptions</td><td class="num">13</td><td class="num">—</td><td><span class="tag mut">karantina</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+        <div class="chartbox" style="flex:1">
+          <h3>Baris per tabel Gold</h3>
+          <div class="cwrap"><canvas id="cGold"></canvas></div>
+        </div>
+        <div class="note"><b>Empat keputusan manusia ditandai eksplisit</b> di kolom
+          <span class="hl">decision_status</span> — bukan ditebak pipeline. Tabel yang dependensinya belum ditutup
+          tetap dikirim dengan penanda itu, supaya konsumen data tahu persis apa yang belum final.</div>
+        <div class="card g-violet"><div class="num" style="font-size:28px">4,9 MB</div>
+          <div class="lbl">total 10 tabel Parquet snappy — 49.394 baris, bisa dibaca tanpa Spark</div>
+          <div class="src">data/audit/gold/gold_build_audit.json</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: data/audit/gold/gold_build_audit.json · docs/gold_decision_freeze.md</span><span>08 / 16</span></div>
+</section>
+
+<!-- S9 VALIDASI -->
+<section class="slide compact" id="s9">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit</span></div>
+    <div class="eyebrow">Validasi &amp; Bukti Integritas</div>
+    <h2>128 uji kontrak: 124 PASS, 4 WARNING, 0 FAIL — plus bukti idempotensi</h2>
+    <div class="metrics m4" style="margin-top:18px">
+      <div class="card g-ok"><div class="num">124</div><div class="lbl">PASS</div><div class="src">gold_validation.json</div></div>
+      <div class="card g-warn"><div class="num">4</div><div class="lbl">WARNING</div><div class="src">gold_validation.json</div></div>
+      <div class="card"><div class="num">0</div><div class="lbl">FAIL</div><div class="src">gold_validation.json</div></div>
+      <div class="card g-accent"><div class="num">45</div><div class="lbl">pytest passed — 131,6 detik</div><div class="src">PYTHONPATH=. pytest tests/ -q</div></div>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <h3 style="margin-bottom:11px">Empat WARNING = empat keputusan manusia</h3>
+        <table>
+          <thead><tr><th style="width:26%">ID</th><th>Isu</th><th style="width:30%">Efek ke data</th></tr></thead>
+          <tbody>
+            <tr><td class="k">D1-f</td><td>Primary key final <span class="hl">dim_geo</span></td><td><span class="tag mut">tidak berubah</span></td></tr>
+            <tr><td class="k">D2</td><td>Kontrak backlog: geography_status, coverage</td><td><span class="tag mut">tidak berubah</span></td></tr>
+            <tr><td class="k">D3 / D3-g</td><td>Tabel proyek supply + kosakata metric_basis</td><td><span class="tag mut">tidak berubah</span></td></tr>
+            <tr><td class="k">D4</td><td>Aturan anomali rebase 2002–2018</td><td><span class="tag warn">16 baris Samarinda</span></td></tr>
+          </tbody>
+        </table>
+        <h3 style="margin:18px 0 11px">Idempotensi — 3 run berurutan</h3>
+        <table>
+          <thead><tr><th style="width:34%">Run</th><th>Perilaku</th><th style="width:22%">Hasil</th></tr></thead>
+          <tbody>
+            <tr><td class="k">G rebuild</td><td>Build ulang Gold, banding fingerprint</td><td><span class="tag ok">identik</span></td></tr>
+            <tr><td class="k">H rebuild</td><td>Build ulang Gold sekali lagi</td><td><span class="tag ok">identik</span></td></tr>
+            <tr><td class="k">I tanpa --force</td><td>Pipeline run tanpa flag paksa</td><td><span class="tag info">SKIP build</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <div class="note warn"><b>WARNING sengaja tidak dipaksa hijau.</b> Keempatnya persis mencerminkan empat
+          keputusan yang belum ditandatangani — tidak ada warning lain yang tersembunyi. Kalau ditutup: ubah
+          <span class="hl">scripts/_gold_build.py</span> → <span class="hl">run_gold_pipeline.py --force</span>.</div>
+        <div class="note ok"><b>Yang dibandingkan adalah konten, bukan file.</b> sha256 per tabel Silver 18/18 identik
+          baseline pasca-CACM; 33 checksum file raw cocok tiap run. 420 file digest Silver tercatat di
+          <span class="hl">silver_digest.json</span>.</div>
+        <div class="note"><b>Gerbang otomatis di CI.</b> Dua job GitHub Actions: pytest dan validator Gold.
+          Push/PR ke <span class="hl">main</span> tidak bisa lolos kalau kontrak pecah.</div>
+        <div class="note bad"><b>Jujur soal satu angka:</b> uji regresi backlog keluar <b>16/17</b> — 1 FAIL.
+          Baseline pembanding dibuat sebelum remediasi CACM, sementara Silver dibangun ulang 30 November dengan
+          registry CACM tertanam. 7 tabel yang "berubah" memang berubah disengaja. Perbaikannya: perbarui
+          baseline, bukan mengubah data.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: data/audit/gold/gold_validation.json · data/audit/backlog_regression_report.json</span><span>09 / 16</span></div>
+</section>
+
+<!-- S10 AZURE -->
+<section class="slide compact" id="s10">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit</span></div>
+    <div class="eyebrow">Cloud Azure</div>
+    <h2>5 resource live, ADF terbukti jalan — batas eksekusinya kami nyatakan terbuka</h2>
+    <div class="grid2" style="margin-top:16px">
+      <div>
+        <table>
+          <thead><tr><th style="width:36%">Resource</th><th style="width:32%">Jenis</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="k">stgprojectcloud</td><td>ADLS Gen2 / HNS / LRS</td><td><span class="tag ok">Succeeded</span></td></tr>
+            <tr><td class="k">ws-projectcloud</td><td>Synapse workspace</td><td><span class="tag ok">Succeeded</span></td></tr>
+            <tr><td class="k">ws-projectcloud/sparkpc</td><td>Spark pool, 3 node Small</td><td><span class="tag ok">Succeeded</span></td></tr>
+            <tr><td class="k">kv-projectcloud</td><td>Key Vault (RBAC)</td><td><span class="tag ok">Succeeded</span></td></tr>
+            <tr><td class="k">adf-projectcloud</td><td>ADF factory</td><td><span class="tag ok">Succeeded</span></td></tr>
+          </tbody>
+        </table>
+        <div class="metrics m3" style="margin-top:14px">
+          <div class="card"><div class="num" style="font-size:26px">7</div><div class="lbl">container ADLS</div></div>
+          <div class="card"><div class="num" style="font-size:26px">4</div><div class="lbl">linked service</div></div>
+          <div class="card"><div class="num" style="font-size:26px">5</div><div class="lbl">pipeline ADF</div></div>
+          <div class="card"><div class="num" style="font-size:26px">27</div><div class="lbl">pipeline run</div></div>
+          <div class="card"><div class="num" style="font-size:26px">8</div><div class="lbl">sesi Spark</div></div>
+          <div class="card"><div class="num" style="font-size:26px">4</div><div class="lbl">notebook Synapse</div></div>
+        </div>
+        <div class="note good" style="margin-top:14px"><b>Terbukti: pipeline data proyek <span class="hl">PL_EndToEnd</span> jalan di Azure (5 Des 2026).</b>
+          Bronze, gate checksum, dan Silver <b>Succeeded</b> pada run <span class="hl">7cf2ff46</span>; Gold <b>Succeeded</b> pada run <span class="hl">9e62b730</span>.
+          Isi ADLS sekarang: bronze 38, processed 33, metadata 13, silver 160, gold 11, audit 23 blob.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;min-height:0">
+        <div class="chartbox" style="flex:0 0 180px">
+          <h3>23 pipeline run per pipeline</h3>
+          <div class="cwrap" style="max-height:120px"><canvas id="cRuns"></canvas></div>
+        </div>
+        <div class="note"><b>Prinsip: port, bukan tulis ulang.</b> Script Python yang sama dijalankan di Synapse Spark;
+          yang berubah hanya lokasi folder data lewat <span class="hl">PROJECTCLOUD_DATA_ROOT</span>. Kalau ada bug
+          transformasi, perbaikannya di <span class="hl">scripts/</span> — bukan di notebook.</div>
+        <div class="note warn"><b>Trigger harian sengaja di-stop.</b> <span class="hl">TR_Daily_Refresh</span> dijadwalkan
+          02:00 WIB dan akan menyalakan pipeline Bronze→Silver→Gold di Synapse — 3 node Small 30–60 menit = credit
+          terpakai, belum tentu lolos. Jadwal 02:00 tetap tersimpan di ARM, bisa di-start ulang dengan satu perintah.</div>
+        <div class="note ok"><b>Delapan jebakan cloud ditemukan lewat eksekusi nyata</b> — Activity SynapseNotebook butuh
+          nama pendek, referenceName harus dibungkus Expression, firewall Synapse harus terbuka untuk ADF. Semua
+          diperbaiki di <span class="hl">adf/</span> dan <span class="hl">synapse/notebooks/</span>, bukan di notebook ad-hoc.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: data/audit/cloud/azure_evidence_20261201.json · docs/cloud_architecture.md</span><span>10 / 16</span></div>
+</section>
+
+<!-- S11 HANDOFF + API -->
+<section class="slide" id="s11">
+  <div class="pad">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">30 detik</span></div>
+    <div class="eyebrow">Serah Terima</div>
+    <h2>Kontrak data tertulis dulu — supaya ketiga anggota bisa paralel</h2>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card" style="border-color:rgba(52,211,153,.4)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <h3>→ Anggota 2</h3><span class="pill ok">Data Analyst &amp; Frontend</span>
+        </div>
+        <p class="sub" style="margin-bottom:14px">docs/anggota_2_data_handoff.md</p>
+        <ul class="clean">
+          <li>Kontrak akses <b>10 tabel Gold</b> lengkap dengan kolom dan grain</li>
+          <li><b>Join anti-fanout</b> — kunci join dan arah relasi satu-satu</li>
+          <li>Contoh query siap pakai per kebutuhan dashboard</li>
+          <li>Batas agregasi: data non-additif tak boleh dijumlahkan</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(167,139,250,.4)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <h3>→ Anggota 3</h3><span class="pill violet">Data Scientist &amp; ML</span>
+        </div>
+        <p class="sub" style="margin-bottom:14px">docs/anggota_3_ml_handoff.md</p>
+        <ul class="clean">
+          <li>Kontrak <b>fitur dan target</b> untuk model prediksi IHPR</li>
+          <li><b>6 jebakan filter wajib</b> yang harus dihormati saat training</li>
+          <li>Aturan pemilihan <span class="hl">vintage</span> tunggal</li>
+          <li>Contoh filter bersih dari karantina dan anomali</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin:20px 0 12px">Dua API sebagai bridge — keduanya read-only</h3>
+    <table>
+      <thead><tr><th style="width:22%">API</th><th style="width:20%">Pemilik</th><th style="width:20%">Endpoint</th><th style="width:20%">Status</th><th>Bukti</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Gold API</td><td>Anggota 1</td><td class="k" style="font-size:11.5px">14 rute (:8080)</td>
+          <td><span class="tag ok">selftest 14/14 OK</span></td><td>Inti <span class="hl">route()</span> portabel ke Azure Functions</td></tr>
+        <tr><td class="k">IHPR Prediction API</td><td>Anggota 3</td><td class="k" style="font-size:11.5px">4 endpoint (:8081)</td>
+          <td><span class="tag ok">3 model termuat</span></td><td>FastAPI lokal + adapter Azure Functions Python v2</td></tr>
+        <tr><td class="k">Dashboard web</td><td>Anggota 2</td><td class="k" style="font-size:11.5px">5 modul (:5173)</td>
+          <td><span class="tag ok">3 layanan ALL PASS</span></td><td>Vite proxy dual: <span class="hl">/api-gold</span> + <span class="hl">/api-predict</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:16px"><b>Jebakan ditulis di kedua sisi.</b> Bug pandas <span class="hl">merge</span>
+      yang mencocokkan NULL dengan NULL sehingga fan-out — disebut eksplisit di kedua dokumen handoff supaya tidak
+      terulang di sisi konsumen data.</div>
+  </div>
+  <div class="footer"><span>Source: docs/anggota_2_data_handoff.md · docs/anggota_3_ml_handoff.md · scripts/gold_api.py</span><span>11 / 16</span></div>
+</section>
+
+<!-- S12 DASHBOARD LIVE -->
+<section class="slide" id="s12">
+  <div class="pad">
+    <div class="speaker"><span class="who a2">Anggota 2</span><span class="tm">1 menit 30 detik — demo live</span></div>
+    <div class="eyebrow">Penyajian Hasil · Anggota 2</div>
+    <h2>Dashboard 5 modul, dua API live, nol data hardcoded di layar</h2>
+    <div class="two-col" style="margin-top:16px;gap:20px">
+      <div class="shotwrap">
+        <div class="cap"><span>Ringkasan Publik — KPI Makro &amp; Nasional</span><b>LIVE</b></div>
+        <div class="img"><img src="shots/dashboard-overview.png" alt="Dashboard ringkasan publik"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="shotwrap" style="flex:1">
+          <div class="cap"><span>Kebijakan &amp; Hunian — Matriks 4 Kuadran</span><b>LIVE</b></div>
+          <div class="img"><img src="shots/dashboard-policy.png" alt="Dashboard kebijakan dan hunian"></div>
+        </div>
+        <div class="note ok"><b>Badge hijau = API benar-benar hidup.</b> Di pojok kanan atas:
+          <span class="hl">Gold API: Live</span> dan <span class="hl">ML API: Live</span>. Kalau salah satu mati,
+          badge berubah dan halaman otomatis jatuh ke snapshot lokal — tidak pernah menampilkan angka basi sebagai live.</div>
+      </div>
+    </div>
+    <div class="metrics m4" style="margin-top:16px;flex:0 0 auto">
+      <div class="card g-ok"><div class="num" style="font-size:24px">5</div><div class="lbl">modul: Ringkasan · Harga &amp; Tren · Kebijakan · Supply · Prediksi</div></div>
+      <div class="card g-ok"><div class="num" style="font-size:24px">25</div><div class="lbl">KPI terhitung &amp; diekspor terverifikasi</div></div>
+      <div class="card g-accent"><div class="num" style="font-size:24px">6/6</div><div class="lbl">uji anti-fanout PASS pada 10 tabel Gold</div></div>
+      <div class="card g-accent"><div class="num" style="font-size:24px">3</div><div class="lbl">layanan diuji live sekaligus: ALL PASS</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: analysis/outputs/ · docs/anggota_2/laporan_tahap_4_frontend_dashboard.md</span><span>12 / 16</span></div>
+</section>
+
+<!-- S13 INSIGHT KUADRAN + MOMENTUM -->
+<section class="slide compact" id="s13">
+  <div class="pad">
+    <div class="speaker"><span class="who a2">Anggota 2</span><span class="tm">1 menit 30 detik</span></div>
+    <div class="eyebrow">Analisis Hasil · Insight</div>
+    <h2>38 provinsi dipetakan ke 4 kuadran kebijakan — backlog 1 dan 2 tak pernah dijumlahkan</h2>
+    <div class="grid2" style="margin-top:16px">
+      <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
+        <div class="metrics m2">
+          <div class="card" style="border-color:rgba(248,113,113,.45)"><div class="num" style="font-size:30px;color:var(--bad)">10</div>
+            <div class="lbl"><b>Q1 — Tekanan Ganda</b><br>Backlog kepemilikan &amp; ketidaklayakan sama-sama di atas median</div></div>
+          <div class="card" style="border-color:rgba(245,158,11,.45)"><div class="num" style="font-size:30px;color:var(--amber)">9</div>
+            <div class="lbl"><b>Q2 — Tekanan Kepemilikan Urban</b><br>Backlog 1 tinggi, kualitas hunian relatif baik</div></div>
+          <div class="card" style="border-color:rgba(167,139,250,.45)"><div class="num" style="font-size:30px;color:var(--violet)">9</div>
+            <div class="lbl"><b>Q3 — Tekanan Kualitas Hunian</b><br>Kepemilikan tinggi, proporsi tidak layak huni tinggi</div></div>
+          <div class="card" style="border-color:rgba(52,211,153,.45)"><div class="num" style="font-size:30px;color:var(--ok)">10</div>
+            <div class="lbl"><b>Q4 — Relatif Terkendali</b><br>Keduanya di bawah median 38 provinsi</div></div>
+        </div>
+        <div class="note"><b>Median pembagi, bukan angka tetap.</b> Backlog 1 median <span class="hl">10,88%</span>,
+          Backlog 2 median <span class="hl">24,80%</span> — dihitung dari 38 provinsi, jadi kuadran ikut bergerak
+          kalau basis data berubah.</div>
+        <div class="note warn"><b>NULL itu disengaja, bukan nol.</b> 9 wilayah tidak punya backlog 1 tahun 2026
+          (18 baris NULL). Cakupan: <span class="hl">496/514</span> kab/kota valid untuk backlog 1,
+          <span class="hl">514/514</span> untuk backlog 2.</div>
+      </div>
+      <div class="chartbox">
+        <h3>Momentum harga 17 kota BI — perubahan kumulatif 2022Q2 → 2026Q3</h3>
+        <div class="cwrap"><canvas id="cMomentum"></canvas></div>
+        <p class="sub" style="margin-top:9px;font-size:11.5px">Rezim momentum: 13 stabil · 3 menguat · 1 terkontraksi.
+          Samarinda bertanda anomali sumber dan dikeluarkan dari eligibility.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: analysis/outputs/indicators_tahap_3.json · docs/anggota_2/laporan_tahap_3_indikator_dan_kpi.md</span><span>13 / 16</span></div>
+</section>
+
+
+<!-- S14 ML -->
+<section class="slide compact" id="s14">
+  <div class="pad">
+    <div class="speaker"><span class="who a3">Anggota 3</span><span class="tm">1 menit 30 detik</span></div>
+    <div class="eyebrow">Prediktif · Anggota 3</div>
+    <h2>Ridge sebagai champion di 3 horizon — dipilih tanpa menyentuh test set</h2>
+    <div class="grid2" style="margin-top:16px">
+      <div style="display:flex;flex-direction:column;gap:13px;min-height:0">
+        <table>
+          <thead><tr><th style="width:14%">Horizon</th><th style="width:24%">Champion</th><th style="text-align:right">MAE model</th><th style="text-align:right">MAE naive</th><th style="width:20%">vs naive</th></tr></thead>
+          <tbody>
+            <tr><td class="k">h=1</td><td class="k">Ridge_a1 (α=1)</td><td class="num">0,4966</td><td class="num">0,4652</td>
+              <td><span class="tag warn">MAE lebih buruk</span></td></tr>
+            <tr><td class="k">h=2</td><td class="k">Ridge_a10 (α=10)</td><td class="num">0,7408</td><td class="num">0,7725</td>
+              <td><span class="tag ok">lebih baik</span></td></tr>
+            <tr><td class="k">h=4</td><td class="k">Ridge_a10 (α=10)</td><td class="num">0,9829</td><td class="num">1,3056</td>
+              <td><span class="tag ok">lebih baik</span></td></tr>
+          </tbody>
+        </table>
+        <div class="note ok"><b>Protokol anti-leakage.</b> Semua konfigurasi — feature set, formulasi target, algoritma,
+          hyperparameter — dipilih <b>sepenuhnya</b> lewat expanding-window CV pada data training
+          (<span class="hl">target ≤ 2025Q4</span>, 4 fold), lalu dievaluasi <b>sekali saja</b> di test set
+          2026Q1–2026Q3. Test set tak pernah menyentuh proses pemilihan.</div>
+        <div class="note warn"><b>Jujur soal h=1.</b> Pada MAE, Ridge_a1 (0,4966) sedikit lebih buruk dari baseline
+          Naive Persistence (0,4652) — <b>tapi menang di RMSE</b> (0,7810 vs 0,7877). h=1 memang horizon tersulit,
+          dan naive adalah baseline yang kuat untuk data yang trennya stabil.</div>
+        <div class="note"><b>Monitoring &amp; drift aktif.</b> Status aktual: <span class="hl">feature_drift = drift_detected</span>,
+          <span class="hl">performance_monitoring = warning</span>, rekomendasi
+          <span class="hl">keep_champion_no_new_vintage</span> — jangan retrain tanpa vintage baru.</div>
+      </div>
+      <div class="chartbox">
+        <h3>MAE test set — champion vs Naive Persistence</h3>
+        <div class="cwrap"><canvas id="cMl"></canvas></div>
+        <p class="sub" style="margin-top:9px;font-size:11.5px">Test 2026Q1–2026Q3 · 126/119/116 baris ·
+          cakupan kota 16/15/14 dari 17 kota · 4 tipe bangunan · fitur lag-only 8 fitur bersih.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: data/ml/model_metrics.json · data/ml/model_summary.md</span><span>14 / 16</span></div>
+</section>
+
+
+<!-- S15 DEMO PREDIKSI -->
+<section class="slide" id="s15">
+  <div class="pad">
+    <div class="speaker"><span class="who a3">Anggota 3</span><span class="tm">1 menit — demo live</span></div>
+    <div class="eyebrow">Demo · Anggota 3</div>
+    <h2>Prediksi h=4 Bandung: 112,15 — dengan provenance dan penanda stale</h2>
+    <div class="two-col" style="margin-top:14px;gap:20px">
+      <div class="shotwrap">
+        <div class="cap"><span>Prediksi Harga — BANDUNG (TOTAL), s.d. h=4</span><b>LIVE</b></div>
+        <div class="img"><img src="shots/dashboard-predict.png" alt="Halaman prediksi harga"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;min-height:0">
+        <div class="note ok"><b>Yang dipanggil saat demo:</b> <span class="hl">POST /forecast/predict</span> dengan
+          3 kota × 4 tipe bangunan × 3 horizon = 36 kombinasi. Response memuat <span class="hl">forecast_index</span>,
+          <span class="hl">forecast_period</span>, <span class="hl">source_period</span>, dan flag staleness.</div>
+        <table>
+          <thead><tr><th style="width:30%">Kota</th><th style="width:14%">Horizon</th><th style="width:22%">Periode</th><th style="text-align:right">Indeks</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Bandung</td><td class="k">h=4</td><td class="k" style="font-size:11.5px">2027Q3</td><td class="num">112,15</td></tr>
+            <tr><td class="k">Samarinda</td><td class="k">h=4</td><td class="k" style="font-size:11.5px">2027Q3</td><td class="num">110,98</td></tr>
+            <tr><td class="k">Palembang</td><td class="k">h=1</td><td class="k" style="font-size:11.5px">2026Q3</td><td class="num">108,97</td></tr>
+          </tbody>
+        </table>
+        <div class="note warn"><b>Asal-usul data ditampilkan di layar.</b> Kalau <span class="hl">source_period</span> ≠
+          <span class="hl">latest_dataset_period</span>, UI menandai <span class="hl">is_stale_origin</span>.
+          Dan semua angka ini <b>indeks 2018=100, bukan Rupiah</b> — unitnya ditulis eksplisit di setiap response.</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Source: analysis/outputs/integration_3services_report.json · docs/kontrak_api_prediksi_anggota_3.md</span><span>15 / 16</span></div>
+</section>
+
+
+<!-- S16 PENUTUP -->
+<section class="slide" id="s16">
+  <div class="pad title-slide">
+    <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">penutup · 45 detik</span></div>
+    <div class="eyebrow">Ringkasan</div>
+    <h1>Yang terbukti, dan apa yang menunggu tanda tangan</h1>
+    <div class="two-col" style="margin-top:26px;flex:0 0 auto;align-items:start">
+      <div>
+        <h3 style="margin-bottom:13px;color:var(--ok)">Terbukti</h3>
+        <ul class="clean">
+          <li class="ok"><b>348.117 baris</b> Silver → <b>49.394 baris</b> Gold di 10 tabel Parquet</li>
+          <li class="ok"><b>128 uji kontrak: 124 PASS / 4 WARNING / 0 FAIL</b></li>
+          <li class="ok"><b>Idempotensi:</b> 3 run identik, Silver 18/18 identik baseline</li>
+          <li class="ok"><b>45 pytest passed</b>, CI gate otomatis di setiap push</li>
+          <li class="ok"><b>Dashboard live</b> 5 modul + 2 API, 3 layanan ALL PASS</li>
+          <li class="ok"><b>Model champion</b> Ridge h=1/2/4, dipilih CV tanpa leakage</li>
+          <li class="ok"><b>Azure live:</b> 5 resource Succeeded, ADF terbukti jalan</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:13px;color:var(--warn)">Menunggu keputusan manusia</h3>
+        <ul class="clean">
+          <li class="warn"><b>D1-f</b> — primary key final <span class="hl">dim_geo</span></li>
+          <li class="warn"><b>D2</b> — kontrak backlog: geography_status, coverage</li>
+          <li class="warn"><b>D3 / D3-g</b> — tabel proyek supply + kosakata metric_basis</li>
+          <li class="warn"><b>D4</b> — aturan anomali rebase 2002–2018 (16 baris Samarinda)</li>
+        </ul>
+        <div class="note warn" style="margin-top:16px"><b>Arah lanjutan:</b> jalankan pipeline data di Azure ADLS
+          (butuh Spark runtime berbayar) · deploy 2 API ke Azure Functions + CORS produksi · deploy dashboard ke
+          Azure Static Web Apps · perbarui baseline regresi pasca-CACM · evaluasi retraining saat vintage 2026Q4+.</div>
+        <p class="sub" style="margin-top:14px">Bukti lengkap: <span style="color:var(--accent)">docs/penyajian_tim/</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>ProjectCloud · Indonesia Housing Market Intelligence</span><span>16 / 16</span></div>
+</section>
+
+
+<!-- MORE -->
+</div>
+<script>
+const AX='#93A4BE', GRID='rgba(37,58,92,.6)', C_ACC='#38BDF8', C_VIO='#A78BFA', C_OK='#34D399',
+      C_WARN='#FBBF24', C_BAD='#F87171', C_AMBER='#F59E0B', C_CYAN='#22D3EE';
+Chart.defaults.font.family="ui-monospace,'SF Mono',Menlo,Consolas,monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.color=AX;
+Chart.defaults.animation=false;
+Chart.defaults.animations={colors:false,decimation:false,num:false};
+
+const DOMAIN=[
+  [['Tapera (BP)','7 tabel'], 330082, '#22D3EE'],
+  [['Dimensions','6 tabel'], 6508, '#3B82F6'],
+  [['Bank Indonesia','2 tabel'], 7544, '#A78BFA'],
+  [['BPS','3 tabel'], 3983, '#FBBF24']];
+
+new Chart(document.getElementById('cDomain'),{
+  type:'bar',
+  data:{labels:DOMAIN.map(d=>d[0]),
+    datasets:[{data:DOMAIN.map(d=>d[1]),backgroundColor:DOMAIN.map(d=>d[2]),
+      borderRadius:3,barPercentage:.6}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>c.parsed.x.toLocaleString('id-ID')+' baris'}}},
+    scales:{x:{type:'linear',grid:{color:GRID},ticks:{color:AX,callback:v=>v>=1000?(v/1000)+'k':v}},
+            y:{grid:{display:false},ticks:{color:AX,font:{size:11},autoSkip:false}}}}
+});
+
+const SILVER=[["fact_supply_event",274825],["fact_supply_project_latest",34470],
+["fact_supply_developer_latest_state",15096],["fact_price_growth",4864],
+["fact_supply_province_monthly_events",3238],["fact_supply_regency_latest_state",2019],
+["dim_geography",3235],["dim_district",2682],["fact_price_index",2680],
+["fact_housing_backlog",2212],["fact_housing_condition",1148],["fact_socioeconomic",623],
+["fact_supply_province_latest_state",287],["fact_supply_type_monthly_events",147],
+["dim_regency",514],["dim_province",38],["dim_period",35],["dim_property_type",4]];
+
+new Chart(document.getElementById('cSilver'),{
+  type:'bar',
+  data:{labels:SILVER.map(d=>d[0].replace('fact_','f.').replace('dim_','d.')),
+    datasets:[{data:SILVER.map(d=>d[1]),
+      backgroundColor:SILVER.map(d=>d[0].includes('supply')?'#22D3EE':d[0].includes('price')?'#A78BFA':'#38BDF8'),
+      borderRadius:3,barPercentage:.78}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x.toLocaleString('id-ID')+' baris'}}},
+    scales:{x:{type:'linear',grid:{color:GRID},ticks:{color:AX,callback:v=>v>=1000?(v/1000)+'k':v}},
+            y:{grid:{display:false},ticks:{color:AX,font:{size:9.5},autoSkip:false}}}}
+});
+
+const GOLD=[["dim_geo",3235],["dim_wilayah_successor",32],["dim_period",117],["gold_price_index",2680],
+["gold_price_growth",4864],["gold_housing_backlog",2212],["gold_housing_condition",1148],
+["gold_socioeconomic",623],["gold_supply_project_latest",34470],["gold_geography_exceptions",13]]
+  .sort((a,b)=>b[1]-a[1]);
+
+new Chart(document.getElementById('cGold'),{
+  type:'bar',
+  data:{labels:GOLD.map(d=>d[0].replace('gold_','g.').replace('dim_','d.')),
+    datasets:[{data:GOLD.map(d=>d[1]),
+      backgroundColor:GOLD.map(d=>d[0].includes('supply')?'#A78BFA':'#38BDF8'),
+      borderRadius:3,barPercentage:.8}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y.toLocaleString('id-ID')+' baris'}}},
+    scales:{x:{grid:{display:false},ticks:{color:AX,font:{size:9},maxRotation:45,minRotation:35}},
+            y:{type:'linear',grid:{color:GRID},ticks:{color:AX,callback:v=>v>=1000?(v/1000)+'k':v}}}}
+});
+
+new Chart(document.getElementById('cRuns'),{
+  type:'bar',
+  data:{labels:['PL_EMPTY','PL_SMOKE','PL_PROBE'],
+    datasets:[
+      {label:'Succeeded',data:[8,0,4],backgroundColor:C_OK,borderRadius:3,barPercentage:.55},
+      {label:'Failed',data:[0,8,3],backgroundColor:C_BAD,borderRadius:3,barPercentage:.55}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:10,boxHeight:10,color:AX,padding:12}}},
+    scales:{x:{grid:{display:false},ticks:{color:AX}},
+            y:{grid:{color:GRID},ticks:{color:AX,stepSize:2},title:{display:true,text:'jumlah run',color:AX}}}}
+});
+
+const CITY=[["PONTIANAK",12.40],["BATAM",10.46],["PEKANBARU",10.04],["YOGYAKARTA",5.80],
+["MEDAN",5.53],["BANJARMASIN",5.36],["BALIKPAPAN",5.02],["PADANG",4.73],["BANDUNG",4.42],
+["SAMARINDA",4.38],["DENPASAR",4.31],["BANDAR LAMPUNG",4.20],["MAKASSAR",4.18],
+["PALEMBANG",4.01],["SEMARANG",3.42],["SURABAYA",2.41],["MANADO",0.66]];
+
+new Chart(document.getElementById('cMomentum'),{
+  type:'bar',
+  data:{labels:CITY.map(c=>c[0]),
+    datasets:[{data:CITY.map(c=>c[1]),
+      backgroundColor:CITY.map(c=>c[0]==='SAMARINDA'?C_BAD:c[0]==='YOGYAKARTA'?C_WARN:C_ACC),
+      borderRadius:3,barPercentage:.82}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>'+'+c.parsed.x.toFixed(2).replace('.',',')+'% kumulatif 2022Q2→2026Q3'}}},
+    scales:{x:{type:'linear',grid:{color:GRID},ticks:{color:AX,callback:v=>v+'%'}},
+            y:{grid:{display:false},ticks:{color:AX,font:{size:9.5},autoSkip:false}}}}
+});
+
+new Chart(document.getElementById('cMl'),{
+  type:'bar',
+  data:{labels:['h=1 (Ridge_a1)','h=2 (Ridge_a10)','h=4 (Ridge_a10)'],
+    datasets:[
+      {label:'Champion MAE',data:[0.4966,0.7408,0.9829],backgroundColor:C_VIO,borderRadius:3,barPercentage:.7},
+      {label:'Naive Persistence MAE',data:[0.4652,0.7725,1.3056],backgroundColor:C_BAD,borderRadius:3,barPercentage:.7}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:10,boxHeight:10,color:AX,padding:12}},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(4).replace('.',',')}}},
+    scales:{x:{grid:{display:false},ticks:{color:AX,font:{size:10}}},
+            y:{type:'linear',grid:{color:GRID},ticks:{color:AX},
+               title:{display:true,text:'MAE (index points)',color:AX}}}}
+});
+</script>
+</body>
+</html>
