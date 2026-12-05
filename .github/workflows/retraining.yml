@@ -1,0 +1,617 @@
+name: Retraining & Promotion (persetujuan manusia)
+
+# Alur retraining Champion-Challenger terjadwal + promotion manual.
+#
+# - `retrain`   : rebuild dataset dari tabel Gold yang ter-commit, lalu jalanin
+#                 5 siklus walk-forward. TIDAK PERNAH menulis Champion.
+# - `decide`    : ringkas hasil jadi bahasa manusia (Indonesia) + tentukan
+#                 apakah perlu tinjauan model.
+# - `notify`    : buka/pertahankan GitHub Issue "Retraining: perlu tinjauan model"
+#                 dengan label `needs-approval`. Tidak pernah Promoting.
+# - `promote-pr`: HANYA jalan kalau workflow di-dispatch manual dengan input
+#                 `promote_candidate_dir`. Membuka PR; merge PR = persetujuan
+#                 manusia. Tidak pernah merge sendiri, tidak pernah push ke main.
+#
+# Tidak ada resource Azure sama sekali: semua jalan di GitHub Actions runner.
+
+on:
+  schedule:
+    # Mingguan, Senin 03:17 UTC.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      promote_candidate_dir:
+        description: >-
+          Direktori kandidat untuk dipromosi (relatif terhadap root repo),
+          contoh: models/ihpr/candidates/cand_20261129T173749Z.
+          Gunakan "auto" untuk memakai kandidat terbaru.
+        required: false
+        default: ""
+        type: string
+      approval_note:
+        description: "Catatan persetujuan manusia untuk promosi (masuk ke audit trail)."
+        required: false
+        default: ""
+        type: string
+      approved_by:
+        description: "Nama orang yang menyetujui promosi."
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: retraining-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  retrain:
+    name: Retraining walk-forward (tidak Promoting Champion)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        # requirements.txt dan requirements-api.txt meng-pin pandas/numpy/pyarrow
+        # dengan versi BERBEDA, jadi keduanya tidak bisa dipasang dalam satu
+        # perintah pip (ResolutionImpossible). Dipasang BERURUTAN: file API
+        # terakhir sehingga versi final = pandas 2.3.0 / numpy 2.4.4 /
+        # pyarrow 26.0.0 / scikit-learn 1.9.1. scikit-learn 1.9.1 penting:
+        # itu versi pickle artefak Champion, jadi joblib.load bersih.
+        # matplotlib wajib karena ml/evaluate.py mengimpornya di level modul.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-api.txt
+          pip install matplotlib==3.11.0 pytest
+          python -c "import sklearn, pyarrow.orc; print('sklearn', sklearn.__version__); assert hasattr(pyarrow.orc, 'write_table')"
+
+      - name: Preflight - cek data Gold ter-commit
+        # Kalau tabel Gold tidak lengkap, gagal dengan pesan jelas, bukan crash.
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in gold_price_index gold_price_growth gold_housing_backlog \
+                   gold_housing_condition gold_socioeconomic gold_supply_project_latest; do
+            if [ ! -f "data/gold/parquet/${f}.parquet" ]; then
+              echo "::error::File Gold tidak ada di repo: data/gold/parquet/${f}.parquet"
+              missing=1
+            fi
+          done
+          for f in models/ihpr/registry.json models/ihpr/model_h1.joblib \
+                   models/ihpr/model_h2.joblib models/ihpr/model_h4.joblib \
+                   data/audit/gold/gold_fingerprint.json; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Artefak Champion/audit tidak ada di repo: $f"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Preflight gagal: data yang dibutuhkan retraining belum ter-commit. Workflow berhenti di sini."
+            exit 1
+          fi
+          echo "Preflight OK: tabel Gold + artefak Champion lengkap."
+
+      - name: Retraining siklus walk-forward
+        run: |
+          set -euo pipefail
+          python -m ml.retraining_cycles \
+            --gold-dir data/gold/parquet \
+            --registry-path models/ihpr/registry.json \
+            --output-dir data/ml/retraining_cycles
+
+      - name: Retraining siklus tunggal (laporan rekomendasi)
+        # --force-challenger-check: selalu latih satu Challenger terisolasi di
+        # models/ihpr/candidates/<id>/ (dengan candidate_registry.json + model_h*.joblib)
+        # supaya ada kandidat yang bisa dipromosi secara manual nanti.
+        # Ini TIDAK PERNAH menulis Champion (ml/retraining.py dijamin begitu).
+        run: |
+          set -euo pipefail
+          python -m ml.retraining \
+            --gold-dir data/gold/parquet \
+            --fingerprint-path data/audit/gold/gold_fingerprint.json \
+            --registry-path models/ihpr/registry.json \
+            --output-dir data/ml \
+            --candidates-root models/ihpr/candidates \
+            --force-challenger-check
+
+      - name: Pastikan Champion tidak berubah
+        run: |
+          set -euo pipefail
+          # ml/retraining.py dan ml/retraining_cycles.py tidak boleh menulis
+          # artefak Champion sama sekali. Kalau ada, workflow gagal.
+          if ! git diff --quiet -- models/ihpr/model_h1.joblib \
+                                 models/ihpr/model_h2.joblib \
+                                 models/ihpr/model_h4.joblib \
+                                 models/ihpr/registry.json; then
+            echo "::error::Artefak Champion berubah oleh pipeline retraining - ini melanggar desain."
+            git diff --stat -- models/ihpr
+            exit 1
+          fi
+          echo "Champion utuh (joblib tidak berubah)."
+
+      - name: Unggah artefak retraining
+        uses: actions/upload-artifact@v4
+        with:
+          name: retraining-artifacts
+          path: |
+            data/ml/retraining_cycles/cycles_summary.json
+            data/ml/retraining_cycles/cycles_summary.md
+            data/ml/retraining_report.json
+            data/ml/retraining_summary.md
+          if-no-files-found: error
+
+      - name: Unggah kandidat (untuk job promote-pr)
+        uses: actions/upload-artifact@v4
+        with:
+          name: retraining-candidates
+          # Hanya yang dibutuhkan untuk promosi: candidate_registry.json + model_h*.joblib.
+          # Dataset turunan tiap kandidat (parquet) bulky dan tidak perlu, jadi tidak ikut.
+          path: |
+            models/ihpr/candidates/*/candidate_registry.json
+            models/ihpr/candidates/*/model_h*.joblib
+          if-no-files-found: warn
+
+  decide:
+    name: Ringkasan hasil & keputusan tinjauan
+    needs: retrain
+    runs-on: ubuntu-latest
+    outputs:
+      review_needed: ${{ steps.decide.outputs.review_needed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unduh artefak retraining
+        uses: actions/download-artifact@v4
+        with:
+          name: retraining-artifacts
+          path: data/ml
+
+      - name: Hitung ringkasan
+        id: decide
+        env:
+          CYCLES_SUMMARY: data/ml/retraining_cycles/cycles_summary.json
+          RETRAINING_REPORT: data/ml/retraining_report.json
+          OUT_DIR: retraining-summary
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT_DIR"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          out_dir = Path(os.environ["OUT_DIR"])
+          cycles_path = Path(os.environ["CYCLES_SUMMARY"])
+          report_path = Path(os.environ["RETRAINING_REPORT"])
+
+          if not cycles_path.exists():
+              raise SystemExit(
+                  "::error::cycles_summary.json tidak ditemukan - job retrain gagal?"
+              )
+
+          cycles = json.loads(cycles_path.read_text(encoding="utf-8"))
+          report = {}
+          if report_path.exists():
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+
+          by_horizon = cycles.get("by_horizon", {})
+          rows_metrics = cycles.get("horizon_metrics", [])
+          n_cycles = int(cycles.get("n_cycles", 0))
+          origins = ", ".join(cycles.get("origins", []))
+
+          # MAE Champion (reference) per horizon, dirata-ratakan dari metrik siklus.
+          champ_ref = {}
+          for row in rows_metrics:
+              key = str(int(row["horizon"]))
+              value = row.get("champion_reference_mae")
+              if isinstance(value, (int, float)):
+                  champ_ref.setdefault(key, []).append(float(value))
+
+          per_horizon = []
+          for h in sorted(by_horizon, key=lambda x: int(x)):
+              agg = by_horizon[h]
+              refs = champ_ref.get(h, [])
+              per_horizon.append({
+                  "horizon": int(h),
+                  "n_cycles": int(agg.get("n_cycles", 0)),
+                  "mean_challenger_mae": agg.get("mean_challenger_mae"),
+                  "mean_naive_mae": agg.get("mean_naive_mae"),
+                  "mean_champion_ref_mae": (sum(refs) / len(refs)) if refs else None,
+                  "n_cycles_beating_naive": int(agg.get("n_cycles_beating_naive", 0)),
+              })
+
+          # Aturan "perlu tinjauan":
+          # (a) ada horizon di mana challenger menang atas naive pada >= 4 siklus, atau
+          # (b) rekomendasi siklus tunggal bukan keep_champion_no_new_vintage.
+          reasons = []
+          strong = [r for r in per_horizon if r["n_cycles_beating_naive"] >= 4]
+          if strong:
+              reasons.append(
+                  "Ada horizon yang challenger menang atas naive pada >= 4 siklus: "
+                  + ", ".join(
+                      f"h={r['horizon']} ({r['n_cycles_beating_naive']}/{r['n_cycles']})"
+                      for r in strong
+                  )
+              )
+
+          recommendation = report.get("recommendation", "tidak diketahui")
+          if recommendation != "keep_champion_no_new_vintage":
+              reasons.append(
+                  f"Rekomendasi siklus tunggal: `{recommendation}` "
+                  "(bukan keep_champion_no_new_vintage)"
+              )
+
+          review_needed = bool(reasons)
+
+          def fmt(value):
+              return "n/a" if value is None else f"{float(value):.4f}"
+
+          lines = [
+              "# Ringkasan Retraining (Champion-Challenger)",
+              "",
+              f"- **Jumlah siklus:** {n_cycles}",
+              f"- **Origin quarter:** {origins}",
+              f"- **Auto-promoted:** `{cycles.get('auto_promoted')}` | "
+              f"**Champion disentuh:** `{cycles.get('champion_untouched')}`",
+              f"- **Rekomendasi siklus tunggal:** `{recommendation}`",
+              f"- **Kandidat siklus tunggal:** `{report.get('candidate_id', '-')}`",
+              f"- **Perlu tinjauan model:** `{'YA' if review_needed else 'TIDAK'}`",
+              "",
+              "## Metrik rata-rata per horizon",
+              "",
+              "| Horizon | Siklus | MAE Kandidat (mean) | MAE Naive (mean) | "
+              "MAE Champion ref (mean) | Siklus menang atas Naive |",
+              "|---|---|---|---|---|---|",
+          ]
+          for r in per_horizon:
+              lines.append(
+                  f"| h={r['horizon']} | {r['n_cycles']} | {fmt(r['mean_challenger_mae'])} | "
+                  f"{fmt(r['mean_naive_mae'])} | {fmt(r['mean_champion_ref_mae'])} | "
+                  f"{r['n_cycles_beating_naive']}/{r['n_cycles']} |"
+              )
+
+          lines += ["", "## Alasan perlu tinjauan", ""]
+          if reasons:
+              lines += [f"- {reason}" for reason in reasons]
+          else:
+              lines.append("- Tidak ada alasan: Champion masih layak dipertahankan.")
+
+          lines += [
+              "",
+              "> Catatan: kolom MAE Champion ref memakai model Champion tetap sebagai "
+              "pembanding kasar; untuk origin sebelum 2026Q1 model itu masih in-sample "
+              "sehingga nilainya optimistic.",
+              "",
+          ]
+
+          markdown = "\n".join(lines)
+          (out_dir / "summary.md").write_text(markdown, encoding="utf-8")
+          (out_dir / "decision.json").write_text(
+              json.dumps(
+                  {
+                      "review_needed": review_needed,
+                      "reasons": reasons,
+                      "recommendation": recommendation,
+                      "n_cycles": n_cycles,
+                      "origins": cycles.get("origins", []),
+                      "per_horizon": per_horizon,
+                      "markdown": markdown,
+                  },
+                  indent=2,
+                  ensure_ascii=False,
+              ),
+              encoding="utf-8",
+          )
+          print(markdown)
+          PY
+
+          # Ambil flag review_needed dari decision.json (tanpa jq).
+          review_needed="$(python -c 'import json,sys;print("true" if json.load(open(sys.argv[1]))["review_needed"] else "false")' "$OUT_DIR/decision.json")"
+          echo "review_needed=$review_needed" >> "$GITHUB_OUTPUT"
+
+      - name: Tulis ringkasan ke job summary
+        run: cat "$OUT_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Unggah ringkasan
+        uses: actions/upload-artifact@v4
+        with:
+          name: retraining-decision
+          path: retraining-summary
+          if-no-files-found: error
+
+  notify:
+    name: 'Issue "Retraining: perlu tinjauan model"'
+    needs: decide
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unduh ringkasan
+        uses: actions/download-artifact@v4
+        with:
+          name: retraining-decision
+          path: retraining-summary
+
+      - name: Buka atau perbarui issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_TITLE: "Retraining: perlu tinjauan model"
+          LABEL: "needs-approval"
+          SUMMARY_DIR: retraining-summary
+        run: |
+          set -euo pipefail
+
+          if ! gh label list --repo "$GITHUB_REPOSITORY" --limit 200 \
+                --json name --jq '.[].name' | grep -Fxq "$LABEL"; then
+            echo "Label $LABEL belum ada, dibuat sekarang."
+            gh label create "$LABEL" --repo "$GITHUB_REPOSITORY" \
+              --color "B60205" \
+              --description "Model menunggu tinjauan dan persetujuan manusia sebelum dipromosi."
+          fi
+
+          review_needed="$(python -c 'import json,sys;print("true" if json.load(open(sys.argv[1]))["review_needed"] else "false")' "$SUMMARY_DIR/decision.json")"
+
+          if [ "$review_needed" != "true" ]; then
+            echo "Tidak ada alasan untuk tinjauan model. Issue tidak dibuka/diubah."
+            {
+              echo "## Log keputusan notify"
+              echo
+              echo "- Waktu (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              echo "- Ringkasan: tidak ada alasan tinjauan (Champion tetap dipertahankan)."
+              echo "- Tindakan: tidak ada issue dibuat/diubah."
+              echo
+              cat "$SUMMARY_DIR/summary.md"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          BODY="$(mktemp)"
+          {
+            cat "$SUMMARY_DIR/summary.md"
+            printf '\n## Checklist persetujuan manusia\n\n'
+            printf -- '- [ ] Saya sudah membaca tabel metrik di atas dan membandingkan dengan Champion yang aktif.\n'
+            printf -- '- [ ] Saya sudah memahami bahwa **promosi hanya boleh dilakukan oleh manusia**.\n'
+            printf -- '- [ ] Promosi dijalankan secara manual dengan:\n\n'
+            printf -- '      python -m ml.promote \\\n'
+            printf -- '        --candidate-dir <direktori-kandidat> \\\n'
+            printf -- '        --registry models/ihpr/registry.json \\\n'
+            printf -- '        --models-dir models/ihpr \\\n'
+            printf -- '        --approval-note "<catatan persetujuan>" \\\n'
+            printf -- '        --approved-by "<nama saya>"\n\n'
+            printf -- '- [ ] Promosi **tidak pernah** dijalankan otomatis oleh `ml/retraining.py` / `ml/retraining_cycles.py` / workflow penjadwal.\n'
+            printf -- '- [ ] Setelah promosi, artefak Champion (`models/ihpr/model_h*.joblib` + `models/ihpr/registry.json`) diverifikasi ulang dan log promosi (`models/ihpr/promotion_log.md`) diperiksa.\n\n'
+            printf -- '> Issue ini dibuat/diperbarui otomatis oleh workflow penjadwal sebagai pengingat saja. Tidak ada perubahan pada model Champion tanpa persetujuan manusia.\n'
+          } > "$BODY"
+
+          EXISTING="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "in:title \"$ISSUE_TITLE\"" \
+            --json number,title --limit 50 \
+            --jq "[.[] | select(.title == \"$ISSUE_TITLE\")] | .[0].number // empty")"
+
+          if [ -n "$EXISTING" ]; then
+            echo "Issue #${EXISTING} sudah ada, diperbarui (tanpa duplikat)."
+            gh issue edit "$EXISTING" --repo "$GITHUB_REPOSITORY" \
+              --body-file "$BODY" --add-label "$LABEL" >/dev/null
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" \
+              --body "Diperbarui otomatis oleh workflow retraining $(date -u +%Y-%m-%dT%H:%M:%SZ). Ringkasan terbaru ada di badan issue." >/dev/null
+          else
+            echo "Issue baru dibuat."
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --title "$ISSUE_TITLE" --body-file "$BODY" --label "$LABEL" >/dev/null
+          fi
+
+          {
+            echo "## Log keputusan notify"
+            echo
+            echo "- Waktu (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- Tindakan: issue '$ISSUE_TITLE' dibuat atau diperbarui (label $LABEL)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  promote-pr:
+    name: Promotion (PR) - butuh persetujuan manusia
+    needs: retrain
+    # HANYA jalan untuk dispatch manual yang mengisi promote_candidate_dir.
+    if: github.event_name == 'workflow_dispatch' && inputs.promote_candidate_dir != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        # joblib + scikit-learn 1.9.1 (versi pickle artefak Champion) untuk
+        # joblib.load artefak kandidat. requirements.txt dipasang lebih dulu
+        # karena pin-nya bentrok dengan requirements-api.txt.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-api.txt
+
+      - name: Unduh kandidat
+        uses: actions/download-artifact@v4
+        with:
+          name: retraining-candidates
+          path: models/ihpr/candidates
+
+      - name: Tentukan direktori kandidat
+        id: cand
+        env:
+          CANDIDATE_INPUT: ${{ inputs.promote_candidate_dir }}
+        run: |
+          set -euo pipefail
+          CANDIDATE_DIR=""
+          if [ "$CANDIDATE_INPUT" = "auto" ] || [ -z "$CANDIDATE_INPUT" ]; then
+            # Cari candidate_registry.json terbaru di beberapa root yang mungkin
+            # (layout artefak upload bisa berbeda dari layout repo).
+            CANDIDATE_DIR="$(python -c 'import json,pathlib;roots=[pathlib.Path("models/ihpr/candidates"),pathlib.Path("models/ihpr/candidates/models/ihpr/candidates"),pathlib.Path("candidate-artifact")];items=[];[items.append((str(json.loads(p.read_text()).get("created_at_utc") or ""),p.parent.as_posix())) for r in roots if r.is_dir() for p in r.rglob("candidate_registry.json")];items.sort();print(items[-1][1] if items else "")')"
+          else
+            CANDIDATE_DIR="$CANDIDATE_INPUT"
+          fi
+
+          if [ -z "$CANDIDATE_DIR" ] || [ ! -d "$CANDIDATE_DIR" ]; then
+            echo "::error::Direktori kandidat tidak ditemukan: '${CANDIDATE_DIR:-<kosong>}'. Promosi dibatalkan."
+            exit 1
+          fi
+          if [ ! -f "$CANDIDATE_DIR/candidate_registry.json" ]; then
+            echo "::error::$CANDIDATE_DIR/candidate_registry.json tidak ada. Promosi dibatalkan."
+            exit 1
+          fi
+
+          CANDIDATE_ID="$(python -c 'import json,sys;print(json.load(open(sys.argv[1])).get("candidate_id",""))' "$CANDIDATE_DIR/candidate_registry.json")"
+          SAFE_ID="$(printf '%s' "$CANDIDATE_ID" | tr -c 'A-Za-z0-9._-' '-')"
+          if [ -z "$SAFE_ID" ] || [ "$SAFE_ID" = "-" ]; then
+            SAFE_ID="$(basename "$CANDIDATE_DIR" | tr -c 'A-Za-z0-9._-' '-')"
+          fi
+          BRANCH="promotion/${SAFE_ID}"
+          echo "candidate_dir=$CANDIDATE_DIR" >> "$GITHUB_OUTPUT"
+          echo "candidate_id=$SAFE_ID" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "Kandidat: $CANDIDATE_DIR (id=$SAFE_ID), branch=$BRANCH"
+
+      - name: Dry-run promosi
+        env:
+          CANDIDATE_DIR: ${{ steps.cand.outputs.candidate_dir }}
+          APPROVAL_NOTE: ${{ inputs.approval_note }}
+          APPROVED_BY: ${{ inputs.approved_by }}
+        run: |
+          set -euo pipefail
+          python -m ml.promote \
+            --candidate-dir "$CANDIDATE_DIR" \
+            --registry models/ihpr/registry.json \
+            --models-dir models/ihpr \
+            --approval-note "${APPROVAL_NOTE:-pending human review}" \
+            --approved-by "${APPROVED_BY:-pending human review}" \
+            --dry-run
+
+      - name: Jalankan promosi
+        env:
+          CANDIDATE_DIR: ${{ steps.cand.outputs.candidate_dir }}
+          APPROVAL_NOTE: ${{ inputs.approval_note }}
+          APPROVED_BY: ${{ inputs.approved_by }}
+        run: |
+          set -euo pipefail
+          python -m ml.promote \
+            --candidate-dir "$CANDIDATE_DIR" \
+            --registry models/ihpr/registry.json \
+            --models-dir models/ihpr \
+            --approval-note "${APPROVAL_NOTE:-pending human review}" \
+            --approved-by "${APPROVED_BY:-pending human review}"
+
+      - name: Susun badan PR
+        env:
+          CANDIDATE_DIR: ${{ steps.cand.outputs.candidate_dir }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          candidate_dir = Path(os.environ["CANDIDATE_DIR"])
+          registry = json.loads(Path("models/ihpr/registry.json").read_text(encoding="utf-8"))
+          history = registry.get("promotion_history") or []
+          if not history:
+              raise SystemExit("::error::registry.json tidak punya promotion_history; promosi gagal?")
+          entry = history[-1]
+
+          lines = [
+              "## Promosi Champion -> Challenger (menunggu persetujuan manusia)",
+              "",
+              "**Merge PR ini ADALAH persetujuan manusia.** Workflow ini hanya menyiapkan branch dan PR;",
+              "tidak ada merge otomatis dan tidak ada push ke `main`.",
+              "",
+              f"- **Kandidat:** `{candidate_dir.as_posix()}` (`{entry.get('candidate_id')}`)",
+              f"- **Disetujui oleh:** {entry.get('approved_by')}",
+              f"- **Catatan persetujuan:** {entry.get('approval_note')}",
+              f"- **Waktu (UTC):** {entry.get('timestamp_utc')}",
+              f"- **Backup Champion sebelum promosi:** `{entry.get('backup_dir')}`",
+              f"- **SHA256 registry sebelum promosi:** `{entry.get('previous_registry_sha256')}`",
+              "",
+              "## Tabel metrik sebelum / sesudah",
+              "",
+              "| Horizon | MAE Champion (sebelum) | MAE Kandidat (sesudah) | RMSE Champion | "
+              "RMSE Kandidat | Config Champion | Config Kandidat |",
+              "|---|---|---|---|---|---|---|",
+          ]
+          for horizon in sorted(entry.get("horizons", {}), key=lambda h: int(h)):
+              row = entry["horizons"][horizon]
+              before = row["before"]
+              after = row["after"]
+              lines.append(
+                  f"| h={horizon} | {before.get('mae')} | {after.get('mae')} | "
+                  f"{before.get('rmse')} | {after.get('rmse')} | "
+                  f"`{before.get('config_id')}` | `{after.get('config_id')}` |"
+              )
+
+          lines += [
+              "",
+              "## Yang perlu dicek sebelum merge",
+              "",
+              "- [ ] Metrik sebelum/sesudah sudah acceptable untuk setiap horizon.",
+              "- [ ] `models/ihpr/promotion_log.md` memuat entri promosi ini.",
+              "- [ ] `promotion_history` di `models/ihpr/registry.json` terisi dan hanya bertambah.",
+              "- [ ] Backup Champion di `models/ihpr/champion_backups/` tersedia untuk rollback.",
+              "",
+              "> `ml/retraining.py` dan `ml/retraining_cycles.py` tidak pernah menulis Champion.",
+              "> Promosi ini murni hasil keputusan manusia terhadap PR ini.",
+              "",
+          ]
+          Path("pr_body.md").write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit ke branch promosi
+        env:
+          BRANCH: ${{ steps.cand.outputs.branch }}
+        run: |
+          set -euo pipefail
+          git checkout -B "$BRANCH"
+          git add models/ihpr/registry.json \
+                  models/ihpr/model_h1.joblib \
+                  models/ihpr/model_h2.joblib \
+                  models/ihpr/model_h4.joblib \
+                  models/ihpr/promotion_log.md
+          # Backup Champion ikut dibawa ke PR supaya rollback bisa dilakukan
+          # tanpa archaeology di git. Dipaksakan add karena direktori ini
+          # di-gitignore untuk pemakaian lokal (network:// jadi trash setelah run).
+          git add -f models/ihpr/champion_backups/ || true
+          if git diff --cached --quiet; then
+            echo "::error::Tidak ada perubahan untuk di-commit."
+            exit 1
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="github-actions[bot]@users.noreply.github.com" \
+              commit -m "chore(ml): promosi Champion -> Challenger (menunggu review manusia)"
+          git push --force-with-lease origin "HEAD:refs/heads/$BRANCH"
+          echo "Branch $BRANCH sudah dipush."
+
+      - name: Buka Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.cand.outputs.branch }}
+          CANDIDATE_ID: ${{ steps.cand.outputs.candidate_id }}
+        run: |
+          set -euo pipefail
+          gh pr create --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head "$BRANCH" \
+            --title "Promosi Champion -> Challenger (${CANDIDATE_ID}) - perlu persetujuan manusia" \
+            --body-file pr_body.md
+          echo "PR dibuat. Workflow ini TIDAK merge dan TIDAK push ke main."

@@ -5,7 +5,7 @@
     "pipelines": [
       {
         "pipelineReference": {
-          "referenceName": "PL_Master_Orchestration",
+          "referenceName": "PL_EndToEnd",
           "type": "PipelineReference"
         },
         "parameters": {}

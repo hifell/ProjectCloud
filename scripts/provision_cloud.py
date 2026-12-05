@@ -25,7 +25,7 @@ WORKSPACE = "ws-projectcloud"
 SPARK_POOL = "sparkpc"
 KEYVAULT = "kv-projectcloud"
 ADF_FACTORY = "adf-projectcloud"
-CONTAINERS = ("bronze", "silver", "gold", "audit", "metadata")
+CONTAINERS = ("bronze", "silver", "gold", "audit", "metadata", "processed")
 SPARK_VERSION = "3.4"
 
 

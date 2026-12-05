@@ -39,6 +39,10 @@ derby.log
 *.lck
 .tmp/
 
+# Backup Champion lokal hasil `python -m ml.promote` (tools/rollback lokal).
+# Salinan yang ikut ke PR ada di branch promosi, bukan di trunk.
+models/ihpr/champion_backups/
+
 # Tooling lokal (JDK, jar hasil unduhan, archive)
 /tools/
 *.tar.gz

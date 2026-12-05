@@ -16,9 +16,13 @@ mengatur lokasi file.
 
 from __future__ import annotations
 
+import http.cookiejar
 import json
 import re
+import shutil
 import subprocess
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 UA = (
@@ -59,9 +63,6 @@ def _curl_bytes(url: str, jar: Path | None, timeout: int) -> tuple[bool, bytes, 
 
 def _urllib_bytes(url: str, jar: Path | None, timeout: int) -> tuple[bool, bytes, str]:
     """Fallback tanpa binary curl, dengan cookie jar yang sama."""
-    import urllib.error
-    import urllib.request
-
     opener = _urllib_opener(jar)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -75,9 +76,6 @@ def _urllib_bytes(url: str, jar: Path | None, timeout: int) -> tuple[bool, bytes
 
 def _urllib_opener(jar: Path | None):
     """Opener dengan cookie jar - untuk flow token+session BPS."""
-    import http.cookiejar
-    import urllib.request
-
     if jar is None:
         return urllib.request.build_opener()
     cookie_jar = http.cookiejar.MozillaCookieJar(str(jar))
