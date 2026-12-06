@@ -323,6 +323,8 @@ jobs:
           echo "review_needed=$review_needed" >> "$GITHUB_OUTPUT"
 
       - name: Tulis ringkasan ke job summary
+        env:
+          OUT_DIR: retraining-summary
         run: cat "$OUT_DIR/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Unggah ringkasan

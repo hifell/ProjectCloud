@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -34,6 +35,22 @@ def get(base: str, path: str, timeout: int = 60) -> tuple[int, str]:
         return exc.code, exc.read().decode("utf-8", "replace")
     except Exception as exc:  # noqa: BLE001 - laporan kegagalan apa pun
         return 0, str(exc)
+
+
+def get_retry(base: str, path: str, tries: int = 3, wait: int = 8) -> tuple[int, str]:
+    """Health check dengan percobaan ulang.
+
+    Function App yang baru start butuh beberapa detik untuk memuat model, dan
+    endpoint health sempat balas 503 saat itu. Menunggu dulu lebih sahih
+    daripada menandai demo gagal.
+    """
+    status, body = get(base, path)
+    for _ in range(tries - 1):
+        if status == 200:
+            return status, body
+        time.sleep(wait)
+        status, body = get(base, path)
+    return status, body
 
 
 def post(base: str, path: str, payload: dict, timeout: int = 60) -> tuple[int, str]:
@@ -84,7 +101,7 @@ def main() -> int:
                       f"HTTP {status}, {len(body)} byte"))
 
     # 4. API Prediksi
-    status, body = get(base, "/api-predict/health")
+    status, body = get_retry(base, "/api-predict/health")
     try:
         payload = json.loads(body)
         ok = status == 200 and payload.get("status") == "ok"
@@ -119,8 +136,8 @@ def main() -> int:
             steps.append(Step(f"prediksi {name} h={horizon}", ok, detail))
 
     # 6. Badge "Live" di dashboard: API Gold dan API prediksi harus hidup
-    gold_ok = get(base, "/api-gold/health")[0] == 200
-    predict_ok = get(base, "/api-predict/health")[0] == 200
+    gold_ok = get_retry(base, "/api-gold/health")[0] == 200
+    predict_ok = get_retry(base, "/api-predict/health")[0] == 200
     steps.append(Step("badge Live (Gold + ML API hidup)",
                       gold_ok and predict_ok,
                       f"gold={gold_ok}, predict={predict_ok}"))

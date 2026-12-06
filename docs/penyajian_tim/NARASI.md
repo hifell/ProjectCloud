@@ -2,7 +2,24 @@
 
 > Deck: `docs/penyajian_tim/deck.html` · 16 slide · 15 menit · 3 anggota.
 > Huruf **[A1]/[A2]/[A3]** = pembicara. `»` = jeda, **`…`** = kalimat kunci yang HARUS diucapkan.
-> Angka dalam deck sudah diverifikasi ulang 2 Desember 2026 (pytest 45 passed, validator 124/4/0).
+> Angka dalam deck sudah diverifikasi ulang 2 Desember 2026 (pytest 45 passed, validator 124/4/0),
+> lalu disesuaikan dengan kondisi 6 Desember 2026 (validator 130 aturan, 126 PASS / 4 WARNING / 0 FAIL,
+> bug `province_code` Kepulauan Riau sudah ditutup).
+
+## Sebelum presentasi (10 menit)
+
+1. **Buka dashboard sekali** di https://func-ihmi.azurewebsites.net/ .
+   Function App punya mode cold start; tanpa pemanasan ini, klik pertama
+   saat demo bisa lambat dan badge sempat tampil "Mode Snapshot".
+2. Jalankan `python3 scripts/demo_rehearsal.py` di laptop. Target 28/28 PASS.
+   Kalau ada FAIL, perbaiki dulu sebelum tampil.
+3. Buka satu tab browser ke dashboard, dan satu tab ke
+   `https://func-ihmi.azurewebsites.net/api-predict/forecast/model-info`
+   (dipakai kalau dosen minta angka model).
+4. Pastikan Wi-Fi campus siap; satu-satunya layanan yang dipakai saat demo
+   adalah Function App `func-ihmi`, jadi tidak ada biaya runtime Spark yang
+   berjalan selama presentasi.
+
 
 ## Pembagian waktu
 
