@@ -44,10 +44,10 @@ dilihat utuh, jadi dikode sebagai gambar, bukan tabel.
 | 06 | Sumber data 3 lembaga | A1 | 0,75 |
 | 07 | Silver — 18 tabel + CACM | A1 | 1,0 |
 | 08 | Gold — 10 tabel + status keputusan | A1 | 1,0 |
-| 09 | Validasi 128 uji + idempotensi | A1 | 1,0 |
+| 09 | Validasi 130 uji + idempotensi | A1 | 1,0 |
 | 10 | Azure — yang terbukti & yang belum | A1 | 1,0 |
 | 11 | Handoff + 2 API | A1 | 0,5 |
-| 12 | Dashboard live (5 modul) | A2 | 1,5 |
+| 12 | Dashboard live (4 tab) | A2 | 1,5 |
 | 13 | Insight — 4 kuadran 38 provinsi + momentum | A2 | 1,5 |
 | 14 | Model ML Ridge h=1/2/4 | A3 | 1,5 |
 | 15 | Demo prediksi live | A3 | 1,0 |
@@ -64,7 +64,7 @@ python3 scripts/render_deck_tim_png.py
 
 # 3. Verifikasi ulang semua angka
 PYTHONPATH=. python3 -m pytest tests/ -q     # 45 passed
-python3 scripts/validate_gold.py            # 124 PASS / 4 WARNING / 0 FAIL
+python3 scripts/validate_gold.py            # 126 PASS / 4 WARNING / 0 FAIL
 ```
 
 > `scripts/render_deck_tim_png.py` mencetak `[WARN]` kalau konten suatu slide menabrak footer.
@@ -91,9 +91,9 @@ Buka `http://127.0.0.1:5173/`.
 ## Ringkasan bukti
 
 - **348.117 baris** Silver di 18 tabel Delta · **49.394 baris** Gold di 10 tabel Parquet (4,9 MB)
-- **128 uji kontrak: 124 PASS / 4 WARNING / 0 FAIL** — 4 warning persis = 4 keputusan manusia
+- **130 uji kontrak: 126 PASS / 4 WARNING / 0 FAIL** — 4 warning persis = 4 keputusan manusia
   (D1-f, D2, D3/D3-g, D4)
-- **45 pytest passed** (131,6 detik), CI gate otomatis di setiap push/PR ke `main`
+- **69 pytest passed** (131,6 detik), CI gate otomatis di setiap push/PR ke `main`
 - **Azure live**: 5 resource Succeeded, 23 pipeline run, 8 sesi Spark, `PL_PROBE` Succeeded 4× berturut
 - **Pipeline Azure sudah jalan (5 Desember 2026)** — Bronze, gate checksum, dan Silver `Succeeded` pada run
   `7cf2ff46-f07f-11f1-a1b7-105107154b0e`; Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e`

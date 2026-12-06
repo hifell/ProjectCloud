@@ -5,23 +5,23 @@
   "slides": [
     {
       "file": "slide-01-judul.png",
-      "bytes": 196353
+      "bytes": 195890
     },
     {
       "file": "slide-02-masalah-rq.png",
-      "bytes": 256482
+      "bytes": 256313
     },
     {
       "file": "slide-03-peran-anggota.png",
-      "bytes": 270921
+      "bytes": 270531
     },
     {
       "file": "slide-04-arsitektur.png",
-      "bytes": 253029
+      "bytes": 253387
     },
     {
       "file": "slide-05-alur-12-tahap.png",
-      "bytes": 237369
+      "bytes": 237572
     },
     {
       "file": "slide-06-sumber-data.png",
@@ -37,7 +37,7 @@
     },
     {
       "file": "slide-09-validasi-idempotensi.png",
-      "bytes": 357270
+      "bytes": 357866
     },
     {
       "file": "slide-10-azure-cloud.png",
@@ -45,11 +45,11 @@
     },
     {
       "file": "slide-11-handoff-api.png",
-      "bytes": 307188
+      "bytes": 312469
     },
     {
       "file": "slide-12-dashboard-live.png",
-      "bytes": 433848
+      "bytes": 427569
     },
     {
       "file": "slide-13-insight-kuadran.png",
@@ -65,7 +65,7 @@
     },
     {
       "file": "slide-16-ringkasan.png",
-      "bytes": 286766
+      "bytes": 293053
     }
   ]
 }

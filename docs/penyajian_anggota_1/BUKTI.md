@@ -12,7 +12,7 @@
 # Bukti lokal — tanpa biaya, tanpa internet
 PYTHONPATH=. python3 -m pytest tests/ -q                      # 45 passed
 python3 scripts/test_backlog_remediation.py                  # 16/17 PASS (lihat §6)
-python3 scripts/validate_gold.py                             # 124 PASS / 4 WARNING / 0 FAIL
+python3 scripts/validate_gold.py                             # 126 PASS / 4 WARNING / 0 FAIL
 
 # Bukti cloud — read-only control plane, TIDAK menyalakan Spark, TIDAK membakar credit
 az resource list --resource-group rg-projectcloud --output table
@@ -41,7 +41,7 @@ Snapshot bukti cloud yang sudah diambil tersimpan di
 | Tabel Silver | 18 | idem |
 | Baris Gold | 49.394 | `data/audit/gold/gold_build_audit.json` |
 | Tabel Gold | 10 | idem |
-| Uji kontrak Gold | 128 (124 PASS / 4 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
+| Uji kontrak Gold | 130 (126 PASS / 4 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
 | Uji regresi backlog | 16/17 PASS (re-run 1 Des) — 1 FAIL, lihat §6 | `data/audit/backlog_regression_report.json` || Fungsi uji pytest | 45 passed | `PYTHONPATH=. pytest tests/ -q` |
 | File skrip Python | 50 file, 14.874 baris | `scripts/` |
 | Dokumen Markdown | 44 file | `docs/` (35 inti + 8 di `docs/anggota_2/` + 1 handoff) |
@@ -116,7 +116,7 @@ Sumber: `data/audit/gold/gold_build_audit.json` (sha256 file + sha256 konten per
 
 ---
 
-## 4. Validasi kontrak — 128 uji
+## 4. Validasi kontrak — 130 uji
 
 Ringkasan: `{"total": 128, "passed": 124, "warnings": 4, "skipped": 0, "failed": 0}`
 (`data/audit/gold/gold_validation.json`).

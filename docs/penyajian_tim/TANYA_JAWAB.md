@@ -421,7 +421,7 @@ Lima, diurutkan dari yang paling mengganggu:
   bertingkat + karantina — ini yang paling mahal dan paling reusable.
 - **Pemisahan semantik yang tegas** (indeks vs satuan, status proyek vs stok, backlog 1 vs 2,
   NULL vs 0) — yang membuat data aman dipakai tanpa perlu orang yang tahu konteksnya.
-- **Bukti, bukan klaim**: 128 uji kontrak, 45 pytest, 3 run idempotensi, 3 layanan live ALL PASS.
+- **Bukti, bukan klaim**: 130 uji kontrak, 69 pytest, 3 run idempotensi, 28 pemeriksaan live ALL PASS.
 
 ---
 

@@ -17,7 +17,7 @@
 | 03 | 12 tahap, dari pemetaan sumber sampai CI | 1,0 | wajib |
 | 04 | 18 tabel Delta, 348.117 baris | 1,25 | wajib |
 | 05 | 10 tabel, 49.394 baris | 1,0 | wajib |
-| 06 | 128 uji: 124 PASS / 4 WARNING / 0 FAIL | 1,0 | **jangan shorten** |
+| 06 | 130 uji: 126 PASS / 4 WARNING / 0 FAIL | 1,0 | **jangan shorten** |
 | 07 | Idempotensi | 1,0 | **jangan shorten** |
 | 08 | 5 resource live, ADF proven jalan | 0,75 | wajib |
 | 09 | Container bronze kosong | 0,75 | **jangan shorten** |
@@ -39,7 +39,7 @@
 **»** "Dari **33 file mentah** dari tiga lembaga resmi, menjadi **10 tabel Gold** yang governed."
 
 **»** "Empat angka yang akan saya pegang sepanjang presentasi: **348.117** baris Silver,
-**49.394** baris Gold, **128 uji kontrak** dengan **nol kegagalan**, dan **45 pytest** yang
+**49.394** baris Gold, **130 uji kontrak** dengan **nol kegagalan**, dan **69 pytest** yang
 menjadi gerbang otomatis di CI."
 
 **»** "Peran saya: akuisisi, cleansing, dan pipeline. Presenter berikutnya akan mengambil
@@ -128,9 +128,9 @@ dependensinya belum ditutup tetap dikirim — dengan penanda eksplisit di kolom
 
 ---
 
-## Slide 06 — 128 uji kontrak · 1,0 mnt — **JANGAN SHORTEN**
+## Slide 06 — 130 uji kontrak · 1,0 mnt — **JANGAN SHORTEN**
 
-> "Bukti kualitasnya: **128 uji kontrak, 124 PASS, 4 WARNING, 0 FAIL**. Plus **45 pytest passed**."
+> "Bukti kualitasnya: **130 uji kontrak, 126 PASS, 4 WARNING, 0 FAIL**. Plus **69 pytest passed**."
 
 **»** "Dan **4 WARNING itu persis 4 keputusan manusia** yang belum ditandatangani:
 D1-f primary key `dim_geo`, D2 kontrak backlog, D3/D3-g tabel proyek supply,
@@ -146,7 +146,7 @@ kelayakan. Yang satu, D4, affect 16 baris Samarinda."
 - *"Kenapa 4 warning tidak diperbaiki?"* → keputusan **domain**, bukan bug. Bug kami perbaiki;
   keputusan domain menunggu tanda tangan manusia. Fix-nya mekanis: ubah `scripts/_gold_build.py`
   → `run_gold_pipeline.py --force`. **Silver tidak perlu dibangun ulang.**
-- *"128 uji itu apa?"* → validator kontrak: setiap tabel Gold diuji terhadap kontrak yang
+- *"130 uji itu apa?"* → validator kontrak: setiap tabel Gold diuji terhadap kontrak yang
   ditulis di tahap 05. Bukan test unit biasa — ini uji **kontrak data antar anggota**.
 
 ---
@@ -262,8 +262,8 @@ dan indeks bersifat non-additive."
 
 > "Penutup."
 
-**»** "**Terbukti:** 348.117 baris Silver → 49.394 baris Gold. 128 uji kontrak, nol kegagalan.
-Idempotensi terproof 3 run identik. 45 pytest dengan gerbang CI otomatis. 5 resource Azure
+**»** "**Terbukti:** 348.117 baris Silver → 49.394 baris Gold. 130 uji kontrak, nol kegagalan.
+Idempotensi terproof 3 run identik. 69 pytest dengan gerbang CI otomatis. 5 resource Azure
 live dengan ADF proven jalan. Setiap angka punya provenance — bisa ditelusuri ke file sumber."
 
 **»** "**Yang masih menunggu tanda tangan manusia** — empat, dan saya sebut sendiri:
@@ -312,9 +312,9 @@ Jawab jujur, daftar ini aman:
 | Baris Gold / tabel | 49.394 / 10 | `data/audit/gold/gold_build_audit.json` |
 | Ukuran Gold | 4,9 MB | idem |
 | Build Gold | 51,85 detik | idem → `duration_seconds` |
-| Uji kontrak | 124 PASS / 4 WARNING / 0 FAIL | `data/audit/gold/gold_validation.json` |
+| Uji kontrak | 126 PASS / 4 WARNING / 0 FAIL | `data/audit/gold/gold_validation.json` |
 | pytest | 45 passed | `PYTHONPATH=. pytest tests/ -q` |
-| Gold API | 14 rute, selftest 14/14 | `scripts/gold_api.py` |
+| Gold API | 13 rute, health ok | `scripts/gold_api.py` |
 | Resource Azure | 5 | `az resource list` |
 | Sesi Spark | 8 | `az synapse spark session list` |
 | Karantina geografi | 13 baris / 833 terdampak | `data/audit/silver_bps_validation.json` |
@@ -327,6 +327,6 @@ Jawab jujur, daftar ini aman:
 
 ```bash
 PYTHONPATH=. python3 -m pytest tests/ -q     # 45 passed
-python3 scripts/validate_gold.py            # 124 PASS / 4 WARNING / 0 FAIL
+python3 scripts/validate_gold.py            # 126 PASS / 4 WARNING / 0 FAIL
 python3 scripts/gold_api.py --selftest      # 14/14 OK
 ```

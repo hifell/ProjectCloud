@@ -151,7 +151,7 @@ ul.clean li.bad::before{background:var(--bad)}
     <div class="eyebrow">Penyajian Tim · Indonesia Housing Market Intelligence &amp; Decision Support</div>
     <h1>Dari 33 file mentah ke 10 tabel Gold yang governed</h1>
     <p class="lead">Platform intelijen pasar perumahan Indonesia: pipeline <b>Medallion</b> (Bronze → Silver → Gold)
-      dari Bank Indonesia, BPS, dan BP Tapera, dashboard interaktif 5 modul, dan model prediksi IHPR
+      dari Bank Indonesia, BPS, dan BP Tapera, dashboard interaktif 4 tab, dan model prediksi IHPR
       multi-horizon — semua angka bisa ditelusuri ke file sumber aslinya.</p>
     <div class="kpi-strip">
       <div class="k"><b>49.394</b><span>baris Gold</span></div>
@@ -191,7 +191,7 @@ ul.clean li.bad::before{background:var(--bad)}
         <tr><td class="k" style="color:var(--ok)">RQ2</td><td>Analisis indikator pasar perumahan</td>
           <td>Tren indeks, kuadran kebijakan 38 provinsi</td><td><span class="tag mut">Anggota 2</span></td></tr>
         <tr><td class="k" style="color:var(--violet)">RQ3</td><td>Integrasi dan penyajian informasi analitik</td>
-          <td>API Gold + Prediction API, dashboard 5 modul</td><td><span class="tag mut">Anggota 2 &amp; 3</span></td></tr>
+          <td>API Gold + Prediction API, dashboard 4 tab</td><td><span class="tag mut">Anggota 2 &amp; 3</span></td></tr>
       </tbody>
     </table>
     <div class="note" style="margin-top:18px"><b>Kenapa satu sumber saja tidak cukup?</b> Harga = indeks, backlog = satuan
@@ -211,10 +211,10 @@ ul.clean li.bad::before{background:var(--bad)}
       <thead><tr><th style="width:12%">Anggota</th><th style="width:22%">Jobdesk</th><th style="width:36%">Keluaran utama</th><th>Bukti serah terima</th></tr></thead>
       <tbody>
         <tr><td class="k" style="color:var(--accent)">Anggota 1</td><td>Data Engineering &amp; Cloud Engineer</td>
-          <td>Bronze, Silver, Gold, validator, Gold API (14 rute), pipeline cloud</td>
+          <td>Bronze, Silver, Gold, validator, Gold API (13 rute), pipeline cloud</td>
           <td class="k" style="font-size:11.5px">docs/anggota_2_data_handoff.md<br>docs/anggota_3_ml_handoff.md</td></tr>
         <tr><td class="k" style="color:var(--ok)">Anggota 2</td><td>Data Analyst &amp; Frontend Developer</td>
-          <td>EDA 10 tabel Gold, 25 KPI, kuadran 38 provinsi, dashboard 5 modul</td>
+          <td>EDA 10 tabel Gold, 25 KPI, kuadran 38 provinsi, dashboard 4 tab</td>
           <td class="k" style="font-size:11.5px">docs/anggota_2/ (5 laporan tahap)</td></tr>
         <tr><td class="k" style="color:var(--violet)">Anggota 3</td><td>Data Scientist &amp; ML/Backend Engineer</td>
           <td>Model prediksi IHPR, Prediction API, drift &amp; retraining</td>
@@ -246,13 +246,13 @@ ul.clean li.bad::before{background:var(--bad)}
                                      ▼
 BRONZE    33 file · 167 MB · tidak pernah diubah        data/raw/  +  data/metadata/checksums.csv
                                      ▼  8 langkah transformasi (PySpark + Delta Lake)
-SILVER    18 tabel Delta · 348.117 baris · 42 MB          12 fact + 6 dim
+SILVER    18 tabel Delta · 348.117 baris · 42 MB         12 fact + 6 dim
                                      ▼  build + backup otomatis
 GOLD      10 tabel Parquet · 49.394 baris · 4,9 MB        dim_geo 3.235 · price_index 2.680 · supply 34.470
         ┌────────────────────────────┴────────────────────────────┐
         ▼                            ▼                             ▼
 KONSUMSI                    AUDIT                         ORKESTRASI
-Gold API (14 rute)    gold_pipeline_runs.csv            Lokal: run_gold_pipeline.py
+Gold API (13 rute)    gold_pipeline_runs.csv            Lokal: run_gold_pipeline.py
 Prediction API (4)    gold_validation.json             Cloud: ADF trigger 02:00 WIB
 Dashboard web (5)     gold_fingerprint.json                     ▼
 ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
@@ -279,9 +279,9 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
       <div class="step"><div class="n">03</div><div class="t">Silver</div><div class="d">8 langkah, 18 tabel Delta</div></div>
       <div class="step"><div class="n">04</div><div class="t">Remediasi Silver</div><div class="d">7 bug transformasi + CACM</div></div>
       <div class="step"><div class="n">05</div><div class="t">Desain &amp; freeze Gold</div><div class="d">kontrak ditulis dulu</div></div>
-      <div class="step"><div class="n">06</div><div class="t">Build &amp; validasi</div><div class="d">10 tabel, 128 uji</div></div>
+      <div class="step"><div class="n">06</div><div class="t">Build &amp; validasi</div><div class="d">10 tabel, 130 uji</div></div>
       <div class="step"><div class="n">07</div><div class="t">Bukti idempotensi</div><div class="d">3 run berurutan</div></div>
-      <div class="step"><div class="n">08</div><div class="t">Pipeline lokal &amp; API</div><div class="d">5 tahap, 14 rute</div></div>
+      <div class="step"><div class="n">08</div><div class="t">Pipeline lokal &amp; API</div><div class="d">5 tahap, 13 rute</div></div>
       <div class="step"><div class="n">09</div><div class="t">Serah terima</div><div class="d">2 dokumen handoff</div></div>
       <div class="step"><div class="n">10</div><div class="t">Port ke Azure</div><div class="d">script sama, env var</div></div>
       <div class="step"><div class="n">11</div><div class="t">Provisioning &amp; ADF</div><div class="d">5 resource, 5 pipeline</div></div>
@@ -419,7 +419,7 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
   <div class="pad">
     <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit</span></div>
     <div class="eyebrow">Validasi &amp; Bukti Integritas</div>
-    <h2>128 uji kontrak: 124 PASS, 4 WARNING, 0 FAIL — plus bukti idempotensi</h2>
+    <h2>130 uji kontrak: 126 PASS, 4 WARNING, 0 FAIL — plus bukti idempotensi</h2>
     <div class="metrics m4" style="margin-top:18px">
       <div class="card g-ok"><div class="num">124</div><div class="lbl">PASS</div><div class="src">gold_validation.json</div></div>
       <div class="card g-warn"><div class="num">4</div><div class="lbl">WARNING</div><div class="src">gold_validation.json</div></div>
@@ -554,12 +554,12 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
     <table>
       <thead><tr><th style="width:22%">API</th><th style="width:20%">Pemilik</th><th style="width:20%">Endpoint</th><th style="width:20%">Status</th><th>Bukti</th></tr></thead>
       <tbody>
-        <tr><td class="k">Gold API</td><td>Anggota 1</td><td class="k" style="font-size:11.5px">14 rute (:8080)</td>
-          <td><span class="tag ok">selftest 14/14 OK</span></td><td>Inti <span class="hl">route()</span> portabel ke Azure Functions</td></tr>
-        <tr><td class="k">IHPR Prediction API</td><td>Anggota 3</td><td class="k" style="font-size:11.5px">4 endpoint (:8081)</td>
+        <tr><td class="k">Gold API</td><td>Anggota 1</td><td class="k" style="font-size:11.5px">13 rute (live /api-gold)</td>
+          <td><span class="tag ok">13 rute, health ok</span></td><td>Inti <span class="hl">route()</span> portabel ke Azure Functions</td></tr>
+        <tr><td class="k">IHPR Prediction API</td><td>Anggota 3</td><td class="k" style="font-size:11.5px">5 endpoint (live /api-predict)</td>
           <td><span class="tag ok">3 model termuat</span></td><td>FastAPI lokal + adapter Azure Functions Python v2</td></tr>
-        <tr><td class="k">Dashboard web</td><td>Anggota 2</td><td class="k" style="font-size:11.5px">5 modul (:5173)</td>
-          <td><span class="tag ok">3 layanan ALL PASS</span></td><td>Vite proxy dual: <span class="hl">/api-gold</span> + <span class="hl">/api-predict</span></td></tr>
+        <tr><td class="k">Dashboard web</td><td>Anggota 2</td><td class="k" style="font-size:11.5px">4 tab (live func-ihmi)</td>
+          <td><span class="tag ok">28 pemeriksaan ALL PASS</span></td><td>Vite proxy dual: <span class="hl">/api-gold</span> + <span class="hl">/api-predict</span></td></tr>
       </tbody>
     </table>
     <div class="note" style="margin-top:16px"><b>Jebakan ditulis di kedua sisi.</b> Bug pandas <span class="hl">merge</span>
@@ -574,27 +574,28 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
   <div class="pad">
     <div class="speaker"><span class="who a2">Anggota 2</span><span class="tm">1 menit 30 detik — demo live</span></div>
     <div class="eyebrow">Penyajian Hasil · Anggota 2</div>
-    <h2>Dashboard 5 modul, dua API live, nol data hardcoded di layar</h2>
+    <h2>Dashboard 4 tab, dua API live, nol data hardcoded di layar</h2>
     <div class="two-col" style="margin-top:16px;gap:20px">
       <div class="shotwrap">
-        <div class="cap"><span>Ringkasan Publik — KPI Makro &amp; Nasional</span><b>LIVE</b></div>
+        <div class="cap"><span>Ringkasan — KPI Makro &amp; Nasional</span><b>LIVE</b></div>
         <div class="img"><img src="shots/dashboard-overview.png" alt="Dashboard ringkasan publik"></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
         <div class="shotwrap" style="flex:1">
-          <div class="cap"><span>Kebijakan &amp; Hunian — Matriks 4 Kuadran</span><b>LIVE</b></div>
+          <div class="cap"><span>Kondisi Daerah — Matriks 4 Kuadran</span><b>LIVE</b></div>
           <div class="img"><img src="shots/dashboard-policy.png" alt="Dashboard kebijakan dan hunian"></div>
         </div>
         <div class="note ok"><b>Badge hijau = API benar-benar hidup.</b> Di pojok kanan atas:
-          <span class="hl">Gold API: Live</span> dan <span class="hl">ML API: Live</span>. Kalau salah satu mati,
-          badge berubah dan halaman otomatis jatuh ke snapshot lokal — tidak pernah menampilkan angka basi sebagai live.</div>
+          <span class="hl">Data &amp; AI Live</span> (hijau) selama Gold API dan Prediction API keduanya hidup.
+          Kalau salah satu mati, badge jadi <span class="hl">Mode Snapshot</span> dan halaman otomatis jatuh ke
+          snapshot lokal — tidak pernah menampilkan angka basi sebagai live.</div>
       </div>
     </div>
     <div class="metrics m4" style="margin-top:16px;flex:0 0 auto">
-      <div class="card g-ok"><div class="num" style="font-size:24px">5</div><div class="lbl">modul: Ringkasan · Harga &amp; Tren · Kebijakan · Supply · Prediksi</div></div>
+      <div class="card g-ok"><div class="num" style="font-size:24px">4</div><div class="lbl">tab: Ringkasan · Harga &amp; Perkiraan · Kondisi Daerah · Cari Perumahan</div></div>
       <div class="card g-ok"><div class="num" style="font-size:24px">25</div><div class="lbl">KPI terhitung &amp; diekspor terverifikasi</div></div>
       <div class="card g-accent"><div class="num" style="font-size:24px">6/6</div><div class="lbl">uji anti-fanout PASS pada 10 tabel Gold</div></div>
-      <div class="card g-accent"><div class="num" style="font-size:24px">3</div><div class="lbl">layanan diuji live sekaligus: ALL PASS</div></div>
+      <div class="card g-accent"><div class="num" style="font-size:24px">28</div><div class="lbl">pemeriksaan endpoint live: ALL PASS</div></div>
     </div>
   </div>
   <div class="footer"><span>Source: analysis/outputs/ · docs/anggota_2/laporan_tahap_4_frontend_dashboard.md</span><span>12 / 16</span></div>
@@ -722,11 +723,11 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
       <div>
         <h3 style="margin-bottom:13px;color:var(--ok)">Terbukti</h3>
         <ul class="clean">
-          <li class="ok"><b>348.117 baris</b> Silver → <b>49.394 baris</b> Gold di 10 tabel Parquet</li>
-          <li class="ok"><b>128 uji kontrak: 124 PASS / 4 WARNING / 0 FAIL</b></li>
+          <li class="ok"><b>348.117 baris</b> Silver (18 tabel Delta) → <b>49.394 baris</b> Gold di 10 tabel Parquet</li>
+          <li class="ok"><b>130 uji kontrak: 126 PASS / 4 WARNING / 0 FAIL</b></li>
           <li class="ok"><b>Idempotensi:</b> 3 run identik, Silver 18/18 identik baseline</li>
-          <li class="ok"><b>45 pytest passed</b>, CI gate otomatis di setiap push</li>
-          <li class="ok"><b>Dashboard live</b> 5 modul + 2 API, 3 layanan ALL PASS</li>
+          <li class="ok"><b>69 pytest passed</b>, CI gate otomatis di setiap push</li>
+          <li class="ok"><b>Dashboard live</b> 4 tab + 2 API, 28 pemeriksaan ALL PASS</li>
           <li class="ok"><b>Model champion</b> Ridge h=1/2/4, dipilih CV tanpa leakage</li>
           <li class="ok"><b>Azure live:</b> 5 resource Succeeded, ADF terbukti jalan</li>
         </ul>

@@ -161,7 +161,7 @@ tidak perlu tanya ke kami."
 
 ## Slide 9 — Validasi & idempotensi · [A1] · 1 menit
 
-> "Bukti kualitasnya: **128 uji kontrak, 124 PASS, 4 WARNING, 0 FAIL**. Plus 45 pytest passed."
+> "Bukti kualitasnya: **130 uji kontrak, 126 PASS, 4 WARNING, 0 FAIL**. Plus 69 pytest passed."
 
 **»** "Dan **4 WARNING itu persis 4 keputusan manusia** yang belum ditandatangani. Tidak ada warning lain
 yang tersembunyi. Kami sengaja tidak memaksa hijau — kalau dipaksa hijau, informasinya hilang."
@@ -211,7 +211,7 @@ selama 30–60 menit setiap hari, dan pemakaian credit subscription perlu dijaga
 **»** "Dua handoff: ke Anggota 2 berisi kontrak akses 10 tabel Gold dan aturan join anti-fanout.
 Ke Anggota 3 berisi kontrak fitur, target, dan 6 jebakan filter wajib."
 
-**»** "Bridge-nya dua API read-only — Gold API 14 rute, IHPR Prediction API 4 endpoint — dan keduanya
+**»** "Bridge-nya dua API read-only — Gold API 13 rute, IHPR Prediction API 5 endpoint — dan keduanya
 sudah lolos selftest."
 
 ---
@@ -220,16 +220,17 @@ sudah lolos selftest."
 
 > "Sekarang bagian saya. Ini dashboard-nya, **sedang live**."
 
-*LAKUKAN DEMO: klik tab "Harga & Tren Regional", lalu "Kebijakan & Hunian". Jangan pakai slide sebagai pengganti demo.*
+*LAKUKAN DEMO: di https://func-ihmi.azurewebsites.net/ , klik tab "Harga & Perkiraan", lalu "Kondisi Daerah". Jangan pakai slide sebagai pengganti demo.*
 
-**»** "Perhatikan badge di pojok kanan atas: **Gold API: Live** dan **ML API: Live**. Kalau salah satu mati,
-badge berubah dan halaman jatuh ke snapshot lokal — jadi **tidak pernah menampilkan angka basi seolah-olah live**."
+**»** "Perhatikan badge di pojok kanan atas: **Data & AI Live** selama Gold API dan Prediction API
+keduanya hidup. Kalau salah satu mati, badge jadi **Mode Snapshot** dan halaman jatuh ke snapshot lokal —
+jadi **tidak pernah menampilkan angka basi seolah-olah live**."
 
-**»** "Lima modul: Ringkasan Publik, Harga & Tren Regional, Kebijakan & Hunian, Supply Tapera, Prediksi Harga.
-**25 KPI** terhitung, 6 dari 6 uji anti-fanout PASS, dan 3 layanan diuji live sekaligus: ALL PASS."
+**»** "Empat tab: Ringkasan, Harga & Perkiraan, Kondisi Daerah, Cari Perumahan. **25 KPI** terhitung,
+6 dari 6 uji anti-fanout PASS, dan 28 pemeriksaan endpoint live: ALL PASS."
 
-*Kalau demo gagal (API mati): soal fallback, tunjukkan badge berubah ke "Gold Snapshot" dan jelaskan
-desainnya. Jangan panik, jangan diam.*
+*Kalau demo gagal (API mati): soal fallback, tunjukkan badge berubah ke "Mode Snapshot" dan jelaskan
+desainnya. Jangan panik, jangan diam. Kalau Function App baru start, tunggu 5-10 detik lalu klik lagi.*
 
 ---
 
@@ -299,8 +300,8 @@ setiap response supaya tidak disalahartikan sebagai harga rumah."
 
 > "Penutup."
 
-**»** "**Terbukti:** 348.117 baris Silver → 49.394 baris Gold. 128 uji kontrak, nol kegagalan. Idempotensi
-terbukti 3 run identik. 45 pytest, CI gate otomatis. Dashboard live dengan 2 API. Model champion
+**»** "**Terbukti:** 348.117 baris Silver (18 tabel Delta) → 49.394 baris Gold. 130 uji kontrak, nol kegagalan.
+Idempotensi terbukti 3 run identik. 69 pytest, CI gate otomatis. Dashboard live dengan 2 API. Model champion
 dipilih tanpa leakage. 5 resource Azure live."
 
 **»** "**Yang masih menunggu tanda tangan manusia:** D1-f primary key `dim_geo`, D2 kontrak backlog,

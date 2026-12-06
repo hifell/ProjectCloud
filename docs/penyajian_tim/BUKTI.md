@@ -10,7 +10,7 @@
 ```bash
 # Bukti lokal — tanpa biaya, tanpa internet
 PYTHONPATH=. python3 -m pytest tests/ -q      # 45 passed (131,6 detik)
-python3 scripts/validate_gold.py             # 124 PASS / 4 WARNING / 0 FAIL
+python3 scripts/validate_gold.py             # 126 PASS / 4 WARNING / 0 FAIL
 python3 scripts/gold_api.py --selftest       # 14/14 OK
 
 # Bukti cloud — read-only control plane, TIDAK menyalakan Spark, TIDAK membakar credit
@@ -41,9 +41,9 @@ Snapshot bukti cloud: `data/audit/cloud/azure_evidence_20261201.json` (91 KB).
 | Tabel Gold | 10 | idem |
 | Ukuran Gold | 4,9 MB | idem |
 | Lama build Gold | 51,85 detik | idem → `duration_seconds` |
-| Uji kontrak Gold | 128 (124 PASS / 4 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
+| Uji kontrak Gold | 130 (126 PASS / 4 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
 | Fungsi uji pytest | 45 passed | `PYTHONPATH=. pytest tests/ -q` |
-| Gold API | 14 rute, selftest 14/14 OK | `scripts/gold_api.py` |
+| Gold API | 13 rute, health ok | `scripts/gold_api.py` |
 | Resource Azure | 5 | `az resource list` |
 | Pipeline run ADF | 23 | `az datafactory pipeline-run query-by-factory` |
 | Sesi Spark | 8 | `az synapse spark session list` |
