@@ -41,7 +41,7 @@ Visualisasi lengkap alur sistem dari akuisisi sumber data hingga lapisan layanan
 4. **[Anggota 2 — Frontend]** Dashboard sudah dilayani Function App yang sama, jadi tidak ada deploy Static Web Apps terpisah. `frontend/public/staticwebapp.config.json` tetap disimpan sebagai konfigurasi routing SPA.
 
 ### Prioritas 2 — URGENT (Kualitas Data & Governance)
-5. **[Anggota 1 — Bug QA Supply]** Pada `data/gold/parquet/gold_supply_project_latest.parquet`, seluruh **461 proyek Kepulauan Riau** (`regency_code` `21xx`) masih tercatat memiliki `province_code = '14'` (kode Riau) alih-alih `'21'`. *(Catatan: di dashboard Anggota 2 sudah dimitigasi lewat join `regency_code → dim_geo.province_code` sehingga tampil akurat 38/38 provinsi, namun tetap perlu diperbaiki di build Gold).*
+5. **[Anggota 1 — Bug QA Supply] ✅ SELESAI 2026-12-06.** 461 proyek Kepulauan Riau (`regency_code` `21xx`) kini punya `province_code = '21'`, bukan `'14'`. Akar masalahnya di pemetaan Tapera (`scripts/map_tapera_geography.py`: "KEPULAUAN RIAU" sebelumnya diarahkan ke "Riau"), dan Gold sekarang mengambil `province_code` dari `dim_geo` (pemetaan BPS resmi) alih-alih dari Silver. Validator baru `T-SPL-19_province_code_matches_geo` dan `T-SPL-20_kepulauan_riau_code` menjaga supaya tidak balik lagi.
 6. **[Tim / Owner — 4 Tanda Tangan Governance]** Empat keputusan masih berstatus `provisional` (penyebab 4 WARNING validator): **D1-f** (PK final `dim_geo`), **D2** (kontrak backlog), **D3/D3-g** (tabel proyek & kosakata `metric_basis` Tapera), dan **D4** (aturan anomali rebase 2002–2018 Samarinda).
 
 ### Prioritas 3 — PR Lanjutan (MLOps & API Enhancement)

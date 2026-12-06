@@ -286,14 +286,14 @@ Jawab jujur, daftar ini aman:
 2. Baseline regresi backlog belum diperbarui pasca-CACM (1 dari 17 uji masih FAIL, karena
    baseline dibuat sebelum remediasi CACM — **bukan data yang salah**).
 3. 4 keputusan governance belum ditandatangani.
-4. 461 proyek Kepulauan Riau masih punya `province_code='14'` di tabel Gold — sudah dimitigasi
-   di dashboard lewat join `regency_code → dim_geo.province_code`, tapi belum diperbaiki di
-   build Gold.
+4. ~~Bug `province_code` Kepulauan Riau~~ — **sudah diperbaiki (6 Desember 2026)**: 461 proyek
+   Kepulauan Riau kini punya `province_code='21'`, diambil dari `dim_geo` (BPS), dan ada dua
+   validator baru (`T-SPL-19`, `T-SPL-20`) yang menjaganya. Boleh diklaim sudah beres.
 5. **Belum ada deteksi "vintage terbaru"** — URL sumber di-hardcode per vintage, jadi trigger
    hanya mem-poll sumber yang sama.
 
-> Poin 4: jangan sebut "bug yang belum ketahuan" — sebut temuan yang sudah dimitigasi di sisi
-> konsumsi, dengan backlog perbaikan terjadwal.
+> Poin 4: kalau ditanya soal bug Kepulauan Riau, jawab sudah diperbaiki dan menyebut dua
+> validator penjaganya. Jangan sebut sebagai temuan terbuka.
 > Poin 5: sebut sendiri kalau Trigger ditanya, jangan tunggu ditanya.
 
 > Yang sudah beres dan boleh diklaim: dashboard, Gold API, dan Prediction API sudah live di Azure

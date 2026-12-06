@@ -406,9 +406,10 @@ Lima, diurutkan dari yang paling mengganggu:
 3. **Baseline regresi backlog usang** (16/17) → perlu diperbarui pasca-CACM.
 4. **Cakupan harga cuma 17 kota.** Backlog dan supply 38 provinsi, harga tidak. Analisis harga
    tidak bisa diperluas tanpa sumber baru.
-5. **`461` proyek Kepulauan Riau masih `province_code='14'` di tabel Gold.** Sudah dimitigasi di
-   dashboard lewat join `regency_code → dim_geo.province_code` (38/38 provinsi tampil akurat), tapi
-   belum diperbaiki di build Gold. Ada di daftar PR tim.
+5. ~~**`461` proyek Kepulauan Riau masih `province_code='14'`.**~~ **Sudah diperbaiki (6 Desember
+   2026)**: `province_code` kini diambil dari `dim_geo` (pemetaan BPS), jadi 461 baris itu
+   ber-`province_code='21'`. Akar masalah pemetaan Tapera juga sudah dikoreksi, dan dua validator
+   baru (`T-SPL-19`, `T-SPL-20`) menjaga nilai tetap benar.
 
 ---
 

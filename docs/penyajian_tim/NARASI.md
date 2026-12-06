@@ -305,11 +305,12 @@ Jawab jujur, daftar ini aman:
    dijadwalkan rutin**: trigger harian masih `Stopped` demi menekan biaya credit subscription.
 2. Baseline regresi backlog belum diperbarui pasca-CACM (1 dari 17 uji masih FAIL karena baseline usang).
 3. 4 keputusan governance belum ditandatangani.
-4. 461 proyek Kepulauan Riau masih punya `province_code='14'` di tabel Gold — sudah dimitigasi di
-   dashboard lewat join `regency_code → dim_geo.province_code`, tapi belum diperbaiki di build Gold.
+4. ~~Bug `province_code` Kepulauan Riau~~ — **sudah diperbaiki (6 Desember 2026)**: 461 proyek
+   Kepulauan Riau kini `province_code='21'`, diambil dari `dim_geo` (BPS), dijaga validator
+   `T-SPL-19` dan `T-SPL-20`.
 
-> Poin 4: **jangan** sebut sebagai "bug yang belum ketahuan" — itu kelemahan. Sebut sebagai temuan
-> yang sudah dimitigasi di sisi konsumsi, dengan backlog perbaikan yang terjadwal.
+> Poin 4: kalau ditanya soal Kepulauan Riau, jawab sudah diperbaiki. Jangan sebut sebagai temuan
+> terbuka.
 
 > Yang sudah beres dan boleh diklaim: dashboard, Gold API, dan Prediction API sudah live di Azure
 > Functions (https://func-ihmi.azurewebsites.net/), dan pipeline Bronze–Silver–Gold sudah terbukti
