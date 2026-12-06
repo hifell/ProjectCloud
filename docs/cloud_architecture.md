@@ -579,10 +579,30 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   `9e62b730-f083-11f1-9c7c-105107154b0e` (`PL_GoldOnly`): `Build_Gold`
   `Succeeded`. Isi ADLS: bronze 38 blob, processed 33, metadata 13, silver 160,
   gold 11, audit 23. Bukti: `data/audit/cloud/azure_evidence_20261205.json`.
+- **Gold di ADLS diperbarui 2026-12-06** setelah perbaikan `province_code`
+  Kepulauan Riau: 10 tabel Parquet Gold diunggah ulang ke container `gold`
+  (`az storage blob upload --overwrite true`) dari build lokal yang sama
+  dengan bundle repo. Verifikasi: `gold_supply_project_latest.parquet` berisi
+  34.470 baris, 461 baris `regency_code` berawalan `21` dan semuanya
+  `province_code = '21'` (sebelumnya `'14'`). Bukti:
+  `data/audit/cloud/azure_evidence_20261206.json` (blob gold terbaru
+  `2026-12-06T11:50:36Z`).
+- **Pipeline ADF tidak bisa dipicu dari CLI pada subscription ini.** Yang sudah
+  dicoba: `POST .../pipelines/{pipeline}/runs` (ARM) balas 404,
+  `az datafactory pipeline run` tidak ada di CLI 2.93, token data-plane
+  `https://datafactory.azure.net` ditolak tenant (`AADSTS500011`), dan
+  `az datafactory trigger start` pada trigger `ScheduleTrigger` tidak memicu
+  pipeline apa pun (metrik ADF `PipelineSucceededRuns` tetap kosong). Cara
+  yang masih works: menjalankan pipeline dari **ADF portal** (klik *Run*),
+  atau lewat ADF "Debug". Trigger `TR_Daily_Refresh` sudah dikembalikan ke
+  kondisi semula (`PL_EndToEnd`, harian 02:00 WIB, `runtimeState: Stopped`).
 - Dashboard + API Gold + API Prediksi sudah live di satu Function App (§8).
   Yang belum: langkah penghasil CSV `processed` (parsing workbook BPS dan
   backlog SP2026) belum otomatis jalan di cloud; sekarang diunggah dari mesin
   lokal. Dan trigger harian tetap `Stopped` sampai biayanya disetujui.
+- Frontend publik memakai timeout health check 15 detik (sebelumnya 2,5
+  detik). Dengan 2,5 detik, Function App yang baru start akan terbaca
+  `offline` dan badge tampil "Mode Snapshot" padahal API-nya hidup.
 - 4 keputusan Gold yang menunggu tanda tangan manusia (D1-f, D2, D3/D3-g, D4)
   belum ditutup - lihat `docs/gold_human_decision_review.md`. Ini blocker
   sebelum Gold dipublikasikan ke Consumption API.

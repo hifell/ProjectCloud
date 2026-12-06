@@ -107,7 +107,12 @@ def collect_blobs() -> dict:
             default=[],
         ) or []
         names = sorted(b.get("name") for b in blobs if b.get("name"))
-        out[c] = {"blob_count": len(names), "blobs": names}
+        stamps = {
+            b.get("name"): ((b.get("properties") or {}).get("lastModified") or b.get("lastModified"))
+            for b in blobs if b.get("name")
+        }
+        out[c] = {"blob_count": len(names), "blobs": names,
+                  "last_modified": {k: v for k, v in sorted(stamps.items()) if k}}
     return out
 
 
@@ -205,9 +210,12 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=2) + "\n")
     counts = {c: v["blob_count"] for c, v in doc["adls_containers"].items()}
+    gold_stamps = doc["adls_containers"].get("gold", {}).get("last_modified", {})
+    newest = max((v for v in gold_stamps.values() if v), default=None)
     print("evidence ->", out)
     print("blob per container:", counts)
     print("run terakhir:", [(r["pipeline"], r["status"]) for r in doc["pipeline_runs"][-6:]])
+    print("blob gold terbaru:", newest)
     return 0
 
 

@@ -54,7 +54,7 @@ export async function checkGoldApiHealth(): Promise<{ online: boolean; service?:
     const data = await fetchJsonWithTimeout<{ status: string; service: string }>(
       `${DATA_API_BASE}/health`,
       undefined,
-      2500,
+      15000,
     )
     return { online: data.status === 'ok', service: data.service }
   } catch {
@@ -71,7 +71,7 @@ export async function checkPredictApiHealth(): Promise<{
     const data = await fetchJsonWithTimeout<PredictHealthResponse>(
       `${PREDICT_API_BASE}/health`,
       undefined,
-      2500,
+      15000,
     )
     return { online: data.status === 'ok', health: data }
   } catch {

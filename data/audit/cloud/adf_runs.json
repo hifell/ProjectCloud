@@ -1,6 +1,6 @@
 {
-  "recorded_at_utc": "2026-12-05T08:30:00Z",
-  "note": "CLI az 2.93 tidak punya `datafactory pipeline-run list` dan ARM menolak api-version pipelineRuns untuk subscription ini, jadi run id dicatat manual lalu diverifikasi lewat `activity-run query-by-pipeline-run`.",
+  "recorded_at_utc": "2026-12-06T11:55:00Z",
+  "note": "CLI az 2.93 tidak punya `datafactory pipeline-run list` dan ARM menolak api-version pipelineRuns untuk subscription ini, jadi run id dicatat manual lalu diverifikasi lewat `activity-run query-by-pipeline-run`. Per 2026-12-06, pemicuan pipeline dari CLI tidak bisa dilakukan (token data-plane ditolak tenant, `POST .../runs` 404, `az datafactory trigger start` tidak memicu run) - pipeline dijalankan lewat ADF portal.",
   "runs": [
     {
       "pipeline": "PL_EndToEnd",
@@ -21,6 +21,14 @@
       "pipeline": "PL_GoldOnly",
       "run_id": "9e62b730-f083-11f1-9c7c-105107154b0e",
       "note": "Gold Sukses (Silver dipakai dari ADLS)"
+    }
+  ],
+  "post_run_sync": [
+    {
+      "date_utc": "2026-12-06",
+      "action": "10 tabel Gold diunggah ulang ke container ADLS 'gold' dari build lokal (perbaikan province_code Kepulauan Riau)",
+      "verify": "461 baris regency_code 21xx -> province_code '21' pada gold_supply_project_latest.parquet",
+      "evidence": "data/audit/cloud/azure_evidence_20261206.json"
     }
   ]
 }
