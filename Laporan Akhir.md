@@ -72,13 +72,25 @@ DAFTAR ISI
 
 [3\. Analisis Hasil (Insight)	7](#analisis-hasil-\(insight\))
 
-[**BAB V Kesimpulan	8**](#bab-v-kesimpulan)
+[**BAB V Kesimpulan dan Saran	8**](#bab-v-kesimpulan-dan-saran)
 
-[1\. Kesimpulan	8](#kesimpulan)
+[5\.1 Kesimpulan	8](#5-1-kesimpulan)
 
-[2\. Limitasi	8](#limitasi)
+[1\. RQ1 - Data Engineering dan Pengelolaan Data	8](#5-1-1-rq1)
+
+[2\. RQ2 - Analisis Indikator Pasar Perumahan	8](#5-1-2-rq2)
+
+[3\. RQ3 - Integrasi dan Penyajian Informasi Analitik	8](#5-1-3-rq3)
+
+[5\.2 Limitasi dan Saran Pengembangan	8](#5-2-limitasi-dan-saran-pengembangan)
+
+[1\. Limitasi	8](#5-2-1-limitasi)
+
+[2\. Saran Pengembangan	8](#5-2-2-saran-pengembangan)
 
 [**Referensi	9**](#referensi)
+
+[**Lampiran	9**](#lampiran)
 
 [**Lampiran	9**](#lampiran)
 
@@ -807,27 +819,193 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
      
    
 
-   # BAB V Kesimpulan {#bab-v-kesimpulan}
+   # BAB V Kesimpulan dan Saran {#bab-v-kesimpulan-dan-saran}
 
-1. ## Kesimpulan {#kesimpulan}
+Bab IV sudah membahas hasil dan analisis per tahap. Bab V menutup laporan
+dengan jawaban eksplisit untuk tiga Research Question, lalu mengakui
+keterbatasan yang masih ada beserta arah pengembangan selanjutnya. Seluruh
+angka di bawah diambil dari artefak build dan validasi terbaru
+(6 Desember 2026).
 
-   Menyimpulkan seluruh RQ secara eksplisit dan konsisten dengan hasil BAB IV  
-     
-   
+## 5.1 Kesimpulan {#5-1-kesimpulan}
 
-2. ## Limitasi {#limitasi}
+### 5.1.1 RQ1 - Data Engineering dan Pengelolaan Data {#5-1-1-rq1}
 
-   Keterbatasan penelitian/proyek diakui jujur, disertai arah pengembangan lanjutan  
-     
-   
+RQ1 terjawab dengan pipeline lakehouse yang berjalan penuh di Azure. Tiga
+sumber data resmi (Bank Indonesia, BPS, dan BP Tapera) ditarik ke lapisan
+Bronze sebagai berkas mentah, dikonsolidasikan ke Silver sebagai 18 tabel
+Delta dengan standardisasi nama, tipe, dan satuan, lalu diturunkan ke Gold
+sebagai 10 tabel Parquet yang siap pakai: 49.394 baris untuk indeks harga,
+pertumbuhan, backlog, kondisi hunian, sosioekonomi, supply proyek, dan
+dimensi pendukung. Pipeline lengkap sudah dieksekusi end-to-end di Azure
+Data Factory pada 5 Desember 2026 (run `PL_EndToEnd` untuk Bronze dan
+Silver, run `PL_GoldOnly` untuk Gold), dan seluruh lapisan Gold di ADLS
+Gen2 diperbarui pada 6 Desember 2026 setelah perbaikan pemetaan geografi.
 
-   # Referensi {#referensi}
+Kualitas data dijaga oleh validasi otomatis, bukan pemeriksaan manual
+saja. Validator Gold menjalankan 130 aturan pada build terakhir dengan
+hasil 126 PASS, 4 WARNING, dan 0 FAIL; keempat WARNING berasal dari empat
+keputusan governance yang masih menunggu tanda tangan manusia, bukan dari
+kerusakan data. Setiap tabel Silver dan Gold memiliki sidik jari sha256
+per berkas sehingga build ulang bisa dibandingkan, dan uji regresi menjaga
+agar transformasi tidak mengubah hasil secara diam-diam. Temuan audit
+penting juga tertangani di akarnya: 461 proyek Kepulauan Riau tercatat
+memakai `province_code` Riau, dan setelah pemetaan Tapera diperbaiki serta
+Gold mengambil kode provinsi dari `dim_geo` (pemetaan resmi BPS), dua
+aturan validator baru (`T-SPL-19` dan `T-SPL-20`) menjaga nilai itu tetap
+benar.
 
-   Minimal 15 referensi (diutamakan jurnal/paper terindeks kredibel), relevan dan konsisten format sitasinya  
-     
-     
-   
+### 5.1.2 RQ2 - Analisis Indikator Pasar Perumahan {#5-1-2-rq2}
 
-   # Lampiran {#lampiran}
+RQ2 terjawab lewat tabel Gold yang menormalisasi indikator dari tiga sumber
+menjadi basis perbandingan yang sama. Indeks harga properti residensial
+Bank Indonesia tersedia untuk 17 kota dari 2022Q3 sampai 2026Q3 dalam skala
+indeks 2018 = 100, sehingga tren, pertumbuhan kuartalan, dan pertumbuhan
+tahunan bisa dibandingkan antarwaktu maupun antarkota. Backlog,
+kondisi hunian, dan data sosioekonomi dilengkapi untuk 38 provinsi. Dari
+data ini terlihat pola yang jelas: kota di luar Jawa, seperti Pontianak,
+Pekanbaru, dan Medan, mencatat kenaikan indeks lebih tinggi dibanding
+Surabaya, sementara wilayah dengan pendapatan tinggi relatif lebih banyak
+warga yang menghadap masalah kedua, yaitu kelayakan huni dan sanitasi,
+bukan kepemilikan rumah. Cakupan supply juga terlihat lengkap: 34.470
+proyek perumahan Tapera dengan penanda status terbaru dan event terbaru
+dipisahkan, agar data lama tidak salah dibaca sebagai data mutakhir.
 
-   
+### 5.1.3 RQ3 - Integrasi dan Penyajian Informasi Analitik {#5-1-3-rq3}
+
+RQ3 dijawab dengan penyajian yang benar-benar hidup di cloud. Dashboard
+publik, Gold API, dan Prediction API dilayani satu Azure Function App
+(`func-ihmi`) pada satu origin, sehingga tidak ada masalah lintas domain
+dan badge "Data & AI Live" di tampilan dapat dipercaya. Dashboard
+menyediakan empat tab - ringkasan, harga dan perkiraan, kondisi daerah,
+serta pencarian perumahan - untuk 38 provinsi dan 514 kabupaten/kota, dan
+seluruh grafik sumbernya diambil dari API Gold, bukan angka yang ditulis
+manual.
+
+Lapisan prediksi memakai model Ridge untuk horizon satu, dua, dan empat
+kuartalan, dipilih lewat expanding-window cross validation dengan data
+pelatihan saja, lalu dievaluasi pada 116 sampai 126 titik uji per horizon.
+Pada horizon dua dan empat, model lebih baik daripada baseline naive
+(MAE 0,741 berbanding 0,773, dan 0,983 berbanding 1,306); pada horizon
+satu, model lebih baik pada metrik RMSE tetapi belum pada MAE. Retraining
+berjalan sebagai lima siklus walk-forward yang diaudit ulang, tanpa
+auto-promosi: kandidat hanya dianggap layak bila kinerjanya lebih baik
+dari naive, dan pergantian champion tetap menunggu persetujuan manusia.
+Setiap respons prediksi menyertakan provenance - `forecast_period`,
+`source_period`, dan penanda data yang sudah usang - sehingga angka yang
+ditampilkan selalu bisa ditelusuri ke periode asalnya.
+
+## 5.2 Limitasi dan Saran Pengembangan {#5-2-limitasi-dan-saran-pengembangan}
+
+### 5.2.1 Limitasi {#5-2-1-limitasi}
+
+1. **Cakupan harga tidak simetris.** Indeks harga hanya mencakup 17 kota
+   BI, sedangkan backlog, kondisi, dan supply mencakup 38 provinsi.
+   Analisis harga belum bisa diperluas tanpa sumber baru.
+2. **Empat keputusan governance masih `provisional`** (D1-f, D2, D3/D3-g,
+   D4), dan itulah sumber keempat WARNING pada validator Gold.
+3. **Model belum optimal pada horizon satu.** MAE h=1 (0,497) masih di atas
+   naive (0,465); unggul baru pada RMSE.
+4. **Pipeline ADF tidak bisa dipicu dari CLI pada subscription ini.** Run
+   harus dijalankan manual dari ADF portal, dan trigger harian tetap
+   `Stopped` demi menekan biaya runtime Spark.
+5. **Baseline regresi Silver masih usang** pasca-remediasi geografi
+   (CACM), sehingga satu dari 17 uji regresi masih gagal. Penyebabnya
+   baseline lama, bukan data yang salah.
+6. **Tabel event Tapera besar** (sekitar 1,1 juta baris event) dan
+   maknanya "event", bukan "stok", sehingga penjumlahan langsung akan
+   menghasilkan angka yang salah. Gold sudah memisahkan event dari state
+   terbaru.
+7. **Cloud dibatasi satu akun** dengan pagu biaya subscription, jadi
+   jadwal otomatis, retraining terjadwal, dan feature store bersama belum
+   diaktifkan.
+
+### 5.2.2 Saran Pengembangan {#5-2-2-saran-pengembangan}
+
+1. **Tutup empat keputusan governance**, lalu jalankan ulang validator
+   supaya WARNING menjadi nol dan kontrak data bisa dibekukan untuk
+   konsumen.
+2. **Automasi run ADF** lewat jalur portal atau API yang memang bekerja di
+   tenant ini, dan aktifkan jadwal harian setelah biaya disetujui.
+   Langkah penghasil CSV `processed` (workbook BPS dan backlog SP2026)
+   sebaiknya ikut otomatis, bukan diunggah manual.
+3. **Perluas cakupan model** di luar 17 kota BI dan uji model per
+   kelompok wilayah, karena pola kenaikan di luar Jawa berbeda dari Jawa.
+4. **Jadwalkan retraining terhadap vintage BI baru** (2026Q4 dan
+   seterusnya) dengan ambang evaluasi yang tetap dan persetujuan manual
+   sebelum promosi model.
+5. **Perbarui baseline regresi** dan tambahkan pemantauan drift berkala
+   dengan ambang yang jelas, supaya regresi data terdeteksi sebelum masuk
+   dashboard.
+6. **Kelola biaya sebagai fitur**: auto-pause Spark pool, alert anggaran
+   Azure, dan feature store bersama yang dipakai lintas anggota tim.
+
+# Referensi {#referensi}
+
+1. Armbrust, M., Das, T., Sun, L., Yavuz, B., Zhu, S., Murthy, M., Torres, J., van Hovell, H., Ionescu, A., Łuszczak, A., Świtakowski, M., Szafrański, M., Li, X., Ueshin, T., Mokhtar, M., Boncz, P., Ghodsi, A., Paranjpye, S., Senster, P., … Zaharia, M. (2020). Delta Lake: High-performance ACID table storage over cloud object stores. Proceedings of the VLDB Endowment, 13(12), 3411–3424. https://doi.org/10.14778/3415478.3415560
+2. Armbrust, M., Ghodsi, A., Xin, R., & Zaharia, M. (2021). Lakehouse: A new generation of open platforms that unify data warehousing and advanced analytics. Proceedings of the 11th Conference on Innovative Data Systems Research (CIDR '21). https://mail.vldb.org/cidrdb/papers/2021/cidr2021_paper17.pdf
+3. Badan Pengelola Tabungan Perumahan Rakyat (BP Tapera). (2026). Portal Data Terbuka BP Tapera (Dataset Supply Perumahan SUP-001–SUP-007). BP Tapera.
+4. Badan Pusat Statistik. (2025). Indeks Harga Properti Perumahan 2025 (Nomor Katalog 7102059). Badan Pusat Statistik.
+5. Badan Pusat Statistik. (2026). Statistik Perumahan 2026 (Nomor Katalog 3303002). Badan Pusat Statistik.
+6. Bank Indonesia. (2026). Survei Harga Properti Residensial triwulan III 2026. https://www.bi.go.id/id/publikasi/laporan/Documents/SHPR_Tw_III_2026.pdf
+7. Batini, C., Cappiello, C., Francalanci, C., & Maurino, A. (2009). Methodologies for data quality assessment and improvement. ACM Computing Surveys, 41(3), 1–52. https://doi.org/10.1145/1541880.1541883
+8. Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324
+9. Databricks. (n.d.). What is the medallion lakehouse architecture? https://docs.databricks.com/aws/en/lakehouse/medallion
+10. Few, S. (2006). Information dashboard design: The effective visual communication of data. O'Reilly Media.
+11. Fielding, R. T. (2000). Architectural styles and the design of network-based software architectures [Doctoral dissertation, University of California, Irvine].
+12. Foidl, H., Golendukhina, V., Ramler, R., & Felderer, M. (2024). Data pipeline quality: Influencing factors, root causes of data-related issues, and processing problem areas for developers. Journal of Systems and Software, 207, Article 111855. https://doi.org/10.1016/j.jss.2023.111855
+13. Hai, R., Koutras, C., Quix, C., & Jarke, M. (2023). Data lakes: A survey of functions and systems. IEEE Transactions on Knowledge and Data Engineering, 35(12), 12571–12590. https://doi.org/10.1109/TKDE.2023.3270101
+14. Hyndman, R. J., & Athanasopoulos, G. (2021). Forecasting: Principles and practice (3rd ed.). OTexts. https://otexts.com/fpp3/
+15. Kreuzberger, D., Kühl, N., & Hirschl, S. (2023). Machine learning operations (MLOps): Overview, definition, and architecture. IEEE Access, 11, 31866–31879. https://doi.org/10.1109/ACCESS.2023.3262138
+16. Microsoft. (2026). Azure Data Lake Storage Gen2, Azure Data Factory, and Azure Functions documentation. Microsoft Learn. https://learn.microsoft.com/en-us/azure/
+17. Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.
+18. Peng, R. D. (2011). Reproducible research in computational science. Science, 334(6060), 1226–1227. https://doi.org/10.1126/science.1213847
+19. Reis, J., & Housley, M. (2022). Fundamentals of data engineering: Plan and build robust data systems. O'Reilly Media.
+20. Sari, B. W., & Prabowo, D. (2025). Analisis perbandingan prediksi harga rumah dengan Random Forest, Gradient Boosting, dan XGBoost. Intellect: Indonesian Journal of Learning and Technological Innovation, 4(1), 42–51. https://doi.org/10.57255/intellect.v4i1.1385
+21. Siddiqi, N. (2017). Intelligent credit scoring: Building and implementing better credit risk scorecards (2nd ed.). Wiley.
+22. Wang, R. Y., & Strong, D. M. (1996). Beyond accuracy: What data quality means to data consumers. Journal of Management Information Systems, 12(4), 5–33. https://doi.org/10.1080/07421222.1996.11518099
+23. Zaharia, M., Xin, R. S., Wendell, P., Das, T., Armbrust, M., Dave, A., Meng, X., Rosen, J., Venkataraman, S., Franklin, M. J., Ghodsi, A., Gonzalez, J., Shenker, S., & Stoica, I. (2016). Apache Spark: A unified engine for big data processing. Communications of the ACM, 59(11), 56–65. https://doi.org/10.1145/2934664
+24. Zeng, X., Hui, Y., Shen, J., Pavlo, A., McKinney, W., & Zhang, H. (2023). An empirical evaluation of columnar storage formats. Proceedings of the VLDB Endowment, 17(2), 148–161. https://doi.org/10.14778/3626292.3626298
+25. Zou, H., & Hastie, T. (2005). Regularization and variable selection via the elastic net. Journal of the Royal Statistical Society: Series B (Statistical Methodology), 67(2), 301–320. https://doi.org/10.1111/j.1467-9868.2005.00503.x
+
+# Lampiran {#lampiran}
+
+## Lampiran A - Daftar Tabel Gold {#lampiran-a-daftar-tabel-gold}
+
+| Tabel Gold | Isi | Baris |
+|---|---|---|
+| `gold_price_index` | Indeks harga properti residensial per kota dan tipe rumah | 2.680 |
+| `gold_price_growth` | Pertumbuhan indeks kuartalan dan tahunan | 4.864 |
+| `gold_housing_backlog` | Backlog kepemilikan rumah dan backlog perbaikan bangunan | 2.212 |
+| `gold_housing_condition` | Kondisi hunian dan kelayakan bangunan | 1.148 |
+| `gold_socioeconomic` | Data sosial ekonomi sebagai konteks wilayah | 623 |
+| `gold_supply_project_latest` | Proyek Tapera terbaru beserta status terkini | 34.470 |
+| `gold_geography_exceptions` | Kasus geografi yang perlu perhatian manual | 13 |
+| `dim_geo` | Peta wilayah resmi BPS beserta kode provinsi | 3.235 |
+| `dim_period` | Periode waktu baku (tahun dan kuartal) | 117 |
+| `dim_wilayah_successor` | Pergantian nama wilayah antar periode | 32 |
+
+Total 49.394 baris pada 10 tabel.
+
+## Lampiran B - Artefak Teknis {#lampiran-b-artefak-teknis}
+
+| Artefak | Lokasi | Isi |
+|---|---|---|
+| Pipeline Silver | `scripts/run_silver_pipeline.py` | Build Silver dari Bronze |
+| Pipeline Gold | `scripts/run_gold_pipeline.py` | Build Gold dan validasi |
+| Validator Gold | `scripts/validate_gold.py` | 130 aturan kualitas |
+| API Gold | `scripts/gold_api.py` | 13 endpoint data |
+| API Prediksi | `prediction_api/` | Health, prediksi, monitoring, siklus retraining |
+| Dashboard publik | `frontend-public/` | Empat tab, dibangun dengan Vite |
+| Deploy web | `scripts/deploy_function_app.py` | Paket dan zipdeploy ke Kudu |
+| Bukti cloud | `data/audit/cloud/azure_evidence_20261206.json` | Isi ADLS, konfigurasi, bukti run |
+| Dokumen arsitektur | `docs/cloud_architecture.md` | Arsitektur dan jebakan deploy |
+| Checklist demo | `scripts/demo_rehearsal.py` | 28 pemeriksaan endpoint live |
+
+## Lampiran C - Cara Menjalankan Ulang Validasi {#lampiran-c-cara-menjalankan-ulang-validasi}
+
+```bash
+python3 scripts/run_gold_pipeline.py --stages gold validate --force
+python3 scripts/demo_rehearsal.py --base https://func-ihmi.azurewebsites.net
+pytest -q
+```
