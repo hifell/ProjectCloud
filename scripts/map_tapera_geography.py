@@ -72,7 +72,11 @@ def loose_variants(name: str) -> set[str]:
 # --- manual overrides: each entry verified against the official BPS 514 list ---
 MANUAL = {
     ("province", "KEPULAUAN BANGKA BELITUNG"): "KEP. BANGKA BELITUNG",
-    ("province", "KEPULAUAN RIAU"): "Riau",
+    # "KEPULAUAN RIAU" -> "KEP. RIAU" (kode 21). Sebelumnya diarahkan ke
+    # "Riau" (kode 14), jadi 461 baris projects Kepulauan Riau tercatat
+    # punya province_code Riau. CACM yang dipakai sekarang sudah benar
+    # (scripts/test_geography_cacm.py: "KEPULAUAN RIAU" -> 21).
+    ("province", "KEPULAUAN RIAU"): "KEP. RIAU",
     ("province", "DAERAH ISTIMEWA YOGYAKARTA"): "DI Yogyakarta",
     ("regency", "KAB PANGKAJENE KEPULAUAN"): "Pangkajene dan Kepulauan",
     ("regency", "KAB MUKO MUKO"): "Mukomuko",

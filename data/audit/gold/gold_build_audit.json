@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T04:15:52+00:00",
+  "generated_at_utc": "2026-12-06T11:08:52+00:00",
   "tables": {
     "dim_geo": {
       "table": "dim_geo",
@@ -32,7 +32,7 @@
       "content_sha256": "d2d39af6e540041f6e79fa3579764bd2f152df2f2057c485ec9330bb08707fbb",
       "volatile_columns": [],
       "bytes": 180926,
-      "build_seconds": 0.2
+      "build_seconds": 0.48
     },
     "dim_wilayah_successor": {
       "table": "dim_wilayah_successor",
@@ -60,7 +60,7 @@
       "content_sha256": "2276cdf563d3f8928798771d9da1d9f2f31f6dd500bc6c08eabe59ad94c5a10a",
       "volatile_columns": [],
       "bytes": 14205,
-      "build_seconds": 0.02
+      "build_seconds": 0.04
     },
     "dim_period": {
       "table": "dim_period",
@@ -84,7 +84,7 @@
       "content_sha256": "bdc9402f86115bf6d8b0edde7d691a8248ce1be74f6c4ab7684639e497ad90fd",
       "volatile_columns": [],
       "bytes": 11602,
-      "build_seconds": 0.06
+      "build_seconds": 0.13
     },
     "gold_price_index": {
       "table": "gold_price_index",
@@ -130,7 +130,7 @@
       "content_sha256": "47e29dd9b049ccd5a7cd1b73a3e939baeadee656248a6ac777745380902c2af3",
       "volatile_columns": [],
       "bytes": 128849,
-      "build_seconds": 0.17
+      "build_seconds": 0.44
     },
     "gold_price_growth": {
       "table": "gold_price_growth",
@@ -184,7 +184,7 @@
       "content_sha256": "d7eb7510ff6676517d3f156b45da8023ec7f51bd653041b64ca86a5570c32691",
       "volatile_columns": [],
       "bytes": 276515,
-      "build_seconds": 0.41
+      "build_seconds": 0.97
     },
     "gold_housing_backlog": {
       "table": "gold_housing_backlog",
@@ -240,7 +240,7 @@
       "content_sha256": "d4ca23364ec4a28bc7f0748c65ce6d45ab6b3aab74b6a9d2feba73d0918c6cad",
       "volatile_columns": [],
       "bytes": 202157,
-      "build_seconds": 0.21
+      "build_seconds": 0.46
     },
     "gold_housing_condition": {
       "table": "gold_housing_condition",
@@ -282,7 +282,7 @@
       "content_sha256": "ae90100a42440e28471df28970a4c84a9156e617b25f1163d5127d6eec7a40b4",
       "volatile_columns": [],
       "bytes": 81049,
-      "build_seconds": 0.09
+      "build_seconds": 0.16
     },
     "gold_socioeconomic": {
       "table": "gold_socioeconomic",
@@ -327,7 +327,7 @@
       "content_sha256": "6887d03afc7a75f4d7d50a49ca100d51ab0f0763f922581300f442886a8a7b80",
       "volatile_columns": [],
       "bytes": 66419,
-      "build_seconds": 0.11
+      "build_seconds": 0.18
     },
     "gold_supply_project_latest": {
       "table": "gold_supply_project_latest",
@@ -380,11 +380,11 @@
         "retrieved_at_utc",
         "decision_status"
       ],
-      "sha256": "548dd2c50ee2bace2f4c7a8dbaad638c26558348fb71cd2df52001bb4ba8418a",
-      "content_sha256": "72df762d129c0697b4ef2ade94fe62ae3a654cb873d66abc2e7e5be4ecf7f4b3",
+      "sha256": "f135e71c99fc397c6af0ee6e27ff330593e4f4d32a16a4b2cef23283821145e5",
+      "content_sha256": "4828c87085f600891b601f8d6a36bdcc6e499a744b2721cefc18331d88a78ab5",
       "volatile_columns": [],
-      "bytes": 4062257,
-      "build_seconds": 2.91
+      "bytes": 4062263,
+      "build_seconds": 4.83
     },
     "gold_geography_exceptions": {
       "table": "gold_geography_exceptions",
@@ -402,7 +402,7 @@
         "affected_row_count",
         "exception_detected_at_utc"
       ],
-      "sha256": "02854bb00ab6253e7f4b49c771c6607bca147975b0ac42dd26e6c5ab31c1e3f8",
+      "sha256": "eedac7a3144a1a613f844ae4383d41d1533fb1e0c42b10110fdb96264cc96372",
       "content_sha256": "378b78701f449647b1245aabb66c920ccea7d8df4932bb3fcd73552d28d32d15",
       "volatile_columns": [
         "exception_detected_at_utc"
@@ -411,5 +411,5 @@
     }
   },
   "stage": "custom",
-  "duration_seconds": 51.85
+  "duration_seconds": 98.52
 }

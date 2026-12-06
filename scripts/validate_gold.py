@@ -471,6 +471,26 @@ def validate_supply_project_latest(pl: pd.DataFrame, geo: pd.DataFrame) -> None:
           == ["KAB KEPULAUAN TANIMBAR", "KAB PASANGKAYU"],
           f"kabupaten tanpa kode tersisa = "
           f"{sorted(remaining['kabupaten'].dropna().unique().tolist())}")
+    # Remediasi province_code Kepulauan Riau: Silver memetakan label Tapera
+    # "KEPULAUAN RIAU" ke "Riau" (14). Gold mengambil ulang province_code
+    # dari dim_geo (BPS resmi), jadi harus konsisten untuk semua baris yang
+    # kodenya dikenal.
+    geo_prov = (
+        geo[geo["geography_level"].isin(["province", "regency", "district"])
+            & geo["geography_code"].notna()]
+        .drop_duplicates("geography_code")
+        .set_index("geography_code")["province_code"]
+    )
+    known = pl[pl["regency_code"].notna()].copy()
+    expected = known["regency_code"].map(geo_prov)
+    mismatch = int((expected.notna() & (expected != known["province_code"])).sum())
+    check("T-SPL-19_province_code_matches_geo", mismatch == 0,
+          f"baris dengan province_code berbeda dari dim_geo = {mismatch}")
+    kr = pl[pl["provinsi"].astype(str).str.upper().str.contains("KEPULAUAN RIAU")]
+    check("T-SPL-20_kepulauan_riau_code", len(kr) == 461
+          and bool((kr["province_code"].astype(str) == "21").all()),
+          f"baris Kepulauan Riau = {len(kr)}, province_code '21' = "
+          f"{int((kr['province_code'].astype(str) == '21').sum())}")
     warn("T-SPL-D3-status",
          bool(pl["decision_status"].str.startswith("provisional_pending_D3").all()),
          "D3 (tabel proyek) + D3-g (kosakata metric_basis) masih PROPOSED")

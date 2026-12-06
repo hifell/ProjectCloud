@@ -74,3 +74,6 @@ run_id,started_at_utc,stage,status,seconds,detail
 20261201T041548Z,2026-12-01T04:15:48+00:00,finger,OK,2.33,"10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan)"
 20261201T073832Z,2026-12-01T07:38:32+00:00,validate,OK,1.04,PASS=124 WARN=4 FAIL=0
 20261201T145426Z,2026-12-01T14:54:26+00:00,validate,OK,1.25,PASS=124 WARN=4 FAIL=0
+20261206T110845Z,2026-12-06T11:08:45+00:00,gold,OK,99.65,"build_gold selesai, 10 file parquet"
+20261206T110845Z,2026-12-06T11:08:45+00:00,validate,OK,2.59,PASS=126 WARN=4 FAIL=0
+20261206T110845Z,2026-12-06T11:08:45+00:00,finger,OK,3.39,"10 tabel, identik_dengan_run_sebelumnya=False (banding konten stabil, kolom waktu build dikecualikan)"

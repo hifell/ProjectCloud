@@ -1041,6 +1041,18 @@ def build_supply_project_latest(silver, geo) -> pd.DataFrame:
     df["province_code"] = src["province_code"].astype("string")
     df["kabupaten"] = src["kabupaten"].astype("string")
     df["regency_code"] = src["regency_code"].astype("string")
+    # province_code diambil ulang dari dim_geo (BPS: wilayah -> provinsi),
+    # bukan dari Silver. Silver memetakan label Tapera "KEPULAUAN RIAU" ke
+    # "Riau" (14), sehingga 461 baris projects Kepulauan Riau tercatat punya
+    # province_code Riau. dim_geo memakai pemetaan BPS resmi (21).
+    geo_prov = (
+        geo[geo["geography_level"].isin(["province", "regency", "district"])
+            & geo["geography_code"].notna()]
+        .drop_duplicates("geography_code")
+        .set_index("geography_code")["province_code"]
+    )
+    authoritative = df["regency_code"].map(geo_prov)
+    df["province_code"] = authoritative.where(authoritative.notna(), df["province_code"])
     df["kecamatan"] = src["kecamatan"].astype("string")
     df["geography_mapping_status"] = src["geography_mapping_status"].astype("string")
     df["tipe_rumah"] = src["tipe_rumah"].astype("string")
