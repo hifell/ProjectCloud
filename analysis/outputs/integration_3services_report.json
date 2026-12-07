@@ -1,9 +1,9 @@
 {
   "status": "PASS",
   "services_tested": [
-    "gold_api:8080",
-    "prediction_api:8081",
-    "vite_frontend:5173"
+    "gold_api:8090",
+    "prediction_api:8091",
+    "vite_frontend:5174"
   ],
   "gold_health": {
     "status": "ok",
@@ -52,9 +52,9 @@
       "model_version": "h1__exp2_compact_broad__direct_level__Ridge_a1",
       "model_name": "Ridge_a1",
       "baseline_naive_index": 111.28,
-      "decision_status": "provisional_pending_D4",
+      "decision_status": "approved_contract_D4",
       "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
-      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: approved_contract_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
     },
     {
       "geography_code": "3273",
@@ -74,9 +74,9 @@
       "model_version": "h2__exp2_compact_broad__direct_level__Ridge_a10",
       "model_name": "Ridge_a10",
       "baseline_naive_index": 111.28,
-      "decision_status": "provisional_pending_D4",
+      "decision_status": "approved_contract_D4",
       "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
-      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: approved_contract_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
     },
     {
       "geography_code": "3273",
@@ -96,9 +96,9 @@
       "model_version": "h4__exp2_compact_broad__direct_level__Ridge_a10",
       "model_name": "Ridge_a10",
       "baseline_naive_index": 111.28,
-      "decision_status": "provisional_pending_D4",
+      "decision_status": "approved_contract_D4",
       "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
-      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+      "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: approved_contract_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
     }
   ],
   "samarinda_h4": {
@@ -119,9 +119,9 @@
     "model_version": "h4__exp2_compact_broad__direct_level__Ridge_a10",
     "model_name": "Ridge_a10",
     "baseline_naive_index": 109.85,
-    "decision_status": "provisional_pending_D4",
+    "decision_status": "approved_contract_D4",
     "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q3)",
-    "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+    "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: approved_contract_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
   },
   "palembang_h1": {
     "geography_code": "1671",
@@ -141,9 +141,9 @@
     "model_version": "h1__exp2_compact_broad__direct_level__Ridge_a1",
     "model_name": "Ridge_a1",
     "baseline_naive_index": 108.62,
-    "decision_status": "provisional_pending_D4",
+    "decision_status": "approved_contract_D4",
     "provenance": "Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: 2026Q2)",
-    "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
+    "disclaimer": "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: approved_contract_D4. Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE (unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
   },
   "model_info_summary": {
     "1": {

@@ -10,7 +10,7 @@ export function ProvenanceFooter() {
         </div>
         <div className="flex items-center gap-2 text-[11px] text-slate-500">
           <Database className="w-3.5 h-3.5" />
-          <span>Validator Kontrak: 124 PASS · 4 WARNING (Provisional) · 0 FAIL</span>
+          <span>Validator Kontrak: 132 PASS · 0 WARNING · 0 FAIL</span>
         </div>
       </div>
 
@@ -41,9 +41,9 @@ export function ProvenanceFooter() {
       <div className="mt-3 pt-3 border-t border-slate-100 flex items-start gap-2 text-[11px] text-slate-500">
         <Info className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
         <span>
-          Status Governance: <code>gold_price_index</code>, <code>gold_housing_condition</code>,
-          dan <code>gold_socioeconomic</code> berstatus <strong>approved</strong>; tabel lain
-          bertanda <code>provisional_pending_*</code> menunggu tanda tangan final D1/D2/D3/D4.
+          Status Governance: seluruh tabel Gold bertanda <code>approved_contract_*</code> —
+          keputusan D1, D1-f, D2, D3/D3-g, dan D4 disetujui manusia pada 7 Desember 2026,
+          sehingga validator kontrak berjalan 132 aturan tanpa WARNING.
         </span>
       </div>
     </footer>

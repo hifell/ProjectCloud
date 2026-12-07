@@ -42,7 +42,7 @@ BI_PROVENANCE_TEMPLATE = (
 )
 FORECAST_DISCLAIMER = (
     "Output ini adalah prediksi Indeks Harga Properti Residensial (IHPR, basis 2018=100), "
-    "bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: provisional_pending_D4. "
+    "bukan nominal harga rumah dalam Rupiah. Status tabel pertumbuhan Gold: approved_contract_D4. "
     "Catatan evaluasi: pada horizon h=1, model Ridge_a1 belum mengalahkan Naive Persistence pada MAE/MAPE "
     "(unggul tipis pada RMSE), sedangkan pada h=2 dan h=4 model mengungguli Naive Persistence."
 )

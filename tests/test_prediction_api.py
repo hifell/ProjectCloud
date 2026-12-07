@@ -292,7 +292,7 @@ class TestPredictionAPI(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(data["target_vintage"], "2026Q3")
         self.assertEqual(data["index_base"], "2018=100")
-        self.assertEqual(data["decision_status"], "provisional_pending_D4")
+        self.assertEqual(data["decision_status"], "approved_contract_D4")
         self.assertEqual(set(data["models"].keys()), {"1", "2", "4"})
 
         # Verify factual metrics against registry.json

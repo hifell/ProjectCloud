@@ -190,11 +190,11 @@ class TestAzureFunctionsAdapter(unittest.TestCase):
                         {"geography_code": "3273", "building_type": "TOTAL", "horizon": 1},
                     )
                 self.assertEqual(st_p, 200)
-                self.assertEqual(d_p["decision_status"], "provisional_pending_D4")
+                self.assertEqual(d_p["decision_status"], "approved_contract_D4")
 
                 st_i, d_i = asgi_request(wrapped_fastapi, "GET", "/forecast/model-info")
                 self.assertEqual(st_i, 200)
-                self.assertEqual(d_i["decision_status"], "provisional_pending_D4")
+                self.assertEqual(d_i["decision_status"], "approved_contract_D4")
 
                 st_m, d_m = asgi_request(wrapped_fastapi, "GET", "/forecast/monitoring")
                 self.assertEqual(st_m, 200)

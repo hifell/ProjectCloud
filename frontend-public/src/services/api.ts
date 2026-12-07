@@ -202,7 +202,7 @@ const REGISTRY_PREVIEW_MODEL_INFO: ModelInfoApiResponse = {
   target_vintage: '2026Q3',
   index_base: '2018=100',
   selection_method: 'expanding_window_cv_train_only',
-  decision_status: 'provisional_pending_D4',
+  decision_status: 'approved_contract_D4',
   models: {
     '1': {
       horizon: 1,
@@ -265,7 +265,7 @@ const REGISTRY_PREVIEW_MODEL_INFO: ModelInfoApiResponse = {
     'Output model adalah indeks IHPR (basis 2018=100), bukan nominal harga rumah dalam Rupiah.',
     'Pada h=1 (Ridge_a1), model kalah tipis dari Naive Persistence pada MAE (0.4966 vs 0.4652) dan unggul tipis pada RMSE (0.7810 vs 0.7877).',
     'Pada h=2 dan h=4 (Ridge_a10), model mengungguli Naive Persistence pada MAE, RMSE, dan MAPE.',
-    'Fitur bi_qoq_pct dan bi_yoy_pct berasal dari gold_price_growth yang berstatus provisional_pending_D4.',
+    'Fitur bi_qoq_pct dan bi_yoy_pct berasal dari gold_price_growth yang berstatus approved_contract_D4.',
   ],
 }
 
@@ -373,7 +373,7 @@ export async function fetchMultiHorizonForecast(params: {
       model_version: `h${h}__exp2_compact_broad__direct_level__${modelName}`,
       model_name: modelName,
       baseline_naive_index: baseVal,
-      decision_status: 'provisional_pending_D4',
+      decision_status: 'approved_contract_D4',
       provenance: `Sumber: Bank Indonesia, Survei Harga Properti Residensial (SHPR), dataset vintage 2026Q3 (observasi seri bersih terakhir: ${sourcePeriod})`,
       disclaimer:
         'Mode Pratinjau Kontrak (server prediction_api Anggota 3 belum berjalan di branch ini). Output asli berasal dari POST /forecast/predict dengan satuan Indeks IHPR (2018=100), bukan Rupiah.',

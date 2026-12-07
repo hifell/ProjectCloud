@@ -317,7 +317,7 @@ class ForecastService:
             model_version=str(h_meta.get("model_key", h_meta.get("config_id"))),
             model_name=str(h_meta.get("config_id", h_meta.get("model_name"))),
             baseline_naive_index=round(float(row["index_value"]), 4),
-            decision_status="provisional_pending_D4",
+            decision_status="approved_contract_D4",
             provenance=BI_PROVENANCE_TEMPLATE.format(
                 vintage=str(row["vintage"]),
                 source_period=source_period,
@@ -379,14 +379,14 @@ class ForecastService:
             "Output model adalah indeks IHPR (basis 2018=100), bukan nominal harga rumah dalam Rupiah.",
             "Pada h=1 (Ridge_a1), model kalah tipis dari Naive Persistence pada MAE (0.4966 vs 0.4652) dan unggul tipis pada RMSE (0.7810 vs 0.7877).",
             "Pada h=2 dan h=4 (Ridge_a10), model mengungguli Naive Persistence pada MAE, RMSE, dan MAPE.",
-            "Fitur bi_qoq_pct dan bi_yoy_pct berasal dari gold_price_growth yang berstatus provisional_pending_D4.",
+            "Fitur bi_qoq_pct dan bi_yoy_pct berasal dari gold_price_growth yang berstatus approved_contract_D4; 16 baris anomali rebase Samarinda ditandai dan tidak dipakai sebagai input forecasting.",
         ]
         return ModelInfoResponse(
             service="ihpr-prediction-api",
             target_vintage=str(registry.get("target_vintage", "2026Q3")),
             index_base=INDEX_BASE,
             selection_method=str(registry.get("selection_method", "expanding_window_cv_train_only")),
-            decision_status="provisional_pending_D4",
+            decision_status="approved_contract_D4",
             models=models_out,
             evaluation_notes=notes,
         )
