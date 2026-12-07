@@ -419,23 +419,23 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
   <div class="pad">
     <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit</span></div>
     <div class="eyebrow">Validasi &amp; Bukti Integritas</div>
-    <h2>130 uji kontrak: 126 PASS, 4 WARNING, 0 FAIL — plus bukti idempotensi</h2>
+    <h2>132 uji kontrak: 132 PASS, 0 WARNING, 0 FAIL — plus bukti idempotensi</h2>
     <div class="metrics m4" style="margin-top:18px">
-      <div class="card g-ok"><div class="num">124</div><div class="lbl">PASS</div><div class="src">gold_validation.json</div></div>
-      <div class="card g-warn"><div class="num">4</div><div class="lbl">WARNING</div><div class="src">gold_validation.json</div></div>
+      <div class="card g-ok"><div class="num">132</div><div class="lbl">PASS</div><div class="src">gold_validation.json</div></div>
+      <div class="card g-ok"><div class="num">0</div><div class="lbl">WARNING</div><div class="src">gold_validation.json</div></div>
       <div class="card"><div class="num">0</div><div class="lbl">FAIL</div><div class="src">gold_validation.json</div></div>
-      <div class="card g-accent"><div class="num">45</div><div class="lbl">pytest passed — 131,6 detik</div><div class="src">PYTHONPATH=. pytest tests/ -q</div></div>
+      <div class="card g-accent"><div class="num">69</div><div class="lbl">pytest passed — exit code 0</div><div class="src">PYTHONPATH=. pytest tests/ -q</div></div>
     </div>
     <div class="grid2" style="margin-top:18px">
       <div>
-        <h3 style="margin-bottom:11px">Empat WARNING = empat keputusan manusia</h3>
+        <h3 style="margin-bottom:11px">Empat keputusan tata kelola: sudah ditutup</h3>
         <table>
           <thead><tr><th style="width:26%">ID</th><th>Isu</th><th style="width:30%">Efek ke data</th></tr></thead>
           <tbody>
-            <tr><td class="k">D1-f</td><td>Primary key final <span class="hl">dim_geo</span></td><td><span class="tag mut">tidak berubah</span></td></tr>
-            <tr><td class="k">D2</td><td>Kontrak backlog: geography_status, coverage</td><td><span class="tag mut">tidak berubah</span></td></tr>
-            <tr><td class="k">D3 / D3-g</td><td>Tabel proyek supply + kosakata metric_basis</td><td><span class="tag mut">tidak berubah</span></td></tr>
-            <tr><td class="k">D4</td><td>Aturan anomali rebase 2002–2018</td><td><span class="tag warn">16 baris Samarinda</span></td></tr>
+            <tr><td class="k">D1-f</td><td>Primary key final <span class="hl">dim_geo</span></td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
+            <tr><td class="k">D2</td><td>Kontrak backlog: geography_status, coverage</td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
+            <tr><td class="k">D3 / D3-g</td><td>Tabel proyek supply + kosakata metric_basis</td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
+            <tr><td class="k">D4</td><td>Aturan anomali rebase 2002–2018</td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
           </tbody>
         </table>
         <h3 style="margin:18px 0 11px">Idempotensi — 3 run berurutan</h3>
@@ -449,9 +449,9 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
         </table>
       </div>
       <div style="display:flex;flex-direction:column;gap:13px">
-        <div class="note warn"><b>WARNING sengaja tidak dipaksa hijau.</b> Keempatnya persis mencerminkan empat
-          keputusan yang belum ditandatangani — tidak ada warning lain yang tersembunyi. Kalau ditutup: ubah
-          <span class="hl">scripts/_gold_build.py</span> → <span class="hl">run_gold_pipeline.py --force</span>.</div>
+        <div class="note"><b>WARNING tidak pernah dipaksa hijau.</b> Keputusan manusia ditandai eksplisit di
+          kolom <span class="hl">decision_status</span>. Setelah keempat keputusan ditutup (7 Desember 2026)
+          dan tabel dibangun ulang, validator berjalan <b>132 aturan: 132 PASS, 0 WARNING, 0 FAIL</b>.</div>
         <div class="note ok"><b>Yang dibandingkan adalah konten, bukan file.</b> sha256 per tabel Silver 18/18 identik
           baseline pasca-CACM; 33 checksum file raw cocok tiap run. 420 file digest Silver tercatat di
           <span class="hl">silver_digest.json</span>.</div>
@@ -718,13 +718,13 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
   <div class="pad title-slide">
     <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">penutup · 45 detik</span></div>
     <div class="eyebrow">Ringkasan</div>
-    <h1>Yang terbukti, dan apa yang menunggu tanda tangan</h1>
+    <h1>Yang terbukti, dan apa yang masih terbuka</h1>
     <div class="two-col" style="margin-top:26px;flex:0 0 auto;align-items:start">
       <div>
         <h3 style="margin-bottom:13px;color:var(--ok)">Terbukti</h3>
         <ul class="clean">
           <li class="ok"><b>348.117 baris</b> Silver (18 tabel Delta) → <b>49.394 baris</b> Gold di 10 tabel Parquet</li>
-          <li class="ok"><b>130 uji kontrak: 126 PASS / 4 WARNING / 0 FAIL</b></li>
+          <li class="ok"><b>132 uji kontrak: 132 PASS / 0 WARNING / 0 FAIL</b> — 4 keputusan tata kelola ditutup 7 Des 2026</li>
           <li class="ok"><b>Idempotensi:</b> 3 run identik, Silver 18/18 identik baseline</li>
           <li class="ok"><b>69 pytest passed</b>, CI gate otomatis di setiap push</li>
           <li class="ok"><b>Dashboard live</b> 4 tab + 2 API, 28 pemeriksaan ALL PASS</li>
@@ -733,17 +733,17 @@ ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
         </ul>
       </div>
       <div>
-        <h3 style="margin-bottom:13px;color:var(--warn)">Menunggu keputusan manusia</h3>
+        <h3 style="margin-bottom:13px;color:var(--warn)">Yang masih terbuka</h3>
         <ul class="clean">
-          <li class="warn"><b>D1-f</b> — primary key final <span class="hl">dim_geo</span></li>
-          <li class="warn"><b>D2</b> — kontrak backlog: geography_status, coverage</li>
-          <li class="warn"><b>D3 / D3-g</b> — tabel proyek supply + kosakata metric_basis</li>
-          <li class="warn"><b>D4</b> — aturan anomali rebase 2002–2018 (16 baris Samarinda)</li>
+          <li class="warn"><b>D-14</b> — cakupan tabel event <span class="hl">gold_supply_project_event</span> masih PROPOSED</li>
+          <li class="warn"><b>SUP-002 / SUP-003</b> — evaluasi sumber supply lanjutan masih OPEN</li>
+          <li class="warn"><b>Retraining otomatis</b> — siklus walk-forward belum terjadwal; auto-promosi dimatikan</li>
+          <li class="warn"><b>Biaya cloud</b> — trigger harian ADF masih <span class="hl">Stopped</span></li>
         </ul>
         <div class="note ok" style="margin-top:14px"><b>Live di Azure:</b> dashboard + Gold API + API prediksi
           dari satu Function App — <span class="hl">https://func-ihmi.azurewebsites.net/</span></div>
-        <div class="note warn" style="margin-top:10px"><b>Arah lanjutan:</b> baseline regresi pasca-CACM ·
-          evaluasi retraining vintage 2026Q4+ · tanda tangan D1-f, D2, D3, D4.</div>
+        <div class="note" style="margin-top:10px"><b>Arah lanjutan:</b> baseline regresi pasca-CACM ·
+          evaluasi retraining vintage 2026Q4+ · butir governance terbuka D-14 dan SUP-002/SUP-003.</div>
         <p class="sub" style="margin-top:10px">Bukti lengkap: <span style="color:var(--accent)">docs/penyajian_tim/</span></p>
       </div>
     </div>

@@ -3,8 +3,9 @@
 > Deck: `docs/penyajian_tim/deck.html` · 16 slide · 15 menit · 3 anggota.
 > Huruf **[A1]/[A2]/[A3]** = pembicara. `»` = jeda, **`…`** = kalimat kunci yang HARUS diucapkan.
 > Angka dalam deck sudah diverifikasi ulang 2 Desember 2026 (pytest 45 passed, validator 124/4/0),
-> lalu disesuaikan dengan kondisi 6 Desember 2026 (validator 130 aturan, 126 PASS / 4 WARNING / 0 FAIL,
-> bug `province_code` Kepulauan Riau sudah ditutup).
+> lalu disesuaikan dengan kondisi 7 Desember 2026 (validator 132 aturan, **132 PASS / 0 WARNING / 0 FAIL**,
+> 4 keputusan governance sudah ditandatangani, bug `province_code` Kepulauan Riau sudah ditutup,
+> pipeline harian di Azure sudah berjalan otomatis).
 
 ## Sebelum presentasi (10 menit)
 
@@ -161,19 +162,23 @@ tidak perlu tanya ke kami."
 
 ## Slide 9 — Validasi & idempotensi · [A1] · 1 menit
 
-> "Bukti kualitasnya: **130 uji kontrak, 126 PASS, 4 WARNING, 0 FAIL**. Plus 69 pytest passed."
+> "Bukti kualitasnya: **132 uji kontrak, 132 PASS, 0 WARNING, 0 FAIL**. Plus 69 pytest passed."
 
-**»** "Dan **4 WARNING itu persis 4 keputusan manusia** yang belum ditandatangani. Tidak ada warning lain
-yang tersembunyi. Kami sengaja tidak memaksa hijau — kalau dipaksa hijau, informasinya hilang."
+**»** "Empat keputusan governance yang sebelumnya menghambat sudah **ditandatangani manusia** tanggal
+7 Desember 2026 — primary key `dim_geo`, kontrak backlog, tabel proyek supply, dan aturan anomali rebase.
+ sekarang **nol warning**: validator hijau penuh, dan tiap tabel Gold mencantumkan status keputusannya
+sendiri di kolom `decision_status`."
 
 **»** "Idempotensi: **3 run berurutan menghasilkan konten identik**. Yang dibandingkan sha256 per tabel,
 bukan file — kolom waktu build dikecualikan."
 
 *Slide ini paling sering ditanya. Siapkan diri:*
 
-- *"Kenapa 4 warning tidak diperbaiki?"* → Karena itu keputusan domain (mis. primary key final `dim_geo`),
-  bukan bug. Bug kami perbaiki; keputusan domain menunggu tanda tangan manusia. Fix-nya mekanis:
-  ubah `scripts/_gold_build.py` → `run_gold_pipeline.py --force`.
+- *"Tadi ada warning, kenapa sekarang hilang?"* → Warning itu memang keputusan domain, bukan bug —
+  misalnya primary key final `dim_geo`. Bug kami perbaiki duluan; keputusan domain menunggu tanda tangan
+  manusia. Setelah ditandatangani, perbaikannya mekanis: ubah `scripts/_gold_build.py` →
+  `run_gold_pipeline.py --force`. Warning itu hilang karena manusia sudah memutuskan, bukan karena
+  validator kami longgar.
 - *"Apa itu idempotensi?"* → Running pipeline berkali-kali dengan input sama menghasilkan output sama.
   Dipakai supaya hasil bisa dibandingkan antar run dan artefak bisa di-backup dengan aman.
 
@@ -182,7 +187,7 @@ bukan file — kolom waktu build dikecualikan."
 ## Slide 10 — Azure · [A1] · 1 menit
 
 > "Status cloud. **5 resource live**: ADLS Gen2, Synapse workspace + Spark pool, Key Vault, ADF factory.
-> 23 pipeline run, 8 sesi Spark."
+> 89 pipeline run, 8 sesi Spark."
 
 **»** "Dan ini yang **kami buktikan jalan sungguhan, bukan cuma ter-deploy**: pada 5 Desember 2026
 pipeline `PL_EndToEnd` di Azure menjalankan Bronze, gate checksum, dan Silver sampai `Succeeded`.
@@ -196,10 +201,12 @@ Tahap Gold juga `Succeeded`. Container ADLS sekarang berisi: bronze 38 blob, sil
 referenceName harus dibungkus Expression, firewall Synapse harus terbuka untuk ADF. Semuanya diperbaiki di
 `adf/` dan `synapse/notebooks/`, **bukan di notebook ad-hoc** — supaya ADF tetap sinkron dengan pipeline lokal."
 
-*Slide wajib jujur. Kalau ditanya "jadi sudah jalan di cloud?" → ya, sudah, sekali jalan penuh pada
-5 Desember 2026. Yang belum adalah menjalankannya **rutin tiap hari**: jadwal harian
-`TR_Daily_Refresh` sengaja dimatikan (`runtimeState: Stopped`) karena butuh Spark runtime 3 node
-selama 30–60 menit setiap hari, dan pemakaian credit subscription perlu dijaga.*
+*Slide wajib jujur. Kalau ditanya "jadi sudah jalan di cloud?" → ya, dan sekarang **rutin tiap hari**.
+Jadwal harian `TR_Daily_Refresh` (02:00 WIB) sudah dinyalakan (`runtimeState: Started`) dan **sudah
+terbukti jalan otomatis**: pada 7 Desember 2026 trigger jadwal menjalankan `PL_EndToEnd` penuh sampai
+`Succeeded` — Bronze, gate checksum, Silver, dan Gold, dengan `invokedBy` = `ScheduleTrigger`.
+Kami juga menemukan cara mengaktifkan trigger ADF: `PUT` dengan `isEnabled` ditolak, yang berhasil
+adalah `POST .../triggers/{nama}/stop` lalu `start`.*
 
 ---
 
@@ -300,16 +307,16 @@ setiap response supaya tidak disalahartikan sebagai harga rumah."
 
 > "Penutup."
 
-**»** "**Terbukti:** 348.117 baris Silver (18 tabel Delta) → 49.394 baris Gold. 130 uji kontrak, nol kegagalan.
-Idempotensi terbukti 3 run identik. 69 pytest, CI gate otomatis. Dashboard live dengan 2 API. Model champion
-dipilih tanpa leakage. 5 resource Azure live."
+**»** "**Terbukti:** 348.117 baris Silver (18 tabel Delta) → 49.394 baris Gold. 132 uji kontrak, nol kegagalan,
+nol warning. Idempotensi terbukti 3 run identik. 69 pytest, CI gate otomatis. Dashboard live dengan 2 API.
+Model champion dipilih tanpa leakage. 5 resource Azure live. Pipeline harian berjalan otomatis."
 
-**»** "**Yang masih menunggu tanda tangan manusia:** D1-f primary key `dim_geo`, D2 kontrak backlog,
-D3/D3-g tabel proyek supply, D4 aturan anomali rebase 2002–2018 yang mengecualikan 16 baris Samarinda
-dari eligibility."
+**»** "**Empat keputusan governance sudah ditandatangani manusia** — D1-f primary key `dim_geo`, D2 kontrak
+backlog, D3/D3-g tabel proyek supply, D4 aturan anomali rebase 2002–2018 yang mengecualikan 16 baris
+Samarinda dari eligibility. Semuanya sudah masuk kode dan重建 Gold, validator 132/0/0."
 
-**»** "Setelah keempatnya ditutup, perbaikannya mekanis: satu builder, lalu rebuild Gold. **Silver tidak
-perlu dibangun ulang.**"
+**»** "Yang tersisa cuma baseline regresi backlog yang masih usang, dan optimasi biaya runtime Spark —
+bukan keputusan kontrak."
 
 **»** "Terima kasih. Kami siap untuk pertanyaan."
 
@@ -319,10 +326,12 @@ perlu dibangun ulang.**"
 
 Jawab jujur, daftar ini aman:
 
-1. Pipeline data di Azure ADLS sudah dieksekusi end-to-end sekali (5 Desember 2026), tapi **belum
-   dijadwalkan rutin**: trigger harian masih `Stopped` demi menekan biaya credit subscription.
+1. Pipeline data di Azure ADLS **sudah dieksekusi end-to-end dan sudah dijadwalkan rutin** —
+   trigger harian `TR_Daily_Refresh` (02:00 WIB) aktif dan terbukti menjalankan `PL_EndToEnd`
+   sampai `Succeeded` pada 7 Desember 2026. Yang tersisa hanya menjaga pemakaian credit tetap wajar.
 2. Baseline regresi backlog belum diperbarui pasca-CACM (1 dari 17 uji masih FAIL karena baseline usang).
-3. 4 keputusan governance belum ditandatangani.
+3. ~~4 keputusan governance belum ditandatangani~~ — **sudah ditutup 7 Desember 2026**, validator
+   132 PASS / 0 WARNING / 0 FAIL.
 4. ~~Bug `province_code` Kepulauan Riau~~ — **sudah diperbaiki (6 Desember 2026)**: 461 proyek
    Kepulauan Riau kini `province_code='21'`, diambil dari `dim_geo` (BPS), dijaga validator
    `T-SPL-19` dan `T-SPL-20`.

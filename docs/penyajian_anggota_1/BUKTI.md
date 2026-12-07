@@ -10,9 +10,9 @@
 
 ```bash
 # Bukti lokal — tanpa biaya, tanpa internet
-PYTHONPATH=. python3 -m pytest tests/ -q                      # 45 passed
+PYTHONPATH=. python3 -m pytest tests/ -q                      # 69 passed
 python3 scripts/test_backlog_remediation.py                  # 16/17 PASS (lihat §6)
-python3 scripts/validate_gold.py                             # 126 PASS / 4 WARNING / 0 FAIL
+python3 scripts/validate_gold.py                             # 132 PASS / 0 WARNING / 0 FAIL
 
 # Bukti cloud — read-only control plane, TIDAK menyalakan Spark, TIDAK membakar credit
 az resource list --resource-group rg-projectcloud --output table
@@ -41,8 +41,8 @@ Snapshot bukti cloud yang sudah diambil tersimpan di
 | Tabel Silver | 18 | idem |
 | Baris Gold | 49.394 | `data/audit/gold/gold_build_audit.json` |
 | Tabel Gold | 10 | idem |
-| Uji kontrak Gold | 130 (126 PASS / 4 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
-| Uji regresi backlog | 16/17 PASS (re-run 1 Des) — 1 FAIL, lihat §6 | `data/audit/backlog_regression_report.json` || Fungsi uji pytest | 45 passed | `PYTHONPATH=. pytest tests/ -q` |
+| Uji kontrak Gold | 132 (132 PASS / 0 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
+| Uji regresi backlog | 16/17 PASS (re-run 1 Des) — 1 FAIL, lihat §6 | `data/audit/backlog_regression_report.json` || Fungsi uji pytest | 69 passed | `PYTHONPATH=. pytest tests/ -q` |
 | File skrip Python | 50 file, 14.874 baris | `scripts/` |
 | Dokumen Markdown | 44 file | `docs/` (35 inti + 8 di `docs/anggota_2/` + 1 handoff) |
 | Resource Azure | 5 | `az resource list` |
@@ -100,15 +100,15 @@ Status validasi Silver keseluruhan: **PASS 227 · WARNING 11 · ERROR 0**
 
 | # | Tabel | Baris | Kolom | Ukuran | Lama build | Status keputusan |
 |---|---|---|---|---|---|---|
-| 1 | `dim_geo` | 3.235 | 21 | 180.926 B | 0,20 s | `provisional_pending_D1f` |
-| 2 | `dim_wilayah_successor` | 32 | 16 | 14.205 B | 0,02 s | `provisional_pending_D1` |
-| 3 | `dim_period` | 117 | 12 | 11.602 B | 0,06 s | `provisional_pending_D1` |
+| 1 | `dim_geo` | 3.235 | 21 | 180.926 B | 0,20 s | `approved_contract_D1f` |
+| 2 | `dim_wilayah_successor` | 32 | 16 | 14.205 B | 0,02 s | `approved_contract_D1` |
+| 3 | `dim_period` | 117 | 12 | 11.602 B | 0,06 s | `approved_contract_D1` |
 | 4 | `gold_price_index` | 2.680 | 34 | 128.849 B | 0,17 s | `approved_contract_A` |
-| 5 | `gold_price_growth` | 4.864 | 42 | 276.515 B | 0,41 s | `provisional_pending_D4` |
-| 6 | `gold_housing_backlog` | 2.212 | 44 | 202.157 B | 0,21 s | `provisional_pending_D2` |
+| 5 | `gold_price_growth` | 4.864 | 42 | 276.515 B | 0,41 s | `approved_contract_D4` |
+| 6 | `gold_housing_backlog` | 2.212 | 44 | 202.157 B | 0,21 s | `approved_contract_D2` |
 | 7 | `gold_housing_condition` | 1.148 | 30 | 81.049 B | 0,09 s | `approved_contract_D` |
 | 8 | `gold_socioeconomic` | 623 | 33 | 66.419 B | 0,11 s | `approved_contract_E` |
-| 9 | `gold_supply_project_latest` | 34.470 | 45 | 4.062.257 B | 2,91 s | `provisional_pending_D3_D3g` |
+| 9 | `gold_supply_project_latest` | 34.470 | 45 | 4.062.257 B | 2,91 s | `approved_contract_D3_D3g` |
 | 10 | `gold_geography_exceptions` | 13 | 10 | 9.032 B | — | karantina (D1/D2/D4) |
 | | **TOTAL** | **49.394** | | **4,9 MB** | | |
 
@@ -116,22 +116,25 @@ Sumber: `data/audit/gold/gold_build_audit.json` (sha256 file + sha256 konten per
 
 ---
 
-## 4. Validasi kontrak — 130 uji
+## 4. Validasi kontrak — 132 uji
 
-Ringkasan: `{"total": 128, "passed": 124, "warnings": 4, "skipped": 0, "failed": 0}`
+Ringkasan: `{"total": 132, "passed": 132, "warnings": 0, "skipped": 0, "failed": 0}`
 (`data/audit/gold/gold_validation.json`).
 
-### Empat WARNING = empat keputusan manusia
+### Empat keputusan tata kelola: sudah ditutup
 
 | ID uji | Status | Keterangan |
 |---|---|---|
-| `T-GEO-D1f-status` | WARNING | PK `dim_geo` masih provisional (D1-f belum ditandatangani manusia) |
-| `T-HB-D2-status` | WARNING | D2 (kontrak backlog) masih PROPOSED |
-| `T-SPL-D3-status` | WARNING | D3 (tabel proyek) + D3-g (kosakata `metric_basis`) masih PROPOSED |
-| `T-PG-D4-status` | WARNING | D4 (anomali rebase) masih PROPOSED — menunggu tanda tangan manusia |
+| `T-GEO-D1f-status` | PASS | PK `dim_geo` disetujui manusia (D1-f) |
+| `T-GEO-D1f-keybasis` | PASS | Baris tanpa kode wilayah memakai parent + nama mentah |
+| `T-GEO-D1f-district_covered` | PASS | 2.682 baris district tanpa kode tercakup |
+| `T-HB-D2-status` | PASS | D2 (kontrak backlog) disetujui manusia |
+| `T-SPL-D3-status` | PASS | D3 (tabel proyek) + D3-g (kosakata `metric_basis`) disetujui manusia |
+| `T-PG-D4-status` | PASS | D4 (anomali rebase) disetujui manusia |
 
-Nol FAIL. Empat WARNING persis mencerminkan empat keputusan yang tercatat di
-`docs/gold_decision_freeze.md` — tidak ada warning lain yang tersembunyi.
+Nol FAIL, nol WARNING. Keempat keputusan tata kelola (D1-f, D2, D3/D3-g, D4) sudah
+ditandatangani manusia pada 7 Desember 2026 dan tercatat di `docs/gold_decision_freeze.md`
+— tidak ada warning lain yang tersembunyi.
 
 ---
 

@@ -145,14 +145,14 @@ pada 5 Desember 2026, dan seluruh lapisan Gold di ADLS Gen2 diperbarui pada
 6 Desember 2026 setelah perbaikan pemetaan geografi.
 
 Kualitas data dijaga oleh validasi otomatis, bukan pemeriksaan manual saja.
-Validator Gold menjalankan 130 aturan pada build terakhir dengan hasil
-126 PASS, 4 WARNING, dan 0 FAIL; keempat WARNING berasal dari empat
-keputusan tata kelola yang masih menunggu tanda tangan manusia, bukan dari
-kerusakan data. Setiap tabel Silver dan Gold memiliki sidik jari SHA-256 per
-berkas sehingga build ulang bisa dibandingkan, dan uji regresi menjaga agar
-transformasi tidak mengubah hasil secara diam-diam. Temuan audit penting juga
-tertangani di akarnya: 461 proyek Kepulauan Riau tercatat memakai
-`province_code` Riau, dan setelah pemetaan Tapera diperbaiki serta Gold
+Validator Gold menjalankan 132 aturan pada build terakhir dengan hasil
+132 PASS, 0 WARNING, dan 0 FAIL; keempat keputusan tata kelola (D1-f, D2,
+D3/D3-g, D4) sudah ditandatangani manusia pada 7 Desember 2026, sehingga
+tidak ada lagi warning yang tersisa. Setiap tabel Silver dan Gold memiliki
+sidik jari SHA-256 per berkas sehingga build ulang bisa dibandingkan, dan uji
+regresi menjaga agar transformasi tidak mengubah hasil secara diam-diam. Temuan
+audit penting juga tertangani di akarnya: 461 proyek Kepulauan Riau tercatat
+memakai `province_code` Riau, dan setelah pemetaan Tapera diperbaiki serta Gold
 mengambil kode provinsi dari `dim_geo` berdasarkan pemetaan resmi BPS, dua
 aturan validator baru (`T-SPL-19` dan `T-SPL-20`) menjaga nilai itu tetap
 benar.
@@ -203,8 +203,10 @@ ditelusuri ke periode asalnya.
 1. **Cakupan harga tidak simetris.** Indeks harga hanya mencakup 17 kota BI,
    sedangkan backlog, kondisi, dan supply mencakup 38 provinsi. Analisis harga
    belum bisa diperluas tanpa sumber baru.
-2. **Empat keputusan tata kelola masih `provisional`** (D1-f, D2, D3/D3-g,
-   D4), dan itulah sumber keempat WARNING pada validator Gold.
+2. **Kontrak inti Gold sudah dibekukan, tetapi beberapa butir turunannya masih
+   terbuka.** D-14 (cakupan `gold_supply_project_event`) tetap PROPOSED dan
+   evaluasi SUP-002/SUP-003 tetap OPEN, jadi belum semua keputusan tata kelola
+   di proyek ini yang tertutup.
 3. **Model belum optimal pada horizon satu.** MAE h=1 (0,497) masih di atas
    naive (0,465); unggul baru pada RMSE.
 4. **Pipeline ADF tidak bisa dipicu dari CLI pada subscription ini.** Run harus
@@ -221,8 +223,9 @@ ditelusuri ke periode asalnya.
 
 #### 5.2.2. Saran Pengembangan
 
-1. **Tutup empat keputusan tata kelola**, lalu jalankan ulang validator
-   supaya WARNING menjadi nol dan kontrak data bisa dibekukan untuk konsumen.
+1. **Tutup butir tata kelola yang masih terbuka** (D-14 dan SUP-002/SUP-003),
+   supaya keputusan kontrak proyek ini benar-benar habis dan tidak ada lagi
+   butir yang menggantung.
 2. **Automasi run ADF** lewat jalur portal atau API yang memang bekerja di
    tenant ini, dan aktifkan jadwal harian setelah biaya disetujui. Langkah
    penghasil CSV `processed` (workbook BPS dan backlog SP2026) sebaiknya ikut
@@ -242,7 +245,7 @@ ditelusuri ke periode asalnya.
 Bab IV sudah menyajikan hasil dan analisis per tahap, termasuk penyajian
 hasil, penjelasan RQ yang terjawab, dan insight kuantitatif. Ringkasnya:
 348.117 baris Silver pada 18 tabel Delta turun menjadi 49.394 baris pada 10
-tabel Gold; validator berjalan 130 aturan dengan 126 PASS, 4 WARNING, dan
+tabel Gold; validator berjalan 132 aturan dengan 132 PASS, 0 WARNING, dan
 0 FAIL; idempotensi terbukti lewat tiga run berurutan yang menghasilkan konten
 identik; dashboard beserta kedua API sudah live di Azure Functions; dan model
 champion dipilih lewat expanding-window cross validation tanpa kebocoran data
@@ -285,7 +288,7 @@ nilai perkiraan, sesuai kebijakan non-imputasi.
 |---|---|---|
 | Pipeline Silver | `scripts/run_silver_pipeline.py` | Build Silver dari Bronze |
 | Pipeline Gold | `scripts/run_gold_pipeline.py` | Build Gold dan validasi |
-| Validator Gold | `scripts/validate_gold.py` | 130 aturan kualitas |
+| Validator Gold | `scripts/validate_gold.py` | 132 aturan kualitas |
 | API Gold | `scripts/gold_api.py` | 13 rute data read-only |
 | API Prediksi | `prediction_api/` | Health, prediksi, monitoring, siklus retraining |
 | Dashboard publik | `frontend-public/` | Empat tab, dibangun dengan Vite |
@@ -307,20 +310,20 @@ pytest -q
 ## C.1 Daftar Koreksi Angka di PDF
 
 Angka-angka berikut masih memakai data build lama. Semuanya sudah
-diverifikasi ulang terhadap artefak repo per 6 Desember 2026.
+diverifikasi ulang terhadap artefak repo per 7 Desember 2026.
 
 | Perbaiki | Menjadi | Alasan |
 |---|---|---|
-| 128 aturan validasi kontrak (muncul 4 kali) | 130 aturan | Validator sekarang punya 130 aturan setelah penambahan `T-SPL-19` dan `T-SPL-20` |
-| 128 pengujian | 130 pengujian | Sama |
-| 124 PASS | 126 PASS | `gold_validation.json` terbaru: 130 total, 126 PASS, 4 WARNING, 0 FAIL |
-| status 124 PASS / 4 WARNING / 0 FAIL (muncul 2 kali) | 126 PASS / 4 WARNING / 0 FAIL | Sama |
-| pada 1 Desember 2026 | pada 6 Desember 2026 | Build Gold terakhir tanggal 6 Desember 2026 |
-| seluruh 14 dari 14 rute | 13 dari 13 rute | `scripts/gold_api.py` menyajikan 13 rute; daftar lama menyebut 14 |
+| 128 aturan validasi kontrak (muncul 4 kali) | 132 aturan | Validator sekarang punya 132 aturan setelah penambahan `T-SPL-19`, `T-SPL-20`, `T-GEO-D1f-keybasis`, dan `T-GEO-D1f-district_covered` |
+| 128 pengujian | 132 pengujian | Sama |
+| 124 PASS | 132 PASS | `gold_validation.json` terbaru: 132 total, 132 PASS, 0 WARNING, 0 FAIL |
+| status 124 PASS / 4 WARNING / 0 FAIL (muncul 2 kali) | 132 PASS / 0 WARNING / 0 FAIL | Sama; keempat keputusan tata kelola (D1-f, D2, D3/D3-g, D4) sudah ditandatangani manusia pada 7 Desember 2026 |
+| pada 1 Desember 2026 | pada 7 Desember 2026 | Build Gold terakhir tanggal 7 Desember 2026 |
 | 4 endpoint terverifikasi (GET /health, POST /forecast/predict, GET /forecast/model-info, GET /forecast/monitoring) | 5 endpoint, tambahkan GET /forecast/retraining-cycles | `prediction_api/app.py` baris 61-78 punya lima endpoint |
 | lima modul antarmuka (Overview, Market, Policy, Supply, Predict) - muncul 3 kali | Varian yang disajikan di cloud (`frontend-public/`) punya empat tab: Ringkasan, Harga & Perkiraan, Kondisi Daerah, Cari Perumahan. Varian pengembangan `frontend/` tetap punya lima modul | Yang live di Azure adalah `frontend-public/`; lihat `scripts/deploy_function_app.py` baris 132 |
 | 45 dari 45 pengujian otomatis (termasuk 18/18 uji integrasi Prediction API dan 5/5 uji adaptor Azure Functions) | 69 dari 69 pengujian otomatis untuk seluruh repo, dengan 23 di antaranya untuk Prediction API dan adaptor Azure Functions (18 uji integrasi + 5 uji adaptor) | Suite pytest sekarang 69 passed; jalur Prediction API 23 passed |
 | 13 kelompok pengecualian wilayah | 13 baris pengecualian wilayah | `gold_geography_exceptions` berisi 13 baris dengan 7 jenis pengecualian; sebutan "kelompok" tidak tepat |
+| "Empat keputusan governance masih provisional" / "menunggu tanda tangan manusia" (beberapa kemunculan) | Keputusan tata kelola D1-f, D2, D3/D3-g, dan D4 sudah disetujui manusia pada 7 Desember 2026 | Status keputusan di `docs/gold_decision_freeze.md` dan `docs/gold_open_decisions.md`; kolom `decision_status` pada tabel Gold kini `approved_contract_*` |
 
 Satu koreksi tambahan di bagian 4.4.3.1:
 

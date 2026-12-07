@@ -44,7 +44,7 @@ dilihat utuh, jadi dikode sebagai gambar, bukan tabel.
 | 06 | Sumber data 3 lembaga | A1 | 0,75 |
 | 07 | Silver — 18 tabel + CACM | A1 | 1,0 |
 | 08 | Gold — 10 tabel + status keputusan | A1 | 1,0 |
-| 09 | Validasi 130 uji + idempotensi | A1 | 1,0 |
+| 09 | Validasi 132 uji + idempotensi | A1 | 1,0 |
 | 10 | Azure — yang terbukti & yang belum | A1 | 1,0 |
 | 11 | Handoff + 2 API | A1 | 0,5 |
 | 12 | Dashboard live (4 tab) | A2 | 1,5 |
@@ -64,7 +64,7 @@ python3 scripts/render_deck_tim_png.py
 
 # 3. Verifikasi ulang semua angka
 PYTHONPATH=. python3 -m pytest tests/ -q     # 45 passed
-python3 scripts/validate_gold.py            # 126 PASS / 4 WARNING / 0 FAIL
+python3 scripts/validate_gold.py            # 132 PASS / 0 WARNING / 0 FAIL
 ```
 
 > `scripts/render_deck_tim_png.py` mencetak `[WARN]` kalau konten suatu slide menabrak footer.
@@ -91,10 +91,12 @@ Buka `http://127.0.0.1:5173/`.
 ## Ringkasan bukti
 
 - **348.117 baris** Silver di 18 tabel Delta · **49.394 baris** Gold di 10 tabel Parquet (4,9 MB)
-- **130 uji kontrak: 126 PASS / 4 WARNING / 0 FAIL** — 4 warning persis = 4 keputusan manusia
-  (D1-f, D2, D3/D3-g, D4)
+- **132 uji kontrak: 132 PASS / 0 WARNING / 0 FAIL** — 4 keputusan manusia (D1-f, D2, D3/D3-g, D4)
+  sudah ditandatangani 7 Desember 2026, validator hijau penuh
 - **69 pytest passed** (131,6 detik), CI gate otomatis di setiap push/PR ke `main`
-- **Azure live**: 5 resource Succeeded, 23 pipeline run, 8 sesi Spark, `PL_PROBE` Succeeded 4× berturut
+- **Azure live**: 5 resource Succeeded, 89 pipeline run, 8 sesi Spark, `PL_PROBE` Succeeded 4× berturut
+- **Pipeline harian otomatis aktif** — `TR_Daily_Refresh` (02:00 WIB) `runtimeState: Started`;
+  run `01ce9e44-bd84-45cf-86db-82a20dce6ac2` `PL_EndToEnd` **Succeeded** via `ScheduleTrigger` (7 Des 2026)
 - **Pipeline Azure sudah jalan (5 Desember 2026)** — Bronze, gate checksum, dan Silver `Succeeded` pada run
   `7cf2ff46-f07f-11f1-a1b7-105107154b0e`; Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e`
 - **Isi ADLS sekarang**: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11, audit 23
@@ -105,7 +107,9 @@ Buka `http://127.0.0.1:5173/`.
 Tiga hal ini **sengaja ditampilkan terbuka** di deck (slide 10, 14, 16) — lebih baik kami
 sebut sendiri soal kekurangan daripada ketahuan saat ditanya:
 
-1. Pipeline data di Azure sudah dieksekusi end-to-end sekali (5 Desember 2026), tapi trigger harian
-   masih `Stopped` demi menekan biaya credit subscription.
+1. Pipeline data di Azure sudah dieksekusi end-to-end **dan dijadwalkan rutin** — trigger harian
+   `TR_Daily_Refresh` aktif dan terbukti menjalankan `PL_EndToEnd` sampai `Succeeded` (7 Desember 2026).
+   Yang tersisa hanya menjaga pemakaian credit tetap wajar.
 2. h=1 model **kalah MAE** dari baseline naive — menang di RMSE.
-3. 4 keputusan governance **belum ditandatangani** → 4 WARNING permanen di validator.
+3. ~~4 keputusan governance belum ditandatangani~~ — **sudah ditutup 7 Desember 2026**,
+   validator 132 PASS / 0 WARNING / 0 FAIL.

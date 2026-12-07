@@ -12,6 +12,7 @@ dan menyimpan hasil terverifikasi ke `analysis/integration_3services_report.json
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -20,6 +21,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_REPORT = ROOT / "analysis" / "outputs" / "integration_3services_report.json"
+
+GOLD_PORT = int(os.environ.get("IHMI_GOLD_PORT", "8080"))
+PRED_PORT = int(os.environ.get("IHMI_PRED_PORT", "8081"))
+FRONT_PORT = int(os.environ.get("IHMI_FRONT_PORT", "5173"))
+
+GOLD_BASE = f"http://127.0.0.1:{GOLD_PORT}"
+PRED_BASE = f"http://127.0.0.1:{PRED_PORT}"
+FRONT_BASE = f"http://127.0.0.1:{FRONT_PORT}"
 
 
 def wait_for_url(url: str, timeout_s: float = 25.0) -> bool:
@@ -51,34 +60,42 @@ def post_json(url: str, payload: dict) -> dict:
 
 
 def main() -> int:
+    npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
     gold_proc = subprocess.Popen(
-        [sys.executable, "scripts/gold_api.py", "--serve", "--port", "8080"],
+        [sys.executable, "scripts/gold_api.py", "--serve", "--port", str(GOLD_PORT)],
         cwd=str(ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
     pred_proc = subprocess.Popen(
-        [sys.executable, "-m", "prediction_api.app", "--host", "127.0.0.1", "--port", "8081"],
+        [sys.executable, "-m", "prediction_api.app", "--host", "127.0.0.1", "--port", str(PRED_PORT)],
         cwd=str(ROOT),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
+    vite_env = {
+        **os.environ,
+        "VITE_PORT": str(FRONT_PORT),
+        "VITE_GOLD_API": GOLD_BASE,
+        "VITE_PREDICT_API": PRED_BASE,
+    }
     vite_proc = subprocess.Popen(
-        ["npm.cmd", "run", "dev", "--", "--host", "127.0.0.1", "--port", "5173"],
+        [npm_cmd, "run", "dev", "--", "--host", "127.0.0.1", "--port", str(FRONT_PORT)],
         cwd=str(ROOT / "frontend"),
+        env=vite_env,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
 
     try:
-        assert wait_for_url("http://127.0.0.1:8080/health", 20), "Gold API (:8080) gagal start"
-        assert wait_for_url("http://127.0.0.1:8081/health", 25), "Prediction API (:8081) gagal start"
-        assert wait_for_url("http://127.0.0.1:5173/", 25), "Vite Frontend (:5173) gagal start"
-        print("[OK] Ketiga layanan aktif bersamaan (:8080, :8081, :5173)")
+        assert wait_for_url(f"{GOLD_BASE}/health", 20), f"Gold API (:{GOLD_PORT}) gagal start"
+        assert wait_for_url(f"{PRED_BASE}/health", 25), f"Prediction API (:{PRED_PORT}) gagal start"
+        assert wait_for_url(f"{FRONT_BASE}/", 25), f"Vite Frontend (:{FRONT_PORT}) gagal start"
+        print(f"[OK] Ketiga layanan aktif bersamaan (:{GOLD_PORT}, :{PRED_PORT}, :{FRONT_PORT})")
 
         # 1. Health kedua API melalui Vite proxy
-        gold_health = get_json("http://127.0.0.1:5173/api-gold/health")
-        pred_health = get_json("http://127.0.0.1:5173/api-predict/health")
+        gold_health = get_json(f"{FRONT_BASE}/api-gold/health")
+        pred_health = get_json(f"{FRONT_BASE}/api-predict/health")
         assert gold_health["status"] == "ok"
         assert pred_health["status"] == "ok"
         assert pred_health["models_loaded"] == {"h1": True, "h2": True, "h4": True}
@@ -92,7 +109,7 @@ def main() -> int:
         bandung_preds = []
         for h in (1, 2, 4):
             res = post_json(
-                "http://127.0.0.1:5173/api-predict/forecast/predict",
+                f"{FRONT_BASE}/api-predict/forecast/predict",
                 {"geography_code": "3273", "building_type": "TOTAL", "horizon": h},
             )
             bandung_preds.append(res)
@@ -104,7 +121,7 @@ def main() -> int:
 
         # 3. Cross-API consistency: Gold API Bandung 2026Q3 == Prediction API baseline_naive_index
         gold_bdg = get_json(
-            "http://127.0.0.1:5173/api-gold/price-index?area=BANDUNG&building_type=TOTAL&vintage=2026Q3&limit=50"
+            f"{FRONT_BASE}/api-gold/price-index?area=BANDUNG&building_type=TOTAL&vintage=2026Q3&limit=50"
         )
         gold_bdg_latest = next(r["index_value"] for r in gold_bdg["rows"] if r["period"] == "2026Q3")
         assert round(gold_bdg_latest, 2) == round(bandung_preds[0]["baseline_naive_index"], 2)
@@ -115,11 +132,11 @@ def main() -> int:
 
         # 4. Edge cases: Samarinda (6472) & Palembang (1671 - stale origin check)
         smr_h4 = post_json(
-            "http://127.0.0.1:5173/api-predict/forecast/predict",
+            f"{FRONT_BASE}/api-predict/forecast/predict",
             {"geography_code": "6472", "building_type": "TOTAL", "horizon": 4},
         )
         plb_h1 = post_json(
-            "http://127.0.0.1:5173/api-predict/forecast/predict",
+            f"{FRONT_BASE}/api-predict/forecast/predict",
             {"geography_code": "1671", "building_type": "TOTAL", "horizon": 1},
         )
         print(
@@ -132,8 +149,8 @@ def main() -> int:
         )
 
         # 5. Model Info & Monitoring via proxy
-        model_info = get_json("http://127.0.0.1:5173/api-predict/forecast/model-info")
-        monitoring = get_json("http://127.0.0.1:5173/api-predict/forecast/monitoring")
+        model_info = get_json(f"{FRONT_BASE}/api-predict/forecast/model-info")
+        monitoring = get_json(f"{FRONT_BASE}/api-predict/forecast/monitoring")
         assert set(model_info["models"].keys()) == {"1", "2", "4"}
         assert "actual_observations" in monitoring and "simulations_and_dry_runs" in monitoring
         drift_status = monitoring["actual_observations"]["feature_drift"]["overall_status"]
@@ -148,7 +165,7 @@ def main() -> int:
 
         report = {
             "status": "PASS",
-            "services_tested": ["gold_api:8080", "prediction_api:8081", "vite_frontend:5173"],
+            "services_tested": [f"gold_api:{GOLD_PORT}", f"prediction_api:{PRED_PORT}", f"vite_frontend:{FRONT_PORT}"],
             "gold_health": gold_health,
             "predict_health": pred_health,
             "bandung_forecasts": bandung_preds,

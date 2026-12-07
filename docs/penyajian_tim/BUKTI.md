@@ -10,7 +10,7 @@
 ```bash
 # Bukti lokal — tanpa biaya, tanpa internet
 PYTHONPATH=. python3 -m pytest tests/ -q      # 45 passed (131,6 detik)
-python3 scripts/validate_gold.py             # 126 PASS / 4 WARNING / 0 FAIL
+python3 scripts/validate_gold.py             # 132 PASS / 0 WARNING / 0 FAIL
 python3 scripts/gold_api.py --selftest       # 14/14 OK
 
 # Bukti cloud — read-only control plane, TIDAK menyalakan Spark, TIDAK membakar credit
@@ -41,7 +41,7 @@ Snapshot bukti cloud: `data/audit/cloud/azure_evidence_20261201.json` (91 KB).
 | Tabel Gold | 10 | idem |
 | Ukuran Gold | 4,9 MB | idem |
 | Lama build Gold | 51,85 detik | idem → `duration_seconds` |
-| Uji kontrak Gold | 130 (126 PASS / 4 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
+| Uji kontrak Gold | 132 (132 PASS / 0 WARNING / 0 FAIL) | `data/audit/gold/gold_validation.json` |
 | Fungsi uji pytest | 45 passed | `PYTHONPATH=. pytest tests/ -q` |
 | Gold API | 13 rute, health ok | `scripts/gold_api.py` |
 | Resource Azure | 5 | `az resource list` |
@@ -100,15 +100,15 @@ Sumber: `data/audit/gold/gold_build_audit.json`.
 
 | Tabel Gold | Baris | Kolom | Status keputusan |
 |---|---:|---:|---|
-| dim_geo | 3.235 | 21 | `provisional_pending_D1f` |
-| dim_wilayah_successor | 32 | 16 | `provisional_pending_D1` |
-| dim_period | 117 | 12 | `provisional_pending_D1` |
+| dim_geo | 3.235 | 21 | `approved_contract_D1f` |
+| dim_wilayah_successor | 32 | 16 | `approved_contract_D1` |
+| dim_period | 117 | 12 | `approved_contract_D1` |
 | gold_price_index | 2.680 | — | approved A |
-| gold_price_growth | 4.864 | — | `provisional_pending_D4` |
-| gold_housing_backlog | 2.212 | — | `provisional_pending_D2` |
+| gold_price_growth | 4.864 | — | `approved_contract_D4` |
+| gold_housing_backlog | 2.212 | — | `approved_contract_D2` |
 | gold_housing_condition | 1.148 | — | approved D |
 | gold_socioeconomic | 623 | — | approved E |
-| gold_supply_project_latest | 34.470 | 34 | `provisional_pending_D3` |
+| gold_supply_project_latest | 34.470 | 34 | `approved_contract_D3_D3g` |
 | gold_geography_exceptions | 13 | — | karantina |
 | **Total** | **49.394** | | |
 
@@ -117,18 +117,21 @@ Sumber: `data/audit/gold/gold_build_audit.json`.
 
 ---
 
-## 4. Empat WARNING validator (slide 9)
+## 4. Empat keputusan governance — sudah ditandatangani (slide 9)
 
-`data/audit/gold/gold_validation.json` → `results[]` dengan `status = WARNING`.
+Keputusan D1-f, D2, D3/D3-g, dan D4 disetujui manusia pada 2026-12-07. Setelah
+disetujui, keempatnya naik ke `approved_contract_*` pada kolom `decision_status`
+setiap tabel Gold, dan validator kini **132 PASS / 0 WARNING / 0 SKIPPED / 0 FAIL**.
 
-| ID | Isu | Efek ke data |
-|---|---|---|
-| D1-f | Primary key final `dim_geo` | tidak mengubah data |
-| D2 | Kontrak backlog: `geography_status`, `coverage_denominator`, `coverage_note` | tidak mengubah data |
-| D3 / D3-g | Tabel proyek supply + kosakata `metric_basis` | tidak mengubah data |
-| D4 | Aturan anomali rebase 2002–2018 | 16 baris Samarinda, `is_forecasting_eligible=False` |
+| ID | Isu | Keputusan manusia | Efek ke data |
+|---|---|---|---|
+| D1-f | Primary key final `dim_geo` | disetujui — `geo_key` surrogate per `key_basis` | 3.235/3.235 unik, 0 NULL |
+| D2 | Kontrak backlog: `geography_status`, `coverage_denominator`, `coverage_note` | disetujui | tidak mengubah data |
+| D3 / D3-g | Tabel proyek supply + kosakata `metric_basis` | disetujui | `latest_recorded_state_not_stock` |
+| D4 | Aturan anomali rebase 2002–2018 | disetujui | 16 baris Samarinda, `is_forecasting_eligible=False` |
 
-Semua other 124 uji **PASS**, 0 FAIL, 0 SKIPPED.
+Tertutup: 16 butir checklist P1–P16 di `docs/gold_human_decision_review.md` sudah
+dicentang semua. Cross-document consistency check: **23/23 PASS**.
 
 ### Idempotensi
 
@@ -194,8 +197,19 @@ Bukti itu bukan klaim: status di atas dibaca per activity dari
 `az datafactory activity-run query-by-pipeline-run`, jumlah blob dibaca ulang dari
 ADLS, dan semuanya tersimpan di `data/audit/cloud/azure_evidence_20261205.json`.
 
-Trigger `TR_Daily_Refresh` dijadwalkan 02:00 WIB (= 19:00Z) dan dalam keadaan **Stopped**;
-jadwal tetap tersimpan di ARM, bisa di-start ulang dengan satu perintah.
+Trigger `TR_Daily_Refresh` dijadwalkan 02:00 WIB (`SE Asia Standard Time`) dan sekarang
+berada dalam keadaan **Started** — pipeline harian berjalan otomatis.
+
+Verifikasi otomatis (2026-12-07): trigger jadwal dengan `startTime` di masa depan
+menjalankan `PL_EndToEnd` penuh dan **Succeeded** dengan
+`invokedBy.invokedByType = ScheduleTrigger`:
+
+| Run id | Pipeline | Pemicu | Status | Aktivitas |
+|---|---|---|---|---|
+| `01ce9e44-bd84-45cf-86db-82a20dce6ac2` | `PL_EndToEnd` | `ScheduleTrigger` | **Succeeded** | Download_All_Sources → Verify_Checksum → Build_Silver → Build_Gold, semua Succeeded |
+
+Repo bundle di ADLS (`metadata/repo/projectcloud.tar.gz`) sudah memuat versi `scripts/_gold_build.py`
+terbaru, jadi pipeline harian memakai kode Gold yang sama dengan repo lokal.
 
 ---
 
@@ -335,7 +349,7 @@ Regenerasi: `python3 scripts/shoot_dashboard.py`.
 | 2 | Gold API & Prediction API → Azure Functions | sudah live di `func-ihmi` (https://func-ihmi.azurewebsites.net/) | satu origin bersama dashboard, tanpa CORS |
 | 3 | Dashboard → Azure Static Web Apps | tidak dipakai — dashboard dilayani Function App yang sama | hemat biaya, satu origin |
 | 4 | Baseline regresi backlog | 16/17 (1 FAIL) | perbarui baseline pasca-CACM |
-| 5 | 4 keputusan governance | provisional → 4 WARNING | tanda tangan manusia, lalu `run_gold_pipeline.py --force` |
+| 5 | 4 keputusan governance | **selesai** — disetujui manusia 2026-12-07, validator 132 PASS / 0 WARNING | — |
 | 6 | `province_code` Kepulauan Riau di `gold_supply_project_latest` | 461 baris masih `'14'` | sudah dimitigasi di dashboard (join `regency_code → dim_geo.province_code`, 38/38 provinsi akurat); perbaiki di build Gold |
 | 7 | `data/processed/` | container `processed` sudah ada (33 blob), 2 skrip parsing belum jadi langkah Silver | jadikan langkah Silver tersendiri, atau upload dari mesin lokal tiap run |
 | 8 | Versioning blob di akun HNS | `FeatureNotSupportedForAccount` | mitigasi belum dicari |

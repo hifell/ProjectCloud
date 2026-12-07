@@ -23,14 +23,14 @@ Data Engineering & Cloud Engineer · Housing Market Intelligence · 1 Desember 2
 | 03 | Alur 12 tahap | Peta kerja, Bronze sampai CI/CD |
 | 04 | Silver | 18 tabel, 348.117 baris, rekonsiliasi geografi CACM |
 | 05 | Gold | 10 tabel, 49.394 baris, status keputusan tiap tabel |
-| 06 | Validasi kontrak | 128 uji: 124 PASS / 4 WARNING / 0 FAIL |
+| 06 | Validasi kontrak | 132 uji: 132 PASS / 0 WARNING / 0 FAIL |
 | 07 | Idempotensi | 3 run berurutan, jejak audit |
 | 08 | Azure live | 5 resource, 23 pipeline run |
 | 08b | Container ADLS kosong | Snapshot lama: kenapa bronze kosong pada 1 Desember 2026, sebelum pipeline berhasil |
 | 09 | Jebakan teknis | 8 jebakan cloud + perbaikannya |
 | 10 | Efisiensi biaya | Bukti diambil tanpa menyalakan Spark |
 | 11 | Serah terima | Handoff ke Anggota 2 & 3 |
-| 12 | Ringkasan | Yang terbukti vs yang menunggu tanda tangan |
+| 12 | Ringkasan | Yang terbukti vs yang masih terbuka |
 
 ## Regenerasi
 
@@ -46,8 +46,8 @@ python3 scripts/preview_penyajian.py        # cek responsif + overflow, output k
 ## Ringkasan bukti
 
 - **348.117 baris** Silver di 18 tabel Delta · **49.394 baris** Gold di 10 tabel Parquet
-- **128 uji kontrak: 124 PASS / 4 WARNING / 0 FAIL** — 4 warning persis = 4 keputusan manusia yang belum ditandatangani (D1-f, D2, D3/D3-g, D4)
-- **45 pytest passed**, CI gate otomatis di setiap push/PR ke `main`
+- **132 uji kontrak: 132 PASS / 0 WARNING / 0 FAIL** — 4 keputusan tata kelola (D1-f, D2, D3/D3-g, D4) sudah ditandatangani manusia pada 7 Desember 2026
+- **69 pytest passed**, CI gate otomatis di setiap push/PR ke `main`
 - **Azure live**: 5 resource Succeeded, 23 pipeline run, 8 sesi Spark, `PL_PROBE` Succeeded 4× berturut-turut
 - **Pipeline Azure sudah jalan (5 Desember 2026)** — Bronze, gate checksum, dan Silver `Succeeded` pada run `7cf2ff46-f07f-11f1-a1b7-105107154b0e`; Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e`
 - **Isi ADLS sekarang**: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11, audit 23

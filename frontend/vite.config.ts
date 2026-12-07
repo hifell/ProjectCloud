@@ -16,15 +16,15 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    port: Number(process.env.VITE_PORT ?? 5173),
     proxy: {
       '/api-gold': {
-        target: 'http://127.0.0.1:8080',
+        target: process.env.VITE_GOLD_API ?? 'http://127.0.0.1:8080',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api-gold/, ''),
       },
       '/api-predict': {
-        target: 'http://127.0.0.1:8081',
+        target: process.env.VITE_PREDICT_API ?? 'http://127.0.0.1:8081',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api-predict/, ''),
       },

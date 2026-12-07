@@ -83,21 +83,24 @@ Silver yang **reproducible**: run berikutnya dari sumber yang sama menghasilkan 
 
 ## B. Kualitas Data
 
-### B1. "Apa 4 WARNING itu? Kenapa tidak diperbaiki saja?"
+### B1. "Kenapa validator Anda 100% hijau? Apa tidak ada yang ditutup-tutupi?"
 
-Empat warning = empat keputusan **domain** yang belum ditandatangani manusia:
+Empat keputusan **domain** yang dulu menghambat sudah **ditandatangani manusia** pada
+7 Desember 2026, lalu masuk ke kode dan Gold dibangun ulang:
 
-| ID | Isu | Kenapa butuh manusia |
-|---|---|---|
-| **D1-f** | Primary key final `dim_geo` | Butuh disepakati mana yang jadi surrogate key resmi — menyangkut 91 grup duplikat yang sengaja dihindari |
-| **D2** | Kontrak backlog: `geography_status`, `coverage_denominator`, `coverage_note` | Definisi cakupan backlog 1 (496/514) dan makna NULL perlu disepakati antar anggota |
-| **D3 / D3-g** | Tabel proyek supply + kosakata `metric_basis` | Penamaan metrik Tapera bersifat domain |
-| **D4** | Aturan anomali rebase 2002–2018 | Memengaruhi 16 baris Samarinda yang dikeluarkan dari `is_forecasting_eligible` |
+| ID | Isu | Keputusan manusia | Efek ke data |
+|---|---|---|---|
+| **D1-f** | Primary key final `dim_geo` | disetujui — `geo_key` surrogate per `key_basis` | 3.235/3.235 unik, 0 NULL |
+| **D2** | Kontrak backlog: `geography_status`, `coverage_denominator`, `coverage_note` | disetujui | tidak mengubah data |
+| **D3 / D3-g** | Tabel proyek supply + kosakata `metric_basis` | disetujui | `latest_recorded_state_not_stock` |
+| **D4** | Aturan anomali rebase 2002–2018 | disetujui | 16 baris Samarinda dikeluarkan dari `is_forecasting_eligible` |
 
-**Yang penting:** 4 warning ini **tidak mengubah data**. Semuanya_column `decision_status` dan flag
-kelayakan. Kalau dipaksa hijau, informasinya hilang — maka lebih baikditandai eksplisit.
+Validator sekarang **132 PASS / 0 WARNING / 0 SKIPPED / 0 FAIL**, dan setiap tabel Gold tetap
+mencantumkan status keputusannya sendiri di kolom `decision_status` — jadi statusnya terbaca
+langsung dari data, bukan dari klaim.
 
-**Fix-nya mekanis setelah ditutup:** ubah `scripts/_gold_build.py` → `run_gold_pipeline.py --force`.
+Semua 16 butir checklist (P1–P16) di `docs/gold_human_decision_review.md` dicentang, dan
+cross-document consistency check lulus 23/23.
 **Silver tidak perlu dibangun ulang.**
 
 ---
@@ -314,34 +317,37 @@ begitu data observasi asli cukup panjang.
 
 ### E1. "Pipeline-nya sudah jalan di Azure belum?"
 
-**Sudah, sekali jalan penuh pada 5 Desember 2026.** Yang **terbukti**:
+**Sudah, dan sekarang jalan rutin tiap hari.** Yang **terbukti**:
 - 5 resource Azure `Succeeded` (ADLS Gen2, Synapse workspace, Spark pool, Key Vault, ADF factory).
 - ADF **proven jalan**: `PL_PROBE` Succeeded **4× berturut-turut** setelah perbaikan ARM.
-- 23 pipeline run smoke/probe, 8 sesi Spark terbentuk, 4 notebook ter-deploy.
-- 4 linked service, 3 dataset, 5 pipeline, 2 trigger ter-deploy.
+- 89 pipeline run, 8 sesi Spark terbentuk, 4 notebook ter-deploy.
+- 4 linked service, 3 dataset, 5 pipeline, trigger harian ter-deploy.
 - Pipeline data proyek: run `7cf2ff46-f07f-11f1-a1b7-105107154b0e` menjalankan
   `Download_All_Sources`, `Verify_Checksum`, dan `Build_Silver` sampai `Succeeded`; run
   `9e62b730-f083-11f1-9c7c-105107154b0e` (`PL_GoldOnly`) menjalankan `Build_Gold` sampai `Succeeded`.
+- **Jadwal otomatis terverifikasi** (7 Desember 2026): run `01ce9e44-bd84-45cf-86db-82a20dce6ac2`
+  `PL_EndToEnd` **Succeeded** dengan `invokedBy.invokedByType = ScheduleTrigger`; keempat activity
+  (Download_All_Sources → Verify_Checksum → Build_Silver → Build_Gold) `Succeeded`.
 - Isi ADLS sekarang: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11, audit 23.
 
 **Bukti apa yang memastikan ini jalan, bukan cuma artefak ter-deploy?**
 1. Status activity per run, bukan cuma status pipeline.
 2. Jumlah blob per container yang dibaca ulang dari ADLS.
-3. Snapshot yang bisa diaudit: `data/audit/cloud/azure_evidence_20261205.json`.
+3. Field `invokedBy` pada run — menyatakan pemicunya `ScheduleTrigger`, bukan klik manual.
+4. Snapshot yang bisa diaudit: `data/audit/cloud/azure_evidence_20261205.json`.
 
-Yang **belum**: menjalankannya **rutin tiap hari** — trigger `TR_Daily_Refresh` sengaja
-`Stopped` demi menekan biaya credit subscription.
+Biaya tetap dijaga: trigger jalan **sekali per hari**, bukan loop.
 
 ---
 
 ### E2. "Kenapa tidak menjalankan pipeline di Azure tiap hari saja, biar lebih otomatis?"
 
-Sekarang pipeline **sudah** dijalankan di Azure (5 Desember 2026). Yang belum dijadwalkan
-rutin karena alasan biaya:
-- Satu run Silver + Gold butuh **Spark 3 node Small 30–60 menit**. Kalau jalan tiap hari, itu biaya
-  creditsubscription rutin untuk data yang sumbernya sendiri hanya berubah berkali-kali dalam setahun.
-- **Trigger harian sengaja di-stop** supaya tidak ada penalti diam-diam. Jadwal 02:00 WIB tetap
-  tersimpan di ARM — bisa di-start ulang dengan **satu perintah** kapan pun.
+Sekarang pipeline **sudah** dijalankan di Azure **dan dijadwalkan rutin** — trigger harian
+`TR_Daily_Refresh` (02:00 WIB) berstatus `Started` dan sudah terbukti menjalankan `PL_EndToEnd`
+penuh sampai `Succeeded` (7 Desember 2026). Yang kami Societieskan:
+- Satu run Silver + Gold butuh **Spark 3 node Small 30–60 menit**, jadi dijadwalkan **sekali per
+  hari** pada jam的属性 paling sepi, bukan loop.
+- Trigger **tidak pernah** dijalankan dua kali/day dan tidak pernah jalan otomatis tanpa izin.
 - Semua pipeline data juga sudah terverifikasi di lokal dengan hasil identik, jadi
   menjalankan dua kali tidak menambah bukti.
 
@@ -398,12 +404,13 @@ supaya ADF tetap sinkron dengan pipeline lokal, dan masalahnya tidak muncul lagi
 
 Lima, diurutkan dari yang paling mengganggu:
 
-1. **Pipeline data sudah dieksekusi di Azure, tapi belum jadwal rutin.** Sekali jalan penuh pada
-   5 Desember 2026 (Bronze → checksum → Silver → Gold `Succeeded`). Yang belum adalah berjalan tiap
-   hari: trigger harian masih `Stopped` demi menekan biaya credit subscription, dan perbandingan
-   fingerprint hasil cloud dengan lokal belum dilakukan.
-2. **Empat keputusan governance belum ditandatangani** → 4 WARNING permanen di validator.
-3. **Baseline regresi backlog usang** (16/17) → perlu diperbarui pasca-CACM.
+1. **Perbandingan fingerprint hasil cloud dengan lokal belum dilakukan.** Pipeline sendiri sudah
+   jalan otomatis tiap hari (trigger harian `Started`, run `PL_EndToEnd` `Succeeded` via
+   `ScheduleTrigger`, 7 Desember 2026) — yang belum adalah mencocokkan isi tabel Gold di ADLS
+   dengan Gold lokal.
+2. **Baseline regresi backlog usang** (16/17) → perlu diperbarui pasca-CACM.
+3. ~~**Empat keputusan governance belum ditandatangani**~~ → **sudah ditutup 7 Desember 2026**,
+   validator 132 PASS / 0 WARNING / 0 FAIL.
 4. **Cakupan harga cuma 17 kota.** Backlog dan supply 38 provinsi, harga tidak. Analisis harga
    tidak bisa diperluas tanpa sumber baru.
 5. ~~**`461` proyek Kepulauan Riau masih `province_code='14'`.**~~ **Sudah diperbaiki (6 Desember
@@ -421,7 +428,7 @@ Lima, diurutkan dari yang paling mengganggu:
   bertingkat + karantina — ini yang paling mahal dan paling reusable.
 - **Pemisahan semantik yang tegas** (indeks vs satuan, status proyek vs stok, backlog 1 vs 2,
   NULL vs 0) — yang membuat data aman dipakai tanpa perlu orang yang tahu konteksnya.
-- **Bukti, bukan klaim**: 130 uji kontrak, 69 pytest, 3 run idempotensi, 28 pemeriksaan live ALL PASS.
+- **Bukti, bukan klaim**: 132 uji kontrak, 69 pytest, 3 run idempotensi, 28 pemeriksaan live ALL PASS.
 
 ---
 
@@ -429,14 +436,13 @@ Lima, diurutkan dari yang paling mengganggu:
 
 Urutan bynilai:
 
-1. **Tutup 4 keputusan governance (D1-f, D2, D3/D3-g, D4)** — ini memblokir 4 WARNING permanen
-   dan hanya butuh tanda tangan manusia, bukan coding. Estimasi: 2 jam kerja.
-2. **Bandingkan fingerprint hasil cloud dengan lokal** — pipeline sudah jalan di Azure ADLS, tapi
-   perbandingan isi tabel Gold cloud vs lokal belum dilakukan. Estimasi: 1 hari.
-3. **Perbarui baseline regresi pasca-CACM** → 17/17. Estimasi: 1 jam.
-4. **Perbaiki `province_code` Kepulauan Riau di build Gold** → 461 baris. Estimasi: 2 jam.
-5. **Perbarui pipeline harian** — trigger sudah tersimpan di ARM, tapi masih `Stopped` demi menekan
-   biaya credit. Estimasi: 1 jam, plus biaya Spark runtime saat dijalankan.
+1. **Bandingkan fingerprint hasil cloud dengan lokal** — pipeline sudah jalan otomatis di Azure ADLS,
+   tapi perbandingan isi tabel Gold cloud vs lokal belum dilakukan. Estimasi: 1 hari.
+2. **Perbarui baseline regresi pasca-CACM** → 17/17. Estimasi: 1 jam.
+3. **Otomatiskan pembaruan baseline regresi** saat pipeline harian selesai, supaya tidak basi lagi.
+   Estimasi: 1 jam.
+4. **Audit coverage fingerprint cloud vs lokal** per tabel Gold (bukan hanya file sha256). Estimasi: 2 jam.
+5. ~~**Tutup 4 keputusan governance**~~ — **sudah selesai 7 Desember 2026**.
 
 Semua ada di daftar PR tim di `README.md` §2, sudah diprioritaskan.
 

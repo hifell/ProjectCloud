@@ -179,7 +179,7 @@ ul.clean li b{color:var(--tx)}
       <div class="step"><div class="n">03</div><div class="t">Silver</div><div class="d">8 langkah, 18 tabel Delta</div></div>
       <div class="step"><div class="n">04</div><div class="t">Remediasi Silver</div><div class="d">4 bug transformasi</div></div>
       <div class="step"><div class="n">05</div><div class="t">Desain &amp; freeze Gold</div><div class="d">kontrak ditulis dulu</div></div>
-      <div class="step"><div class="n">06</div><div class="t">Build &amp; validasi Gold</div><div class="d">10 tabel, 128 uji</div></div>
+      <div class="step"><div class="n">06</div><div class="t">Build &amp; validasi Gold</div><div class="d">10 tabel, 132 uji</div></div>
       <div class="step"><div class="n">07</div><div class="t">Bukti idempotensi</div><div class="d">3 run berurutan</div></div>
       <div class="step"><div class="n">08</div><div class="t">Pipeline lokal &amp; API</div><div class="d">5 tahap, 14 rute</div></div>
       <div class="step"><div class="n">09</div><div class="t">Serah terima</div><div class="d">2 dokumen handoff</div></div>
@@ -278,36 +278,37 @@ ul.clean li b{color:var(--tx)}
 <section class="slide compact" id="s6">
   <div class="pad">
     <div class="eyebrow">Validasi Kontrak</div>
-    <h2>128 uji: 124 PASS, 4 WARNING, 0 FAIL</h2>
+    <h2>132 uji: 132 PASS, 0 WARNING, 0 FAIL</h2>
     <div class="metrics m4" style="margin-top:18px">
-      <div class="card g-ok"><div class="num">124</div><div class="lbl">PASS</div><div class="src">gold_validation.json</div></div>
-      <div class="card g-warn"><div class="num">4</div><div class="lbl">WARNING</div><div class="src">gold_validation.json</div></div>
+      <div class="card g-ok"><div class="num">132</div><div class="lbl">PASS</div><div class="src">gold_validation.json</div></div>
+      <div class="card g-ok"><div class="num">0</div><div class="lbl">WARNING</div><div class="src">gold_validation.json</div></div>
       <div class="card"><div class="num">0</div><div class="lbl">FAIL</div><div class="src">gold_validation.json</div></div>
       <div class="card g-warn"><div class="num">16/17</div><div class="lbl">regresi backlog (re-run 1 Des) — 1 gagal karena baseline usang</div><div class="src">data/audit/backlog_regression_report.json</div></div>
     </div>
     <div class="grid2" style="margin-top:20px">
       <div>
-        <h3 style="margin-bottom:11px">Empat WARNING = empat keputusan manusia</h3>
+        <h3 style="margin-bottom:11px">Empat keputusan tata kelola: sudah ditutup</h3>
         <table>
           <thead><tr><th style="width:34%">ID</th><th>Isu</th><th style="width:22%">Efek ke data</th></tr></thead>
           <tbody>
-            <tr><td class="k">D1-f</td><td>Primary key final <span class="hl">dim_geo</span></td><td><span class="tag mut">tidak mengubah data</span></td></tr>
-            <tr><td class="k">D2</td><td>Kontrak backlog (geography_status, coverage)</td><td><span class="tag mut">tidak mengubah data</span></td></tr>
-            <tr><td class="k">D3 / D3-g</td><td>Tabel proyek supply + kosakata metric_basis</td><td><span class="tag mut">tidak mengubah data</span></td></tr>
-            <tr><td class="k">D4</td><td>Aturan anomali rebase 2002–2018</td><td><span class="tag warn">16 baris Samarinda, is_forecasting_eligible=False</span></td></tr>
+            <tr><td class="k">D1-f</td><td>Primary key final <span class="hl">dim_geo</span></td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
+            <tr><td class="k">D2</td><td>Kontrak backlog (geography_status, coverage)</td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
+            <tr><td class="k">D3 / D3-g</td><td>Tabel proyek supply + kosakata metric_basis</td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
+            <tr><td class="k">D4</td><td>Aturan anomali rebase 2002–2018</td><td><span class="tag ok">disetujui 7 Des 2026</span></td></tr>
           </tbody>
         </table>
       </div>
       <div style="display:flex;flex-direction:column;gap:13px">
-        <div class="note warn"><b>WARNING sengaja tidak dipaksa hijau.</b> Keputusan yang belum ditandatangani
-          ditandai eksplisit di kolom <span class="hl">decision_status</span>, bukan ditebak. Empat WARNING
-          persis mencerminkan keempat keputusan itu — tidak ada warning lain yang tersembunyi.</div>
-        <div class="note"><b>Kalau keputusan ditutup:</b> ubah <span class="hl">scripts/_gold_build.py</span>,
+        <div class="note"><b>WARNING tidak pernah dipaksa hijau.</b> Keputusan manusia ditandai eksplisit di
+          kolom <span class="hl">decision_status</span>, bukan ditebak. Setelah keempat keputusan ditutup
+          (7 Desember 2026) dan tabel dibangun ulang, validator berjalan <b>132 aturan: 132 PASS, 0 WARNING,
+          0 FAIL</b> — tidak ada warning lain yang tersembunyi.</div>
+        <div class="note"><b>Tindakan setelah keputusan ditutup:</b> ubah <span class="hl">scripts/_gold_build.py</span>,
           lalu <span class="hl">python3 scripts/run_gold_pipeline.py --force</span>. Silver tidak perlu dibangun ulang.</div>
         <div class="note warn"><b>Uji regresi backlog: 16/17, bukan kegagalan data.</b> Baseline pembanding dibuat
           sebelum remediasi CACM, sedangkan Silver dibangun ulang 30 November dengan registry CACM tertanam.
           7 tabel yang "berubah" memang berubah disengaja saat CACM. Tindakan: perbarui baseline pasca-CACM.</div>
-        <div class="card g-accent"><div class="num">45</div><div class="lbl">pytest passed — 3 menit 44 detik, exit code 0</div><div class="src">PYTHONPATH=. pytest tests/ -q</div></div>
+        <div class="card g-accent"><div class="num">69</div><div class="lbl">pytest passed — exit code 0</div><div class="src">PYTHONPATH=. pytest tests/ -q</div></div>
       </div>
     </div>
   </div>
@@ -584,29 +585,28 @@ ul.clean li b{color:var(--tx)}
 <section class="slide" id="s12">
   <div class="pad title-slide">
     <div class="eyebrow">Ringkasan</div>
-    <h1>Yang terbukti, dan apa yang menunggu tanda tangan</h1>
+    <h1>Yang terbukti, dan apa yang masih terbuka</h1>
     <div class="two-col" style="margin-top:28px;flex:0 0 auto;align-items:start">
       <div>
         <h3 style="margin-bottom:12px;color:var(--ok)">Terbukti</h3>
         <ul class="clean">
           <li><b>348.117 baris</b> Silver di 18 tabel Delta; <b>49.394 baris</b> Gold di 10 tabel Parquet</li>
-          <li><b>128 uji kontrak: 124 PASS / 4 WARNING / 0 FAIL</b> — 4 warning = 4 keputusan manusia, sisanya hijau</li>
+          <li><b>132 uji kontrak: 132 PASS / 0 WARNING / 0 FAIL</b> — 4 keputusan tata kelola ditutup 7 Des 2026</li>
           <li><b>Idempotensi:</b> run kedua identik, 33 checksum raw cocok, Silver 18/18 identik baseline</li>
-          <li><b>45 pytest passed</b>, CI gate otomatis pada setiap push/PR ke main</li>
+          <li><b>69 pytest passed</b>, CI gate otomatis pada setiap push/PR ke main</li>
           <li><b>Azure live:</b> 5 resource Succeeded, ADF proven jalan (PL_PROBE 4× Succeeded, 8 sesi Spark)</li>
         </ul>
       </div>
       <div>
-        <h3 style="margin-bottom:12px;color:var(--warn)">Menunggu keputusan manusia</h3>
+        <h3 style="margin-bottom:12px;color:var(--warn)">Yang masih terbuka</h3>
         <ul class="clean">
-          <li><b>D1-f</b> — primary key final <span class="hl">dim_geo</span> (grain terbukti-unik, 91 grup duplikat dihindari)</li>
-          <li><b>D2</b> — kontrak backlog: geography_status, coverage_denominator, coverage_note</li>
-          <li><b>D3 / D3-g</b> — tabel proyek supply + kosakata metric_basis</li>
-          <li><b>D4</b> — aturan anomali rebase 2002–2018 (16 baris Samarinda, <span class="hl">is_forecasting_eligible=False</span>)</li>
+          <li><b>D-14</b> — cakupan tabel event <span class="hl">gold_supply_project_event</span> (tabel event penuh + tabel bulanan untuk dashboard) masih PROPOSED</li>
+          <li><b>SUP-002 / SUP-003</b> — evaluasi sumber supply lanjutan masih OPEN</li>
+          <li><b>Retraining otomatis</b> — siklus walk-forward belum terjadwal;-auto-promosi tetap dimatikan, promosi model menunggu persetujuan manusia</li>
+          <li><b>Biaya cloud</b> — trigger harian ADF masih <span class="hl">Stopped</span> demi menekan biaya Spark</li>
         </ul>
-        <div class="note warn" style="margin-top:16px"><b>Setelah 4 keputusan ditutup:</b> ubah
-          <span class="hl">scripts/_gold_build.py</span> → <span class="hl">python3 scripts/run_gold_pipeline.py --force</span>.
-          Silver tidak perlu dibangun ulang.</div>
+        <div class="note" style="margin-top:16px"><b>D1-f, D2, D3/D3-g, D4 sudah ditutup 7 Desember 2026</b> dan
+          kontrak Gold dibekukan; yang tersisa hanya butir turunan di atas.</div>
       </div>
     </div>
     <p class="sub" style="margin-top:26px">Bukti lengkap: <span style="color:var(--accent)">docs/penyajian_anggota_1/</span>
