@@ -17,7 +17,7 @@ Platform intelijen pasar perumahan Indonesia berbasis **Medallion Architecture (
 
 | Anggota | Peran | Letak Folder / File Utama | Apa yang Sudah Dilakukan | Status Lokal | Status Azure Cloud |
 |---|---|---|---|---|---|
-| **Anggota 1** | Data Engineer & Cloud Engineer | `data/gold/`, `data/audit/`, `data/metadata/`, `scripts/`, `libs/`, `adf/`, `synapse/`, `config/`, `.github/workflows/ci.yml`, `docs/*.md` | Akuisisi reproducible 33 sumber (BI, BPS, Tapera), pipeline Raw→Silver→Gold (Parquet snappy), 10 tabel Gold tervalidasi (**124 PASS / 4 WARN / 0 FAIL**), kamus data, Gold API lokal (`scripts/gold_api.py`, 14 rute), CI/CD, dan provisioning Azure (`ADLS Gen2`, `Synapse`, `Spark Pool`, `Key Vault`, `ADF` di `France Central`). | **Selesai** | **Pipeline Terproven di Azure** *(Bronze→Silver→Gold `Succeeded` pada 5 Desember 2026; isi container: bronze 38, processed 33, metadata 13, silver 160, gold 11, audit 23 blob; dashboard + 2 API live di `func-ihmi`)* |
+| **Anggota 1** | Data Engineer & Cloud Engineer | `data/gold/`, `data/audit/`, `data/metadata/`, `scripts/`, `libs/`, `adf/`, `synapse/`, `config/`, `.github/workflows/ci.yml`, `docs/*.md` | Akuisisi reproducible 33 sumber (BI, BPS, Tapera), pipeline Raw→Silver→Gold (Parquet snappy), 10 tabel Gold tervalidasi (**132 PASS / 0 WARN / 0 FAIL**), kamus data, Gold API lokal (`scripts/gold_api.py`, 14 rute), CI/CD, dan provisioning Azure (`ADLS Gen2`, `Synapse`, `Spark Pool`, `Key Vault`, `ADF` di `France Central`). | **Selesai** | **Pipeline Terproven di Azure** *(Bronze→Silver→Gold `Succeeded` pada 5 Desember 2026; isi container: bronze 38, processed 33, metadata 13, silver 160, gold 11, audit 23 blob; dashboard + 2 API live di `func-ihmi`)* |
 | **Anggota 2** | Data Analyst & Frontend Developer | `analysis/`, `frontend/`, `docs/anggota_2/` | EDA 10 tabel Gold + uji anti-fanout (6/6 PASS), katalog 25 KPI & 4 kuadran kebijakan 38 provinsi, website dashboard interaktif 5 modul + modal Audit Governance (`React + TypeScript + Vite + Tailwind + Recharts`), integrasi live ke Gold API & Prediction API Anggota 3 (uji 3 layanan **ALL PASS**), diagram arsitektur end-to-end, serta konfigurasi `staticwebapp.config.json`. | **Selesai** | **Live** *(dashboard, Gold API, dan Prediction API satu origin di Azure Functions `func-ihmi`)* |
 | **Anggota 3** | Data Scientist & Backend/ML Engineer | `ml/`, `models/ihpr/`, `data/ml/`, `prediction_api/`, `azure_prediction_api/`, `tests/` | Dataset builder & feature engineering (8 fitur bersih, 17 kota BI), training & seleksi model *expanding-window CV* (champion `Ridge_a1` h=1, `Ridge_a10` h=2 & h=4), evaluasi vs Naive Persistence, deteksi drift & monitoring retraining, FastAPI `prediction_api/` (`:8081`), adapter Azure Functions Python v2 (`azure_prediction_api/`), retraining walk-forward multi-siklus (5 origin quarter 2024Q3–2025Q3, artefak parquet + ORC, tanpa auto-promosi), dan suite unit test (`tests/`). | **Selesai** | **Live** *(logika `prediction_api/` jalan in-process di Azure Functions `func-ihmi`, endpoint `/api-predict/*` sudah terverifikasi)* |
 
@@ -42,7 +42,7 @@ Visualisasi lengkap alur sistem dari akuisisi sumber data hingga lapisan layanan
 
 ### Prioritas 2 — URGENT (Kualitas Data & Governance)
 5. **[Anggota 1 — Bug QA Supply] ✅ SELESAI 2026-12-06.** 461 proyek Kepulauan Riau (`regency_code` `21xx`) kini punya `province_code = '21'`, bukan `'14'`. Akar masalahnya di pemetaan Tapera (`scripts/map_tapera_geography.py`: "KEPULAUAN RIAU" sebelumnya diarahkan ke "Riau"), dan Gold sekarang mengambil `province_code` dari `dim_geo` (pemetaan BPS resmi) alih-alih dari Silver. Validator baru `T-SPL-19_province_code_matches_geo` dan `T-SPL-20_kepulauan_riau_code` menjaga supaya tidak balik lagi.
-6. **[Tim / Owner — 4 Tanda Tangan Governance]** Empat keputusan masih berstatus `provisional` (penyebab 4 WARNING validator): **D1-f** (PK final `dim_geo`), **D2** (kontrak backlog), **D3/D3-g** (tabel proyek & kosakata `metric_basis` Tapera), dan **D4** (aturan anomali rebase 2002–2018 Samarinda).
+6. **[Tim / Owner — Tanda Tangan Governance] ✅ SELESAI 2026-12-07.** Empat keputusan sudah disetujui manusia: **D1-f** (PK final `dim_geo`), **D2** (kontrak backlog), **D3/D3-g** (tabel proyek & kosakata `metric_basis` Tapera), dan **D4** (aturan anomali rebase 2002–2018 Samarinda). Validator kini 132 aturan: 132 PASS, 0 WARNING, 0 FAIL. Butir turunan yang masih terbuka: D-14 dan SUP-002/SUP-003.
 
 ### Prioritas 3 — PR Lanjutan (MLOps & API Enhancement)
 7. **[Anggota 1 — API Enhancement]** Endpoint `/price-trend` pada `scripts/gold_api.py` belum memfilter parameter `vintage` (menggabungkan `2025Q3` & `2026Q3`), dan `/supply` dibatasi maks `limit=5000` untuk tabel 34.470 baris *(sudah dimitigasi di frontend, idealnya disempurnakan di Azure Functions Data)*.
@@ -58,7 +58,7 @@ Seluruh folder utama di root dipertahankan agar jalur import Python (`scripts/`,
 ProjectCloud/
 ├── data/                              # [Anggota 1 & 3] Seluruh lapisan data & artefak output
 │   ├── gold/parquet/                  #   10 tabel Gold siap pakai (Parquet snappy) — sumber utama dashboard
-│   ├── audit/                         #   Laporan validasi kontrak (124 PASS/4 WARN/0 FAIL), fingerprint, audit Silver/Gold
+│   ├── audit/                         #   Laporan validasi kontrak (132 PASS/0 WARN/0 FAIL), fingerprint, audit Silver/Gold
 │   ├── metadata/                      #   Source registry & checksum raw
 │   └── ml/                            #   [Anggota 3] Dataset fitur ML, model_metrics.json, drift/retraining report, grafik evaluasi
 │
@@ -146,7 +146,7 @@ Buka **`http://localhost:5173/`** di browser. Pastikan kedua badge status di poj
 # 1. Selftest Gold API (14/14 OK)
 python scripts/gold_api.py --selftest
 
-# 2. Validator kontrak Gold (124 PASS / 4 WARNING / 0 FAIL)
+# 2. Validator kontrak Gold (132 PASS / 0 WARNING / 0 FAIL)
 python scripts/validate_gold.py
 
 # 3. Uji live 3 layanan sekaligus (Gold :8080 + ML :8081 + Frontend :5173 -> ALL PASS)

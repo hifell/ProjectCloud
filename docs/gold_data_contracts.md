@@ -13,9 +13,10 @@ diimplementasikan.
 - **PROPOSED** — rekomendasi berbasis bukti, diajukan sebagai usulan; **belum** disetujui manusia.
 - **OPEN** — bukti belum cukup untuk memutuskan / menunggu persetujuan manusia.
 
-> **D1, D2, D3, D4 berstatus PROPOSED** — diajukan sebagai usulan, **belum** disetujui manusia.
-> Tidak ada satu pun yang boleh diperlakukan sebagai APPROVED; build Gold tidak boleh dimulai
-> sebelum persetujuan eksplisit. Sumber angka & status (kanonik): `/tmp/decision_freeze.md`,
+> **D1, D2, D3, D4 berstatus APPROVED (2026-12-07)** — sudah disetujui manusia setelah butir
+> P1–P16 diverifikasi terhadap artefak repo (`docs/gold_human_decision_review.md` §0).
+> Tabel Gold yang dibangun: 10 tabel Parquet, 49.394 baris; validator 132 PASS / 0 WARNING /
+> 0 FAIL. Sumber angka & status (kanonik): `/tmp/decision_freeze.md`,
 > `data/audit/gold_design/silver_schema_freeze.{md,json}`, `docs/silver_backlog_remediation_report.md`,
 > `docs/gold_open_decisions.md`.
 
@@ -42,8 +43,8 @@ Konvensi yang berlaku untuk **semua** tabel fact Gold:
 pecahan jadi `GABUNGAN 18 KOTA`), D-4 (`GABUNGAN 18 KOTA` non-geografis, `geography_code=NULL`),
 D-5 (`NASIONAL` → `'99'`), D-10 (BPS IHPP dikeluarkan dari Gold v1, 2026-11-17).
 Tidak ada keputusan Gold baru yang menunggu pada kontrak ini. Catatan: perlakuan
-`carried_forward` (417 baris) mengikuti D-11 — **PROPOSED** (pertahankan nilai + `qc_flag`,
-jangan di-exclude/imputasi).
+`carried_forward` (417 baris pada `gold_price_index`) mengikuti D-11 — **APPROVED** (2026-12-07):
+pertahankan nilai + `qc_flag`, jangan di-exclude/imputasi.
 
 **Purpose.** Indeks harga propertiprimer (IHPR Primer) Bank Indonesia sebagai seri triwulanan
 per wilayah, per tipe bangunan, per vintage publikasi — untuk dashboard harga dan perbandingan
@@ -81,7 +82,7 @@ regional.
 
 ## B. `gold_price_growth`
 
-**Status: PROPOSED** — D4 (anomali Samarinda 2022Q3) **belum** disetujui manusia; apply
+**Status: APPROVED (2026-12-07)** — D4 (anomali Samarinda 2022Q3) disetujui manusia; apply
 disdiajukan sebagai usulan. Resolusi Silver (D-1 `bulan` korup, D-2 label pecahan) sudah
 **APPROVED**.
 
@@ -107,10 +108,10 @@ Samarinda 2022Q3 ditandai eksplisit dan seri agregat terkontaminasi dikuarantin.
 
 | Kolom | Jenis | Isi | Alasan |
 |---|---|---|---|
-| `anomaly_flag` | string | `none` \| `anomaly_rebase_2002_2018` | **D4 (PROPOSED)**: anomali bi-processed saat rebase 2002=100 → 2018=100; ada di kedua vintage; **tidak ditandai Silver**, harus diambil dari `data/audit/silver_bi_validation.json`. Nama flag `anomaly_rebase_2002_2018` masih menunggu persetujuan manusia |
+| `anomaly_flag` | string | `none` \| `anomaly_rebase_2002_2018` | **D4 (APPROVED 2026-12-07)**: anomali bi-processed saat rebase 2002=100 → 2018=100; ada di kedua vintage; **tidak ditandai Silver**, harus diambil dari `data/audit/silver_bi_validation.json`. Nama flag `anomaly_rebase_2002_2018` disetujui manusia |
 | `anomaly_detail` | string | teksRingkas (published vs recomputed, selisih pp) | jejak audit |
 | `anomaly_severity` | string | `info` \| `warning` \| `error` | anomali Samarinda = `warning` (bukan `error`: data BI valid, hanya basisnya berbeda) |
-| `is_forecasting_eligible` | boolean | default `true`; `false` pada 16 baris anomali Samarinda | **D4 (PROPOSED)**: 16 baris (`qoq` 2022Q3 + `yoy` 2023Q2) dikecualikan dari fitur forecasting (input model/deret waktu); baris tetap ada di tabel dan tetap bisa ditampilkan sebagai nilai sumber |
+| `is_forecasting_eligible` | boolean | default `true`; `false` pada 16 baris anomali Samarinda | **D4 (APPROVED 2026-12-07)**: 16 baris (`qoq` 2022Q3 + `yoy` 2023Q2) dikecualikan dari fitur forecasting (input model/deret waktu); baris tetap ada di tabel dan tetap bisa ditampilkan sebagai nilai sumber |
 | `qc_flag` | string | dari Silver; pada 16 baris anomali → `anomaly_rebase_2002_2018` | flag tidak pernah dihapus Gold; anomali BI ditambahkan di atas flag Silver |
 | `series_type` | string | `city` \| `multi_city_aggregate` | — |
 | `is_excluded_aggregate_fragment` | boolean | true untuk `(TERMASUK JABODEBEK`, `DAN BANTEN)`, `GABUNGAN 16 KOTA` | **D-2**: label pecahan. Jika `true`, baris tetap ada (traceability) tetapi `join_eligible=false` dan tidak masuk agregat dashboard |
@@ -129,7 +130,7 @@ Samarinda 2022Q3 ditandai eksplisit dan seri agregat terkontaminasi dikuarantin.
 | SAMARINDA | TOTAL | 2022Q3 | 0,273399 | 0,029073 | 0,244325 |
 | SAMARINDA | TOTAL | 2022Q3 | 0,270000 | 0,028506 | 0,241494 |
 
-**Aturan D4 (PROPOSED — belum disetujui manusia).** Cakupan anomali = **16 baris**: 8 `qoq` pada
+**Aturan D4 (APPROVED 2026-12-07).** Cakupan anomali = **16 baris**: 8 `qoq` pada
 periode `2022Q3` + 8 `yoy` pada periode `2023Q2` (masing-masing 4 `building_type` × 2 `vintage`).
 
 **Flag ditentukan algoritma, bukan daftar hardcode:**
@@ -158,8 +159,8 @@ forecasting cukup di flag atau perlu tabel/kolom terpisah.
 
 ## C. `gold_housing_backlog`
 
-**Status: PROPOSED** — D2 (satu tabel fakta + `backlog_type` + kolom cakupan) dan D1 (master
-wilayah) **belum** disetujui manusia; keduanya diajukan sebagai usulan (D-6, D-7 **PROPOSED**).
+**Status: APPROVED (2026-12-07)** — D2 (satu tabel fakta + `backlog_type` + kolom cakupan) dan
+D1 (master wilayah) disetujui manusia (D-6, D-7 ikut APPROVED).
 Angka di bawah berasal dari Silver v3 (post-remediasi backlog 2026-11-18).
 
 **Purpose.** Backlog perumahan Indonesia (Backlog 1 dan Backlog 2) per wilayah dan tahun
@@ -301,10 +302,11 @@ sebagai konteks sosio-ekonomi permukiman.
 
 ## F. `gold_supply_context` → dipecah menjadi F1–F6
 
-**Status: PROPOSED** — D3 (grain & semantik basis supply) **belum** disetujui manusia.
-Tambahan F6 `gold_supply_project_latest` adalah tabel baru yang juga **PROPOSED**.
-D-14 (cakupan `gold_supply_project_event`) **PROPOSED**; SUP-002 (38 provinsi) & SUP-003
-(457 kabupaten) **OPEN** — dievaluasi terpisah, belum masuk Silver.
+**Status: APPROVED (2026-12-07)** — D3 (grain & semantik basis supply) disetujui manusia,
+termasuk F6 `gold_supply_project_latest` (tabel baru, sudah dibangun 34.470 baris).
+D-14 (cakupan `gold_supply_project_event`) tetap **PROPOSED** — tabel event penuh di luar target
+Gold v1; SUP-002 (38 provinsi) & SUP-003 (457 kabupaten) **OPEN** — dievaluasi terpisah, belum
+masuk Silver.
 
 **Mengapa dipecah.** Silver menyediakan 3 grain yang tidak kompatibel dengan 2 semantik basis:
 
@@ -316,7 +318,7 @@ D-14 (cakupan `gold_supply_project_event`) **PROPOSED**; SUP-002 (38 provinsi) &
 Menggabungkan keduanya dalam satu tabel Gold akan memaksa pembaca mengira `latest_recorded_state`
 adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karena itu usulan F dipecah.
 
-**Aturan semantik wajib (D3, PROPOSED).**
+**Aturan semantik wajib (D3, APPROVED 2026-12-07).**
 
 1. Tabel **event** (F1, F2): `metric_basis='event_sum_not_stock'`.
 2. Tabel **latest-state** (F3, F4, F5, F6): `metric_basis='latest_recorded_state_not_stock'`,
@@ -342,13 +344,13 @@ adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karen
 
 ### F1. `gold_supply_project_event`
 
-**Status: PROPOSED** (D3, D-14). Semantik: **event**, bukan stok.
+**Status: semantik D3 APPROVED (2026-12-07)**; cakupan tabel event D-14 tetap **PROPOSED** (tabel ini di luar target Gold v1). Semantik: **event**, bukan stok.
 
 | Aspek | Kontrak |
 |---|---|
 | **Source Silver** | `bp_tapera/fact_supply_event` (274.825 baris) |
 | **Grain** | satu baris per (proyek, `tipe_rumah`, bulan) × status-bucket |
-| **Business key** | `supply_event_key` (surrogate, PROPOSED) — `event_id` **tidak boleh** jadi PK. Bukti (audit 2026-11-18): `event_id` 274.822 distinct / 274.825 baris; identitas-8 Silver 274.818 distinct; fingerprint ternormalisasi Silver 274.823 distinct; fingerprint baris penuh **sumber** 274.825 distinct (0 duplikat byte) |
+| **Business key** | `supply_event_key` (surrogate, **APPROVED 2026-12-07**) — `event_id` **tidak boleh** jadi PK. Bukti (audit 2026-11-18): `event_id` 274.822 distinct / 274.825 baris; identitas-8 Silver 274.818 distinct; fingerprint ternormalisasi Silver 274.823 distinct; fingerprint baris penuh **sumber** 274.825 distinct (0 duplikat byte) |
 | **Dimensions** | `perumahan`, `pengembang`, `asosiasi`, `provinsi`, `province_code`, `kabupaten`, `regency_code`, `kecamatan`, `tipe_rumah`, `bulan_ym` (`YYYY-MM`), `bulan_tahun`, `bulan_bulan` |
 | **Measures** | `subsidi_kavling`, `subsidi_pembangunan`, `subsidi_dibooking`, `subsidi_ready`, `subsidi_terjual`, `komersil`, `komersil_pembangunan`, `komersil_dibooking`, `komersil_tersedia`, `komersil_terjual`, `total_units_recorded` |
 | **Join** | `dim_geo` via `regency_code` bila ada (454 kode, semua valid); `dim_geo` via `province_code` (37 kode); **kecamatan hanya sebagai label**, tidak pernah sebagai kunci join |
@@ -377,7 +379,7 @@ adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karen
 
 ### F2. `gold_supply_province_monthly`
 
-**Status: PROPOSED** (D3, D-14). Semantik: **event bulanan**, bukan stok.
+**Status: semantik D3 APPROVED (2026-12-07)**; cakupan D-14 tetap **PROPOSED**. Semantik: **event bulanan**, bukan stok.
 
 | Aspek | Kontrak |
 |---|---|
@@ -404,7 +406,7 @@ adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karen
 
 ### F3. `gold_supply_province_latest`
 
-**Status: PROPOSED** (D3). Semantik: **latest recorded state**, bukan stok.
+**Status: APPROVED (D3, 2026-12-07)** — tabel ini di luar target Gold v1. Semantik: **latest recorded state**, bukan stok.
 
 | Aspek | Kontrak |
 |---|---|
@@ -433,7 +435,7 @@ adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karen
 
 ### F4. `gold_supply_regency_latest`
 
-**Status: PROPOSED** (D3). Semantik: **latest recorded state**, bukan stok.
+**Status: APPROVED (D3, 2026-12-07)** — tabel ini di luar target Gold v1. Semantik: **latest recorded state**, bukan stok.
 
 | Aspek | Kontrak |
 |---|---|
@@ -462,7 +464,7 @@ adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karen
 
 ### F5. `gold_supply_developer_latest`
 
-**Status: PROPOSED** (D3). Semantik: **latest recorded state**, bukan stok.
+**Status: APPROVED (D3, 2026-12-07)** — tabel ini di luar target Gold v1. Semantik: **latest recorded state**, bukan stok.
 
 | Aspek | Kontrak |
 |---|---|
@@ -489,7 +491,8 @@ adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karen
 
 ### F6. `gold_supply_project_latest` (tabel baru)
 
-**Status: PROPOSED** (D3, Opsi A — tabel inti grain proyek). **Belum** disetujui manusia.
+**Status: APPROVED (D3, Opsi A — tabel inti grain proyek, 2026-12-07)** — sudah dibangun
+34.470 baris.
 
 | Aspek | Kontrak |
 |---|---|
@@ -514,7 +517,7 @@ adalah snapshot stok — pelanggaran yang paling berbahaya di dataset ini. Karen
 | `is_stock_snapshot` | boolean | false | mencegah pembacaan sebagai stok |
 | `state_year` | int | tahun pembaruan terakhir (kohort, **bukan** waktu stok) | kolom `state_year` belum ada di Silver `fact_supply_project_latest` — diturunkan di Gold dari `state_as_of` |
 | `age_months` | int | jarak `state_as_of` terhadap `as_of` dataset (2026-11) | mengukur staleness tiap proyek |
-| `is_stale` | boolean | `age_months > 12` (ambang **PROPOSED**, belum disetujui manusia) | menandai state yang sudah tua |
+| `is_stale` | boolean | `age_months > 12` (ambang **APPROVED 2026-12-07**) | menandai state yang sudah tua |
 | `duplicate_grain_flag` | boolean | diteruskan dari Silver, plus flag tambahan untuk **436 grup proyek dobel** | Silver hanya menandai 4 baris; grup dobel lain harus ditandai di Gold |
 | `duplicate_group_size` | int | jumlah baris dalam grup dobel | besarnya duplikasi per proyek |
 | `state_source_row_id` | string | penunjuk ke baris `fact_supply_event` asal | penelusuran ke rekaman event |
@@ -528,9 +531,9 @@ Tapera-nya adalah jumlah rekaman, bukan inventaris unit unik — jadi tetap **bu
 
 ## Q. `gold_geography_exceptions` (karantina)
 
-**Status: PROPOSED** — kategori baru dari D1, D2, dan D4 (`unmapped_vintage_2026_renamed`,
+**Status: APPROVED (2026-12-07)** — kategori baru dari D1, D2, dan D4 (`unmapped_vintage_2026_renamed`,
 `unmapped_truncated_source_label`, `source_value_missing`, `anomaly_rebase_2002_2018`)
-**belum** disetujui manusia. Isi karantina yang sudah disetujui (D-2, D-4, D-5, D-8) tetap
+disetujui manusia. Isi karantina yang sudah disetujui (D-2, D-4, D-5, D-8) tetap
 berlaku apa adanya.
 
 **Purpose.** Menyimpan semua baris Silver yang gagal dipetakan atau memiliki karakter khusus,
@@ -570,10 +573,10 @@ sehingga tidak ada data yang hilang diam-diam dan semua keputusan bisa diaudit.
 | `duplicate_grain_key` | 79 baris `duplicate_grain_flag=true`; 1 grup province_latest; 6 grup developer_latest |
 | `null_state_year` | **0 (v2)** — `state_year` diturunkan dari teks `bulan` (province_latest 51→287, regency_latest 483→2.014 baris) |
 | `source_date_corrupted` | **0 (v2)** — 328.310 baris dipulihkan: `bulan`/`state_as_of` kini teks `YYYY-MM`, sumber mentah di `bulan_source_date`, `event_id` **terisi pada 274.825/274.825 baris** (274.822 distinct → 3 grup dobel / 6 baris) |
-| `known_source_anomaly` | Samarinda, 16 baris (`qoq` 2022Q3 + `yoy` 2023Q2) — **D4 (PROPOSED)**: flag `anomaly_rebase_2002_2018`, `is_forecasting_eligible=false` |
-| `unmapped_vintage_2026_renamed` | **D1 (PROPOSED)** — 2 wilayah tak terpetakan (Pasangkayu, Kepulauan Tanimbar) → 8 baris `gold_housing_backlog` (2 wilayah × 2 tipe × 2 tahun) tanpa `geography_code`. Master v1 = 514 wilayah tetap; **tidak ada kode wilayah baru** yang dibuat |
-| `unmapped_truncated_source_label` | **D1 (PROPOSED)** — 2 label PDF terpotong (`Kab. Bolaang Mongondow` ×4 wilayah, `Kab. Ogan Komering Ulu` ×3 wilayah) → **28 baris** Silver karantina (`qc_flag='ambiguous_truncated_source_name'`), `geography_code` NULL, `candidate_codes` terisi. Tidak dipaksakan ke satu kode |
-| `source_value_missing` | **D2 (PROPOSED)** — 36 baris `bps/fact_housing_backlog` dengan `qc_flag='source_value_missing'` (18 per tahun, semua `backlog_1`); berasal dari 21 baris wilayah sumber dengan celah nilai (15 tanpa nilai + 6 parsial). Nilai **tetap NULL**, tidak pernah 0 |
+| `known_source_anomaly` | Samarinda, 16 baris (`qoq` 2022Q3 + `yoy` 2023Q2) — **D4 (APPROVED 2026-12-07)**: flag `anomaly_rebase_2002_2018`, `is_forecasting_eligible=false` |
+| `unmapped_vintage_2026_renamed` | **D1 (APPROVED 2026-12-07)** — 2 wilayah tak terpetakan (Pasangkayu, Kepulauan Tanimbar) → 8 baris `gold_housing_backlog` (2 wilayah × 2 tipe × 2 tahun) tanpa `geography_code`. Master v1 = 514 wilayah tetap; **tidak ada kode wilayah baru** yang dibuat |
+| `unmapped_truncated_source_label` | **D1 (APPROVED 2026-12-07)** — 2 label PDF terpotong (`Kab. Bolaang Mongondow` ×4 wilayah, `Kab. Ogan Komering Ulu` ×3 wilayah) → **28 baris** Silver karantina (`qc_flag='ambiguous_truncated_source_name'`), `geography_code` NULL, `candidate_codes` terisi. Tidak dipaksakan ke satu kode |
+| `source_value_missing` | **D2 (APPROVED 2026-12-07)** — 36 baris `bps/fact_housing_backlog` dengan `qc_flag='source_value_missing'` (18 per tahun, semua `backlog_1`); berasal dari 21 baris wilayah sumber dengan celah nilai (15 tanpa nilai + 6 parsial). Nilai **tetap NULL**, tidak pernah 0 |
 
 ---
 
@@ -581,8 +584,9 @@ sehingga tidak ada data yang hilang diam-diam dan semua keputusan bisa diaudit.
 
 ### `dim_geo`
 
-**Status: PROPOSED** — D1 (master wilayah) **belum** disetujui manusia; usulan master v1 +
-tabel metadata suksesor. Keputusan sisi Silver untuk kode wilayah (D-4, D-9) sudah **APPROVED**.
+**Status: APPROVED (2026-12-07)** — D1 (master wilayah) disetujui manusia: master v1 +
+tabel metadata suksesor. D-1-f (PK `dim_geo` untuk 2.682 baris tanpa kode) ikut disetujui:
+surrogate per-`key_basis` (nama mentah + kode induk), 3.235/3.235 unik. Keputusan sisi Silver untuk kode wilayah (D-4, D-9) sudah **APPROVED**.
 
 | Aspek | Kontrak |
 |---|---|
@@ -601,7 +605,7 @@ tabel metadata suksesor. Keputusan sisi Silver untuk kode wilayah (D-4, D-9) sud
 
 `join_eligible` = `is_official_code` AND level ∈ {national, province, regency}. District **tidak pernah** join-eligible.
 
-**Aturan master wilayah (D1 — PROPOSED, belum disetujui manusia).**
+**Aturan master wilayah (D1 — APPROVED 2026-12-07).**
 
 1. **Master tetap 514 wilayah** — `dim_regency` (514 kode, snapshot BPS **2026-04-30**;
    `validation_status='verified'`) dipakai apa adanya. Master tidak di-upgrade in-place.
@@ -618,7 +622,7 @@ tabel metadata suksesor. Keputusan sisi Silver untuk kode wilayah (D-4, D-9) sud
 
 ### `dim_wilayah_successor` (tabel metadata baru)
 
-**Status: PROPOSED** (D1) — **belum** disetujui manusia. Tabel **metadata, bukan fact**; tidak
+**Status: APPROVED (D1, 2026-12-07)**. Tabel **metadata, bukan fact**; tidak
 menghasilkan kode wilayah baru dan tidak menambah baris ke `dim_geo`.
 
 | Aspek | Kontrak |

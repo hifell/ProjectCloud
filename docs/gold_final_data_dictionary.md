@@ -9,14 +9,14 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 - Setiap fact membawa `source_table`, `source_file`, `source_dataset`, `source_institution`, `retrieved_at_utc`, `metric_class`, `metric_basis`, `is_stock_snapshot`.
 - Kolom `*_pct` = persen, `*_thousand` = ribu unit, `value`/`index_value` sesuai definisi tabel.
 - `NULL` pada kolom geografi berarti **tidak ada kode resmi** - bukan data hilang akibat error pipeline.
-- `decision_status` menandai tabel yang masih menunggu tanda tangan keputusan manusia (D1-f, D2, D3, D4).
+- `decision_status` mencatat status keputusan kontrak tiap tabel; seluruh tabel berstatus `approved_contract_*` setelah D1, D1-f, D2, D3/D3-g, dan D4 disetujui manusia (2026-12-07).
 - Kunci surrogate dibuat deterministik (sha256 atas grain) sehingga build ulang menghasilkan file byte identik.
 
 ## `dim_geo`
 
 - **Tujuan**: Dimensi geografi konform: level, kode, status validasi, kelayakan join.
 - **Grain**: satu baris per wilayah (kode bila ada; tanpa kode memakai parent+raw name)
-- **Primary key**: geo_key (surrogate deterministik) - PK final menunggu tanda tangan D1-f
+- **Primary key**: geo_key (surrogate deterministik) - disetujui manusia (D1-f, 2026-12-07)
 - **Jumlah baris**: 3.235
 - **Periode**: master wilayah 2026-04-30; kecamatan dari BP Tapera SUP-001
 - **Catatan**: NULL pada geography_code = 'tidak ada kode resmi', bukan bug. join_eligible hanya untuk national/province/regency.
@@ -44,7 +44,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `join_eligible` | boolean | 0 | 0.0% |  | ['False', 'True'] |
 | `is_unmapped_renamed` | boolean | 0 | 0.0% |  | ['False', 'True'] |
 | `key_basis` | string | 0 | 0.0% |  | level+parent_geography_code+geography_name | level+parent_geography_name+geograp |
-| `decision_status` | string | 0 | 0.0% | metadata semantik | provisional_pending_D1f |
+| `decision_status` | string | 0 | 0.0% | metadata semantik | approved_contract_D1f |
 
 ## `dim_period`
 
@@ -69,7 +69,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `period_index` | bigint | 0 | 0.0% |  | [1, 2, 3, 4] |
 | `is_period_end` | boolean | 0 | 0.0% |  | ['False', 'True'] |
 | `source_institution` | string | 0 | 0.0% | provenance | BPS | BP Tapera | Bank Indonesia |
-| `decision_status` | string | 0 | 0.0% | metadata semantik | provisional_pending_D1 |
+| `decision_status` | string | 0 | 0.0% | metadata semantik | approved_contract_D1 |
 
 ## `dim_wilayah_successor`
 
@@ -98,7 +98,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `join_eligible` | boolean | 0 | 0.0% |  | ['False'] |
 | `dampak_join` | string | 0 | 0.0% |  | Nihil saat ini: Silver konsisten memakai kode master v1 dan kode baru tidak puny |
 | `source` | string | 0 | 0.0% |  | D1-e (docs/gold_human_decision_review.md §1.3) | D1 (docs/gold_decision_freeze.m |
-| `decision_status` | string | 0 | 0.0% | metadata semantik | provisional_pending_D1 |
+| `decision_status` | string | 0 | 0.0% | metadata semantik | approved_contract_D1 |
 
 ## `gold_geography_exceptions`
 
@@ -121,7 +121,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `raw_geography_code` | string | 9 | 69.2% |  | 7101,7107,7110,7111 | 1601,1608,1609 | 6472 |
 | `source_vintage` | string | 0 | 0.0% |  | 2025 | 2019 | 2025Q3; 2026Q3 |
 | `affected_row_count` | bigint | 0 | 0.0% |  | [1, 3, 4, 8] |
-| `exception_detected_at_utc` | string | 0 | 0.0% |  | 2026-11-18T17:39:01+00:00 |
+| `exception_detected_at_utc` | string | 0 | 0.0% |  | 2026-12-07T18:05:17+00:00 |
 
 ## `gold_housing_backlog`
 
@@ -174,11 +174,11 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `source_file` | string | 0 | 0.0% | provenance | bps_statistik_perumah_2026.pdf |
 | `source_institution` | string | 0 | 0.0% | provenance | BPS |
 | `source_publication` | string | 0 | 0.0% | provenance | Statistik Perumahan 2026 (katalog 3303002) |
-| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-18T03:38:59+00:00 |
+| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-30T05:01:38+00:00 | 2026-11-30T05:01:37+00:00 | 2026-11-30T05:01:39+00:0 |
 | `metric_class` | string | 0 | 0.0% | metadata semantik | housing_backlog_share |
 | `metric_basis` | string | 0 | 0.0% | metadata semantik | backlog_1_and_backlog_2_not_additive |
 | `is_stock_snapshot` | boolean | 0 | 0.0% | metadata semantik | ['False'] |
-| `decision_status` | string | 0 | 0.0% | metadata semantik | provisional_pending_D2 |
+| `decision_status` | string | 0 | 0.0% | metadata semantik | approved_contract_D2 |
 
 ## `gold_housing_condition`
 
@@ -217,7 +217,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `source_file` | string | 0 | 0.0% | provenance | BPS Statistics Table |
 | `source_publication` | string | 0 | 0.0% | provenance | BPS Statistics Table |
 | `source_institution` | string | 0 | 0.0% | provenance | BPS |
-| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-18T03:39:00+00:00 | 2026-11-18T03:38:59+00:00 |
+| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-30T05:01:39+00:00 |
 | `metric_class` | string | 0 | 0.0% | metadata semantik | housing_condition_indicator |
 | `metric_basis` | string | 0 | 0.0% | metadata semantik | bps_survey_observation |
 | `is_stock_snapshot` | boolean | 0 | 0.0% | metadata semantik | ['False'] |
@@ -271,12 +271,12 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `source_file` | string | 0 | 0.0% | provenance | shpr_series_2026Q3.xlsx | shpr_series_2025Q3.xlsx |
 | `source_institution` | string | 0 | 0.0% | provenance | Bank Indonesia |
 | `source_dataset` | string | 0 | 0.0% | provenance | SHPR Pasar Primer (IHPR Primer) |
-| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-17T05:08:29+00:00 |
+| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-30T04:56:39+00:00 |
 | `retrieved_at_utc_source` | string | 0 | 0.0% |  | derived_from_fact_price_index_same_source_file |
 | `metric_class` | string | 0 | 0.0% | metadata semantik | growth_rate |
 | `metric_basis` | string | 0 | 0.0% | metadata semantik | published_growth_pct_vs_recomputed_index |
 | `is_stock_snapshot` | boolean | 0 | 0.0% | metadata semantik | ['False'] |
-| `decision_status` | string | 0 | 0.0% | metadata semantik | provisional_pending_D4 |
+| `decision_status` | string | 0 | 0.0% | metadata semantik | approved_contract_D4 |
 
 ## `gold_price_index`
 
@@ -319,7 +319,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `source_file` | string | 0 | 0.0% | provenance | shpr_series_2026Q3.xlsx | shpr_series_2025Q3.xlsx |
 | `source_institution` | string | 0 | 0.0% | provenance | Bank Indonesia |
 | `source_dataset` | string | 0 | 0.0% | provenance | SHPR Pasar Primer (IHPR Primer) |
-| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-17T05:08:29+00:00 |
+| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-30T04:56:39+00:00 |
 | `metric_class` | string | 0 | 0.0% | metadata semantik | index_level |
 | `metric_basis` | string | 0 | 0.0% | metadata semantik | index_value_base_year_2018 |
 | `is_stock_snapshot` | boolean | 0 | 0.0% | metadata semantik | ['False'] |
@@ -365,7 +365,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `source_file` | string | 0 | 0.0% | provenance | BPS Statistics Table |
 | `source_publication` | string | 0 | 0.0% | provenance | BPS Statistics Table |
 | `source_institution` | string | 0 | 0.0% | provenance | BPS |
-| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-18T03:39:00+00:00 |
+| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-30T05:01:39+00:00 |
 | `metric_class` | string | 0 | 0.0% | metadata semantik | socioeconomic_indicator |
 | `metric_basis` | string | 0 | 0.0% | metadata semantik | bps_panel_observation |
 | `is_stock_snapshot` | boolean | 0 | 0.0% | metadata semantik | ['False'] |
@@ -393,7 +393,7 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `province_code` | string | 0 | 0.0% |  | 33 | 35 | 74 |
 | `kabupaten` | string | 0 | 0.0% |  | KAB SRAGEN | KAB TUBAN | KOTA KENDARI |
 | `regency_code` | string | 10 | 0.0% |  | 3314 | 3523 | 7471 |
-| `regency_code_source` | string | 0 | 0.0% |  | silver_fact | gold_validated_mapping |
+| `regency_code_source` | string | 0 | 0.0% |  | silver_fact |
 | `kecamatan` | string | 0 | 0.0% |  | Sragen | Palang | Wua-Wua |
 | `geography_mapping_status` | string | 0 | 0.0% |  | matched | unmatched |
 | `is_official_code` | boolean | 0 | 0.0% |  | ['False', 'True'] |
@@ -426,5 +426,5 @@ Sumber kebenaran = `data/gold/parquet/*.parquet`.
 | `source_table` | string | 0 | 0.0% | provenance | bp_tapera/fact_supply_project_latest |
 | `source_file` | string | 0 | 0.0% | provenance | sup-001_data-supply-perumahan.csv |
 | `source_dataset` | string | 0 | 0.0% | provenance | BP Tapera SUP-001 |
-| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-17T04:27:58+00:00 |
-| `decision_status` | string | 0 | 0.0% | metadata semantik | provisional_pending_D3_D3g |
+| `retrieved_at_utc` | string | 0 | 0.0% | provenance | 2026-11-30T05:05:02+00:00 |
+| `decision_status` | string | 0 | 0.0% | metadata semantik | approved_contract_D3_D3g |

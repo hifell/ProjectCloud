@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-06T11:10:31+00:00",
+  "generated_at_utc": "2026-12-07T18:09:10+00:00",
   "tables": {
     "dim_geo": {
       "table": "dim_geo",
@@ -28,10 +28,10 @@
         "key_basis",
         "decision_status"
       ],
-      "sha256": "9b4036071acca53c70a5534645126765ddfa76a23de9c53a8d77b03d29160327",
-      "content_sha256": "d2d39af6e540041f6e79fa3579764bd2f152df2f2057c485ec9330bb08707fbb",
+      "sha256": "ad5858230d05f7b5cd7e7e16e9232ccc6782b3c3c3eb1ea9700218e4b342448b",
+      "content_sha256": "b8c8bdde10412818c6b8d6d52574d251139b2d8c7a8284d1ff0f801c1c985af8",
       "volatile_columns": [],
-      "bytes": 180926
+      "bytes": 180916
     },
     "dim_period": {
       "table": "dim_period",
@@ -51,10 +51,10 @@
         "source_institution",
         "decision_status"
       ],
-      "sha256": "47e7a6e1a6ff2989158b742f21edcc60af3a079be5f403884aedbfe8b7d9452e",
-      "content_sha256": "bdc9402f86115bf6d8b0edde7d691a8248ce1be74f6c4ab7684639e497ad90fd",
+      "sha256": "53c7ef084e4c9f9bace2c323f314b07266c59b0f072b2a12ee55e479be2a6a50",
+      "content_sha256": "8967a5be5361fa90a951cda1a9e48143e42c84228c33c3111e32a2aab29c599d",
       "volatile_columns": [],
-      "bytes": 11602
+      "bytes": 11592
     },
     "dim_wilayah_successor": {
       "table": "dim_wilayah_successor",
@@ -78,10 +78,10 @@
         "source",
         "decision_status"
       ],
-      "sha256": "ebfdbf6643f5036f5aef6740b2d766328d822ab82d421b0485555a7d189474d5",
-      "content_sha256": "2276cdf563d3f8928798771d9da1d9f2f31f6dd500bc6c08eabe59ad94c5a10a",
+      "sha256": "d4793b44600a2a91409506c64c8762932b3e12a7eac393bd8b3c5b64febb06e5",
+      "content_sha256": "5a243d4f1e8edc8ec9dd499b4b66e93a53010e393d7591e50f3bf0b26106af7d",
       "volatile_columns": [],
-      "bytes": 14205
+      "bytes": 14195
     },
     "gold_geography_exceptions": {
       "table": "gold_geography_exceptions",
@@ -99,7 +99,7 @@
         "affected_row_count",
         "exception_detected_at_utc"
       ],
-      "sha256": "eedac7a3144a1a613f844ae4383d41d1533fb1e0c42b10110fdb96264cc96372",
+      "sha256": "c595c1e74d823f01bc77799f148867938e523a27fc12d98ab995de6cfff9bfbe",
       "content_sha256": "378b78701f449647b1245aabb66c920ccea7d8df4932bb3fcd73552d28d32d15",
       "volatile_columns": [
         "exception_detected_at_utc"
@@ -156,10 +156,10 @@
         "is_stock_snapshot",
         "decision_status"
       ],
-      "sha256": "a946f8d9a87785205a42777a5bab0495eb7603954eeee140067b6d8b96ebe6b2",
-      "content_sha256": "d4ca23364ec4a28bc7f0748c65ce6d45ab6b3aab74b6a9d2feba73d0918c6cad",
+      "sha256": "aab1d1ff0c7c931a8bcd55d6a4156a08eb7ee9d743078acb140a9a0754e3b8fb",
+      "content_sha256": "b7166f8449cf84fc408d08e43b6820cb559901541dbb6adf2a3a47f643ac0cb1",
       "volatile_columns": [],
-      "bytes": 202157
+      "bytes": 202147
     },
     "gold_housing_condition": {
       "table": "gold_housing_condition",
@@ -250,10 +250,10 @@
         "is_stock_snapshot",
         "decision_status"
       ],
-      "sha256": "55ec32e78d396595d7844ba39c99f1cccb8e92467d68dbfce7055288ecc88916",
-      "content_sha256": "d7eb7510ff6676517d3f156b45da8023ec7f51bd653041b64ca86a5570c32691",
+      "sha256": "5ec7e0f433b4077dd6187f975f1a88b2fadf750cc8f7a4b4e2b1ea7c505a7953",
+      "content_sha256": "448e33ad7471a3d41e7bf674794eb0a6e5f90729a01af74bbc71c74bc05809d0",
       "volatile_columns": [],
-      "bytes": 276515
+      "bytes": 276505
     },
     "gold_price_index": {
       "table": "gold_price_index",
@@ -395,11 +395,11 @@
         "retrieved_at_utc",
         "decision_status"
       ],
-      "sha256": "f135e71c99fc397c6af0ee6e27ff330593e4f4d32a16a4b2cef23283821145e5",
-      "content_sha256": "4828c87085f600891b601f8d6a36bdcc6e499a744b2721cefc18331d88a78ab5",
+      "sha256": "7e2d19e2c477300c5f0570afd9ee088e0227021f554234efd115cf01021255d5",
+      "content_sha256": "2957af9ec30b1899b08daa9acef7217006578ccd87e81cdc171889e17b2975bd",
       "volatile_columns": [],
-      "bytes": 4062263
+      "bytes": 4062249
     }
   },
-  "identical_to_previous_run": false
+  "identical_to_previous_run": true
 }

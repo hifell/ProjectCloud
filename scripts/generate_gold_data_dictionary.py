@@ -28,7 +28,7 @@ META = {
     "dim_geo": {
         "purpose": "Dimensi geografi konform: level, kode, status validasi, kelayakan join.",
         "grain": "satu baris per wilayah (kode bila ada; tanpa kode memakai parent+raw name)",
-        "pk": "geo_key (surrogate deterministik) - PK final menunggu tanda tangan D1-f",
+        "pk": "geo_key (surrogate deterministik) - disetujui manusia (D1-f, 2026-12-07)",
         "period": "master wilayah 2026-04-30; kecamatan dari BP Tapera SUP-001",
         "notes": "NULL pada geography_code = 'tidak ada kode resmi', bukan bug. "
                  "join_eligible hanya untuk national/province/regency.",
@@ -159,8 +159,9 @@ def main() -> None:
         "sesuai definisi tabel.",
         "- `NULL` pada kolom geografi berarti **tidak ada kode resmi** - bukan data hilang "
         "akibat error pipeline.",
-        "- `decision_status` menandai tabel yang masih menunggu tanda tangan keputusan "
-        "manusia (D1-f, D2, D3, D4).",
+        "- `decision_status` mencatat status keputusan kontrak tiap tabel; seluruh tabel "
+        "berstatus `approved_contract_*` setelah D1, D1-f, D2, D3/D3-g, dan D4 disetujui "
+        "manusia (2026-12-07).",
         "- Kunci surrogate dibuat deterministik (sha256 atas grain) sehingga build ulang "
         "menghasilkan file byte identik.",
         "",

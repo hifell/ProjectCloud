@@ -13,11 +13,11 @@ Revisi: **2026-11-18** (tahap *Gold Decision Freeze Preparation*) · Status: **D
 | **PROPOSED** | rekomendasi berbasis bukti, diajukan sebagai usulan — **belum** disetujui manusia |
 | **OPEN** | bukti belum cukup |
 
-> **D1 (master wilayah), D2 (bentuk backlog), D3 (grain supply latest), dan D4 (anomali Samarinda)
-> berstatus PROPOSED.** Aturan yang diturunkan dari keempat keputusan tersebut **tidak boleh
-> dieksekusi** sebelum ada persetujuan manusia eksplisit — **sesuai fase pemakaiannya**: aturan
-> turunan D1 dieksekusi pada **Fase 1** (dimensi) setelah D1 (P1–P4) disetujui; aturan turunan D4
-> pada **Fase 2**; D2 pada **Fase 3**; D3 pada **Fase 4**. D2/D3/D4 **bukan** syarat Fase 1.
+> **Per 2026-12-07: D1 (master wilayah), D2 (bentuk backlog), D3 (grain supply latest), dan D4
+> (anomali Samarinda) berstatus APPROVED** — disetujui manusia setelah butir P1–P16 diverifikasi
+> terhadap artefak repo (`docs/gold_human_decision_review.md` §0). Semua aturan turunan keempat
+> keputusan tersebut sudah dieksekusi; Gold = 10 tabel Parquet, 49.394 baris; validator
+> 132 PASS / 0 WARNING / 0 FAIL.
 > Sumber angka: `data/audit/gold_design/silver_schema_freeze.{json,md}`,
 > `docs/silver_backlog_remediation_report.md`, `docs/gold_open_decisions.md`.
 
@@ -50,7 +50,7 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 | G-16 | WARNING | Semua baris Silver yang tidak lolos ke Gold harus tercatat di `gold_geography_exceptions` | 100% | Laporan |
 | G-17 | ERROR | Setiap agregasi wajib memeriksa `metric_basis` lebih dulu. Menjumlahkan atau menggabungkan baris dengan `metric_basis` berbeda (`event_sum_not_stock` vs `latest_recorded_state_not_stock`) | 0 | Build gagal |
 | G-18 | ERROR | Tidak boleh ada kode wilayah baru yang dibuat. `dim_wilayah_successor` **tidak boleh** memetakan nama → kode (Pasangkayu→7605 dan Kepulauan Tanimbar→8101 **dilarang**); `dim_regency` (514 kode) tidak boleh diubah | 0 | Build gagal |
-| G-19 | WARNING | Setiap aturan atau metadata yang bergantung pada D1–D4 harus mencantumkan status **PROPOSED** dan tidak boleh dieksekusi sebelum ada persetujuan manusia | 100% | Laporan |
+| G-19 | WARNING | Setiap aturan atau metadata yang bergantung pada D1–D4 harus mencantumkan status keputusan dan tidak boleh dieksekusi sebelum ada persetujuan manusia | 100% | Laporan |
 
 ---
 
@@ -73,17 +73,17 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 |---|---|---|---|
 | V-07 | ERROR | Grain unik `(area, building_type, period, vintage, growth_type)` | 0 duplikat (4.864 baris) |
 | V-08 | ERROR | `growth_type` ∈ {`qoq`,`yoy`}; keduanya harus punya jumlah baris sama per seri | 2.432 / 2.432 |
-| V-09 | ERROR | **[v3, D4 PROPOSED]** 16 baris anomali Samarinda (8 `qoq` 2022Q3 + 8 `yoy` 2023Q2) **wajib** punya `anomaly_flag='anomaly_rebase_2002_2018'` (nama flag masih **PROPOSED**) | 16 baris dari `docs/gold_pre_freeze_audit.md` §4.2 |
+| V-09 | ERROR | **[v3, D4 APPROVED 2026-12-07]** 16 baris anomali Samarinda (8 `qoq` 2022Q3 + 8 `yoy` 2023Q2) **wajib** punya `anomaly_flag='anomaly_rebase_2002_2018'` (nama flag disetujui manusia) | 16 baris dari `docs/gold_pre_freeze_audit.md` §4.2 |
 | V-10 | ERROR | Tidak boleh ada baris dengan `anomaly_flag='none'` yang berada di (SAMARINDA, 2022Q3, building_type mana pun, growth_type mana pun) | 0 baris |
 | V-11 | ERROR | Baris dengan `is_excluded_aggregate_fragment=true` harus punya `join_eligible=false` dan tidak boleh masuk agregasi dashboard | 256 baris |
 | V-12 | WARNING | `qc_flag='carried_forward'` harus dilaporkan dan dipertahankan | 184 baris |
-| V-67 | ERROR | **[v3, D4 PROPOSED]** 16 baris anomali Samarinda wajib punya `is_forecasting_eligible=false` → **dikecualikan dari fitur forecasting** | 16 baris |
+| V-67 | ERROR | **[v3, D4 APPROVED 2026-12-07]** 16 baris anomali Samarinda wajib punya `is_forecasting_eligible=false` → **dikecualikan dari fitur forecasting** | 16 baris |
 | V-68 | ERROR | Nilai sumber 16 baris anomali **wajib dipertahankan apa adanya** — tidak boleh di-rescale, diimputasi, atau dihapus | 0 perubahan nilai |
 | V-69 | WARNING | Selisih `published_growth_pct` vs `recomputed_growth_pct` pada 16 baris anomali wajib dilaporkan | 0,0823–0,3481 poin persen |
 
 ---
 
-## 4. `gold_housing_backlog` (V-13 … V-19, V-70 … V-78)  ·  [D2 **PROPOSED**] [D1 **PROPOSED**]
+## 4. `gold_housing_backlog` (V-13 … V-19, V-70 … V-78)  ·  [D2 **APPROVED**] [D1 **APPROVED**]
 
 | ID | Severity | Aturan | Nilai terverifikasi |
 |---|---|---|---|
@@ -102,11 +102,11 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 | V-75 | ERROR | **[v3]** 36 baris tanpa `geography_code` (8 struktural: Pasangkayu, Kepulauan Tanimbar; + 28 terpotong) **tidak boleh** dipaksakan ke kode mana pun; `is_official_code=false`, `join_eligible=false` | 36 baris |
 | V-76 | ERROR | **[v3]** Kolom jejak `source_page`, `source_line`, `source_text` harus **non-empty pada setiap baris** | 2.212/2.212 |
 | V-77 | ERROR | **[v3]** Penanda nilai hilang harus konsisten: `qc_flag='source_value_missing'` (dan/atau `is_source_value_missing`) tepat pada 36 baris yang NULL; status sel ∈ {`value`, `missing_source_na`, `missing_source_dash`, `missing_source_ellipsis`, `missing_source_empty`, `approx_zero_source`} | 36 baris |
-| V-78 | WARNING | **[OPEN — perlu verifikasi]** **[D2 PROPOSED]** (a) nama kolom penanda: `is_source_value_missing` vs `value_is_missing`; (b) apakah 21 baris wilayah dengan celah nilai dibawa sebagai baris NULL atau cukup disebut di `coverage_note` | OPEN |
+| V-78 | WARNING | **[D2 APPROVED 2026-12-07]** (a) nama kolom penanda: `is_source_value_missing` (dipakai di Gold); (b) 21 baris wilayah dengan celah nilai **dibawa sebagai baris NULL** + status sumber, bukan cukup disebut di `coverage_note` | 36 baris NULL, `is_source_value_missing=true` |
 
 ---
 
-## 4B. `dim_wilayah_successor` (V-79 … V-84)  ·  [D1 **PROPOSED**] — tabel metadata
+## 4B. `dim_wilayah_successor` (V-79 … V-84)  ·  [D1 **APPROVED**] — tabel metadata
 
 | ID | Severity | Aturan | Nilai terverifikasi |
 |---|---|---|---|
@@ -115,7 +115,7 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 | V-81 | ERROR | `cakupan_tidak_terdefinisi` = **true** pada seluruh baris: sumber tidak menyatakan apakah nilai pada kode lama mencakup entitas lama, entitas baru, atau keduanya | 3/3 baris |
 | V-82 | ERROR | Jumlah baris tabel harus **tepat 3** (`Pasangkayu`←`Mamuju Utara`, `Kepulauan Tanimbar`←`Maluku Tenggara Barat`, `Toba`←`Toba Samosir`) | 3 baris |
 | V-83 | ERROR | `dim_regency` (514 kode, master v1) **tidak boleh** diubah atau di-upgrade in-place; upgrade hanya sebagai versi baru bila master resmi BPS diperoleh | 514 kode |
-| V-84 | WARNING | **[OPEN — perlu verifikasi]** **[D1 PROPOSED]** (a) nama status `unmapped_vintage_2026_renamed` vs `unmapped_post_2026_split`; (b) apakah tabel ini masuk Gold sebagai tabel metadata baru | OPEN |
+| V-84 | WARNING | **[D1 APPROVED 2026-12-07]** (a) nama status `unmapped_vintage_2026_renamed` (dipakai di Gold); (b) tabel ini **masuk Gold** sebagai tabel metadata baru (`dim_wilayah_successor`, 32 baris) | 32 baris |
 
 ---
 
@@ -160,7 +160,7 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 
 ---
 
-## 7B. Aturan Lintas Tabel Supply / `gold_supply_project_latest` (V-85 … V-90)  ·  [D3 **PROPOSED**]
+## 7B. Aturan Lintas Tabel Supply / `gold_supply_project_latest` (V-85 … V-90)  ·  [D3 **APPROVED**]
 
 | ID | Severity | Aturan | Nilai terverifikasi |
 |---|---|---|---|
@@ -168,20 +168,20 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 | V-86 | ERROR | **Jumlah event tidak boleh dipublikasikan sebagai "stok".** `Σ event_*` = 3.390.013 adalah jumlah rekaman administratif, bukan unit; hanya boleh disajikan dengan label "jumlah rekaman" | 3.390.013 |
 | V-87 | ERROR | **State terakhir yang tercatat tidak boleh dipublikasikan sebagai "stok".** Label wajib "status terakhir yang tercatat" / "rekaman status", tidak boleh "stok", "persediaan", "belum terjual", "unbuilt units" | 100% |
 | V-88 | ERROR | `state_year` adalah **kohort** pembaruan terakhir tiap proyek, bukan waktu. Tidak boleh dipakai sebagai sumbu waktu atau filter "kondisi supply tahun X" | 100% |
-| V-89 | WARNING | **[OPEN — perlu verifikasi]** **[D3 PROPOSED]** Integrasi `SUP-002` (38 provinsi) dan `SUP-003` (457 kabupaten): keduanya **belum ada di Silver** (snapshot resmi tanpa tanggal) → aturan integrasi belum dapat ditetapkan | OPEN |
-| V-90 | WARNING | **[D3 PROPOSED]** `gold_supply_project_latest` grain proyek = **34.470 baris = 34.470 kombinasi unik** `(perumahan, pengembang, tipe_rumah)`; **33.870 = jumlah *nama* proyek distinct** (436 nama punya 2–7 baris); label kohort wajib `cohort_basis='last_update_year'`; `state_source_row_id` menunjuk event asal | 34.470 / 33.870 |
+| V-89 | WARNING | **[OPEN — tetap terbuka]** **[D3]** Integrasi `SUP-002` (38 provinsi) dan `SUP-003` (457 kabupaten): keduanya **belum ada di Silver** (snapshot resmi tanpa tanggal) → aturan integrasi belum dapat ditetapkan | OPEN |
+| V-90 | WARNING | **[D3 APPROVED 2026-12-07]** `gold_supply_project_latest` grain proyek = **34.470 baris = 34.470 kombinasi unik** `(perumahan, pengembang, tipe_rumah)`; **33.870 = jumlah *nama* proyek distinct** (436 nama punya 2–7 baris); label kohort wajib `cohort_basis='last_update_year'`; `state_source_row_id` menunjuk event asal | 34.470 / 33.870 |
 | V-91 | ERROR | **[D3, audit 2026-11-18]** `event_id` **tidak unik** di `fact_supply_event`: 274.822 distinct untuk 274.825 baris (3 grup dobel / 6 baris) → tabel event Gold **wajib** memakai surrogate key sendiri; `event_id` hanya boleh sebagai atribut/jejak, bukan PK | 3 grup dobel / 6 baris |
-| V-92 | WARNING | **[D3, audit 2026-11-18]** `metric_basis` dan `state_year` **tidak ada** di Silver tabel proyek (`fact_supply_project_latest`, `fact_supply_event`) → keduanya kolom **turunan Gold**; Silver menyimpan `metric_basis` hanya di 5 tabel agregat, dengan nilai `'latest_recorded_state'` (bukan `'latest_recorded_state_not_stock'`) → kosakata Gold perlu diputuskan manusia | 0 baris Silver; 100% baris Gold |
+| V-92 | WARNING | **[D3-g APPROVED 2026-12-07]** `metric_basis` dan `state_year` **tidak ada** di Silver tabel proyek (`fact_supply_project_latest`, `fact_supply_event`) → keduanya kolom **turunan Gold**; Silver menyimpan `metric_basis` hanya di 5 tabel agregat, dengan nilai `'latest_recorded_state'` → Gold **menormalkan** ke `'latest_recorded_state_not_stock'` | 0 baris Silver; 100% baris Gold |
 
-### 7C. Aturan Revisi Final D1–D4 (V-93 … V-99)  ·  [semua **PROPOSED** — tinjauan manusia 2026-11-18]
+### 7C. Aturan Revisi Final D1–D4 (V-93 … V-99)  ·  [semua **APPROVED 2026-12-07**]
 
-| V-93 | ERROR | **[D3 PROPOSED]** Kunci tabel event Gold: `supply_event_key` **wajib unik** (274.825 distinct dari 274.825 baris). Bukti kandidat yang **gagal**: `event_id` 274.822, identitas-8 Silver 274.818, fingerprint ternormalisasi Silver 274.823; fingerprint baris penuh **sumber** 274.825 (0 duplikat byte). PK fallout `event_id` → ERROR | 274.825 / 274.825 |
-| V-94 | WARNING | **[D3 PROPOSED]** Baris dengan `is_duplicate_event_id=true` **wajib** punya `duplicate_class` ∈ {`source_whitespace_normalization` (4 baris), `event_id_collision_distinct_location` (2 baris)}. **Tidak boleh** ada baris yang dihapus atau digabung tanpa bukti sumber | 6 baris / 3 grup |
-| V-95 | WARNING | **[D3 PROPOSED]** Penamaan metrik wajib eksplisit: `project_combo_row_count` = 34.470, `distinct_project_name_count` = 33.870, `multi_row_project_name_count` = 436. Larangan memakai "jumlah proyek unik"/"unique projects" untuk 33.870 (itu jumlah **nama** distinct, bukan grain baris) | 34.470 / 33.870 / 436 |
-| V-96 | ERROR | **[D4 PROPOSED]** Flag anomali pertumbuhan **wajib dihitung algoritma**: rekomputasi pertumbuhan dari `fact_price_index` (`base_year=2018`) dengan basis `qoq` = triwulan sebelumnya (Q1 → Q4 tahun sebelumnya), `yoy` = triwulan sama tahun sebelumnya; flag bila `|published − recomputed| ≥ 0,05` poin persen. **Validator wajib mencakup `qoq` DAN `yoy`** | 16 baris terflag |
-| V-97 | ERROR | **[D4 PROPOSED]** Semua baris terflag wajib `is_forecasting_eligible=false`, dan **nilai asli wajib dipertahankan** (tanpa rescale/imputasi/penghapusan); indeks asli dan seluruh baris Samarinda tidak boleh dihapus | 16 baris |
-| V-98 | ERROR | **[D2 PROPOSED]** `coverage_note` pada `gold_housing_backlog` **wajib memuat kalimat persis**: "21 baris wilayah sumber menghasilkan 36 baris fact dengan kedua kolom NULL, atau 72 sel kosong." Cakupan dihitung dari **jumlah baris**, bukan penjumlahan nilai. Ledger rekonsiliasi (`data/audit/backlog_reconciliation.csv`, **2.224 baris** union before/after) **tidak boleh** diperlakukan sebagai isi tabel Silver (**2.212 baris**) | 1 kalimat per baris |
-| V-99 | ERROR | **[D1 PROPOSED]** `dim_wilayah_successor`: baris dengan `join_eligible=false` (2 kandidat + 26 entri Papua `ganti_kode`) **dilarang** dipakai sebagai kunci join wilayah; hanya metadata | 28 baris non-join |
+| V-93 | ERROR | **[D3 APPROVED 2026-12-07]** Kunci tabel event Gold: `supply_event_key` **wajib unik** (274.825 distinct dari 274.825 baris). Bukti kandidat yang **gagal**: `event_id` 274.822, identitas-8 Silver 274.818, fingerprint ternormalisasi Silver 274.823; fingerprint baris penuh **sumber** 274.825 (0 duplikat byte). PK fallout `event_id` → ERROR | 274.825 / 274.825 |
+| V-94 | WARNING | **[D3 APPROVED 2026-12-07]** Baris dengan `is_duplicate_event_id=true` **wajib** punya `duplicate_class` ∈ {`source_whitespace_normalization` (4 baris), `event_id_collision_distinct_location` (2 baris)}. **Tidak boleh** ada baris yang dihapus atau digabung tanpa bukti sumber | 6 baris / 3 grup |
+| V-95 | WARNING | **[D3 APPROVED 2026-12-07]** Penamaan metrik wajib eksplisit: `project_combo_row_count` = 34.470, `distinct_project_name_count` = 33.870, `multi_row_project_name_count` = 436. Larangan memakai "jumlah proyek unik"/"unique projects" untuk 33.870 (itu jumlah **nama** distinct, bukan grain baris) | 34.470 / 33.870 / 436 |
+| V-96 | ERROR | **[D4 APPROVED 2026-12-07]** Flag anomali pertumbuhan **wajib dihitung algoritma**: rekomputasi pertumbuhan dari `fact_price_index` (`base_year=2018`) dengan basis `qoq` = triwulan sebelumnya (Q1 → Q4 tahun sebelumnya), `yoy` = triwulan sama tahun sebelumnya; flag bila `|published − recomputed| ≥ 0,05` poin persen. **Validator wajib mencakup `qoq` DAN `yoy`** | 16 baris terflag |
+| V-97 | ERROR | **[D4 APPROVED 2026-12-07]** Semua baris terflag wajib `is_forecasting_eligible=false`, dan **nilai asli wajib dipertahankan** (tanpa rescale/imputasi/penghapusan); indeks asli dan seluruh baris Samarinda tidak boleh dihapus | 16 baris |
+| V-98 | ERROR | **[D2 APPROVED 2026-12-07]** `coverage_note` pada `gold_housing_backlog` **wajib memuat kalimat persis**: "21 baris wilayah sumber menghasilkan 36 baris fact dengan kedua kolom NULL, atau 72 sel kosong." Cakupan dihitung dari **jumlah baris**, bukan penjumlahan nilai. Ledger rekonsiliasi (`data/audit/backlog_reconciliation.csv`, **2.224 baris** union before/after) **tidak boleh** diperlakukan sebagai isi tabel Silver (**2.212 baris**) | 1 kalimat per baris |
+| V-99 | ERROR | **[D1 APPROVED 2026-12-07]** `dim_wilayah_successor`: baris dengan `join_eligible=false` (2 kandidat + 26 entri Papua `ganti_kode`) **dilarang** dipakai sebagai kunci join wilayah; hanya metadata | 28 baris non-join |
 
 ---
 
@@ -279,9 +279,9 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 | M-12 | WARNING | Setiap tabel Gold harus punya metadata `metric_semantics` yang bisa dibaca manusia dalam 1 kalimat |
 | M-13 | ERROR | Baris anomali tidak boleh dihapus; harus ditandai dan tetap dihitung |
 | M-14 | WARNING | Nama metrik di dashboard wajib berasal dari kamus metrik (tidak boleh ditulis bebas di query) |
-| M-15 | ERROR | **[D4 PROPOSED]** 16 baris anomali Samarinda (`qoq` 2022Q3 + `yoy` 2023Q2) boleh ditampilkan sebagai nilai sumber, tetapi **tidak boleh** menjadi input model, peramalan, benchmark, atau deret waktu |
-| M-16 | ERROR | **[D2 PROPOSED]** Tabel backlog tidak boleh melaporkan cakupan seolah seluruh 514 wilayah terisi: 21 baris wilayah sumber dengan celah nilai wajib dinyatakan di `coverage_note`, dan NULL tidak boleh disamarkan sebagai 0 |
-| M-17 | ERROR | **[D3 PROPOSED]** Kohort `state_year` tidak boleh dipakai sebagai filter waktu supply; penjumlahan event dan state terakhir tidak boleh dilabeli sebagai "stok" |
+| M-15 | ERROR | **[D4 APPROVED 2026-12-07]** 16 baris anomali Samarinda (`qoq` 2022Q3 + `yoy` 2023Q2) boleh ditampilkan sebagai nilai sumber, tetapi **tidak boleh** menjadi input model, peramalan, benchmark, atau deret waktu |
+| M-16 | ERROR | **[D2 APPROVED 2026-12-07]** Tabel backlog tidak boleh melaporkan cakupan seolah seluruh 514 wilayah terisi: 21 baris wilayah sumber dengan celah nilai wajib dinyatakan di `coverage_note`, dan NULL tidak boleh disamarkan sebagai 0 |
+| M-17 | ERROR | **[D3 APPROVED 2026-12-07]** Kohort `state_year` tidak boleh dipakai sebagai filter waktu supply; penjumlahan event dan state terakhir tidak boleh dilabeli sebagai "stok" |
 
 ---
 
@@ -324,9 +324,9 @@ Ambang berbasis angka terverifikasi dari Silver (lihat `data/audit/gold_design/`
 
 ## 17. Urutan Pemeriksaan Build (gate)
 
-**Status gerbang: PROPOSED — belum dieksekusi.** Belum ada tabel Gold yang dibuat; gerbang ini
-hanya sah dijalankan setelah keputusan yang relevan dengan fase berjalan disetujui manusia
-(Fase 1: D1; Fase 2: D1+D4; Fase 3: D1+D2; Fase 4: D1+D3) dan `data/raw`/`data/silver` tetap utuh.
+**Status gerbang: APPROVED (2026-12-07) — sudah dieksekusi.** Gerbang dijalankan setelah
+keputusan tiap fase disetujui manusia (Fase 1: D1; Fase 2: D1+D4; Fase 3: D1+D2; Fase 4: D1+D3);
+`data/raw`/`data/silver` tetap utuh. Hasil: validator Gold 132 PASS / 0 WARNING / 0 FAIL.
 
 ```
 1. G-01..G-05  ( identitas, null, kode karangan, duplikasi dim_geo, fan-out )  → FAIL = STOP
@@ -341,8 +341,8 @@ hanya sah dijalankan setelah keputusan yang relevan dengan fase berjalan disetuj
 7. Pelaporan WARNING                                                             → lanjut + artefak
 ```
 
-**Blokir sebelum build:** per fase — Fase 1: D1 (**PROPOSED**, butir P1–P4) + **D1-f** (PK
-`dim_geo`, **OPEN**); Fase 2: D4; Fase 3: D2; Fase 4: D3. V-78, V-84, V-89 (**OPEN**) tetap
-menghalangi sesuai cakupannya.
-Tinjauan manusia 2026-11-18: `docs/gold_human_decision_review.md` (D1–D4 **tetap PROPOSED**;
-item terbuka tambahan D1-e, D3-f, D3-g).
+**Blokir sebelum build:** per fase — Fase 1: D1 (butir P1–P4) + **D1-f** (PK `dim_geo`);
+Fase 2: D4; Fase 3: D2; Fase 4: D3. Semuanya **APPROVED** (2026-12-07), termasuk item tambahan
+D1-e, D3-f, D3-g. V-78 dan V-84 sudah ditutup; V-89 tetap **OPEN** (SUP-002/SUP-003 belum ada
+di Silver — cakupannya di luar Gold v1).
+Tinjauan manusia: `docs/gold_human_decision_review.md` (D1–D4 **APPROVED** 2026-12-07).

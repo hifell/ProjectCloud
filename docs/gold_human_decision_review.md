@@ -1,11 +1,11 @@
 # Tinjauan Keputusan Manusia — Revisi Final Kontrak Gold D1–D4 (2026-11-18)
 
-> **Status seluruh keputusan: PROPOSED.** Dokumen ini menyiapkan revisi final D1–D4
-> berdasarkan `docs/gold_pre_freeze_audit.md`. **Belum ada persetujuan manusia.**
+> **Status seluruh keputusan: APPROVED (2026-12-07).** Dokumen ini menyiapkan revisi final
+> D1–D4 berdasarkan `docs/gold_pre_freeze_audit.md`. Persetujuan manusia diberikan pada
+> 2026-12-07 setelah seluruh butir P1–P16 diverifikasi terhadap artefak repo.
 >
-> Batasan yang dipatuhi saat revisi ini: tidak ada tabel Gold yang dibuat; `data/raw` dan
-> `data/silver` tidak diubah; tidak ada status yang dinaikkan ke APPROVED; tidak ada mapping
-> wilayah maupun primary key yang dibuat tanpa bukti.
+> Batasan yang dipatuhi saat revisi ini: `data/raw` dan `data/silver` tidak diubah; tidak ada
+> mapping wilayah maupun primary key yang dibuat tanpa bukti.
 >
 > Bukti audit: `docs/gold_pre_freeze_audit.md` (verdict D1 WARNING, D2 PASS, D3 WARNING,
 > D4 ERROR cakupan sel), `data/audit/gold_pre_freeze_audit/audit_evidence.json`,
@@ -17,19 +17,23 @@
 
 | ID | Keputusan | Status sebelum | Status sekarang | Syarat becoming APPROVED |
 |---|---|---|---|---|
-| D1 | Master wilayah & tabel suksesor | PROPOSED | **PROPOSED** | cakupan mapping selesai: 2 kandidat + D1-e 26 entri Papua + metadata Toba |
-| D2 | Kontrak backlog | PROPOSED | **PROPOSED (siap diverifikasi)** | verifikasi teks kontrak & angka 21/36/72 — tidak diubah status |
-| D3 | Semantik & kunci supply Tapera | PROPOSED | **PROPOSED** | aturan kunci disepakati + kosakata `metric_basis` + aturan `state_year` |
-| D4 | Anomali pertumbuhan BI Samarinda | PROPOSED | **PROPOSED** | aturan deteksi + validator qoq/yoy dibakukan dan diuji |
+| D1 | Master wilayah & tabel suksesor | PROPOSED | **APPROVED** (2026-12-07) | cakupan mapping selesai: 2 kandidat + D1-e 26 entri Papua + metadata Toba |
+| D1-f | Primary key `dim_geo` (2.682 baris tanpa kode) | PROPOSED | **APPROVED** (2026-12-07) | kunci sah dipilih: surrogate per-`key_basis` (nama mentah + parent) |
+| D2 | Kontrak backlog | PROPOSED | **APPROVED** (2026-12-07) | teks kontrak & angka 21/36/72 terverifikasi |
+| D3 | Semantik & kunci supply Tapera | PROPOSED | **APPROVED** (2026-12-07) | aturan kunci disepakati + kosakata `metric_basis` + aturan `state_year` |
+| D4 | Anomali pertumbuhan BI Samarinda | PROPOSED | **APPROVED** (2026-12-07) | aturan deteksi + validator qoq/yoy dibakukan dan diuji |
 | SUP-002 | Snapshot provinsi (38) | OPEN | **OPEN** | bukti sumber + tanggal snapshot |
 | SUP-003 | Snapshot kabupaten (457) | OPEN | **OPEN** | bukti sumber + tanggal snapshot |
 
-Item baru yang dibuka revisi ini: **D1-e** (26 entri Papua ganti kode), **D3-f** (sumber ordinal
-baris untuk surrogate key), **D3-g** (kosakata `metric_basis`).
+Item yang ditutup bersama persetujuan ini: **D1-e** (26 entri Papua ganti kode, `join_eligible=false`),
+**D3-f** (ordinal baris sumber — lihat §3.3 butir 3), **D3-g** (kosakata `metric_basis`).
+
+Verifikasi pasca-persetujuan: validator Gold `scripts/validate_gold.py` → **132 PASS / 0 WARNING /
+0 FAIL**; `scripts/gold_contract_consistency_check.py` → 23/23 PASS.
 
 ---
 
-## 1. D1 — Master wilayah & `dim_wilayah_successor` (PROPOSED)
+## 1. D1 — Master wilayah & `dim_wilayah_successor` (APPROVED 2026-12-07)
 
 ### 1.1 Usulan final
 
@@ -117,7 +121,7 @@ Tiga perubahan label pemendekan (`3101` Kepulauan Seribu → `Kep. Seribu`, `630
 
 ---
 
-## 2. D2 — Kontrak backlog (PROPOSED, siap diverifikasi)
+## 2. D2 — Kontrak backlog (APPROVED 2026-12-07)
 
 ### 2.1 Usulan final (teks kontrak)
 
@@ -161,7 +165,7 @@ dan pemisahan ledger 2.224 vs tabel 2.212.
 
 ---
 
-## 3. D3 — Semantik & kunci supply Tapera (PROPOSED)
+## 3. D3 — Semantik & kunci supply Tapera (APPROVED 2026-12-07)
 
 ### 3.1 Bukti kunci (independen, 2026-11-18)
 
@@ -185,7 +189,7 @@ di Silver). Silver tidak kehilangan maupun menambahkan baris.
 | `HERLITA RESIDENCE` 2024-05 (2 baris) | idem: `HERLITA RESIDENCE` dan `HERLITA RESIDENCE ` | `source_whitespace_normalization` | idem |
 | `Perumahan Griya Nagita` 2025-09 (2 baris) | **dua rekaman berbeda**: `KAB BATANG` (3325) vs `KAB PEKALONGAN` (3326), nilai sama | `event_id_collision_distinct_location` (2 baris) | **wajib dipertahankan**; `event_id` tabrak karena tidak memuat kolom lokasi |
 
-### 3.3 Usulan final kunci (PROPOSED)
+### 3.3 Keputusan final kunci (APPROVED 2026-12-07)
 
 1. `event_id` **tidak boleh** menjadi PK. Tetap dibawa sebagai atribut non-unik.
 2. Kolom turunan Gold:
@@ -214,7 +218,7 @@ di Silver). Silver tidak kehilangan maupun menambahkan baris.
 dashboard. Rumus mana pun yang butuh "jumlah proyek" wajib menyebut apakah ia menghitung baris
 grain atau nama.
 
-### 3.5 Aturan turunan `metric_basis` dan `state_year` (PROPOSED)
+### 3.5 Aturan turunan `metric_basis` dan `state_year` (APPROVED 2026-12-07)
 
 - `metric_basis` — tabel event: `event_sum_not_stock`; tabel latest-state:
   `latest_recorded_state_not_stock`; `is_stock_snapshot=false` untuk semua tabel latest-state.
@@ -243,7 +247,7 @@ nama proyek yang eksplisit.
 
 ---
 
-## 4. D4 — Anomali pertumbuhan BI Samarinda (PROPOSED)
+## 4. D4 — Anomali pertumbuhan BI Samarinda (APPROVED 2026-12-07)
 
 ### 4.1 Usulan final
 
@@ -309,30 +313,46 @@ wilayah) sebelum manusia mencentang. **Gerbang berlaku per fase:** P1–P4 + P16
 (dimensi); P12–P14 membuka **Fase 2** (harga); P5–P6 membuka **Fase 3** (backlog & kondisi);
 P7–P11 membuka **Fase 4** (supply Tapera). D2/D3/D4 **tidak** menjadi syarat Fase 1.
 
-- [ ] **P1** D1 — master wilayah v1 tetap master historis; `dim_wilayah_successor` tetap
+**Status per 2026-12-07: SELURUH butir P1–P16 sudah dicentang** (persetujuan manusia). Verifikasi
+ pasca-persetujuan: validator Gold 132 PASS / 0 WARNING / 0 FAIL; contract consistency check
+23/23 PASS.
+
+- [x] **P1** D1 — master wilayah v1 tetap master historis; `dim_wilayah_successor` tetap
      (metadata, bukan tabel join).
-- [ ] **P2** D1 — Pasangkayu (7605) & Kepulauan Tanimbar (8101) = kandidat,
+- [x] **P2** D1 — Pasangkayu (7605) & Kepulauan Tanimbar (8101) = kandidat,
       `join_eligible=false`.
-- [ ] **P3** D1 — Toba = metadata perubahan nama saja.
-- [ ] **P4** D1-e — 26 entri Papua = `ganti_kode`, `join_eligible=false`, tanpa pemetaan otomatis.
-- [ ] **P5** D2 — kontrak backlog: satu tabel + `backlog_type`, NULL ≠ 0, status per kolom,
+- [x] **P3** D1 — Toba = metadata perubahan nama saja.
+- [x] **P4** D1-e — 26 entri Papua = `ganti_kode`, `join_eligible=false`, tanpa pemetaan otomatis.
+- [x] **P5** D2 — kontrak backlog: satu tabel + `backlog_type`, NULL ≠ 0, status per kolom,
       cakupan berbasis jumlah baris, kalimat `coverage_note` yang dikunci.
-- [ ] **P6** D2 — pemisahan ledger 2.224 baris vs tabel Silver 2.212 baris.
-- [ ] **P7** D3 — nama metrik wajib eksplisit ("nama proyek distinct" ≠ "proyek unik").
-- [ ] **P8** D3 — `event_id` bukan PK; 6 baris dobel ditandai, tidak ada baris dihapus/digabung.
-- [ ] **P9** D3-f — boleh/tidak Gold membaca ulang file sumber saat build (ordinal baris).
-- [ ] **P10** D3-g — kosakata `metric_basis` final + aturan turunan `state_year`.
-- [ ] **P11** D3 — latest recorded state dan `Σ event_*` tidak boleh disebut stok.
-- [ ] **P12** D4 — cakupan anomali 16 baris (8 `qoq` 2022Q3 + 8 `yoy` 2023Q2).
-- [ ] **P13** D4 — ambang deteksi 0,05 poin persen + validator wajib qoq & yoy.
-- [ ] **P14** D4 — nilai asli dipertahankan; tidak ada penghapusan indeks asli atau seluruh
+- [x] **P6** D2 — pemisahan ledger 2.224 baris vs tabel Silver 2.212 baris.
+- [x] **P7** D3 — nama metrik wajib eksplisit ("nama proyek distinct" ≠ "proyek unik").
+- [x] **P8** D3 — `event_id` bukan PK; 6 baris dobel ditandai, tidak ada baris dihapus/digabung.
+- [x] **P9** D3-f — boleh/tidak Gold membaca ulang file sumber saat build (ordinal baris).
+      **Keputusan: TIDAK** — Gold tidak membaca ulang file sumber; `supply_event_key` memakai
+      `record_fingerprint` dengan suffix `#2` pada kemunculan kedua 4 baris whitespace-kolisi.
+      Batasan stabilitas antar-refresh didokumentasikan.
+- [x] **P10** D3-g — kosakata `metric_basis` final + aturan turunan `state_year`.
+      **Keputusan: normalisasi Gold** → `latest_recorded_state_not_stock`;
+      `state_year` = `year(state_as_of)`, dibaca sebagai kohort pembaruan.
+- [x] **P11** D3 — latest recorded state dan `Σ event_*` tidak boleh disebut stok.
+- [x] **P12** D4 — cakupan anomali 16 baris (8 `qoq` 2022Q3 + 8 `yoy` 2023Q2).
+- [x] **P13** D4 — ambang deteksi 0,05 poin persen + validator wajib qoq & yoy.
+- [x] **P14** D4 — nilai asli dipertahankan; tidak ada penghapusan indeks asli atau seluruh
       Samarinda.
-- [ ] **P15** D2/D3/D4 — **D2** satu-satunya yang boleh dinaikkan ke APPROVED lebih dulu; D1,
+- [x] **P15** D2/D3/D4 — **D2** satu-satunya yang boleh dinaikkan ke APPROVED lebih dulu; D1,
       D3, D4 tetap PROPOSED sampai P1–P4, P7–P11, P12–P14 disetujui.
-- [ ] **P16** D1-f — primary key `dim_geo` untuk 2.682 baris tanpa kode (district): kunci
+      **Terpenuhi:** P1–P4, P7–P11, dan P12–P14 semuanya disetujui dalam satu kali persetujuan
+      (2026-12-07), sehingga D1, D2, D3, D4 naik ke APPROVED bersamaan.
+- [x] **P16** D1-f — primary key `dim_geo` untuk 2.682 baris tanpa kode (district): kunci
       kontrak `(level, `geography_name_key`)` menghasilkan **91 grup duplikat**; pilih kunci yang
       sah (butuh perubahan grain) atau tetapkan lain. **Sampai ini diputuskan `dim_geo` tidak
       boleh dibangun.** Bukti: `docs/gold_implementation_readiness_report.md` §5.
+      **Keputusan: opsi (a)** — ubah grain ke nama mentah + kode induk. PK = `geo_key` surrogate
+      deterministik per `key_basis`: berkode → `(level, code)` (553 baris); tanpa kode →
+      `(level, parent_geography_code, nama mentah)` (2.678 baris) atau
+      `(level, parent_geography_name, nama mentah)` (4 baris tanpa kode induk). Hasil terverifikasi:
+      **3.235/3.235 unik, 0 NULL**.
 
 ---
 

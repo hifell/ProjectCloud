@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-18T10:57:00+00:00",
+  "generated_at_utc": "2026-12-07T18:01:32+00:00",
   "documents_checked": [
     "gold_dashboard_mapping.md",
     "gold_data_contracts.md",
@@ -134,7 +134,7 @@
     },
     {
       "id": "C-19",
-      "desc": "D1–D4 tidak berstatus APPROVED di dokumen mana pun",
+      "desc": "D1–D4 berstatus APPROVED di dokumen inti",
       "status": "PASS",
       "detail": "0 pelanggaran"
     },

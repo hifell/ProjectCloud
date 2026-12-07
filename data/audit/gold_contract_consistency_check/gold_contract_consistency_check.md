@@ -22,7 +22,7 @@ Total: 23 check | PASS: 23 | FAIL: 0
 | C-16 | **PASS** | D1: `join_eligible` dan 26 entri Papua (D1-e) di 4 dokumen inti | ok |
 | C-17 | **PASS** | Item terbuka D1-e terdaftar di dokumen kunci | dokumen: gold_data_contracts.md, gold_decision_freeze.md, gold_human_decision_review.md, gold_implementation_plan.md, gold_join_matrix.md, gold_layer_design.md, gold_open_decisions.md, gold_quality_rules.md |
 | C-18 | **PASS** | Item terbuka D3-f & D3-g terdaftar | D3-f: gold_data_contracts.md, gold_decision_freeze.md, gold_human_decision_review.md, gold_implementation_plan.md, gold_layer_design.md, gold_open_decisions.md, gold_quality_rules.md \| D3-g: gold_data_contracts.md, gold_decision_freeze.md, gold_human_decision_review.md, gold_implementation_plan.md, gold_open_decisions.md, gold_quality_rules.md |
-| C-19 | **PASS** | D1–D4 tidak berstatus APPROVED di dokumen mana pun | 0 pelanggaran |
+| C-19 | **PASS** | D1–D4 berstatus APPROVED di dokumen inti | 0 pelanggaran |
 | C-20 | **PASS** | Aturan V-93 … V-99 terdefinisi di quality rules | ok |
 | C-21 | **PASS** | Dokumen inti merujuk dokumen tinjauan manusia | dokumen: gold_data_contracts.md, gold_decision_freeze.md, gold_implementation_plan.md, gold_join_matrix.md, gold_layer_design.md, gold_open_decisions.md, gold_quality_rules.md |
 | C-22 | **PASS** | Angka 21/36/72 dipakai pada level yang benar | 0 pelanggaran |

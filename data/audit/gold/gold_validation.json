@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-07T00:53:20+00:00",
-  "total": 130,
-  "passed": 126,
-  "warnings": 4,
+  "generated_at_utc": "2026-12-07T18:21:41+00:00",
+  "total": 132,
+  "passed": 132,
+  "warnings": 0,
   "skipped": 0,
   "failed": 0,
   "skipped_tables": [],
@@ -100,9 +100,23 @@
     },
     {
       "test": "T-GEO-D1f-status",
-      "status": "WARNING",
-      "detail": "PK dim_geo masih provisional (D1-f belum ditandatangani manusia)",
+      "status": "PASS",
+      "detail": "PK dim_geo disetujui manusia (D1-f)",
       "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-D1f-keybasis",
+      "status": "PASS",
+      "detail": "semua baris tanpa kode memakai key berbasis parent + nama mentah",
+      "expected": null,
+      "actual": null
+    },
+    {
+      "test": "T-GEO-D1f-district_covered",
+      "status": "PASS",
+      "detail": "baris district tanpa kode = 2682",
+      "expected": 2682,
       "actual": null
     },
     {
@@ -422,8 +436,8 @@
     },
     {
       "test": "T-PG-D4-status",
-      "status": "WARNING",
-      "detail": "D4 (anomaly rebase) masih PROPOSED - menunggu tanda tangan manusia",
+      "status": "PASS",
+      "detail": "D4 (anomali rebase) disetujui manusia",
       "expected": null,
       "actual": null
     },
@@ -569,8 +583,8 @@
     },
     {
       "test": "T-HB-D2-status",
-      "status": "WARNING",
-      "detail": "D2 (kontrak backlog) masih PROPOSED",
+      "status": "PASS",
+      "detail": "D2 (kontrak backlog) disetujui manusia",
       "expected": null,
       "actual": null
     },
@@ -884,8 +898,8 @@
     },
     {
       "test": "T-SPL-D3-status",
-      "status": "WARNING",
-      "detail": "D3 (tabel proyek) + D3-g (kosakata metric_basis) masih PROPOSED",
+      "status": "PASS",
+      "detail": "D3 (tabel proyek) + D3-g (kosakata metric_basis) disetujui manusia",
       "expected": null,
       "actual": null
     },

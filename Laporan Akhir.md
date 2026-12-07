@@ -613,7 +613,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    | 3 | Bronze (parsing) | `scripts/audit_shpr.py`, `scripts/parse_bps_statistics_tables.py`, `scripts/extract_sp2026_backlog.py` | Mengekstrak tabel dari PDF, XLSX, dan ZIP menjadi CSV turunan yang bisa dibaca mesin | `data/processed/` |
    | 4 | Silver | `scripts/run_silver_pipeline.py` + 8 skrip builder | Membersihkan, memvalidasi, dan menstandardkan data; menyamakan kode wilayah antar lembaga | 18 tabel Delta |
    | 5 | Gold | `scripts/_gold_build.py`, `scripts/build_gold.py`, `scripts/run_gold_pipeline.py` | Menyusun tabel siap analisis dengan grain dan kontrak yang sudah pasti; mencadangkan artefak lama sebelum menimpa | 10 tabel Parquet |
-   | 6 | Validasi | `scripts/validate_gold.py` | Menjalankan 130 uji kontrak (T-*) terhadap tabel Gold: jumlah baris, key, join, dan nilai anomali | `gold_validation.json` |
+   | 6 | Validasi | `scripts/validate_gold.py` | Menjalankan 132 uji kontrak (T-*) terhadap tabel Gold: jumlah baris, key, join, dan nilai anomali | `gold_validation.json` |
    | 7 | Jejak audit | `scripts/silver_fingerprint.py`, `data/audit/gold/` | Merekam sha256 tiap tabel, mendeteksi perubahan, dan menyatakan apakah run ini identik dengan run sebelumnya | Log, fingerprint, build audit |
    | 8 | Konsumsi data | `scripts/gold_api.py` | Menyajikan data Gold lewat 14 rute REST read-only | JSON |
    | 9 | Prediksi | `ml/`, `prediction_api/` (Anggota 3) | Membangun model prediksi IHPR multi-horizon dan menyajikan hasil prediksi | `models/ihpr/*.joblib`, JSON prediksi |
@@ -676,13 +676,13 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    | `gold_supply_project_latest` | 34.470 | Status terakhir tiap proyek perumahan tercatat |
    | `gold_geography_exceptions` | 13 | Karantina: baris wilayah yang belum bisa dipetakan ke kode resmi |
 
-   Yang tidak boleh hilang dari tabel Gold adalah *traceability*. Setiap tabel membawa kolom `decision_status` yang menandai apakah substansinya sudah final atau masih menunggu tanda tangan manusia. Empat keputusan governance (D1-f primary key `dim_geo`, D2 kontrak backlog, D3/D3-g tabel proyek dan kosakata `metric_basis`, D4 aturan anomali rebase 2002–2018) masih berstatus *provisional*, dan tabel ditandai demikian, bukan diisi dengan tebakan.
+   Yang tidak boleh hilang dari tabel Gold adalah *traceability*. Setiap tabel membawa kolom `decision_status` yang mencatat keputusan kontrak yang mendasari substansinya. Empat keputusan governance (D1-f primary key `dim_geo`, D2 kontrak backlog, D3/D3-g tabel proyek dan kosakata `metric_basis`, D4 aturan anomali rebase 2002–2018) sudah ditandatangani manusia pada 7 Desember 2026, sehingga seluruh tabel berstatus *approved* dan isi tabel bisa dibekukan sebagai kontrak, bukan lagi diisi dengan tebakan.
 
    ### 3.1.6 Modul Validasi dan Jejak Audit
 
    Modul ini menjawab satu pertanyaan: "apakah data yang keluar dari pipeline ini boleh dipercaya, dan apakah hasilnya berubah sejak run lalu?".
 
-   Validator Gold menjalankan **130 uji kontrak** dengan hasil **126 PASS, 4 WARNING, 0 FAIL** pada build terakhir. Uji ini mencakup jumlah baris per tabel, keunikan surrogate key, kelengkapan join antar tabel, konsistensi nilai anomali, dan kesesuaian dengan atribut `decision_status`. Empat warning yang tersisa bukan kegagalan data, melainkan pengingat bahwa empat keputusan governance yang disebut di atas belum ditutup.
+   Validator Gold menjalankan **132 uji kontrak** dengan hasil **132 PASS, 0 WARNING, 0 FAIL** pada build terakhir. Uji ini mencakup jumlah baris per tabel, keunikan surrogate key, kelengkapan join antar tabel, konsistensi nilai anomali, dan kesesuaian dengan atribut `decision_status`. Setelah keempat keputusan governance ditutup, tidak ada lagi warning: seluruh aturan kontrak terpenuhi dan kontraknya bisa dibekukan untuk konsumen.
 
    Jejak audit memakai enam berkas di `data/audit/gold/`:
 
@@ -690,7 +690,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    |---|---|---|
    | `gold_pipeline.log` | Log seluruh tahap: timestamp, status, durasi | Melacak urutan dan lama tiap tahap |
    | `gold_pipeline_runs.csv` | Satu baris per tahap per run | Statistik dan histori kegagalan |
-   | `gold_validation.json` | Hasil 130 uji kontrak | Membuktikan kualitas data |
+   | `gold_validation.json` | Hasil 132 uji kontrak | Membuktikan kualitas data |
    | `gold_fingerprint.json` | sha256 file Parquet + sha256 konten stabil + penanda identik/tidak | Membuktikan idempotensi |
    | `gold_build_audit.json` | Jumlah baris, jumlah kolom, sha256, dan lama build per tabel | Melacak perubahan struktural |
    | `silver_digest.json` | sha256 per file Silver | Mendeteksi Silver berubah sehingga Gold perlu dibangun ulang |
@@ -771,7 +771,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
           ├─ Download_All_Sources  → nb_bronze_ingest   (unduh 33 sumber)
           ├─ Verify_Checksum       → nb_bronze_verify   (gerbang checksum 33 file)
           ├─ Build_Silver          → nb_silver_build     (18 tabel Delta + validate_silver)
-          └─ Build_Gold            → nb_gold_build       (10 tabel Parquet + 130 uji + fingerprint)
+          └─ Build_Gold            → nb_gold_build       (10 tabel Parquet + 132 uji + fingerprint)
    ```
 
    Ketergantungan antar tahap ditegakkan eksplisit lewat `dependsOn` dengan kondisi `Succeeded`, sehingga Silver hanya jalan bila Bronze sukses, dan Gold hanya jalan bila Silver sukses. Notebook Synapse tidak memuat logika bisnis sama sekali — isinya hanya *mount* container, set environment variable, dan memanggil script. Empat notebook memuat sel bootstrap yang menarik bundle repo dari container `metadata` bila folder repo tidak ada di node, sehingga Synapse tidak wajib di-*link* ke GitHub.
@@ -782,7 +782,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
    | Komponen | Status terverifikasi |
    |---|---|
-   | Pipeline lokal Bronze → Silver → Gold | **Berjalan dan terverifikasi.** Build terakhir menghasilkan 10 tabel Gold dengan 49.394 baris; validator 126 PASS / 4 WARNING / 0 FAIL |
+   | Pipeline lokal Bronze → Silver → Gold | **Berjalan dan terverifikasi.** Build terakhir menghasilkan 10 tabel Gold dengan 49.394 baris; validator 132 PASS / 0 WARNING / 0 FAIL |
    | Idempotensi pipeline | **Terbukti.** Tiga run berturut-turut: dua build ulang menghasilkan konten 10 tabel yang identik, run ketiga tanpa `--force` melewati build (SKIP) |
    | Bronze → Silver → Gold di Azure | **Berjalan dan terverifikasi per 2026-12-05.** Pada run `7cf2ff46-f07f-11f1-a1b7-105107154b0e` activity `Download_All_Sources`, `Verify_Checksum`, dan `Build_Silver` semuanya `Succeeded`; tahap Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e` (pipeline `PL_GoldOnly`, memakai Silver yang sudah ada di ADLS). Isi ADLS sekarang: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11 (10 tabel Parquet + 1 penanda direktori), audit 23. Bukti lengkap: `data/audit/cloud/azure_evidence_20261205.json` |
    | Trigger `TR_Daily_Refresh` | **Ter-deploy, `runtimeState: Stopped`** (dicek ulang 2026-12-05 — sengaja dimatikan untuk menekan biaya credit subscription) |
@@ -806,7 +806,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    | h=2 | 5 | 0.7328 | 0.7810 | 2 dari 5 |
    | h=4 | 5 | 1.0954 | 1.3793 | 4 dari 5 |
 
-   Kesimpulan yang jujur dari tabel tersebut: pada horizon pendek (h=1) dan panjang (h=4), konfigurasi yang dipilih ulang pada tiap origin menang atas *naive persistence* pada mayoritas siklus, sedangkan h=2 hanya menang pada 2 dari 5 siklus sehingga horizon itu paling rapuh. Semua model tetap berstatus Champion sampai ada persetujuan manual-promosi; status governance `gold_price_growth` juga masih `provisional_pending_D4`. Yang belum ada adalah penjadwalan siklus ini di cloud — ADF belum memuat langkah retraining, dan siklus produksi terhadap vintage BI baru (`2026Q4+`) menunggu rilis data berikutnya.
+   Kesimpulan yang jujur dari tabel tersebut: pada horizon pendek (h=1) dan panjang (h=4), konfigurasi yang dipilih ulang pada tiap origin menang atas *naive persistence* pada mayoritas siklus, sedangkan h=2 hanya menang pada 2 dari 5 siklus sehingga horizon itu paling rapuh. Semua model tetap berstatus Champion sampai ada persetujuan manual-promosi; status governance `gold_price_growth` sudah *approved* (`approved_contract_D4`), sehingga hambatan promosi tinggal persetujuan manusia atas hasil evaluasi, bukan keputusan kontrak data. Yang belum ada adalah penjadwalan siklus ini di cloud — ADF belum memuat langkah retraining, dan siklus produksi terhadap vintage BI baru (`2026Q4+`) menunggu rilis data berikutnya.
 
 2. ## Alur dan Penjelasan Tiap Langkah {#alur-dan-penjelasan-tiap-langkah}
 
@@ -879,9 +879,10 @@ Silver, run `PL_GoldOnly` untuk Gold), dan seluruh lapisan Gold di ADLS
 Gen2 diperbarui pada 6 Desember 2026 setelah perbaikan pemetaan geografi.
 
 Kualitas data dijaga oleh validasi otomatis, bukan pemeriksaan manual
-saja. Validator Gold menjalankan 130 aturan pada build terakhir dengan
-hasil 126 PASS, 4 WARNING, dan 0 FAIL; keempat WARNING berasal dari empat
-keputusan governance yang masih menunggu tanda tangan manusia, bukan dari
+saja. Validator Gold menjalankan 132 aturan pada build terakhir dengan
+hasil 132 PASS, 0 WARNING, dan 0 FAIL; keempat keputusan governance
+(D1-f, D2, D3/D3-g, D4) sudah ditandatangani manusia pada 7 Desember 2026,
+sehingga tidak ada lagi warning yang tersisa, dan itu pun bukan karena
 kerusakan data. Setiap tabel Silver dan Gold memiliki sidik jari sha256
 per berkas sehingga build ulang bisa dibandingkan, dan uji regresi menjaga
 agar transformasi tidak mengubah hasil secara diam-diam. Temuan audit
@@ -938,8 +939,10 @@ ditampilkan selalu bisa ditelusuri ke periode asalnya.
 1. **Cakupan harga tidak simetris.** Indeks harga hanya mencakup 17 kota
    BI, sedangkan backlog, kondisi, dan supply mencakup 38 provinsi.
    Analisis harga belum bisa diperluas tanpa sumber baru.
-2. **Empat keputusan governance masih `provisional`** (D1-f, D2, D3/D3-g,
-   D4), dan itulah sumber keempat WARNING pada validator Gold.
+2. **Kontrak inti Gold sudah dibekukan, tetapi beberapa butir turunannya
+   masih terbuka.** D-14 (cakupan `gold_supply_project_event`) tetap
+   PROPOSED dan evaluasi SUP-002/SUP-003 tetap OPEN, jadi belum semua
+   keputusan governance di proyek ini yang tertutup.
 3. **Model belum optimal pada horizon satu.** MAE h=1 (0,497) masih di atas
    naive (0,465); unggul baru pada RMSE.
 4. **Pipeline ADF tidak bisa dipicu dari CLI pada subscription ini.** Run
@@ -958,9 +961,9 @@ ditampilkan selalu bisa ditelusuri ke periode asalnya.
 
 ### 5.2.2 Saran Pengembangan {#5-2-2-saran-pengembangan}
 
-1. **Tutup empat keputusan governance**, lalu jalankan ulang validator
-   supaya WARNING menjadi nol dan kontrak data bisa dibekukan untuk
-   konsumen.
+1. **Tutup butir governance yang masih terbuka** (D-14 dan SUP-002/SUP-003),
+   supaya keputusan kontrak proyek ini benar-benar habis dan tidak ada
+   lagi butir yang menggantung.
 2. **Automasi run ADF** lewat jalur portal atau API yang memang bekerja di
    tenant ini, dan aktifkan jadwal harian setelah biaya disetujui.
    Langkah penghasil CSV `processed` (workbook BPS dan backlog SP2026)
@@ -1029,7 +1032,7 @@ Total 49.394 baris pada 10 tabel.
 |---|---|---|
 | Pipeline Silver | `scripts/run_silver_pipeline.py` | Build Silver dari Bronze |
 | Pipeline Gold | `scripts/run_gold_pipeline.py` | Build Gold dan validasi |
-| Validator Gold | `scripts/validate_gold.py` | 130 aturan kualitas |
+| Validator Gold | `scripts/validate_gold.py` | 132 aturan kualitas |
 | API Gold | `scripts/gold_api.py` | 13 endpoint data |
 | API Prediksi | `prediction_api/` | Health, prediksi, monitoring, siklus retraining |
 | Dashboard publik | `frontend-public/` | Empat tab, dibangun dengan Vite |

@@ -6,8 +6,9 @@ Aturan umum:
   * Surrogate key deterministik (sha256 atas grain) -> build ulang byte identik.
   * Nilai Silver diteruskan apa adanya; tidak ada imputasi, tidak ada nol
     pengganti nilai hilang.
-  * Kolom yang bergantung keputusan yang belum ditandatangani manusia
-    (D1-f, D3-g, D4) ditandai di kolom `decision_status` dan(build audit.
+  * Kolom `decision_status` mencatat keputusan kontrak yang mendasari tiap
+    tabel. D1, D1-f, D2, D3, D3-g, dan D4 sudah disetujui manusia
+    (2026-12-07) dan nilainya `approved_contract_*`.
 
 Nama fungsi build_* mengembalikan pandas DataFrame siap tulis.
 """
@@ -145,12 +146,13 @@ def payload_labels() -> dict[str, str]:
 def build_dim_geo(silver: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """dim_geo dari Silver dim_geography + dim_province + dim_regency.
 
-    D1-f (PROPOSED): primary key belum ditandatangani manusia. Yang dipakai
-    di sini surrogate deterministik dengan grain terbukti unik:
+    D1-f (disetujui manusia 2026-12-07): primary key memakai surrogate
+    deterministik dengan grain terbukti unik:
       * berkode  -> (geography_level, geography_code)
       * tanpa kode -> (geography_level, parent_code, geography_name mentah)
-    Kolom `key_basis` mencatat dasar key tiap baris; `decision_status`
-    menandai tabel ini masih menunggu tanda tangan D1-f.
+    Kolom `key_basis` mencatat dasar key tiap baris. Baris tanpa kode memakai
+    nama mentah, bukan `geography_name_key` ternormalisasi, karena yang
+    terakhir menghasilkan 91 grup duplikat pada 2.682 baris district.
     """
     geo = silver["dim_geography"].copy()
     prov = silver["dim_province"].copy()
@@ -244,7 +246,7 @@ def build_dim_geo(silver: dict[str, pd.DataFrame]) -> pd.DataFrame:
             parts.append((lvl, pname, name))
     df["geo_key"] = [surrogate_key("geo", *p) for p in parts]
 
-    df["decision_status"] = "provisional_pending_D1f"
+    df["decision_status"] = "approved_contract_D1f"
     df["regency_name_master"] = df["geography_code"].map(reg_map)
 
     cols = [
@@ -348,7 +350,7 @@ def build_dim_wilayah_successor(silver: dict[str, pd.DataFrame]) -> pd.DataFrame
     df["successor_key"] = [
         surrogate_key("succ", a, b) for a, b in zip(df["nama_baru"], df["nama_lama"])
     ]
-    df["decision_status"] = "provisional_pending_D1"
+    df["decision_status"] = "approved_contract_D1"
     cols = [
         "successor_key", "nama_baru", "nama_lama", "kode_lama",
         "nama_lama_canonical", "provinsi_kode_lama", "bukti_sumber",
@@ -417,7 +419,7 @@ def build_dim_period(silver: dict[str, pd.DataFrame]) -> pd.DataFrame:
     df["quarter"] = df["quarter"].astype("Int64")
     df["month"] = df["month"].astype("Int64")
     df["year"] = df["year"].astype("Int64")
-    df["decision_status"] = "provisional_pending_D1"
+    df["decision_status"] = "approved_contract_D1"
     cols = [
         "period_key_id", "period_type", "period_key", "year", "quarter",
         "quarter_label", "month", "period_label", "period_index",
@@ -660,7 +662,7 @@ def build_price_growth(silver, geo) -> pd.DataFrame:
     merged["qc_flag"] = src.reset_index(drop=True)["qc_flag"].astype("string")
     merged.loc[is_anom.values, "qc_flag"] = "anomaly_rebase_2002_2018"
     merged["qc_note"] = src.reset_index(drop=True)["qc_note"].astype("string")
-    merged["decision_status"] = "provisional_pending_D4"
+    merged["decision_status"] = "approved_contract_D4"
 
     codes = merged["geography_code"]
     merged["is_official_code"] = codes.map(lambda c: flags.get(c, (False, False))[0]).fillna(False)
@@ -761,7 +763,7 @@ def build_backlog(silver, geo) -> pd.DataFrame:
     codes = df["geography_code"]
     df["is_official_code"] = codes.map(lambda c: flags.get(c, (False, False))[0]).fillna(False)
     df["join_eligible"] = codes.map(lambda c: flags.get(c, (False, False))[1]).fillna(False)
-    df["decision_status"] = "provisional_pending_D2"
+    df["decision_status"] = "approved_contract_D2"
 
     df["source_row_key"] = [
         source_row_key(l, n, o, b, y)
@@ -1065,7 +1067,7 @@ def build_supply_project_latest(silver, geo) -> pd.DataFrame:
     df["data_nature"] = src["data_nature"].astype("string")
     df["metric_class"] = src["metric_class"].astype("string")
     df["metric_class_note"] = src["metric_class_note"].astype("string")
-    # D3-g (PROPOSED): kosakata Gold eksplisit "bukan stok".
+    # D3-g (disetujui manusia 2026-12-07): kosakata Gold eksplisit "bukan stok".
     df["metric_basis"] = "latest_recorded_state_not_stock"
     df["is_stock_snapshot"] = False
     df["note"] = src["note"].astype("string")
@@ -1089,7 +1091,7 @@ def build_supply_project_latest(silver, geo) -> pd.DataFrame:
     size = df.groupby("perumahan")["perumahan"].transform("size")
     df["duplicate_group_size"] = size.astype("Int64")
     df["is_duplicate_grain"] = src["duplicate_grain_flag"].fillna(False).astype(bool) | (size > 1)
-    df["decision_status"] = "provisional_pending_D3_D3g"
+    df["decision_status"] = "approved_contract_D3_D3g"
 
     df = apply_validated_regency_mapping(df, geo)
     codes = df["regency_code"]

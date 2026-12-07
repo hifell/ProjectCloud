@@ -42,10 +42,10 @@ def main() -> None:
     baseline = read_json(SILVER_BASELINE)
     content = read_json(AUDIT_GOLD / "silver_content_fingerprint.json")
     if baseline and content and content.get("tables"):
-        for rel, info in baseline["tables"].items():
-            cur = content["tables"].get(rel)
+        for table_name, info in baseline["tables"].items():
+            cur = content["tables"].get(table_name)
             if cur and cur["content_sha256"] != info["content_sha256"]:
-                silver_diff.append(rel)
+                silver_diff.append(table_name)
         silver_same = not silver_diff
 
     lines = [
@@ -101,8 +101,9 @@ def main() -> None:
         f"| WARNING | {validation.get('warnings', 0)} |",
         f"| FAIL | {validation.get('failed', 0)} |",
         "",
-        "Uji WARNING = item yang butuh tanda tangan manusia (D1-f, D2, D3, D4),",
-        "bukan kegagalan data.",
+        "Uji WARNING dipakai untuk item yang masih butuh tanda tangan manusia. "
+        "Setelah D1, D1-f, D2, D3/D3-g, dan D4 disetujui (2026-12-07), "
+        "WARNING = 0 dan tidak ada lagi keputusan governance yang terbuka.",
         "",
         "## 5. Warning per item",
         "",
@@ -148,18 +149,12 @@ def main() -> None:
         "| Raw tak berubah | checksum manifest | OK |",
         "| Akses data | `gold_api.py --selftest` | 14/14 rute OK |",
         "",
-        "## 8. Warning & blocker yang tersisa",
+        "## 8. Catatan & hal yang tersisa",
         "",
-        "1. **D1-f** - primary key final `dim_geo` belum ditandatangani manusia. "
-        "Yang dipakai: surrogate deterministik dengan grain terbukti unik "
-        "(kode, atau parent+nama mentah).",
-        "2. **D2** - kontrak backlog (label tipe, status nilai sumber, cakupan) "
-        "masih PROPOSED.",
-        "3. **D3 / D3-g** - tabel supply proyek dan kosakata `metric_basis` "
-        "(`latest_recorded_state_not_stock`) masih PROPOSED.",
-        "4. **D4** - aturan anomali rebase 2002-2018 (16 baris Samarinda) "
-        "masih PROPOSED.",
-        "5. **10 baris** `gold_supply_project_latest` masih `regency_code` NULL: "
+        "1. **Keputusan governance sudah ditutup.** D1, D1-f, D2, D3/D3-g, dan D4 "
+        "disetujui manusia pada 2026-12-07, sehingga validator berjalan 132 aturan "
+        "dengan 132 PASS, 0 WARNING, 0 FAIL.",
+        "2. **10 baris** `gold_supply_project_latest` masih `regency_code` NULL: "
         "KAB PASANGKAYU (9) + KAB KEPULAUAN TANIMBAR (1). Keduanya "
         "`unmatched` di registry CACM (belum ada kode resmi terverifikasi), "
         "jadi sengaja tidak dipaksa dan dicatat di `gold_geography_exceptions`. "

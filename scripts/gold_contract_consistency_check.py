@@ -169,16 +169,23 @@ def main():
     check("C-18", "Item terbuka D3-f & D3-g terdaftar", len(holders) >= 2 and len(holders2) >= 2,
           "D3-f: " + ", ".join(sorted(holders)) + " | D3-g: " + ", ".join(sorted(holders2)))
 
-    # 18. Status D1–D4 tetap PROPOSED (tidak ada APPROVED untuk D1–D4)
-    bad = []
-    for n, t in docs.items():
-        for m in re.finditer(r"\|\s*\*{0,2}D[1-4]\b[^\n]*\|", t):
-            row = m.group(0)
-            if re.search(r"APPROVED", row) and not re.search(r"D-1|D-2|D-3|D-4|D-14", row) \
-                    and not re.search(r"Silver", row):
-                bad.append(f"{n}: {row.strip()[:120]}")
-    check("C-19", "D1–D4 tidak berstatus APPROVED di dokumen mana pun", not bad,
-          " | ".join(bad) if bad else "0 pelanggaran")
+    # 18. Status D1–D4 = APPROVED di dokumen inti (keputusan ditandatangani 2026-12-07).
+    #     D-1..D-14, D1-e, D3-f, D3-g punya status sendiri; D-14 tetap PROPOSED.
+    core = ["gold_decision_freeze.md", "gold_human_decision_review.md",
+            "gold_open_decisions.md", "gold_layer_design.md",
+            "gold_data_contracts.md", "gold_quality_rules.md",
+            "gold_implementation_plan.md"]
+    missing = []
+    for n in core:
+        t = docs.get(n, "")
+        for d in ("D1", "D2", "D3", "D4"):
+            rows = [m.group(0) for m in re.finditer(r"\|\s*\*{0,2}" + d + r"\b[^\n]*\|", t)]
+            if not rows:
+                continue
+            if not any("APPROVED" in r for r in rows):
+                missing.append(f"{n}: {d} tidak ada baris APPROVED")
+    check("C-19", "D1–D4 berstatus APPROVED di dokumen inti", not missing,
+          " | ".join(missing) if missing else "0 pelanggaran")
 
     # 19. Aturan V-93..V-99 ada di quality rules
     q = docs.get("gold_quality_rules.md", "")

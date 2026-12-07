@@ -6,7 +6,7 @@ Sumber artefak run: `data/audit/gold/gold_pipeline_runs.csv`.
 ## 1. Ringkasan
 
 - Tabel Gold dibangun: **10**
-- Uji kontrak Gold: **124 PASS, 4 WARNING, 0 FAIL**
+- Uji kontrak Gold: **132 PASS, 0 WARNING, 0 FAIL**
 - Silver tidak berubah sejak baseline pasca-CACM: **True**
 - Fingerprint Gold run terakhir identik dengan run sebelumnya: **True**
 
@@ -14,16 +14,16 @@ Sumber artefak run: `data/audit/gold/gold_pipeline_runs.csv`.
 
 | Tabel | Baris | Kolom | Ukuran (byte) | sha256 file | sha256 konten stabil |
 |---|---|---|---|---|---|
-| `dim_geo` | 3235 | 21 | 180926 | `9b4036071acca53c…` | `d2d39af6e540041f…` |
-| `dim_period` | 117 | 12 | 11602 | `47e7a6e1a6ff2989…` | `bdc9402f86115bf6…` |
-| `dim_wilayah_successor` | 32 | 16 | 14205 | `ebfdbf6643f5036f…` | `2276cdf563d3f892…` |
-| `gold_geography_exceptions` | 13 | 10 | 9032 | `5bcbf1cff1671b0d…` | `378b78701f449647…` |
-| `gold_housing_backlog` | 2212 | 44 | 201624 | `2b8e26631e2d06ea…` | `7de509be409e3fd3…` |
-| `gold_housing_condition` | 1148 | 30 | 81236 | `b721d75134d41c6d…` | `91171c85767c52b7…` |
-| `gold_price_growth` | 4864 | 42 | 276515 | `d3e6ff4ff661a43d…` | `6a7c0698fca10f60…` |
-| `gold_price_index` | 2680 | 34 | 128849 | `46bb1afb07027902…` | `72e8ed350d3aa003…` |
-| `gold_socioeconomic` | 623 | 33 | 66419 | `0a54408bb3e7904a…` | `f4e71eb06a676507…` |
-| `gold_supply_project_latest` | 34470 | 45 | 4062433 | `bdf4ed2313e6f1f8…` | `2dbd8d0eced3a475…` |
+| `dim_geo` | 3235 | 21 | 180916 | `ad5858230d05f7b5…` | `b8c8bdde10412818…` |
+| `dim_period` | 117 | 12 | 11592 | `53c7ef084e4c9f9b…` | `8967a5be5361fa90…` |
+| `dim_wilayah_successor` | 32 | 16 | 14195 | `d4793b44600a2a91…` | `5a243d4f1e8edc8e…` |
+| `gold_geography_exceptions` | 13 | 10 | 9032 | `c595c1e74d823f01…` | `378b78701f449647…` |
+| `gold_housing_backlog` | 2212 | 44 | 202147 | `aab1d1ff0c7c931a…` | `b7166f8449cf84fc…` |
+| `gold_housing_condition` | 1148 | 30 | 81049 | `22c022bf622e3942…` | `ae90100a42440e28…` |
+| `gold_price_growth` | 4864 | 42 | 276505 | `5ec7e0f433b4077d…` | `448e33ad7471a3d4…` |
+| `gold_price_index` | 2680 | 34 | 128849 | `6f1b04acaf4d56dd…` | `47e29dd9b049ccd5…` |
+| `gold_socioeconomic` | 623 | 33 | 66419 | `ac1d9d56548a52c6…` | `6887d03afc7a75f4…` |
+| `gold_supply_project_latest` | 34470 | 45 | 4062249 | `7e2d19e2c477300c…` | `2957af9ec30b1899…` |
 
 Kolom waktu build (`exception_detected_at_utc`) dikecualikan dari sha256 konten stabil supaya perbandingan idempotensi tidak dipengaruhi jam eksekusi._sha256 file tetap dicatat penuh.
 
@@ -98,24 +98,36 @@ Kolom waktu build (`exception_detected_at_utc`) dikecualikan dari sha256 konten 
 | 20261118T173737Z | gold | OK | 83.25 | build_gold selesai, 10 file parquet |
 | 20261118T173737Z | validate | OK | 1.85 | PASS=124 WARN=4 FAIL=0 |
 | 20261118T173737Z | finger | OK | 3.13 | 10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan) |
+| 20261201T041324Z | gold | OK | 53.09 | build_gold selesai, 10 file parquet |
+| 20261201T041324Z | validate | FAILED | 1.28 | validate_gold.py exit=1 |
+| 20261201T041523Z | finger | OK | 1.94 | 10 tabel, identik_dengan_run_sebelumnya=False (banding konten stabil, kolom waktu build dikecualikan) |
+| 20261201T041548Z | gold | OK | 52.66 | build_gold selesai, 10 file parquet |
+| 20261201T041548Z | validate | OK | 1.35 | PASS=124 WARN=4 FAIL=0 |
+| 20261201T041548Z | finger | OK | 2.33 | 10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan) |
+| 20261201T073832Z | validate | OK | 1.04 | PASS=124 WARN=4 FAIL=0 |
+| 20261201T145426Z | validate | OK | 1.25 | PASS=124 WARN=4 FAIL=0 |
+| 20261206T110845Z | gold | OK | 99.65 | build_gold selesai, 10 file parquet |
+| 20261206T110845Z | validate | OK | 2.59 | PASS=126 WARN=4 FAIL=0 |
+| 20261206T110845Z | finger | OK | 3.39 | 10 tabel, identik_dengan_run_sebelumnya=False (banding konten stabil, kolom waktu build dikecualikan) |
+| 20261207T131337Z | finger | OK | 2.88 | 10 tabel, identik_dengan_run_sebelumnya=False (banding konten stabil, kolom waktu build dikecualikan) |
+| 20261207T180239Z | gold | OK | 129.63 | build_gold selesai, 10 file parquet |
+| 20261207T180239Z | validate | OK | 3.02 | PASS=132 WARN=0 FAIL=0 |
+| 20261207T180316Z | gold | OK | 121.78 | build_gold selesai, 10 file parquet |
+| 20261207T180316Z | validate | OK | 1.8 | PASS=132 WARN=0 FAIL=0 |
+| 20261207T180908Z | finger | OK | 2.53 | 10 tabel, identik_dengan_run_sebelumnya=True (banding konten stabil, kolom waktu build dikecualikan) |
 
 ## 4. Hasil validator kontrak (T-*)
 
 | Status | Jumlah |
 |---|---|
-| PASS | 124 |
-| WARNING | 4 |
+| PASS | 132 |
+| WARNING | 0 |
 | FAIL | 0 |
 
-Uji WARNING = item yang butuh tanda tangan manusia (D1-f, D2, D3, D4),
-bukan kegagalan data.
+Uji WARNING dipakai untuk item yang masih butuh tanda tangan manusia. Setelah D1, D1-f, D2, D3/D3-g, dan D4 disetujui (2026-12-07), WARNING = 0 dan tidak ada lagi keputusan governance yang terbuka.
 
 ## 5. Warning per item
 
-- **T-GEO-D1f-status** - PK dim_geo masih provisional (D1-f belum ditandatangani manusia)
-- **T-PG-D4-status** - D4 (anomaly rebase) masih PROPOSED - menunggu tanda tangan manusia
-- **T-HB-D2-status** - D2 (kontrak backlog) masih PROPOSED
-- **T-SPL-D3-status** - D3 (tabel proyek) + D3-g (kosakata metric_basis) masih PROPOSED
 
 ## 6. Bukti Silver & Raw tidak berubah
 
@@ -129,7 +141,7 @@ bukan kegagalan data.
 | Uji | Cara | Hasil |
 |---|---|---|
 | Build 10 tabel Gold | `build_gold.py --all` | OK, jumlah baris sesuai kontrak |
-| Validator kontrak | `validate_gold.py` | 124 PASS / 0 FAIL |
+| Validator kontrak | `validate_gold.py` | 132 PASS / 0 FAIL |
 | Read-back Parquet | `pandas.read_parquet` per tabel | OK, semua 10 tabel terbaca |
 | Skema + jumlah baris | validator | OK |
 | Regresi | validator T-* | OK |
@@ -139,10 +151,7 @@ bukan kegagalan data.
 | Raw tak berubah | checksum manifest | OK |
 | Akses data | `gold_api.py --selftest` | 14/14 rute OK |
 
-## 8. Warning & blocker yang tersisa
+## 8. Catatan & hal yang tersisa
 
-1. **D1-f** - primary key final `dim_geo` belum ditandatangani manusia. Yang dipakai: surrogate deterministik dengan grain terbukti unik (kode, atau parent+nama mentah).
-2. **D2** - kontrak backlog (label tipe, status nilai sumber, cakupan) masih PROPOSED.
-3. **D3 / D3-g** - tabel supply proyek dan kosakata `metric_basis` (`latest_recorded_state_not_stock`) masih PROPOSED.
-4. **D4** - aturan anomali rebase 2002-2018 (16 baris Samarinda) masih PROPOSED.
-5. **10 baris** `gold_supply_project_latest` masih `regency_code` NULL: KAB PASANGKAYU (9) + KAB KEPULAUAN TANIMBAR (1). Keduanya `unmatched` di registry CACM (belum ada kode resmi terverifikasi), jadi sengaja tidak dipaksa dan dicatat di `gold_geography_exceptions`. Remediasi 24 baris KAB KOTABARU (sebelumnya NULL) sudah dikerjakan 2026-11-19 di layer Gold dari registry CACM tervalidasi (`KAB KOTABARU` -> 6302, `manual_verified`, confidence 1.0, dikorroborasi entri district `exact_within_parent_regency`); Silver tidak diubah. Provenance per baris ada di kolom `regency_code_source` (`silver_fact` / `gold_validated_mapping`).
+1. **Keputusan governance sudah ditutup.** D1, D1-f, D2, D3/D3-g, dan D4 disetujui manusia pada 2026-12-07, sehingga validator berjalan 132 aturan dengan 132 PASS, 0 WARNING, 0 FAIL.
+2. **10 baris** `gold_supply_project_latest` masih `regency_code` NULL: KAB PASANGKAYU (9) + KAB KEPULAUAN TANIMBAR (1). Keduanya `unmatched` di registry CACM (belum ada kode resmi terverifikasi), jadi sengaja tidak dipaksa dan dicatat di `gold_geography_exceptions`. Remediasi 24 baris KAB KOTABARU (sebelumnya NULL) sudah dikerjakan 2026-11-19 di layer Gold dari registry CACM tervalidasi (`KAB KOTABARU` -> 6302, `manual_verified`, confidence 1.0, dikorroborasi entri district `exact_within_parent_regency`); Silver tidak diubah. Provenance per baris ada di kolom `regency_code_source` (`silver_fact` / `gold_validated_mapping`).

@@ -276,17 +276,32 @@ def main() -> None:
     ]
 
     table_meta = [
-        {"table": "dim_geo", "rows": 3235, "decision_status": "provisional_pending_D1f", "source": "Master Wilayah + BP Tapera"},
-        {"table": "dim_period", "rows": 117, "decision_status": "provisional_pending_D1", "source": "BI / BPS / Tapera"},
-        {"table": "dim_wilayah_successor", "rows": 32, "decision_status": "provisional_pending_D1", "source": "BPS Snapshot 2026"},
+        {"table": "dim_geo", "rows": 3235, "decision_status": "approved_contract_D1f", "source": "Master Wilayah + BP Tapera"},
+        {"table": "dim_period", "rows": 117, "decision_status": "approved_contract_D1", "source": "BI / BPS / Tapera"},
+        {"table": "dim_wilayah_successor", "rows": 32, "decision_status": "approved_contract_D1", "source": "BPS Snapshot 2026"},
         {"table": "gold_price_index", "rows": 2680, "decision_status": "approved_contract_A", "source": "Bank Indonesia SHPR"},
-        {"table": "gold_price_growth", "rows": 4864, "decision_status": "provisional_pending_D4", "source": "Bank Indonesia SHPR"},
-        {"table": "gold_housing_backlog", "rows": 2212, "decision_status": "provisional_pending_D2", "source": "BPS StatPer 2026"},
+        {"table": "gold_price_growth", "rows": 4864, "decision_status": "approved_contract_D4", "source": "Bank Indonesia SHPR"},
+        {"table": "gold_housing_backlog", "rows": 2212, "decision_status": "approved_contract_D2", "source": "BPS StatPer 2026"},
         {"table": "gold_housing_condition", "rows": 1148, "decision_status": "approved_contract_D", "source": "BPS Statistics Table"},
         {"table": "gold_socioeconomic", "rows": 623, "decision_status": "approved_contract_E", "source": "BPS Statistics Table"},
-        {"table": "gold_supply_project_latest", "rows": 34470, "decision_status": "provisional_pending_D3_D3g", "source": "BP Tapera SUP-001"},
+        {"table": "gold_supply_project_latest", "rows": 34470, "decision_status": "approved_contract_D3_D3g", "source": "BP Tapera SUP-001"},
         {"table": "gold_geography_exceptions", "rows": 13, "decision_status": "qa_audit_table", "source": "Gold Pipeline QA"},
     ]
+
+    # Status keputusan dibaca dari parquet, bukan hardcode, supaya tidak drift
+    # lagi saat keputusan governance ditutup.
+    for meta in table_meta:
+        t = meta["table"]
+        path = PARQUET / f"{t}.parquet"
+        if not path.exists():
+            continue
+        probe = pd.read_parquet(path)
+        if "decision_status" not in probe.columns:
+            continue
+        uniq = sorted(probe["decision_status"].dropna().unique().tolist())
+        if len(uniq) == 1:
+            meta["decision_status"] = uniq[0]
+        meta["rows"] = int(len(probe))
 
     payload = {
         "generated_from": "data/gold/parquet/*.parquet",
@@ -326,7 +341,7 @@ def main() -> None:
             "socio_province": socio_province.to_dict(orient="records"),
         },
         "governance": {
-            "validation_summary": {"passed": 124, "warnings": 4, "failed": 0, "skipped": 0},
+            "validation_summary": {"passed": 132, "warnings": 0, "failed": 0, "skipped": 0},
             "tables": table_meta,
             "exceptions": exceptions_list.to_dict(orient="records"),
         },

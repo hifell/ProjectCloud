@@ -17,8 +17,9 @@ Skrip inspeksi (read-only, tidak menulis ke raw/silver): `scripts/inspect_silver
 - **PROPOSED** — rekomendasi berbasis bukti, diajukan sebagai usulan; **belum** disetujui manusia.
 - **OPEN** — bukti belum cukup untuk memutuskan.
 
-> Pada revisi 2026-11-18, **D1, D2, D3, D4 berstatus PROPOSED** — diajukan, belum ada persetujuan
-> manusia. Tidak ada satu pun keputusan baru yang boleh diperlakukan sebagai APPROVED.
+> **Per 2026-12-07: D1, D2, D3, D4 berstatus APPROVED** — disetujui manusia setelah butir P1–P16
+> diverifikasi terhadap artefak repo (`docs/gold_human_decision_review.md` §0). Gold dibangun
+> 10 tabel Parquet, 49.394 baris; validator 132 PASS / 0 WARNING / 0 FAIL.
 
 ---
 
@@ -72,15 +73,14 @@ non-backlog tidak berubah. Laporan: `docs/silver_backlog_remediation_report.md`.
 
 | ID | Keputusan | Status | Ringkasan usulan | Dokumen bukti |
 |---|---|---|---|---|
-| **D1** | Master wilayah (Pasangkayu, Kepulauan Tanimbar) | **PROPOSED** | Master v1 = 514 wilayah (`dim_regency`, snapshot BPS 2026-04-30) tetap dipakai; tambah tabel metadata suksesor **berbasis nama** `dim_wilayah_successor` (3 baris); **tidak membuat kode wilayah baru**; wilayah tak terpetakan tetap `geography_code` NULL + `geography_status='unmapped_vintage_2026_renamed'` + `join_eligible=false` | `docs/gold_open_decisions.md` §1.0–§1.6; `docs/silver_backlog_remediation_report.md` §6 |
-| **D2** | Bentuk tabel backlog | **PROPOSED** | Satu tabel fakta `gold_housing_backlog` dengan kolom `backlog_type` (`backlog_1` \| `backlog_2`), grain (level, kode/nama, `backlog_type`, `observation_year`); kolom cakupan wajib `coverage_denominator` + `coverage_note`; baris tanpa nilai sumber **tetap NULL** dengan `is_source_value_missing=true` dan status per sel — **tidak boleh** diubah jadi 0 | `docs/gold_open_decisions.md` §2.0–§2.6; `docs/silver_backlog_remediation_report.md` §1–§3 |
-| **D3** | Supply Tapera | **PROPOSED** | Grain per proyek untuk SUP-001: `gold_supply_project_event` (event) + `gold_supply_project_latest` (proyek; Silver `fact_supply_project_latest` 34.470 baris / 33.870 proyek distinct). Tabel latest-state wajib `metric_basis='latest_recorded_state_not_stock'`, `is_stock_snapshot=false`. `Σ event_*` = 3.390.013 adalah **jumlah rekaman administratif, bukan unit**. SUP-002 (38 provinsi) & SUP-003 (457 kabupaten) dievaluasi terpisah — **OPEN** | `docs/gold_open_decisions.md` §3.1–§3.6; `data/audit/gold_design/silver_schema_freeze.md` |
-| **D4** | Anomali Samarinda (`qoq` 2022Q3 + `yoy` 2023Q2) | **PROPOSED** | Nilai asli dipertahankan (tanpa rescale/imputasi/penghapusan); **16 baris** Samarinda diberi `anomaly_flag='anomaly_rebase_2002_2018'`, `qc_flag='anomaly_rebase_2002_2018'`, `is_forecasting_eligible=false`; 16 baris dikecualikan dari fitur forecasting | `docs/gold_open_decisions.md` §4.1–§4.6; `docs/gold_pre_freeze_audit.md` §4; `data/raw/bank_indonesia/bi_shpr_metadata_2022.pdf` §5.4 |
+| **D1** | Master wilayah (Pasangkayu, Kepulauan Tanimbar) | **APPROVED** (2026-12-07) | Master v1 = 514 wilayah (`dim_regency`, snapshot BPS 2026-04-30) tetap dipakai; tambah tabel metadata suksesor **berbasis nama** `dim_wilayah_successor` (3 baris); **tidak membuat kode wilayah baru**; wilayah tak terpetakan tetap `geography_code` NULL + `geography_status='unmapped_vintage_2026_renamed'` + `join_eligible=false` | `docs/gold_open_decisions.md` §1.0–§1.6; `docs/silver_backlog_remediation_report.md` §6 |
+| **D2** | Bentuk tabel backlog | **APPROVED** (2026-12-07) | Satu tabel fakta `gold_housing_backlog` dengan kolom `backlog_type` (`backlog_1` \| `backlog_2`), grain (level, kode/nama, `backlog_type`, `observation_year`); kolom cakupan wajib `coverage_denominator` + `coverage_note`; baris tanpa nilai sumber **tetap NULL** dengan `is_source_value_missing=true` dan status per sel — **tidak boleh** diubah jadi 0 | `docs/gold_open_decisions.md` §2.0–§2.6; `docs/silver_backlog_remediation_report.md` §1–§3 |
+| **D3** | Supply Tapera | **APPROVED** (2026-12-07) | Grain per proyek untuk SUP-001: `gold_supply_project_event` (event) + `gold_supply_project_latest` (proyek; Silver `fact_supply_project_latest` 34.470 baris / 33.870 proyek distinct). Tabel latest-state wajib `metric_basis='latest_recorded_state_not_stock'`, `is_stock_snapshot=false`. `Σ event_*` = 3.390.013 adalah **jumlah rekaman administratif, bukan unit**. SUP-002 (38 provinsi) & SUP-003 (457 kabupaten) dievaluasi terpisah — **OPEN** | `docs/gold_open_decisions.md` §3.1–§3.6; `data/audit/gold_design/silver_schema_freeze.md` |
+| **D4** | Anomali Samarinda (`qoq` 2022Q3 + `yoy` 2023Q2) | **APPROVED** (2026-12-07) | Nilai asli dipertahankan (tanpa rescale/imputasi/penghapusan); **16 baris** Samarinda diberi `anomaly_flag='anomaly_rebase_2002_2018'`, `qc_flag='anomaly_rebase_2002_2018'`, `is_forecasting_eligible=false`; 16 baris dikecualikan dari fitur forecasting | `docs/gold_open_decisions.md` §4.1–§4.6; `docs/gold_pre_freeze_audit.md` §4; `data/raw/bank_indonesia/bi_shpr_metadata_2022.pdf` §5.4 |
 
-**D1–D4 = PROPOSED.** Semuanya diajukan sebagai usulan berbasis bukti; **belum ada persetujuan
-manusia**. Build Gold **berlaku per fase**: Fase 1 (dimensi) boleh dimulai setelah manusia
-menyetujui **D1** (P1–P4); Fase 2 (harga) butuh **D4**; Fase 3 (backlog & kondisi) butuh **D2**;
-Fase 4 (supply Tapera) butuh **D3**. D2/D3/D4 **bukan** syarat Fase 1. Rincian gate:
+**D1–D4 = APPROVED (2026-12-07).** Kesemuanya sudah disetujui manusia. Gerbang per fase
+sudah terpenuhi: Fase 1 (dimensi) butuh **D1** (P1–P4); Fase 2 (harga) butuh **D4**; Fase 3
+(backlog & kondisi) butuh **D2**; Fase 4 (supply Tapera) butuh **D3**. Rincian gate:
 `docs/gold_implementation_plan.md` §1.3 dan §4.
 
 ### 0b.2 Angka final backlog (level dan satuan dibedakan)
@@ -127,14 +127,14 @@ tertangkap validasi Silver** dan harus ditangani di desain Gold:
 | D2 | **STATUS v2: SUDAH DIPERBAIKI di Silver** — 3 label digabung jadi 1 seri `GABUNGAN 18 KOTA`; label baris sumber disimpan di `area_label_variant` | Tidak ada lagi karantina fragmen; seri agregat boleh dipublikasikan sebagai satu seri non-wilayah | **APPROVED** (Silver fix terverifikasi) |
 | D3 | **STATUS v2: SUDAH DIPERBAIKI di Silver** — `GABUNGAN 18 KOTA` kini `geography_code=NULL`, `geography_level='aggregate_group'`; `NASIONAL` memakai `'99'` | Silver v2 sudah benar; Gold cukup konfirmasi, tidak perlu override | **APPROVED** (Silver fix terverifikasi) |
 | D4 | **STATUS v2: SUDAH DIPERBAIKI di Silver** — level & kode diturunkan dari `kode_mentah` (514 regency + 106 province + 3 national pada tabel sosioekonomi) | Gold memverifikasi `geography_code` ke `dim_geography`; tidak perlu menebak ulang | **APPROVED** (Silver fix terverifikasi) |
-| D5 | **STATUS v3: SEBAGIAN** — 6 label rusak (`Kab. X NA NA`) diperbaiki (teks mentah di `geography_name_source`), 2 label terpotong dikarantina (28 baris, `qc_flag='ambiguous_truncated_source_name'`) | Cakupan sumber kedua tipe **identik 514/514**; yang tersisa adalah **21 baris wilayah sumber dengan celah nilai** (36 baris fact NULL), bukan selisih cakupan wilayah | **PROPOSED** — keputusan sisi Gold: bawa 21 baris NULL itu sebagai baris, atau cukup sebut di `coverage_note` (D2) |
-| D6 | Anomali **Samarinda 16 baris (`qoq` 2022Q3 + `yoy` 2023Q2; 4 tipe bangunan)** akibat rebase 2002=100 → 2018=100 **tidak ditandai** di Silver (`qc_flag` hanya `ok`/`carried_forward`) | Gold harus mengunci flag anomali dari audit BI, bukan menghitung ulang | **PROPOSED** — keputusan D4 menunggu persetujuan manusia |
+| D5 | **STATUS v3: SEBAGIAN** — 6 label rusak (`Kab. X NA NA`) diperbaiki (teks mentah di `geography_name_source`), 2 label terpotong dikarantina (28 baris, `qc_flag='ambiguous_truncated_source_name'`) | Cakupan sumber kedua tipe **identik 514/514**; yang tersisa adalah **21 baris wilayah sumber dengan celah nilai** (36 baris fact NULL), bukan selisih cakupan wilayah | **APPROVED** (2026-12-07) — keputusan sisi Gold: 21 baris NULL dibawa sebagai baris + status sumber (D2/D2c) |
+| D6 | Anomali **Samarinda 16 baris (`qoq` 2022Q3 + `yoy` 2023Q2; 4 tipe bangunan)** akibat rebase 2002=100 → 2018=100 **tidak ditandai** di Silver (`qc_flag` hanya `ok`/`carried_forward`) | Gold harus mengunci flag anomali dari audit BI, bukan menghitung ulang | **APPROVED** (2026-12-07) — keputusan D4 disetujui manusia |
 | D7 | **STATUS v2: SUDAH DIPERBAIKI di Silver** — `state_year` diturunkan dari teks `bulan`; tabel grown dari 51 → 287 (provinsi) dan 483 → 2.014 (kabupaten) | Grain Gold F3/F4 harus ikut memuat `state_year` | **APPROVED** (Silver fix terverifikasi) |
 | D8 | `dim_regency` punya **26 grup nama ternormalisasi duplikat** (514 kode → 488 kunci nama); `dim_district.district_code` NULL 100% (2.682/2.682) | Join berbasis kode aman; join berbasis nama ambigu; kecamatan **tidak boleh** dipakai sebagai kunci join | **APPROVED** (Silver fix terverifikasi) untuk D8; sub-bagian kode kecamatan tetap **OPEN** (D-3) |
 
 **Verdict: 6 dari 6 usulan tabel (A–F) dapat didukung Silver**, dengan 2 peny refinement
 (pembuatan 3 tabel supply terpisah; penambahan tabel karantina geografi).
-Empat keputusan desain (D1–D4) kini berstatus **PROPOSED** — lihat §0b.1.
+Empat keputusan desain (D1–D4) kini berstatus **APPROVED** (2026-12-07) — lihat §0b.1.
 
 ---
 
@@ -319,7 +319,7 @@ Grain efektif: `(perumahan, pengembang, tipe_rumah, bulan, kecamatan)` → 7 gru
   baris = `project_combo_row_count` = kombinasi unik `(perumahan, pengembang, tipe_rumah)`;
   `multi_row_project_name_count` = 436 nama punya >1 baris; 1.058 grup duplikat pada
   `(perumahan, bulan)`.
-- **Kunci tabel event (D3, PROPOSED)**: `event_id` **tidak unik** (274.822 distinct / 274.825
+- **Kunci tabel event (D3, APPROVED 2026-12-07)**: `event_id` **tidak unik** (274.822 distinct / 274.825
   baris → 3 grup dobel / 6 baris) → PK harus surrogate `supply_event_key`; `record_fingerprint`
   = sha256 18 kolom sumber apa adanya (274.825 distinct di sumber). 4 baris
   `duplicate_class='source_whitespace_normalization'` (`VILLA TAMARA` 2022-02,
@@ -404,22 +404,22 @@ Prinsip konform:
 | # | Tabel Gold | Grain | Sumber Silver | Status |
 |---|---|---|---|---|
 | A | `gold_price_index` | area × `building_type` × triwulan × `vintage` | `fact_price_index` | Didukung |
-| B | `gold_price_growth` | area × `building_type` × triwulan × `vintage` × `growth_type` | `fact_price_growth` | Didukung + flag anomali (D4 **PROPOSED**) |
-| C | `gold_housing_backlog` | wilayah × `backlog_type` × `observation_year` | `fact_housing_backlog` | Didukung; bentuk tabel **PROPOSED** (D2) |
+| B | `gold_price_growth` | area × `building_type` × triwulan × `vintage` × `growth_type` | `fact_price_growth` | Didukung + flag anomali (D4 **APPROVED 2026-12-07**) |
+| C | `gold_housing_backlog` | wilayah × `backlog_type` × `observation_year` | `fact_housing_backlog` | Didukung; bentuk tabel **APPROVED** (D2, 2026-12-07) |
 | D | `gold_housing_condition` | wilayah × `indicator_code` × `observation_year` | `fact_housing_condition` | Didukung terbatas |
 | E | `gold_socioeconomic` | wilayah × `indicator_code` × `indicator_subcategory` × `observation_year` | `fact_socioeconomic` | Didukung terbatas |
-| F0 | `gold_supply_project_latest` | **proyek** (nama_perumahan + pengembang + `tipe_rumah` [+ `kecamatan`]) | `fact_supply_project_latest` (**34.470 baris / 33.870 proyek distinct**) | **PROPOSED** (D3) — tabel inti latest-state per proyek; `metric_basis='latest_recorded_state_not_stock'`, `is_stock_snapshot=false` |
+| F0 | `gold_supply_project_latest` | **proyek** (nama_perumahan + pengembang + `tipe_rumah` [+ `kecamatan`]) | `fact_supply_project_latest` (**34.470 baris / 33.870 proyek distinct**) | **APPROVED** (D3, 2026-12-07) — tabel inti latest-state per proyek; `metric_basis='latest_recorded_state_not_stock'`, `is_stock_snapshot=false` |
 | F1 | `gold_supply_project_event` | proyek × bulan × `tipe_rumah` | `fact_supply_event` | Didukung; `metric_basis='event_sum_not_stock'` |
 | F2 | `gold_supply_province_monthly` | provinsi × bulan × `tipe_rumah` | `fact_supply_province_monthly_events` | Didukung |
 | F3 | `gold_supply_province_latest` | provinsi × `tipe_rumah` × **`state_year`** (v2) | `fact_supply_province_latest_state` | Didukung; `state_year` = kohort pembaruan, bukan sumbu waktu |
 | F4 | `gold_supply_regency_latest` | kabupaten × `tipe_rumah` × **`state_year`** (v2) | `fact_supply_regency_latest_state` | Didukung; `state_year` = kohort pembaruan, bukan sumbu waktu |
 | F5 | `gold_supply_developer_latest` | pengembang × provinsi × `tipe_rumah` | `fact_supply_developer_latest_state` | Didukung |
 | Q | `gold_geography_exceptions` | baris sumber yang gagal/karakter khusus | semua Silver | Wajib untuk traceability |
-| M | `dim_wilayah_successor` | `nama_baru` × `nama_lama` — **3 baris kandidat/metadata + 26 baris D1-e (`ganti_kode`)** | `dim_regency` + label BPS Statistics Table 2026-11-05 | **PROPOSED** (D1/D2) — tabel **metadata**, bukan fact; **tanpa kode wilayah baru**; kandidat & Papua `join_eligible=false` |
+| M | `dim_wilayah_successor` | `nama_baru` × `nama_lama` — **3 baris kandidat/metadata + 26 baris D1-e (`ganti_kode`)** | `dim_regency` + label BPS Statistics Table 2026-11-05 | **APPROVED** (D1/D2, 2026-12-07) — tabel **metadata**, bukan fact; **tanpa kode wilayah baru**; kandidat & Papua `join_eligible=false` |
 | — | `dim_geo` | level × kode/nama | `dim_geography`, `dim_province`, `dim_regency`, `dim_district` | Konform |
 | — | `dim_period` | period_type × period | `dim_period` + turunan | Konform |
 
-**`dim_wilayah_successor` (D1, PROPOSED)** — metadata suksesor **berbasis nama**, 3 baris
+**`dim_wilayah_successor` (D1, APPROVED 2026-12-07)** — metadata suksesor **berbasis nama**, 3 baris
 kandidat/metadata: `Pasangkayu`←`Mamuju Utara` (kode lama 7605, **kandidat**),
 `Kepulauan Tanimbar`←`Maluku Tenggara Barat` (8101, **kandidat**), `Toba`←`Toba Samosir` (1206,
 metadata-murni). Struktur kolom:
@@ -431,7 +431,7 @@ hanya melacak perubahan nama pada kode yang sama. Kedua kandidat `join_eligible=
 `join_eligible=false` — **perubahan kode tidak otomatis berarti pemetaan**
 (`docs/gold_human_decision_review.md` §1.3).
 
-**`gold_supply_project_latest` (D3, PROPOSED)** — tabel inti latest-state dengan grain **proyek**
+**`gold_supply_project_latest` (D3, APPROVED 2026-12-07)** — tabel inti latest-state dengan grain **proyek**
 (bukan wilayah × `state_year`), sumber Silver `fact_supply_project_latest` (34.470 baris,
 33.870 **nama** proyek distinct; 34.470 kombinasi unik). Wajib `metric_basis='latest_recorded_state_not_stock'`
 (kolom **turunan Gold** — Silver tabel proyek tidak punya `metric_basis`; Silver memakai
@@ -530,10 +530,10 @@ Tiga aturan untuk hasil ini:
   → join berbasis nama ke `dim_regency` **tidak boleh dipakai**; join harus berbasis kode.
   Setelah normalisasi, 24 baris backlog/condition/socio ambigu terdeteksi.
 
-### 7.4 Aturan khusus tabel backlog (nama, bukan kode) — D1/D2, status PROPOSED
+### 7.4 Aturan khusus tabel backlog (nama, bukan kode) — D1/D2, status APPROVED
 
-Aturan berikut mengikat tabel `gold_housing_backlog` dan **belum** disetujui manusia
-(status **PROPOSED**; lihat §0b.1):
+Aturan berikut mengikat tabel `gold_housing_backlog` dan sudah disetujui manusia
+(status **APPROVED 2026-12-07**; lihat §0b.1):
 
 1. **Tabel backlog tetap berbasis nama.** `fact_housing_backlog` dibangun dari PDF Statistik
    Perumahan 2026 yang tidak memuat kode wilayah. Gold **tidak** menurunkan kode wilayah dari
@@ -581,14 +581,14 @@ Aturan berikut mengikat tabel `gold_housing_backlog` dan **belum** disetujui man
 ## 8. Efektivitas Pipeline & Orde Bangun
 
 Urutannya penting karena fact Gold tidak boleh dibangun sebelum `dim_geo` siap.
-Langkah yang ditandai **PROPOSED** (1b, 5 sebagian, 8b) **tidak boleh dieksekusi** sebelum ada
-persetujuan manusia atas keputusan yang **relevan dengan fase langkah tersebut** (§0b.1): Fase 1
-butuh **D1**, Fase 2 butuh **D1 + D4**, Fase 3 butuh **D1 + D2**, Fase 4 butuh **D1 + D3**.
+Gerbang persetujuan per fase (§0b.1) sudah terpenuhi: Fase 1 butuh **D1**, Fase 2 butuh
+**D1 + D4**, Fase 3 butuh **D1 + D2**, Fase 4 butuh **D1 + D3** — semuanya **APPROVED**
+(2026-12-07). Langkah 1b, 5 sebagian, dan 8b sudah dieksekusi.
 
 | Langkah | Keluaran | Prasyarat | Pemeriksaan yang dijalankan |
 |---|---|---|---|
 | 1 | `dim_geo` | Silver dims | kode unik per (level, kode); `join_eligible` benar; tidak ada kode karangan |
-| 1b | `dim_wilayah_successor` (D1, **PROPOSED**) | 1, Silver dims | 3 baris kandidat/metadata (`Pasangkayu`←7605, `Kepulauan Tanimbar`←8101, `Toba`←1206) + 26 baris D1-e `ganti_kode`; `join_eligible=true` **0 baris**; `kode_lama` **tidak** dipakai mengisi `geography_code` fact; tidak ada kode wilayah baru |
+| 1b | `dim_wilayah_successor` (D1, **APPROVED**) | 1, Silver dims | 3 baris kandidat/metadata (`Pasangkayu`←7605, `Kepulauan Tanimbar`←8101, `Toba`←1206) + 26 baris D1-e `ganti_kode`; `join_eligible=true` **0 baris**; `kode_lama` **tidak** dipakai mengisi `geography_code` fact; tidak ada kode wilayah baru |
 | 2 | `dim_period` (unified) | Silver `dim_period` | period unik; `period_type` konsisten |
 | 3 | `gold_price_index` | 1 | base_year/vintage dipertahankan; tidak ada seri agregat yang'di-join sebagai wilayah |
 | 4 | `gold_price_growth` | 1, 3 | flag anomali Samarinda terpasang (`anomaly_rebase_2002_2018`) — **dihitung algoritma** (rekomputasi dari indeks, ambang 0,05 pp, validator qoq **dan** yoy); 16 baris `is_forecasting_eligible=false`; fragmen dikuarantin |
@@ -596,7 +596,7 @@ butuh **D1**, Fase 2 butuh **D1 + D4**, Fase 3 butuh **D1 + D2**, Fase 4 butuh *
 | 6 | `gold_housing_condition` | 1 | tipe entitas diturunkan ulang; 3 baris settlement_type dipisah |
 | 7 | `gold_socioeconomic` | 1 | tipe entitas diturunkan ulang; 2 indikator tidak digabung |
 | 8 | `gold_supply_project_event` | 1, 2 | bulan dipulihkan dari `event_id` (0 mismatch); `supply_event_key` surrogate **unik** (274.825/274.825), `event_id` bukan PK, `duplicate_class` terisi pada 6 baris, **tidak ada baris dihapus/digabung**; `metric_basis='event_sum_not_stock'` |
-| 8b | `gold_supply_project_latest` (D3, **PROPOSED**) | 8 | grain = proyek; `is_stock_snapshot=false`; `metric_basis='latest_recorded_state_not_stock'`; `state_as_of` terisi; `age_months`/`is_stale` terisi; **tidak** ada penjumlahan event yang dipresentasikan sebagai stok |
+| 8b | `gold_supply_project_latest` (D3, **APPROVED**) | 8 | grain = proyek; `is_stock_snapshot=false`; `metric_basis='latest_recorded_state_not_stock'`; `state_as_of` terisi; `age_months`/`is_stale` terisi; **tidak** ada penjumlahan event yang dipresentasikan sebagai stok |
 | 9 | `gold_supply_province_monthly` | 8 | tidak dijumlahkan lintas bulan; `metric_basis` dipertahankan |
 | 10 | `gold_supply_*_latest` | 8, 8b | `state_as_of` dipulihkan; `state_year` diturunkan, bukan NULL; `state_year` dibaca sebagai kohort pembaruan, bukan sumbu waktu |
 | 11 | `gold_geography_exceptions` | 2–10 | semua baris karantina ada dan bisa ditelusuri balik; 2 kategori baru `unmapped_vintage_2026_renamed` & `unmapped_truncated_source_label` |
@@ -660,15 +660,15 @@ persetujuan manusia. Keputusan D1–D4 (§0b.1) memakai penomoran terpisah.
 | **D-3** | **OPEN** | Kode kecamatan | (a) Tidak ada join kecamatan sama sekali; (b) Akses Kemendagri/BPS untuk kode resmi; (c) Kunci komposit `province_code+regency_code+district_name` (non-official, tidak boleh dipakai sebagai "kode") | **Rekomendasi: (a)** untuk Gold v1; (b) adalah jalur satu-satunya menuju analisis tingkat kecamatan. `district_code` NULL 100% (2.682/2.682) tanpa kode resmi BPS, opsi (c) tidak sah sebagai "kode" |
 | **D-4** | **APPROVED** | National aggregate `GABUNGAN 18 KOTA` → `geography_code='99'` (D3) | (a) Gold override ke NULL + `is_official_code=false`; (b) biarkan; (c) Silver diperbaiki | **STATUS v2: (c) SELESAI** — Silver v2 memetakan `GABUNGAN 18 KOTA` ke `geography_code=NULL`, `geography_level='aggregate_group'`, `validation_status='non_geographic_aggregate'`. Gold cukup menandai `is_official_code=false` + `aggregate_group=true` |
 | **D-5** | **APPROVED** | `NASIONAL` di `fact_price_index` yang tidak punya `geography_code` | (a) Gold tempelkan `99` dari `dim_geography`; (b) biarkan NULL dengan `geography_level='national'` | **STATUS v2: (a) SELESAI** — Silver v2 memetakan `NASIONAL` ke `geography_code='99'`, `geography_level='national'` (verifikasi `dim_geography` national `99` = `verified`) |
-| **D-6** | **PROPOSED** | Cakupan backlog (angka lama "494 vs 509" **obsolet** — D5) | (a) Satu tabel dengan kolom `coverage_note` per tipe; (b) Dua tabel terpisah `gold_housing_backlog_1` / `_2`; (c) saling diinner-join (hanya wilayah yang punya keduanya) | **Rekomendasi: (a)** — satu tabel + `backlog_type` + kolom cakupan menjaga sinkronisasi. **Angka terkini (Silver v3):** kedua tipe cakupan **514/514 wilayah** (identik); sisanya adalah **21 baris wilayah sumber dengan celah nilai** (15 tanpa nilai + 6 parsial) → **36 baris fact NULL** (18 per tahun, semua `backlog_1`), plus **28 baris karantina label terpotong**. Opsi (c) membuang 21 baris wilayah dengan celah nilai → tidak sahih |
-| **D-7** | **PROPOSED** | 28 baris karantina label terpotong (`Kab. Bolaang Mongondow` ×4, `Kab. Ogan Komering Ulu` ×3 → 7 wilayah per tipe) | (a) Publikasikan 514/514 dengan `coverage_denominator=514` + `coverage_note`; (b) Ambil sisanya lewat API BPS (butuh API key); (c) Manual QA | **Rekomendasi: (a) untuk v1 + (b) sebagai follow-up** — baris tetap karantina, **tidak dipaksakan** ke kode yang tidak pasti; 28 baris masuk `gold_geography_exceptions` dengan `exception_category='unmapped_truncated_source_label'` |
+| **D-6** | **APPROVED** (2026-12-07) | Cakupan backlog (angka lama "494 vs 509" **obsolet** — D5) | (a) Satu tabel dengan kolom `coverage_note` per tipe; (b) Dua tabel terpisah `gold_housing_backlog_1` / `_2`; (c) saling diinner-join (hanya wilayah yang punya keduanya) | **Rekomendasi: (a)** — satu tabel + `backlog_type` + kolom cakupan menjaga sinkronisasi. **Angka terkini (Silver v3):** kedua tipe cakupan **514/514 wilayah** (identik); sisanya adalah **21 baris wilayah sumber dengan celah nilai** (15 tanpa nilai + 6 parsial) → **36 baris fact NULL** (18 per tahun, semua `backlog_1`), plus **28 baris karantina label terpotong**. Opsi (c) membuang 21 baris wilayah dengan celah nilai → tidak sahih |
+| **D-7** | **APPROVED** (2026-12-07) | 28 baris karantina label terpotong (`Kab. Bolaang Mongondow` ×4, `Kab. Ogan Komering Ulu` ×3 → 7 wilayah per tipe) | (a) Publikasikan 514/514 dengan `coverage_denominator=514` + `coverage_note`; (b) Ambil sisanya lewat API BPS (butuh API key); (c) Manual QA | **Rekomendasi: (a) untuk v1 + (b) sebagai follow-up** — baris tetap karantina, **tidak dipaksakan** ke kode yang tidak pasti; 28 baris masuk `gold_geography_exceptions` dengan `exception_category='unmapped_truncated_source_label'` |
 | **D-8** | **APPROVED** | Traktir nama `Kab. X NA NA` | (a) Karantina sebagai `unparseable_source_label`; (b) Cocokkan ke `dim_regency` via daftar eksplisit | **STATUS v2: (b) DITERAPKAN** — 6 nama `Kab. X NA NA` diperbaiki ke nama wilayah sebenarnya (temuannya: `Bojonegoro`, `Malaka`, `Kapuas Hulu`, `Konawe Kepulauan`, `Pegunungan Arfak`, `Pegunungan Bintang`), teks mentah tetap di `geography_name_source`. **[v3]** `qc_flag='source_label_repaired'` kini **0 baris** (v2: 12 baris) — label sudah bersih |
 | **D-9** | **APPROVED** (untuk tabel BPS) | Normalisasi nama Silver (D4 + 950 NULL di condition) | (a) Gold melakukan normalisasi dan **menaikkan** `match_quality`; (b) Silver diperbaiki lalu Gold hanya menempel kode | **STATUS v2: (b) SELESAI untuk tabel BPS** — level + kode diturunkan dari `kode_mentah` (bukan nama), `matched_official_name` diambil dari `dim_geography`. Sisa: tabel backlog (PDF, tanpa kode) masih berbasis nama → 2 label terpotong dikarantina (28 baris) + 2 wilayah tanpa kode di master (lihat §7.4) |
 | **D-10** | **APPROVED** (2026-11-17) | BPS IHPP | (a) Tidak masuk Gold v1; (b) Ekstrak PDF `bps_ihpp_2025.pdf` untuk tabel per kab/kota; (c) Terapkan JSON nasional 2025 sebagai konteks nasional | **KEPUTUSAN MANUSIA 2026-11-17: (a)** — IHPP **tidak** dimasukkan ke Silver/Gold v1 dan didokumentasikan sebagai **limitasi eksplisit** (tabel IHPP terekstraksi ada di `data/processed/bps_tables/` tetapi tidak dipakai; 1 titik waktu 2025, tanpa dimensi wilayah) |
-| **D-11** | **PROPOSED** | `carried_forward` (417 baris index, 184 growth) | (a) Pertahankan nilai, tandai `qc_flag`; (b) Exclude dari agregasi; (c) Interpolasi | **Rekomendasi: (a)** — nilai BI yang berulang adalah data apa adanya, bukan error; (c) memalsukan data |
-| **D-12** | **PROPOSED** | Definisi "kabupaten/kota" untuk tabel backlog | (a) Pakai `dim_regency` (514 entri, kode resmi); (b) Pakai 514 baris tabel BPS langsung | **Rekomendasi: (a)** — `dim_regency` adalah spine kode resmi yang sudah diverifikasi |
-| **D-13** | **PROPOSED** | Garis waktu untuk dashboard publik | (a) Tampilkan `vintage` sebagai filter eksplisit; (b) Tampilkan hanya vintage terbaru; (c) Tampilkan revisi (vintage lama vs baru) berdampingan | **Rekomendasi: (a)** — vintage adalah informasi metodologis, menyembunyikannya berisiko menyesatkan |
-| **D-14** | **PROPOSED** | Cakupan tabel `gold_supply_project_event` (274.825 baris) | (a) Simpan penuh di Gold; (b) Simpan ringkasan bulanan saja | **Rekomendasi: (b) untuk dashboard, (a) untuk analitik** — tabel event penuh masuk Gold sebagai `gold_supply_project_event`, dashboard consume `gold_supply_province_monthly`. Grain tabel inti latest-state = **proyek** (`gold_supply_project_latest`, D3, **PROPOSED**) |
+| **D-11** | **APPROVED** (2026-12-07) | `carried_forward` (417 baris index, 184 growth) | (a) Pertahankan nilai, tandai `qc_flag`; (b) Exclude dari agregasi; (c) Interpolasi | **Rekomendasi: (a)** — nilai BI yang berulang adalah data apa adanya, bukan error; (c) memalsukan data |
+| **D-12** | **APPROVED** (2026-12-07) | Definisi "kabupaten/kota" untuk tabel backlog | (a) Pakai `dim_regency` (514 entri, kode resmi); (b) Pakai 514 baris tabel BPS langsung | **Rekomendasi: (a)** — `dim_regency` adalah spine kode resmi yang sudah diverifikasi |
+| **D-13** | **APPROVED** (2026-12-07) | Garis waktu untuk dashboard publik | (a) Tampilkan `vintage` sebagai filter eksplisit; (b) Tampilkan hanya vintage terbaru; (c) Tampilkan revisi (vintage lama vs baru) berdampingan | **Rekomendasi: (a)** — vintage adalah informasi metodologis, menyembunyikannya berisiko menyesatkan |
+| **D-14** | **PROPOSED** | Cakupan tabel `gold_supply_project_event` (274.825 baris) | (a) Simpan penuh di Gold; (b) Simpan ringkasan bulanan saja | **Rekomendasi: (b) untuk dashboard, (a) untuk analitik** — tabel event penuh masuk Gold sebagai `gold_supply_project_event`, dashboard consume `gold_supply_province_monthly`. Grain tabel inti latest-state = **proyek** (`gold_supply_project_latest`, D3, **APPROVED 2026-12-07**) |
 
 ---
 

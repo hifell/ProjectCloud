@@ -108,9 +108,22 @@ def validate_dim_geo(geo: pd.DataFrame) -> None:
     check("T-GEO-NULL-reason",
           bool(noc["validation_status"].notna().all()) and bool(noc["is_official_code"].eq(False).all()),
           "semua baris tanpa kode punya validation_status dan is_official_code=false")
-    warn("T-GEO-D1f-status",
-         bool((geo["decision_status"] == "provisional_pending_D1f").all()),
-         "PK dim_geo masih provisional (D1-f belum ditandatangani manusia)")
+    # D1-f ditutup manusia (2026-12-07): untuk baris tanpa kode wilayah, grain
+    # kontrak memakai nama mentah + parent, bukan `geography_name_key` yang
+    # ternormalisasi (91 grup duplikat pada 2.682 baris district).
+    check("T-GEO-D1f-status",
+          bool((geo["decision_status"] == "approved_contract_D1f").all()),
+          "PK dim_geo disetujui manusia (D1-f)")
+    noc_rows = geo[geo["geography_code"].isna()]
+    check("T-GEO-D1f-keybasis",
+          bool(noc_rows["key_basis"].isin(
+              ["level+parent_geography_code+geography_name",
+               "level+parent_geography_name+geography_name"]).all()),
+          "semua baris tanpa kode memakai key berbasis parent + nama mentah")
+    check("T-GEO-D1f-district_covered",
+          int((noc_rows["geography_level"] == "district").sum()) == 2682,
+          f"baris district tanpa kode = {int((noc_rows['geography_level'] == 'district').sum())}",
+          2682)
 
 
 def validate_successor(ws: pd.DataFrame, geo: pd.DataFrame) -> None:
@@ -248,8 +261,8 @@ def validate_price_growth(pg: pd.DataFrame, geo: pd.DataFrame) -> None:
           and set(pg.loc[pg["growth_recomputed_pct"].notna(), "growth_type"].unique())
           == {"qoq", "yoy"},
           "rekomputasi mencakup qoq dan yoy")
-    warn("T-PG-D4-status", bool((pg["decision_status"] == "provisional_pending_D4").all()),
-         "D4 (anomaly rebase) masih PROPOSED - menunggu tanda tangan manusia")
+    check("T-PG-D4-status", bool((pg["decision_status"] == "approved_contract_D4").all()),
+          "D4 (anomali rebase) disetujui manusia")
 
 
 def validate_backlog(bl: pd.DataFrame, geo: pd.DataFrame) -> None:
@@ -326,8 +339,8 @@ def validate_backlog(bl: pd.DataFrame, geo: pd.DataFrame) -> None:
               "Backlog 1 - tinggal di rumah bukan milik sendiri",
               "Backlog 2 - pemilik rumah tidak layak huni"},
           "label backlog per tipe terisi")
-    warn("T-HB-D2-status", bool((bl["decision_status"] == "provisional_pending_D2").all()),
-         "D2 (kontrak backlog) masih PROPOSED")
+    check("T-HB-D2-status", bool((bl["decision_status"] == "approved_contract_D2").all()),
+          "D2 (kontrak backlog) disetujui manusia")
 
 
 def validate_condition(hc: pd.DataFrame, geo: pd.DataFrame) -> None:
@@ -491,9 +504,9 @@ def validate_supply_project_latest(pl: pd.DataFrame, geo: pd.DataFrame) -> None:
           and bool((kr["province_code"].astype(str) == "21").all()),
           f"baris Kepulauan Riau = {len(kr)}, province_code '21' = "
           f"{int((kr['province_code'].astype(str) == '21').sum())}")
-    warn("T-SPL-D3-status",
-         bool(pl["decision_status"].str.startswith("provisional_pending_D3").all()),
-         "D3 (tabel proyek) + D3-g (kosakata metric_basis) masih PROPOSED")
+    check("T-SPL-D3-status",
+          bool((pl["decision_status"] == "approved_contract_D3_D3g").all()),
+          "D3 (tabel proyek) + D3-g (kosakata metric_basis) disetujui manusia")
 
 
 def validate_exceptions(exc: pd.DataFrame) -> None:

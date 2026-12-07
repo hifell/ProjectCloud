@@ -14,11 +14,18 @@ Referensi utama: `docs/silver_backlog_remediation_report.md`, `docs/silver_remed
 
 > **Batasan review ini:** dokumen ini berisi *rekomendasi*, bukan keputusan. Tidak ada item di
 > bawah yang boleh diper-trait sebagai disetujui sebelum ada persetujuan manusia eksplisit.
+>
+> **Perkembangan 2026-12-07:** D1, D1-e, D1-f, D2, D3, D3-f, D3-g, dan D4 **sudah disetujui
+> manusia** (lihat `docs/gold_human_decision_review.md` §0 dan checklist P1–P16). Item lain
+> (D-1 s.d. D-14, SUP-002/SUP-003) **tetap PROPOSED/OPEN**.
 
-**Tahap Gold Decision Freeze Preparation (2026-11-18):** D1–D4 sudah **diajukan sebagai usulan**
-oleh manusia (isi usulan = isi §1.4, §2.4, §3.4, §4.4) dan **diterapkan ke dokumen desain Gold**
-sebagai **PROPOSED** — bukan sebagai keputusan. Tidak ada tabel Gold yang dibuat; `data/raw` dan
-`data/silver` tidak diubah.
+**Tahap Gold Decision Freeze Preparation (2026-11-18):** D1–D4 **diajukan sebagai usulan** oleh
+manusia (isi usulan = isi §1.4, §2.4, §3.4, §4.4) dan diterapkan ke dokumen desain Gold sebagai
+**PROPOSED** — bukan sebagai keputusan. `data/raw` dan `data/silver` tidak diubah.
+
+**Tahap persetujuan (2026-12-07):** D1–D4 (beserta D1-e, D1-f, D3-f, D3-g) **naik ke APPROVED**
+setelah butir P1–P16 diverifikasi terhadap artefak repo. Tabel Gold dibangun 10 tabel Parquet
+(49.394 baris); validator Gold 132 PASS / 0 WARNING / 0 FAIL.
 
 Legenda status (dipakai seragam di `gold_layer_design.md`, `gold_data_contracts.md`,
 `gold_join_matrix.md`, `gold_quality_rules.md`, `gold_implementation_plan.md`):
@@ -27,6 +34,7 @@ Legenda status (dipakai seragam di `gold_layer_design.md`, `gold_data_contracts.
 |---|---|
 | **APPROVED** | Bukti memadai **dan** sudah disetujui manusia |
 | **PROPOSED** | Rekomendasi berbasis bukti, **diajukan** sebagai usulan, belum disetujui manusia |
+| **APPROVED (2026-12-07)** | Sudah disetujui manusia pada 2026-12-07; artefak terimplementasi |
 | **OPEN** | Bukti belum cukup; keputusan tidak bisa diambil |
 
 ---
@@ -44,10 +52,10 @@ Legenda status (dipakai seragam di `gold_layer_design.md`, `gold_data_contracts.
 
 | # | Keputusan | Usulan yang diajukan (ringkas) | Status |
 |---|---|---|---|
-| D1 | Master wilayah | Master v1 514 wilayah + tabel suksesor berbasis nama; **tanpa kode wilayah baru**; wilayah yang belum terpetakan tetap **unresolved** | **PROPOSED** |
-| D2 | Backlog | Satu tabel fakta + kolom `backlog_type`; tambah `coverage_denominator` + `coverage_note`; baris tanpa nilai sumber tetap **NULL** dengan status kualitas jelas; tabel metadata suksesor wilayah bila dibutuhkan | **PROPOSED** |
-| D3 | Supply Tapera | Grain **proyek** untuk SUP-001; latest recorded state **bukan** stok; event **tidak** dijumlahkan sebagai stok; SUP-002/SUP-003 dievaluasi terpisah | **PROPOSED** (evaluasi SUP-002/003 = **OPEN**) |
-| D4 | Samarinda (qoq 2022Q3 + yoy 2023Q2) | Nilai asli dipertahankan + **anomaly flag**; **16 baris** dikecualikan dari fitur **forecasting**; nilai sumber tidak dihapus | **PROPOSED** |
+| D1 | Master wilayah | Master v1 514 wilayah + tabel suksesor berbasis nama; **tanpa kode wilayah baru**; wilayah yang belum terpetakan tetap **unresolved** | **APPROVED** (2026-12-07) |
+| D2 | Backlog | Satu tabel fakta + kolom `backlog_type`; tambah `coverage_denominator` + `coverage_note`; baris tanpa nilai sumber tetap **NULL** dengan status kualitas jelas; tabel metadata suksesor wilayah bila dibutuhkan | **APPROVED** (2026-12-07) |
+| D3 | Supply Tapera | Grain **proyek** untuk SUP-001; latest recorded state **bukan** stok; event **tidak** dijumlahkan sebagai stok; SUP-002/SUP-003 dievaluasi terpisah | **APPROVED** (2026-12-07) (evaluasi SUP-002/003 = **OPEN**) |
+| D4 | Samarinda (qoq 2022Q3 + yoy 2023Q2) | Nilai asli dipertahankan + **anomaly flag**; **16 baris** dikecualikan dari fitur **forecasting**; nilai sumber tidak dihapus | **APPROVED** (2026-12-07) |
 
 Keputusan lain (D-1 s.d. D-14) sudah diberi status APPROVED/PROPOSED/OPEN di §6 dan di dokumen
 desain Gold. Ringkasan status: `docs/gold_implementation_plan.md`.
@@ -55,17 +63,16 @@ desain Gold. Ringkasan status: `docs/gold_implementation_plan.md`.
 ### 0.2 Revisi tinjauan manusia 2026-11-18
 
 Tahap tinjauan manusia (``docs/gold_human_decision_review.md``) menyiapkan revisi final kontrak
-D1–D4. **Semua status tetap PROPOSED** — tidak ada kenaikan status, tidak ada tabel Gold, tidak
-ada perubahan pada `data/raw`/`data/silver`.
+D1–D4. Status naik ke **APPROVED** pada 2026-12-07; `data/raw`/`data/silver` tidak diubah.
 
 | Item | Perubahan pada revisi ini | Status |
 |---|---|---|
-| D1 | 2 kandidat `join_eligible=false`; `Toba` metadata-murni; **D1-e** 26 entri Papua `ganti_kode` | **PROPOSED** (D1-e **PROPOSED**) |
-| D2 | Kontrak dikunci: satu tabel + `backlog_type`, NULL ≠ 0, status per kolom, cakupan berbasis jumlah baris, kalimat `coverage_note` yang dikunci, pemisahan ledger 2.224 vs tabel 2.212 | **PROPOSED** (siap diverifikasi) |
-| D3 | PK surrogate `supply_event_key` (274.825 unik) + `record_fingerprint` + `duplicate_class`; aturan turunan `metric_basis`/`state_year`; penamaan metrik eksplisit; tanpa penghapusan baris | **PROPOSED** |
-| D3-f | Ordinal baris sumber untuk PK | **OPEN** |
-| D3-g | Kosakata `metric_basis` final | **OPEN** |
-| D4 | Cakupan 16 baris + algoritma deteksi ambang 0,05 pp + validator qoq & yoy | **PROPOSED** |
+| D1 | 2 kandidat `join_eligible=false`; `Toba` metadata-murni; **D1-e** 26 entri Papua `ganti_kode` | **APPROVED** (2026-12-07) (D1-e **APPROVED**) |
+| D2 | Kontrak dikunci: satu tabel + `backlog_type`, NULL ≠ 0, status per kolom, cakupan berbasis jumlah baris, kalimat `coverage_note` yang dikunci, pemisahan ledger 2.224 vs tabel 2.212 | **APPROVED** (2026-12-07) |
+| D3 | PK surrogate `supply_event_key` (274.825 unik) + `record_fingerprint` + `duplicate_class`; aturan turunan `metric_basis`/`state_year`; penamaan metrik eksplisit; tanpa penghapusan baris | **APPROVED** (2026-12-07) |
+| D3-f | Ordinal baris sumber untuk PK — **dipilih: tidak baca ulang raw**; pakai `record_fingerprint` + suffix `#2` pada 4 baris whitespace-kolisi | **APPROVED** (2026-12-07) |
+| D3-g | Kosakata `metric_basis` final — normalisasi Gold `latest_recorded_state_not_stock` | **APPROVED** (2026-12-07) |
+| D4 | Cakupan 16 baris + algoritma deteksi ambang 0,05 pp + validator qoq & yoy | **APPROVED** (2026-12-07) |
 
 **Temuan baru saat review (di luar 4 keputusan, lihat §5):** 2 cacat Silver pada tabel backlog
 (12 baris kolom tergeser, 30 baris hilang — **keduanya sudah diperbaiki** 2026-11-18), 1 klaim
@@ -78,13 +85,13 @@ backlog (2 struktural + 7 dari label PDF terpotong).
 
 ## 1. D1 — Master wilayah: Pasangkayu & Kepulauan Tanimbar
 
-**Status: PROPOSED** (usulan diajukan manusia 2026-11-18; **belum** disetujui).
+**Status: APPROVED (2026-12-07).** Usulan diajukan manusia 2026-11-18, diverifikasi terhadap artefak repo, lalu disetujui 2026-12-07.
 Isi usulan: master v1 514 wilayah · tabel suksesor berbasis nama · tanpa kode wilayah baru ·
 wilayah yang belum dapat dipetakan tetap unresolved.
 
 ### 1.0 Recheck bukti 2026-11-18 (tahap Silver Backlog Remediation & Geography Evidence Recheck)
 
-> **Status D1: masih BELUM diputuskan.** Recheck ini tidak menutup D1; recheck ini
+> **Status D1 (per 2026-12-07): APPROVED.** Recheck ini menutup D1; recheck ini
 > **memperbaiki dasar buktinya** dan mencabut satu klaim yang tidak didukung sumber.
 
 **Kontradiksi antara kesimpulan awal dan bukti payload (harus eksplisit):**
@@ -223,7 +230,7 @@ tidak boleh dipaksakan ke satu kode.
 
 ## 2. D2 — Bentuk tabel backlog
 
-**Status: PROPOSED** (usulan diajukan manusia 2026-11-18; **belum** disetujui).
+**Status: APPROVED (2026-12-07).** Usulan diajukan manusia 2026-11-18, diverifikasi terhadap artefak repo, lalu disetujui 2026-12-07.
 Isi usulan: satu tabel fakta + kolom `backlog_type` · `coverage_denominator` + `coverage_note` ·
 baris tanpa nilai sumber tetap NULL dengan status kualitas jelas · tabel metadata suksesor wilayah
 bila dibutuhkan untuk melacak perubahan nama.
@@ -369,7 +376,7 @@ semua `backlog_1`)". Frasa "36 baris hilang" tanpa keterangan level tidak lagi d
 
 ## 3. D3 — Grain `gold_supply_*_latest`
 
-**Status: PROPOSED** (usulan diajukan manusia 2026-11-18; **belum** disetujui).
+**Status: APPROVED (2026-12-07).** Usulan diajukan manusia 2026-11-18, diverifikasi terhadap artefak repo, lalu disetujui 2026-12-07.
 Isi usulan: grain **proyek** untuk SUP-001 · latest recorded state **bukan** stok aktual ·
 seluruh event **tidak** dijumlahkan sebagai stok · SUP-002 & SUP-003 dievaluasi terpisah
 (status **OPEN** — belum masuk Silver).
@@ -477,14 +484,14 @@ Silver v2 punya 5 tabel supply: `fact_supply_event` (274.825), `fact_supply_prov
 
 ## 4. D4 — Anomali Samarinda 2022Q3 (BI SHPR)
 
-**Status: PROPOSED** (usulan diajukan manusia 2026-11-18; **belum** disetujui).
+**Status: APPROVED (2026-12-07).** Usulan diajukan manusia 2026-11-18, diverifikasi terhadap artefak repo, lalu disetujui 2026-12-07.
 Isi usulan: nilai asli dipertahankan · anomaly flag pada 16 baris · 16 baris dikecualikan dari fitur
 forecasting · nilai sumber tidak dihapus.
 
 > **Koreksi audit 2026-11-18** (`docs/gold_pre_freeze_audit.md` §4): cakupan anomali adalah
 > **16 baris**, bukan 8 — 8 baris `qoq` periode 2022Q3 **dan** 8 baris `yoy` periode 2023Q2.
 > Keduanya menyentuh triwulan pra-rebase 2022Q2 pada indeks. Rentang selisih aktual
-> 0,0823–0,3481 poin persen. Status tetap **PROPOSED**.
+> 0,0823–0,3481 poin persen. Status **APPROVED (2026-12-07)**.
 
 ### 4.1 Masalah
 
@@ -602,17 +609,21 @@ seluruh baris Samarinda **tidak** dihapus.
 
 ## 6. Ringkasan keputusan yang menunggu persetujuan manusia
 
+> Diperbarui 2026-12-07: D1, D1b, D1-f, D2, D2c, D3, D4, D4b sudah **APPROVED** dan
+eksekusi. Yang masih menunggu: **D3b** (SUP-002/003, **OPEN**) serta keputusan dokumen lain
+D-3, D-7, D-11, D-12, D-13, D-14 (**PROPOSED**).
+
 | ID | Keputusan | Opsi rekomendasi | Status | butuh persetujuan | Blokir Gold? |
 |---|---|---|---|---|---|
-| D1 | Master wilayah | A — master v1 514 + tabel suksesor berbasis nama (alasan diperbarui §1.0) | **PROPOSED** | Ya | Ya (8 baris backlog tanpa kode untuk 2 wilayah) |
-| D1b | Nama status wilayah unresolved: `unmapped_vintage_2026_renamed` vs `unmapped_post_2026_split` | recheck: `unmapped_vintage_2026_renamed` | **PROPOSED** | Ya | Tidak (kosmetik, tapi affects Q) |
-| D2 | Bentuk tabel backlog | A — 1 tabel + `backlog_type` + kolom cakupan | **PROPOSED** | Ya | Ya (kontrak tabel C) |
-| D2c | 21 baris wilayah sumber dengan celah nilai (36 baris fact NULL): dibawa sebagai baris NULL atau cukup di `coverage_note`? | bawa sebagai NULL + status sumber | **PROPOSED** | Ya | Ya (isi tabel C) |
+| D1 | Master wilayah | A — master v1 514 + tabel suksesor berbasis nama (alasan diperbarui §1.0) | **APPROVED** (2026-12-07) | Sudah disetujui | Tidak (terimplementasi di `dim_wilayah_successor`) |
+| D1b | Nama status wilayah unresolved: `unmapped_vintage_2026_renamed` vs `unmapped_post_2026_split` | recheck: `unmapped_vintage_2026_renamed` | **APPROVED** (2026-12-07) | Sudah disetujui | Tidak (kosmetik, tapi affects Q) |
+| D2 | Bentuk tabel backlog | A — 1 tabel + `backlog_type` + kolom cakupan | **APPROVED** (2026-12-07) | Sudah disetujui | Tidak (kontrak tabel C terimplementasi) |
+| D2c | 21 baris wilayah sumber dengan celah nilai (36 baris fact NULL): dibawa sebagai baris NULL atau cukup di `coverage_note`? | bawa sebagai NULL + status sumber | **APPROVED** (2026-12-07) | Sudah disetujui | Tidak (isi tabel C terimplementasi) |
 | D2b | Perbaikan ekstraksi backlog Silver (BARU-1, BARU-2) | **Selesai 2026-11-18** — ekstraktor berbasis posisi + NA-aware; PDF read-only; 17/17 regression PASS | **APPROVED & dieksekusi** | Sudah disetujui | Tidak lagi memblokir |
-| D3 | Grain `gold_supply_*_latest` | A — grain proyek + turunan dengan coverage | **PROPOSED** | Ya | Ya (F1–F5) |
+| D3 | Grain `gold_supply_*_latest` | A — grain proyek + turunan dengan coverage | **APPROVED** (2026-12-07) | Sudah disetujui | Tidak (F1–F5 terimplementasi) |
 | D3b | Tambah SUP-002/SUP-003 ke Silver (BARU-4) | Ya | **OPEN** | Ya | Tidak (opsional) |
-| D4 | Anomali Samarinda 2022Q3 | A — flag di Gold, nilai sumber dipertahankan | **PROPOSED** | Ya | Ya (aturan kualitas growth) |
-| D4b | Penyesuaian ambang validator BI | 0,05 pp untuk vintage 2026Q3 | **PROPOSED** | Ya | Tidak |
+| D4 | Anomali Samarinda 2022Q3 | A — flag di Gold, nilai sumber dipertahankan | **APPROVED** (2026-12-07) | Sudah disetujui | Tidak (aturan kualitas growth terimplementasi) |
+| D4b | Penyesuaian ambang validator BI | 0,05 pp untuk vintage 2026Q3 | **APPROVED** (2026-12-07) | Sudah disetujui | Tidak |
 | BARU-3 | Koreksi 4 dokumen Gold/readiness | Koreksi faktual | Tidak (koreksi fakta) | — |
 
 ---
@@ -648,14 +659,17 @@ seluruh baris Samarinda **tidak** dihapus.
 ## 9. Gold Decision Freeze Preparation (2026-11-18)
 
 Tahap ini **menerapkan** D1–D4 sebagai **usulan (PROPOSED)** ke dokumen desain Gold dan menyiapkan
-rencana implementasi. Tidak ada tabel Gold yang dibuat; `data/raw` dan `data/silver` tidak diubah.
+rencana implementasi. `data/raw` dan `data/silver` tidak diubah.
+
+**Status 2026-12-07:** D1–D4 naik ke **APPROVED** dan dieksekusi — 10 tabel Gold Parquet
+(49.394 baris) dibangun, validator 132 PASS / 0 WARNING / 0 FAIL.
 
 | Keputusan | Usulan | Status | Dokumen yang diperbarui |
 |---|---|---|---|
-| D1 master wilayah | Master v1 514 + `dim_wilayah_successor` (nama-based, tanpa kode baru) + status unresolved | **PROPOSED** | `gold_layer_design.md` §5/§7, `gold_data_contracts.md`, `gold_join_matrix.md`, `gold_quality_rules.md` |
-| D2 backlog | Satu tabel + `backlog_type` + `coverage_denominator`/`coverage_note` + NULL berstatus | **PROPOSED** | idem + `silver_readiness_for_gold.md` |
-| D3 Tapera | Grain proyek; state ≠ stok; event ≠ stok; SUP-002/003 terpisah | **PROPOSED** (SUP-002/003 **OPEN**) | idem |
-| D4 Samarinda | Nilai asli + anomaly flag + 16 baris di luar forecasting | **PROPOSED** | idem |
+| D1 master wilayah | Master v1 514 + `dim_wilayah_successor` (nama-based, tanpa kode baru) + status unresolved | **APPROVED** (2026-12-07) | `gold_layer_design.md` §5/§7, `gold_data_contracts.md`, `gold_join_matrix.md`, `gold_quality_rules.md` |
+| D2 backlog | Satu tabel + `backlog_type` + `coverage_denominator`/`coverage_note` + NULL berstatus | **APPROVED** (2026-12-07) | idem + `silver_readiness_for_gold.md` |
+| D3 Tapera | Grain proyek; state ≠ stok; event ≠ stok; SUP-002/003 terpisah | **APPROVED** (2026-12-07) (SUP-002/003 **OPEN**) | idem |
+| D4 Samarinda | Nilai asli + anomaly flag + 16 baris di luar forecasting | **APPROVED** (2026-12-07) | idem |
 | — | Rencana implementasi Gold | — | `docs/gold_implementation_plan.md` (baru) |
 
 Teks usulan yang diajukan: `docs/gold_decision_freeze.md`.
@@ -676,16 +690,17 @@ tabel proyek, dan cakupan tabel suksesor 3 baris (hanya ganti-nama; 26 entri Pap
 direvisi — D1 (kandidat `join_eligible=false`, Toba metadata, D1-e 26 entri Papua), D2 (kalimat
 `coverage_note` dikunci; ledger 2.224 vs tabel Silver 2.212), D3 (PK surrogate `supply_event_key`,
 `record_fingerprint`, `duplicate_class`, aturan `metric_basis`/`state_year`, penamaan metrik), D4
-(16 baris, algoritma ambang 0,05 pp, validator qoq & yoy). Status **tetap PROPOSED**. Item
-terbuka baru: **D1-e**, **D3-f**, **D3-g**.
+(16 baris, algoritma ambang 0,05 pp, validator qoq & yoy). Item **D1-e**, **D3-f**, **D3-g**
+ikut ditutup.
 
-**Yang masih membutuhkan persetujuan manusia (menurut dokumen):**
+**Persetujuan manusia 2026-12-07:** seluruh butir P1–P16 diverifikasi terhadap artefak repo dan
+ditandatangani. D1, D1-e, D1-f, D2, D3, D3-f, D3-g, D4 → **APPROVED**. Tabel Gold dibangun
+(10 tabel Parquet, 49.394 baris); validator 132 PASS / 0 WARNING / 0 FAIL.
 
-1. **D1** — master v1 514 + tabel suksesor; **D1b** — nama status unresolved.
-2. **D2** — bentuk tabel backlog; **D2c** — 21 baris wilayah dengan celah nilai (36 baris fact
-   NULL): dibawa sebagai NULL atau cukup di `coverage_note`.
-3. **D3** — grain tabel inti supply; **D3b** — SUP-002/SUP-003 ke Silver (**OPEN**).
-4. **D4** — flag + pengecualian forecasting 16 baris anomali Samarinda; **D4b** — ambang validator BI 0,05 pp.
-5. Keputusan dokumen lain: D-3 (kode kecamatan, **OPEN**), D-7, D-11, D-12, D-13, D-14 (**PROPOSED**).
+**Yang masih membutuhkan persetujuan manusia (per 2026-12-07):**
 
-Sebelum persetujuan lengkap, **tidak ada tabel Gold yang boleh dibuat**.
+1. **D3b** — SUP-002/SUP-003 ke Silver (**OPEN**, opsional, tidak memblokir).
+2. Keputusan dokumen lain: D-3 (kode kecamatan, **OPEN**), D-7, D-11, D-12, D-13, D-14 (**PROPOSED**).
+
+D-14 (cakupan `gold_supply_project_event`) tetap **PROPOSED**: tabel event penuh di luar daftar
+target Gold yang dibangun; tabel `gold_supply_project_latest` (34.470 baris) yang dipakai.
