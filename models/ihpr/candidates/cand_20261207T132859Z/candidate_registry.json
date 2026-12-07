@@ -1,0 +1,93 @@
+{
+  "candidate_id": "cand_20261207T132859Z",
+  "created_at_utc": "2026-12-07T13:29:54+00:00",
+  "target_vintage": "2026Q3",
+  "selection_method": "expanding_window_cv_train_only",
+  "auto_promoted": false,
+  "models": {
+    "1": {
+      "horizon": 1,
+      "experiment": "exp2_compact_broad",
+      "target_mode": "direct_level",
+      "model_name": "Ridge",
+      "config_id": "Ridge_a1",
+      "params": {
+        "alpha": 1.0
+      },
+      "selected_by": "expanding_window_cv_train_only",
+      "cv_mean_mae": 0.42476,
+      "cv_mean_rmse": 0.636355,
+      "test_mae": 0.496604,
+      "test_rmse": 0.780964,
+      "test_mape_pct": 0.43665,
+      "n_eval": 126,
+      "artifact_path": "models/ihpr/candidates/cand_20261207T132859Z/model_h1.joblib",
+      "feature_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos",
+        "geography_code",
+        "building_type"
+      ]
+    },
+    "2": {
+      "horizon": 2,
+      "experiment": "exp2_compact_broad",
+      "target_mode": "direct_level",
+      "model_name": "Ridge",
+      "config_id": "Ridge_a10",
+      "params": {
+        "alpha": 10.0
+      },
+      "selected_by": "expanding_window_cv_train_only",
+      "cv_mean_mae": 0.650463,
+      "cv_mean_rmse": 0.904803,
+      "test_mae": 0.740806,
+      "test_rmse": 1.073481,
+      "test_mape_pct": 0.646922,
+      "n_eval": 119,
+      "artifact_path": "models/ihpr/candidates/cand_20261207T132859Z/model_h2.joblib",
+      "feature_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos",
+        "geography_code",
+        "building_type"
+      ]
+    },
+    "4": {
+      "horizon": 4,
+      "experiment": "exp2_compact_broad",
+      "target_mode": "direct_level",
+      "model_name": "Ridge",
+      "config_id": "Ridge_a10",
+      "params": {
+        "alpha": 10.0
+      },
+      "selected_by": "expanding_window_cv_train_only",
+      "cv_mean_mae": 0.809348,
+      "cv_mean_rmse": 1.062766,
+      "test_mae": 0.982884,
+      "test_rmse": 1.358124,
+      "test_mape_pct": 0.858002,
+      "n_eval": 116,
+      "artifact_path": "models/ihpr/candidates/cand_20261207T132859Z/model_h4.joblib",
+      "feature_cols": [
+        "index_value",
+        "bi_qoq_pct",
+        "bi_yoy_pct",
+        "rolling_mean_bi_qoq_4q",
+        "quarter_sin",
+        "quarter_cos",
+        "geography_code",
+        "building_type"
+      ]
+    }
+  }
+}

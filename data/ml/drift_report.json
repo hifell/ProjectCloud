@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T17:37:32+00:00",
+  "generated_at_utc": "2026-12-07T13:28:15+00:00",
   "monitoring_type": "pre_target_feature_drift_and_gold_vintage",
   "baseline_definition": {
     "source": "data/ml/features_lag_only.parquet",
@@ -126,10 +126,10 @@
           "approved_contract_A"
         ],
         "gold_price_growth": [
-          "provisional_pending_D4"
+          "approved_contract_D4"
         ]
       },
-      "provisional_impact_note": "gold_price_growth carries provisional_pending_D4 (Samarinda rebase anomaly flag). Automatic champion replacement remains disabled; manual governance sign-off is required."
+      "provisional_impact_note": "gold_price_growth carries decision status approved_contract_D4 (Samarinda rebase anomaly flag). Automatic champion replacement remains disabled; manual promotion approval is required."
     },
     "retraining_eligibility": "not_required_no_new_vintage_or_period"
   },

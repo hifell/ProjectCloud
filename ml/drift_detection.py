@@ -303,8 +303,10 @@ def inspect_gold_vintage_status(
         "governance_status": {
             "decision_statuses": decision_statuses,
             "provisional_impact_note": (
-                "gold_price_growth carries provisional_pending_D4 (Samarinda rebase anomaly flag). "
-                "Automatic champion replacement remains disabled; manual governance sign-off is required."
+                "gold_price_growth carries decision status "
+                f"{', '.join(decision_statuses['gold_price_growth']) or 'unknown'} "
+                "(Samarinda rebase anomaly flag). "
+                "Automatic champion replacement remains disabled; manual promotion approval is required."
             ),
         },
         "retraining_eligibility": "eligible" if eligible_for_retraining else "not_required_no_new_vintage_or_period",

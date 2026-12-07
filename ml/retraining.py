@@ -56,7 +56,11 @@ def _evaluate_promotion_eligibility(
     """Determine manual-approval recommendation without ever auto-promoting Champion."""
     decision_statuses = gold_status.get("governance_status", {}).get("decision_statuses", {})
     growth_statuses = decision_statuses.get("gold_price_growth", [])
-    has_provisional_d4 = "provisional_pending_D4" in growth_statuses
+    # Guard generik: selama ada keputusan kontrak Gold yang belum
+    # ditandatangani manusia, promosi Champion tetap ditahan.
+    pending_governance = sorted(
+        s for s in growth_statuses if str(s).startswith("provisional_pending")
+    )
 
     if not new_data_detected:
         return (
@@ -83,10 +87,12 @@ def _evaluate_promotion_eligibility(
             "Challenger did not show consistent out-of-sample improvement over Champion across horizons. Keep Champion.",
         )
 
-    if has_provisional_d4:
+    if pending_governance:
         return (
-            "candidate_ready_hold_for_manual_and_D4_review",
-            "Challenger improves upon Champion, but gold_price_growth remains provisional_pending_D4; manual approval required before promotion.",
+            "candidate_ready_hold_for_manual_and_governance_review",
+            "Challenger improves upon Champion, but gold_price_growth still carries "
+            f"unapproved governance status {pending_governance}; manual approval required "
+            "before promotion.",
         )
 
     return (

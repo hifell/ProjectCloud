@@ -1,7 +1,7 @@
 # Laporan Retraining & Champion–Challenger — Tahap 3
 
-- **Waktu eksekusi (UTC):** 2026-11-29T17:38:59+00:00
-- **Candidate ID:** `cand_20261129T173749Z`
+- **Waktu eksekusi (UTC):** 2026-12-07T13:29:54+00:00
+- **Candidate ID:** `cand_20261207T132859Z`
 - **Vintage sebelumnya (Champion):** `2026Q3` | **Vintage terbaru (Gold):** `2026Q3`
 - **Kelayakan retraining:** `not_required_no_new_vintage_or_period`
 - **Dry-run / Simulasi verifikasi mekanisme:** `True`
@@ -20,5 +20,5 @@
 ## 2. Proteksi Artefak & Tata Kelola
 
 - Champion tetap utuh di `models/ihpr/registry.json` (`champion_untouched=True`).
-- Artefak Challenger disimpan terpisah di `models/ihpr/candidates/cand_20261129T173749Z`.
-- Status governance Gold (`gold_price_growth`): `['provisional_pending_D4']`.
+- Artefak Challenger disimpan terpisah di `models/ihpr/candidates/cand_20261207T132859Z`.
+- Status governance Gold (`gold_price_growth`): `['approved_contract_D4']`.
