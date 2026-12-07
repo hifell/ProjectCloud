@@ -183,6 +183,10 @@ def collect_roles() -> list[dict]:
         for a in az_json("role", "assignment", "list", "--scope", scope, default=[]) or []:
             out.append({
                 "principal": a.get("principalName") or a.get("principalId"),
+                # `principalName` pada assignment managed identity bisa
+                # menunjuk object id lama kalau identitasnya pernah di-recreate.
+                # `principalId` selalu yang sedang hidup, jadi keduanya dicatat.
+                "principal_id": a.get("principalId"),
                 "role": a.get("roleDefinitionName"),
                 "scope": c,
             })

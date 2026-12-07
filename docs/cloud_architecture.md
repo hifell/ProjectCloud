@@ -587,6 +587,37 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   `province_code = '21'` (sebelumnya `'14'`). Bukti:
   `data/audit/cloud/azure_evidence_20261206.json` (blob gold terbaru
   `2026-12-06T11:50:36Z`).
+- **Tidak ada pipeline yang berjalan terjadwal.** Semua 88 run ADF yang
+  tercatat sampai 2026-12-06 berstatus `Manual` - tidak ada satu pun yang
+  dipicu `ScheduleTrigger`. Trigger `TR_Daily_Refresh` sengaja dibiarkan
+  `Stopped` karena run harian butuh Spark runtime 3 node selama 30-60 menit.
+  Jadi kalau BI, BPS, atau Tapera rilis data baru, pipeline **harus
+  dijalankan manual dari ADF portal**; tidak ada pembaruan otomatis. Ini
+  keputusan biaya, bukan keterbatasan teknis.
+- **`PL_GoldOnly` sekarang ada di repo** (`adf/pipeline/PL_GoldOnly.json`).
+  Sebelumnya pipeline ini hanya ada di Azure dan tidak pernah di-commit, jadi
+  jalur Gold yang justru satu-satunya `Succeeded` tidak bisa direbuild dari
+  repo. Activity-nya identik dengan `Build_Gold` di `PL_EndToEnd`.
+- **Keempat notebook Synapse sudah sinkron dengan repo** (2026-12-07).
+  `nb_bronze_ingest` dan `nb_bronze_verify` sebelumnya masih memakai versi
+  lama yang belum punya blok auto-install `openpyxl`, sehingga jalur Bronze
+  bisa gagal saat membaca workbook BI `.xlsx`. Kedua notebook di-import
+  ulang lewat `az synapse notebook import`; sekarang source Azure identik
+  dengan `synapse/notebooks/*.ipynb` untuk keempat notebook.
+- **ADF tidak punya Git link aktif di Azure.** `repoConfiguration` pada
+  factory `adf-projectcloud` bernilai null, padahal `adf/factory.json`
+  mendeklarasikan GitHub `hifell/ProjectCloud`. Repo jadi sumber kebenaran
+  untuk isi artifact, tapi perubahan di repo **tidak** otomatis ter-deploy ke
+  Azure - notebook dan pipeline harus di-publish manual. Git sync sengaja
+  tidak diaktifkan karena butuh kredensial GitHub di Azure, dan prinsip
+  proyek ini adalah tidak menyimpan secret di sana.
+- **Tidak ada CI/CD yang deploy ke Azure.** `ci.yml` hanya menjalankan test,
+  validasi Gold, dan build frontend. Publish bundle repo, upload Gold ke
+  ADLS, dan deploy Function App semuanya manual
+  (`scripts/publish_repo_bundle.py`, `az storage blob upload`,
+  `scripts/deploy_function_app.py`). Konsekuensinya repo dan cloud bisa
+  berbeda tanpa ada yang memberi sinyal - dan pernah terjadi di dua kasus di
+  atas.
 - **Pipeline ADF tidak bisa dipicu dari CLI pada subscription ini.** Yang sudah
   dicoba: `POST .../pipelines/{pipeline}/runs` (ARM) balas 404,
   `az datafactory pipeline run` tidak ada di CLI 2.93, token data-plane

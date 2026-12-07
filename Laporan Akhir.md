@@ -44,13 +44,19 @@ DAFTAR ISI
 
 [2\.5 Evaluasi Kualitas Data dan Sistem	9](#2-5-evaluasi-kualitas-data-dan-sistem)
 
-[2\.6 Sintesis Tinjauan Pustaka dan Keterkaitannya dengan Research Question	10](#2-6-sintesis-tinjauan-pustaka-dan-keterkaitannya-dan-research-question)
+[2\.6 Keamanan dan Tata Kelola Data	10](#2-6-keamanan-dan-tata-kelola-data)
 
-[2\.7 Relevansi dan Kekinian Sumber	11](#2-7-relevansi-dan-kekinian-sumber)
+[2\.7 CI/CD dan Otomatisasi Pipeline	10](#2-7-cicd-dan-otomatisasi-pipeline)
 
-[2\.8 Kedalaman Sintesis	11](#2-8-kedalaman-sintesis)
+[2\.8 Optimasi Biaya dan Sumber Daya Cloud	10](#2-8-optimasi-biaya-dan-sumber-daya-cloud)
 
-[2\.9 Keterkaitan dengan Gap dan Research Question	12](#2-9-keterkaitan-dan-gap-dan-research-question)
+[2\.9 Sintesis Tinjauan Pustaka dan Keterkaitannya dengan Research Question	11](#2-9-sintesis-tinjauan-pustaka-dan-keterkaitannya-dengan-research-question)
+
+[2\.9\.1 Relevansi dan Kekinian Sumber	11](#2-9-1-relevansi-dan-kekinian-sumber)
+
+[2\.10 Kedalaman Sintesis	12](#2-10-kedalaman-sintesis)
+
+[2\.11 Keterkaitan dengan Gap dan Research Question	12](#2-11-keterkaitan-dengan-gap-dan-research-question)
 
 [**BAB III Metodologi	6**](#bab-iii-metodologi)
 
@@ -469,13 +475,43 @@ Kedua konsep itu dievaluasi dengan membandingkan keluaran beberapa eksekusi pada
 
 Housing Market Intelligence memakai reproducibility dan idempotency sebagai dasar evaluasi keandalan proses pengolahan data, khususnya untuk memastikan pembangunan tabel analitik bisa dijalankan ulang dengan hasil yang sama.
 
-## 2.6 Sintesis Tinjauan Pustaka dan Keterkaitannya dengan Research Question {#2-6-sintesis-tinjauan-pustaka-dan-keterkaitannya-dengan-research-question}
+## 2.6 Keamanan dan Tata Kelola Data {#2-6-keamanan-dan-tata-kelola-data}
+
+Pengelolaan data di lingkungan cloud menuntut kejelasan tiga hal: siapa yang boleh melakukan apa, dari mana data berasal, dan bagaimana setiap perubahan tercatat. Ketiganya adalah inti tata kelola data, dan ketiganya diterapkan pada proyek ini.
+
+Yang pertama adalah keterlacakan asal data (*lineage*), yaitu kemampuan menelusuri kembali satu angka di tabel Gold sampai ke berkas sumber aslinya. Pada proyek ini, setiap tabel Gold membawa metadata asal, periode sumber, dan jejak transformasi, sehingga angka di dashboard bisa ditelusuri sampai ke publikasi lembaga yang menghasilkannya. Setiap tabel juga membawa kolom `decision_status` yang menandai apakah substansi tabelnya sudah final atau masih menunggu keputusan manusia.
+
+Yang kedua adalah pembatasan akses berbasis peran (*role-based access control*, RBAC). Setiap pengguna dan setiap layanan hanya memperoleh hak sesuai tanggung jawabnya. Pada deployment Azure, akses ke storage diberikan lewat peran per container, bukan lewat kunci yang dibagikan ke semua orang. Otorisasi antar komponen memakai *managed identity*, sehingga tidak ada password atau access key yang tersimpan di dalam kode maupun berkas konfigurasi. Rahasia disimpan di Key Vault, dan pembacaan dari mesin lokal ditolak karena aturan RBAC, bukan karena kesalahan konfigurasi.
+
+Yang ketiga adalah tata kelola atas data yang bermasalah. Data bermasalah tidak dihapus diam-diam, melainkan ditandai atau dipisahkan ke tabel karantina, seperti `gold_geography_exceptions` yang memuat kasus wilayah yang tidak bisa dipetakan secara otomatis. Setiap proses juga menyimpan bukti eksekusi berupa log, sidik jari isi berkas, dan laporan validasi, sehingga hasil pipeline bisa ditelusuri ulang setelah kejadian.
+
+## 2.7 CI/CD dan Otomatisasi Pipeline {#2-7-cicd-dan-otomatisasi-pipeline}
+
+Perubahan kode dan perubahan data sama-sama perlu melewati pengujian otomatis sebelum dipakai. Pada proyek ini, setiap push ke repositori utama menjalankan rangkaian pemeriksaan berurutan: pemasangan dependensi, uji unit dan integrasi, validasi kontrak data Gold, lalu pemeriksaan tipe dan build produksi frontend untuk dua varian antarmuka. Push yang gagal berhenti di gerbang CI dan tidak pernah sampai ke branch utama. Dengan begitu, branch utama selalu berisi keadaan yang lolos seluruh pemeriksaan.
+
+ Orkestrasi di sisi cloud memakai Azure Data Factory. Pipeline `PL_EndToEnd` menjalankan rangkaian Bronze, gate checksum, Silver, dan Gold, sementara `PL_GoldOnly` menjadi pipeline bantu yang menjalankan tahap Gold dengan memanfaatkan Silver yang sudah ada di ADLS, sehingga perbaikan pada Gold tidak perlu membayar pengunduhan dan pemrosesan Bronze-Silver lagi. Jadwal harian `TR_Daily_Refresh` memanggil pipeline tersebut, namun sengaja dibiarkan dalam keadaan tidak aktif. Notebook Spark di Synapse dibangun dari skrip Python yang sama dengan pipeline lokal, sehingga perbaikan bug ditulis di satu tempat dan tidak pernah ada versi yang berbeda antara lingkungan lokal dan cloud. Perlu ditegaskan batasnya: CI yang berjalan di repositori ini **memeriksa**, belum **menerbitkan** ke Azure. Publish bundle repo, unggah tabel Gold ke ADLS, dan deploy Function App dikerjakan manual lewat skrip terpisah. Konsekuensinya repositori dan cloud bisa berbeda tanpa ada yang memberi peringatan otomatis, dan hal itu pernah terjadi - pipeline `PL_GoldOnly` yang justru satu-satunya pipeline `Succeeded` awalnya hanya ada di Azure, dan dua notebook Bronze tertinggal satu versi di Synapse. Keduanya sudah dicocokkan ulang pada 7 Desember 2026, dan dari sekarang pipeline serta notebook yang dipakai di Azure bisa dibangun ulang langsung dari isi repositori.
+
+Model prediksi mengikuti pola yang sama dengan satu perbedaan penting: kandidat model tidak pernah dipromosikan secara otomatis. Alur retraining menghasilkan artefak kandidat, memastikan champion yang terpasang tidak berubah secara diam-diam, membuka issue untuk tinjauan manusia, lalu membuka pull request. Promosi hanya terjadi melalui pull request yang disetujui manusia, sehingga angka yang sedang ditampilkan ke pengguna tidak pernah berganti tanpa keputusan yang disengaja.
+
+## 2.8 Optimasi Biaya dan Sumber Daya Cloud {#2-8-optimasi-biaya-dan-sumber-daya-cloud}
+
+Pemakaian cloud menimbulkan biaya yang tumbuh seiring volume data, frekuensi pemrosesan, dan jumlah layanan yang hidup. Biaya karena itu diperlakukan sebagai bagian dari perancangan, bukan sebagai hal yang baru terlihat setelah proyek selesai.
+
+Sumber daya yang tidak terpakai membuat biaya tetap berjalan di latar belakang. Spark pool `sparkpc` dikonfigurasi dengan jeda otomatis lima menit sehingga padam ketika tidak ada proses, dan jadwal pemrosesan harian sengaja dibiarkan tidak aktif karena biaya runtime komputasi harian lebih besar daripada pemrosesan manual yang jarang dilakukan. Azure Functions pada paket Consumption dipakai untuk menyajikan API dan dashboard, sehingga biaya mengikuti jumlah permintaan, bukan jumlah server yang menyala terus-menerus. Alert anggaran pada subscription disetel pada ambang 80 persen dari pagu bulanan, dengan auto-shutdown dimatikan agar keputusan diambil manusia, bukan oleh sistem secara sepihak.
+
+Pemilihan format penyimpanan ikut memengaruhi biaya. Lapisan Gold disimpan sebagai Parquet dengan kompresi Snappy, sehingga sepuluh tabel dengan 49.394 baris hanya membutuhkan sekitar 4,9 MB dan bisa dibaca tanpa menyalakan mesin komputasi besar. Parameter dan kapasitas komputasi disesuaikan dengan ukuran data serta frekuensi pemrosesan, sehingga biaya sebanding dengan nilai yang dihasilkan.
+
+Pagu biaya satu langganan menjadi penentu tambahan. Tidak ada resource Azure baru yang dibuat tanpa perhitungan dampaknya lebih dulu, dan pemangkasan biaya komputasi menjadi salah satu kriteria kelulusan proyek, bukan sekadar catatan pelengkap.
+
+## 2.9 Sintesis Tinjauan Pustaka dan Keterkaitannya dengan Research Question {#2-9-sintesis-tinjauan-pustaka-dan-keterkaitannya-dengan-research-question}
 
 Tinjauan pustaka pada bagian-bagian sebelumnya saling menyambung. Indikator pasar perumahan punya definisi, satuan, dan cakupan yang berbeda satu sama lain, sehingga integrasi data menuntut penyesuaian struktur, periode, dan wilayah sebelum tabelnya bisa dibaca berdampingan.
 
 Dari sisi pengelolaan data, pendekatan Data Engineering dan arsitektur Lakehouse memberi landasan untuk mengolah data secara bertahap. Medallion Architecture menata data mulai dari bentuk mentah pada Bronze, data yang sudah dibersihkan dan distandardisasi pada Silver, sampai data siap analisis pada Gold. PySpark, Delta Lake, dan Parquet mendukung transformasi serta pengelolaan tabel di sepanjang jalur itu.
 
 Data pada lapisan Gold kemudian dipakai untuk analisis deskriptif dan penyajian lewat API serta dashboard. Analisisnya terfokus pada pengamatan perkembangan indeks, perbandingan antarwilayah dan tipe rumah, serta penyajian indikator pendukung. Validasi, reproducibility, dan idempotency dipakai untuk memastikan proses pengolahan berjalan konsisten.
+
+Sisi operasional juga menjadi bagian dari sintesis, bukan lampiran teknis. Tata kelola data dan keamanan menentukan siapa yang boleh mengakses data dan bagaimana asal-usulnya ditelusuri, CI/CD memastikan perubahan kode maupun data tidak pernah lolos tanpa pengujian, dan optimasi biaya menentukan apakah arsitektur yang sama masih layak dijalankan dalam batas anggaran langganan. Ketiganya selalu menjadi bagian dari keputusan proyek, bukan sekadar pelengkap teknis.
 
 Keterkaitan tinjauan pustaka dengan pertanyaan penelitian dirangkum berikut ini.
 
@@ -485,15 +521,15 @@ Keterkaitan tinjauan pustaka dengan pertanyaan penelitian dirangkum berikut ini.
 | RQ2 - Analisis indikator pasar perumahan | Pasar perumahan, IHPR, pertumbuhan indeks, *housing backlog*, kondisi perumahan, informasi proyek, data sosial ekonomi, dan analisis deskriptif | Analisis tren indeks, perbandingan wilayah dan tipe rumah, serta penyajian indikator pendukung |
 | RQ3 - Integrasi dan penyajian informasi analitik | API, dashboard, visualisasi data, dan evaluasi sistem | Penyediaan data Gold melalui API dan penyajian informasi dalam dashboard interaktif |
 
-## 2.7 Relevansi dan Kekinian Sumber {#2-7-relevansi-dan-kekinian-sumber}
+### 2.9.1 Relevansi dan Kekinian Sumber {#2-9-1-relevansi-dan-kekinian-sumber}
 
 Tinjauan pustaka ini bertumpu pada dua lapis sumber. Lapis pertama adalah dokumen resmi lembaga yang jadi sumber data proyek ini, yaitu publikasi Survei Harga Properti Residensial dan IHPR Primer dari Bank Indonesia, publikasi StatPer 2026 beserta tabel statistik kondisi perumahan dari BPS, dan dataset SUP-001 sampai SUP-007 dari BP Tapera. Vintase data yang dipakai pada pipeline adalah SHPR 2025Q3 dan 2026Q3, StatPer 2026, IHPP 2025, serta data supply Tapera per Juli 2026.
 
-Lapis kedua adalah literatur konsep yang dipakai untuk membingkai pendekatan teknis, mencakup definisi dan praktik data engineering, pipeline, ETL/ELT, kualitas data, arsitektur lakehouse, medallion architecture, Delta Lake, format Parquet, pemrosesan batch, API, dan dashboard. Bagian 2.1 sampai 2.6 memakai literatur ini sebagai landasan, bukan sebagai temuan empiris baru.
+Lapis kedua adalah literatur konsep yang dipakai untuk membingkai pendekatan teknis, mencakup definisi dan praktik data engineering, pipeline, ETL/ELT, kualitas data, arsitektur lakehouse, medallion architecture, Delta Lake, format Parquet, pemrosesan batch, API, dashboard, keamanan data, CI/CD, dan optimasi biaya cloud. Bagian 2.1 sampai 2.8 memakai literatur ini sebagai landasan, bukan sebagai temuan empiris baru.
 
 Pilihan sumber itu mengikuti dua syarat. Pertama, sumber harus berasal dari lembaga resmi supaya definisi dan cakupan datanya bisa ditelusuri. Kedua, literatur konsep harus menjelaskan alasan pemilihan tiap konsep, sehingga landasan teori pada bab ini bisa ditelusuri ke sumber yang sama dengan implementasi pada Bab III.
 
-## 2.8 Kedalaman Sintesis {#2-8-kedalaman-sintesis}
+## 2.10 Kedalaman Sintesis {#2-10-kedalaman-sintesis}
 
 Tinjauan pustaka pada bab ini menyusun satu argumen, bukan daftar ringkasan sumber. Argumen itu bergerak dari definisi indikator, ke cara mengolah dan menggabungkannya, lalu ke cara menguji hasilnya.
 
@@ -501,7 +537,7 @@ Tahap pertama, tiap indikator pasar punya definisi, satuan, dan cakupan yang ber
 
 Urutan argumentasi itu menentukan urutan implementasi pada proyek. Akuisisi dan pembersihan mendahului standardisasi wilayah dan periode. Standardisasi mendahului pembentukan tabel Gold. Tabel Gold mendahului penyajian lewat API dan dashboard.
 
-## 2.9 Keterkaitan dengan Gap dan Research Question {#2-9-keterkaitan-dengan-gap-dan-research-question}
+## 2.11 Keterkaitan dengan Gap dan Research Question {#2-11-keterkaitan-dengan-gap-dan-research-question}
 
 Tiga kesenjangan pada Bab I punya landasan teori yang sama-sama dibahas di bab ini. Keterkaitan itu dirangkum berikut.
 
@@ -509,7 +545,7 @@ Tiga kesenjangan pada Bab I punya landasan teori yang sama-sama dibahas di bab i
 |---|---|---|
 | Integrasi informasi pasar perumahan dari sumber yang berbeda | 2.1.1 Pasar Perumahan, 2.1.2 IHPR, 2.1.3 Housing Backlog, 2.1.4 Kondisi Perumahan, 2.1.5 Informasi Proyek Perumahan, 2.1.6 Data Sosial Ekonomi, 2.2.1 Integrasi Data Multi-Sumber | RQ1 dan RQ2 |
 | Pengelolaan dan standardisasi data yang konsisten dan bisa ditelusuri | 2.2.2 Data Engineering, 2.2.3 Data Pipeline, 2.2.4 ETL dan ELT, 2.2.5 Data Quality, 2.2.6 Data Cleaning dan Standardisasi, 2.3.1 sampai 2.3.5 Data Lakehouse Architecture, 2.4.1 sampai 2.4.3 teknologi pengolahan | RQ1 |
-| Penyajian informasi analitik yang terintegrasi | 2.4.4 Analisis Deskriptif dan Deret Waktu, 2.4.5 API, 2.4.6 Dashboard, 2.5.1 Validasi Data, 2.5.2 Reproducibility dan Idempotency | RQ2 dan RQ3 |
+| Penyajian informasi analitik yang terintegrasi | 2.4.4 Analisis Deskriptif dan Deret Waktu, 2.4.5 API, 2.4.6 Dashboard, 2.5.1 Validasi Data, 2.5.2 Reproducibility dan Idempotency, 2.6 Keamanan dan Tata Kelola Data, 2.7 CI/CD dan Otomatisasi Pipeline, 2.8 Optimasi Biaya dan Sumber Daya Cloud | RQ2 dan RQ3 |
 
 Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjelaskan kenapa gap di bab pertama muncul. Konsep itu juga jadi dasar penerapan pada bab metodologi dan hasil.
 
@@ -521,7 +557,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
    Arsitektur ini bertumpu pada tiga lapis yang lazim dipakai untuk menyatukan data lake dan data warehouse, yaitu **Medallion Architecture** (Bronze → Silver → Gold), ditambah lapisan operasional **Audit** dan **Metadata** yang menyimpan bukti setiap proses. Lapis data (Bronze, Silver, Gold) bersifat immutable: setelah sebuah baris masuk ke Silver, ia tidak pernah diubah lagi; koreksi selalu dilakukan dengan menulis versi baru di lapis yang lebih rendah. Lapis Audit dan Metadata berbeda sifatnya, keduanya ditulis ulang setiap kali pipeline berjalan.
 
-   Di atas lapis data berdiri dua lapis layanan: **lapis konsumsi** yang menyajikan data siap pakai ke pengguna (API Gold, API Prediksi, dashboard), dan **lapis orkestrasi** yang menjalankan pipeline secara terjadwal, baik di mesin lokal maupun di cloud Azure.
+   Di atas lapis data berdiri dua lapis layanan: **lapis konsumsi** yang menyajikan data siap pakai ke pengguna (API Gold, API Prediksi, dashboard), dan **lapis orkestrasi** yang menjalankan pipeline dengan urutan ketergantungan yang tegas, baik di mesin lokal maupun di cloud Azure. Lapis orkestrasi cloud sudah punya trigger harian (`TR_Daily_Refresh`, 02:00 WIB) yang sengaja masih dimatikan karena boros biaya; sampai diaktifkan, pipeline di Azure dijalankan manual dari ADF portal.
 
    ### 3.1.1 Diagram Arsitektur End-to-End
 
@@ -577,12 +613,12 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    | 3 | Bronze (parsing) | `scripts/audit_shpr.py`, `scripts/parse_bps_statistics_tables.py`, `scripts/extract_sp2026_backlog.py` | Mengekstrak tabel dari PDF, XLSX, dan ZIP menjadi CSV turunan yang bisa dibaca mesin | `data/processed/` |
    | 4 | Silver | `scripts/run_silver_pipeline.py` + 8 skrip builder | Membersihkan, memvalidasi, dan menstandardkan data; menyamakan kode wilayah antar lembaga | 18 tabel Delta |
    | 5 | Gold | `scripts/_gold_build.py`, `scripts/build_gold.py`, `scripts/run_gold_pipeline.py` | Menyusun tabel siap analisis dengan grain dan kontrak yang sudah pasti; mencadangkan artefak lama sebelum menimpa | 10 tabel Parquet |
-   | 6 | Validasi | `scripts/validate_gold.py` | Menjalankan 128 uji kontrak (T-*) terhadap tabel Gold: jumlah baris, key, join, dan nilai anomali | `gold_validation.json` |
+   | 6 | Validasi | `scripts/validate_gold.py` | Menjalankan 130 uji kontrak (T-*) terhadap tabel Gold: jumlah baris, key, join, dan nilai anomali | `gold_validation.json` |
    | 7 | Jejak audit | `scripts/silver_fingerprint.py`, `data/audit/gold/` | Merekam sha256 tiap tabel, mendeteksi perubahan, dan menyatakan apakah run ini identik dengan run sebelumnya | Log, fingerprint, build audit |
    | 8 | Konsumsi data | `scripts/gold_api.py` | Menyajikan data Gold lewat 14 rute REST read-only | JSON |
    | 9 | Prediksi | `ml/`, `prediction_api/` (Anggota 3) | Membangun model prediksi IHPR multi-horizon dan menyajikan hasil prediksi | `models/ihpr/*.joblib`, JSON prediksi |
-   | 10 | Penyajian | `frontend/` (Anggota 2) | Dashboard web interaktif 5 modul yangzieh membaca API Gold dan API Prediksi | Aplikasi web |
-   | 11 | Orkestrasi | `scripts/run_gold_pipeline.py` (lokal), `adf/` + `synapse/` (cloud) | Menjalankan pipeline terjadwal dengan urutan ketergantungan yang tegas | Status run, log |
+   | 10 | Penyajian | `frontend/` (Anggota 2) | Dashboard web interaktif 5 modul yang membaca API Gold dan API Prediksi | Aplikasi web |
+   | 11 | Orkestrasi | `scripts/run_gold_pipeline.py` (lokal), `adf/` + `synapse/` (cloud) | Menjalankan pipeline dengan urutan ketergantungan yang tegas; jadwal harian di cloud masih dimatikan demi biaya | Status run, log |
 
    ### 3.1.3 Modul Akuisisi dan Bronze
 
@@ -625,7 +661,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
    Untuk menjaga Silver tetap utuh, tabel Gold dibangun ke Parquet (bukan Delta) di direktori `data/gold/parquet/`.
 
-   Sepuluh tabel Gold beserta jumlah baris hasil build 1 Desember 2026:
+   Sepuluh tabel Gold beserta jumlah baris hasil build 6 Desember 2026:
 
    | Tabel | Baris | Fungsi |
    |---|---|---|
@@ -646,7 +682,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
    Modul ini menjawab satu pertanyaan: "apakah data yang keluar dari pipeline ini boleh dipercaya, dan apakah hasilnya berubah sejak run lalu?".
 
-   Validator Gold menjalankan **128 uji kontrak** dengan hasil **124 PASS, 4 WARNING, 0 FAIL** pada build terakhir. Uji ini mencakup jumlah baris per tabel, keunikan surrogate key, kelengkapan join antar tabel, konsistensi nilai anomali, dan kesesuaian dengan atribut `decision_status`. Empat warning yang tersisa bukan kegagalan data, melainkan pengingat bahwa empat keputusan governance yang disebut di atas belum ditutup.
+   Validator Gold menjalankan **130 uji kontrak** dengan hasil **126 PASS, 4 WARNING, 0 FAIL** pada build terakhir. Uji ini mencakup jumlah baris per tabel, keunikan surrogate key, kelengkapan join antar tabel, konsistensi nilai anomali, dan kesesuaian dengan atribut `decision_status`. Empat warning yang tersisa bukan kegagalan data, melainkan pengingat bahwa empat keputusan governance yang disebut di atas belum ditutup.
 
    Jejak audit memakai enam berkas di `data/audit/gold/`:
 
@@ -654,7 +690,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
    |---|---|---|
    | `gold_pipeline.log` | Log seluruh tahap: timestamp, status, durasi | Melacak urutan dan lama tiap tahap |
    | `gold_pipeline_runs.csv` | Satu baris per tahap per run | Statistik dan histori kegagalan |
-   | `gold_validation.json` | Hasil 128 uji kontrak | Membuktikan kualitas data |
+   | `gold_validation.json` | Hasil 130 uji kontrak | Membuktikan kualitas data |
    | `gold_fingerprint.json` | sha256 file Parquet + sha256 konten stabil + penanda identik/tidak | Membuktikan idempotensi |
    | `gold_build_audit.json` | Jumlah baris, jumlah kolom, sha256, dan lama build per tabel | Melacak perubahan struktural |
    | `silver_digest.json` | sha256 per file Silver | Mendeteksi Silver berubah sehingga Gold perlu dibangun ulang |
@@ -671,12 +707,12 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
    Fungsi ini sengaja dipisah dari HTTP server-nya. Secara lokal dipakai server stdlib Python (`python3 scripts/gold_api.py --serve --port 8080`), sedangkan di cloud setiap rute menjadi satu Azure Function yang memanggil fungsi `route()` yang sama persis. Dengan begitu frontend tidak pernah berubah akibat perpindahan transport, dan logika bisnis API tidak terduplikasi.
 
-   Empat belas rute yang tersedia mencakup `/health`, `/tables`, `/price-index`, `/price-growth`, `/price-trend`, `/city-comparison`, `/backlog`, `/housing-condition`, `/socioeconomic`, `/supply`, `/geo`, `/periods`, dan `/exceptions`. Semua bersifat *read-only*; tidak ada rute yang menulis, mengubah, atau menghapus data.
+   Tiga belas rute yang tersedia mencakup `/health`, `/tables`, `/price-index`, `/price-growth`, `/price-trend`, `/city-comparison`, `/backlog`, `/housing-condition`, `/socioeconomic`, `/supply`, `/geo`, `/periods`, dan `/exceptions`. Semua bersifat *read-only*; tidak ada rute yang menulis, mengubah, atau menghapus data.
 
    Di atas Gold API berdiri dua layanan yang menjadi jobdesk anggota tim lain, tetapi arsitekturnya berada dalam alur yang sama:
 
-   - **API Prediksi (Anggota 3)** — FastAPI dengan empat endpoint (`/health`, `/forecast/predict`, `/forecast/model-info`, `/forecast/monitoring`) di atas model Ridge multi-horizon (`h=1`, `h=2`, `h=4`) yang dipilih lewat *expanding-window cross-validation*. Di cloud, logika ini dipanggil in-process oleh Function App yang sama, lewat `azure_gold_api/function_app.py`; adapter terpisah di `azure_prediction_api/` tidak lagi dipakai.
-   - **Dashboard web (Anggota 2)** — aplikasi React + TypeScript + Vite dengan lima modul (Ringkasan, Pasar, Kebijakan, Supply, Prediksi) plus modal Audit Governance. Frontend membaca Gold API dan API Prediksi secara langsung, dengan *fallback* ke bundel agregat statis saat API sedang tidak terjangkau. Di cloud frontend ini disajikan dari origin yang sama dengan kedua API, di `https://func-ihmi.azurewebsites.net/`.
+   - **API Prediksi (Anggota 3)** — FastAPI dengan lima endpoint (`/health`, `/forecast/predict`, `/forecast/model-info`, `/forecast/monitoring`, `/forecast/retraining-cycles`) di atas model Ridge multi-horizon (`h=1`, `h=2`, `h=4`) yang dipilih lewat *expanding-window cross-validation*. Di cloud, logika ini dipanggil in-process oleh Function App yang sama, lewat `azure_gold_api/function_app.py`; adapter terpisah di `azure_prediction_api/` tidak lagi dipakai.
+   - **Dashboard web (Anggota 2)** — aplikasi React + TypeScript + Vite. Varian yang disajikan di cloud ada di `frontend-public/` dengan empat tab (Ringkasan, Harga & Perkiraan, Kondisi Daerah, Cari Perumahan); varian pengembangan di `frontend/` punya lima modul (Ringkasan, Pasar, Kebijakan, Supply, Prediksi) plus modal Audit Governance. Frontend membaca Gold API dan API Prediksi secara langsung, dengan *fallback* ke bundel agregat statis saat API sedang tidak terjangkau. Di cloud frontend ini disajikan dari origin yang sama dengan kedua API, di `https://func-ihmi.azurewebsites.net/`.
 
    ### 3.1.8 Arsitektur Cloud Azure
 
@@ -735,7 +771,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
           ├─ Download_All_Sources  → nb_bronze_ingest   (unduh 33 sumber)
           ├─ Verify_Checksum       → nb_bronze_verify   (gerbang checksum 33 file)
           ├─ Build_Silver          → nb_silver_build     (18 tabel Delta + validate_silver)
-          └─ Build_Gold            → nb_gold_build       (10 tabel Parquet + 128 uji + fingerprint)
+          └─ Build_Gold            → nb_gold_build       (10 tabel Parquet + 130 uji + fingerprint)
    ```
 
    Ketergantungan antar tahap ditegakkan eksplisit lewat `dependsOn` dengan kondisi `Succeeded`, sehingga Silver hanya jalan bila Bronze sukses, dan Gold hanya jalan bila Silver sukses. Notebook Synapse tidak memuat logika bisnis sama sekali — isinya hanya *mount* container, set environment variable, dan memanggil script. Empat notebook memuat sel bootstrap yang menarik bundle repo dari container `metadata` bila folder repo tidak ada di node, sehingga Synapse tidak wajib di-*link* ke GitHub.
@@ -746,7 +782,7 @@ Tiap baris menunjukkan arah yang sama. Konsep di bab kedua dipakai untuk menjela
 
    | Komponen | Status terverifikasi |
    |---|---|
-   | Pipeline lokal Bronze → Silver → Gold | **Berjalan dan terverifikasi.** Build terakhir menghasilkan 10 tabel Gold dengan 49.394 baris; validator 124 PASS / 4 WARNING / 0 FAIL |
+   | Pipeline lokal Bronze → Silver → Gold | **Berjalan dan terverifikasi.** Build terakhir menghasilkan 10 tabel Gold dengan 49.394 baris; validator 126 PASS / 4 WARNING / 0 FAIL |
    | Idempotensi pipeline | **Terbukti.** Tiga run berturut-turut: dua build ulang menghasilkan konten 10 tabel yang identik, run ketiga tanpa `--force` melewati build (SKIP) |
    | Bronze → Silver → Gold di Azure | **Berjalan dan terverifikasi per 2026-12-05.** Pada run `7cf2ff46-f07f-11f1-a1b7-105107154b0e` activity `Download_All_Sources`, `Verify_Checksum`, dan `Build_Silver` semuanya `Succeeded`; tahap Gold `Succeeded` pada run `9e62b730-f083-11f1-9c7c-105107154b0e` (pipeline `PL_GoldOnly`, memakai Silver yang sudah ada di ADLS). Isi ADLS sekarang: bronze 38 blob, processed 33, metadata 13, silver 160, gold 11 (10 tabel Parquet + 1 penanda direktori), audit 23. Bukti lengkap: `data/audit/cloud/azure_evidence_20261205.json` |
    | Trigger `TR_Daily_Refresh` | **Ter-deploy, `runtimeState: Stopped`** (dicek ulang 2026-12-05 — sengaja dimatikan untuk menekan biaya credit subscription) |
