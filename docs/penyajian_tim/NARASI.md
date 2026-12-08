@@ -313,7 +313,7 @@ Model champion dipilih tanpa leakage. 5 resource Azure live. Pipeline harian ber
 
 **»** "**Empat keputusan governance sudah ditandatangani manusia** — D1-f primary key `dim_geo`, D2 kontrak
 backlog, D3/D3-g tabel proyek supply, D4 aturan anomali rebase 2002–2018 yang mengecualikan 16 baris
-Samarinda dari eligibility. Semuanya sudah masuk kode dan重建 Gold, validator 132/0/0."
+Samarinda dari eligibility. Semuanya sudah masuk kode danrebuild Gold, validator 132/0/0."
 
 **»** "Yang tersisa cuma baseline regresi backlog yang masih usang, dan optimasi biaya runtime Spark —
 bukan keputusan kontrak."

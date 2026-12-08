@@ -35,8 +35,26 @@ SUPPORT = [
 CJK = re.compile(r"[一-鿿぀-ヿ가-힯]")
 
 
+def resolve(name: str) -> Path | None:
+    """Cari dokumen di `docs/`, lalu di `docs/_archive/`.
+
+    Dokumen Gold yang sudah dikunci dipindahkan ke `_archive` saat repo
+    dirapikan, jadi keduanya harus dicari.
+    """
+    for base in (DOCS, DOCS / "_archive"):
+        path = base / name
+        if path.exists():
+            return path
+    return None
+
+
 def load(names):
-    return {n: (DOCS / n).read_text(encoding="utf-8") for n in names if (DOCS / n).exists()}
+    out = {}
+    for n in names:
+        path = resolve(n)
+        if path is not None:
+            out[n] = path.read_text(encoding="utf-8")
+    return out
 
 
 def main():

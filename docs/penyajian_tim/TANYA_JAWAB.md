@@ -346,7 +346,7 @@ Sekarang pipeline **sudah** dijalankan di Azure **dan dijadwalkan rutin** — tr
 `TR_Daily_Refresh` (02:00 WIB) berstatus `Started` dan sudah terbukti menjalankan `PL_EndToEnd`
 penuh sampai `Succeeded` (7 Desember 2026). Yang kami Societieskan:
 - Satu run Silver + Gold butuh **Spark 3 node Small 30–60 menit**, jadi dijadwalkan **sekali per
-  hari** pada jam的属性 paling sepi, bukan loop.
+  hari** pada jam atribut paling sepi, bukan loop.
 - Trigger **tidak pernah** dijalankan dua kali/day dan tidak pernah jalan otomatis tanpa izin.
 - Semua pipeline data juga sudah terverifikasi di lokal dengan hasil identik, jadi
   menjalankan dua kali tidak menambah bukti.
