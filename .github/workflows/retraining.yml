@@ -160,9 +160,102 @@ jobs:
             models/ihpr/candidates/*/model_h*.joblib
           if-no-files-found: warn
 
+  drift:
+    name: Monitoring drift fitur (pemicu retraining)
+    runs-on: ubuntu-latest
+    outputs:
+      drift_detected: ${{ steps.check.outputs.drift_detected }}
+      drift_overall: ${{ steps.check.outputs.drift_overall }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        # ml/drift_detection mengimpor ml/evaluate, yang mengimpor matplotlib
+        # di level modul - jadi matplotlib wajib ada, kalau tidak job crash
+        # sebelum drift dihitung.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-api.txt
+          pip install matplotlib==3.11.0
+
+      - name: Deteksi drift fitur (PSI + KS)
+        # Drift dipantau pada fitur yang sama dengan feature store model
+        # (data/ml/features_lag_only.parquet). Baseline = split latihan h=1,
+        # current window = origin pasca-pelatihan.
+        run: |
+          set -euo pipefail
+          python -m ml.drift_detection \
+            --features-path data/ml/features_lag_only.parquet \
+            --gold-dir data/gold/parquet \
+            --fingerprint-path data/audit/gold/gold_fingerprint.json \
+            --registry-path models/ihpr/registry.json \
+            --output-path data/ml/drift_report.json
+
+      - name: Tentukan status drift
+        id: check
+        env:
+          DRIFT_REPORT: data/ml/drift_report.json
+        run: |
+          set -euo pipefail
+          overall="$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["actual_feature_drift"]["overall_status"])' "$DRIFT_REPORT")"
+          echo "drift_overall=$overall" >> "$GITHUB_OUTPUT"
+          if [ "$overall" = "drift_detected" ]; then
+            echo "drift_detected=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::Drift fitur terdeteksi - retraining dipicu, tinjauan model dibuka."
+          else
+            echo "drift_detected=false" >> "$GITHUB_OUTPUT"
+            echo "Tidak ada drift fitur terdeteksi."
+          fi
+
+      - name: Tulis ringkasan drift
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("data/ml/drift_report.json").read_text(encoding="utf-8"))
+          drift = report["actual_feature_drift"]
+          lines = [
+              "# Monitoring Drift Fitur",
+              "",
+              f"- Status keseluruhan: `{drift['overall_status']}`",
+              f"- Baseline: {report['baseline_definition']['rows']} baris "
+              f"({report['baseline_definition']['rule']})",
+              f"- Current window: {report['current_window_definition']['rows']} baris "
+              f"({report['current_window_definition']['rule']})",
+              "",
+              "| Fitur | Status | PSI | KS |",
+              "|---|---|---|---|",
+          ]
+          for name, item in drift["features"].items():
+              lines.append(
+                  f"| {name} | {item['status']} | {item.get('psi')} | {item.get('ks_statistic')} |"
+              )
+          Path("data/ml/drift-summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Unggah laporan drift
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-report
+          # Semua file harus punya akar yang sama (data/ml), kalau tidak
+          # `download-artifact` di job `decide` akan mendarat di
+          # data/ml/data/ml/... dan `DRIFT_REPORT` tidak pernah terbaca.
+          path: |
+            data/ml/drift_report.json
+            data/ml/drift-summary.md
+          if-no-files-found: error
+
   decide:
     name: Ringkasan hasil & keputusan tinjauan
-    needs: retrain
+    needs: [retrain, drift]
     runs-on: ubuntu-latest
     outputs:
       review_needed: ${{ steps.decide.outputs.review_needed }}
@@ -179,11 +272,18 @@ jobs:
           name: retraining-artifacts
           path: data/ml
 
+      - name: Unduh laporan drift
+        uses: actions/download-artifact@v4
+        with:
+          name: drift-report
+          path: data/ml
+
       - name: Hitung ringkasan
         id: decide
         env:
           CYCLES_SUMMARY: data/ml/retraining_cycles/cycles_summary.json
           RETRAINING_REPORT: data/ml/retraining_report.json
+          DRIFT_REPORT: data/ml/drift_report.json
           OUT_DIR: retraining-summary
         run: |
           set -euo pipefail
@@ -196,6 +296,7 @@ jobs:
           out_dir = Path(os.environ["OUT_DIR"])
           cycles_path = Path(os.environ["CYCLES_SUMMARY"])
           report_path = Path(os.environ["RETRAINING_REPORT"])
+          drift_path = Path(os.environ.get("DRIFT_REPORT") or "")
 
           if not cycles_path.exists():
               raise SystemExit(
@@ -207,6 +308,14 @@ jobs:
           if report_path.exists():
               report = json.loads(report_path.read_text(encoding="utf-8"))
 
+          drift_overall = "tidak_diperiksa"
+          drift_features = {}
+          if drift_path.exists():
+              drift_report = json.loads(drift_path.read_text(encoding="utf-8"))
+              drift_block = drift_report.get("actual_feature_drift", {})
+              drift_overall = drift_block.get("overall_status", "tidak_diperiksa")
+              drift_features = drift_block.get("features", {})
+
           by_horizon = cycles.get("by_horizon", {})
           rows_metrics = cycles.get("horizon_metrics", [])
           n_cycles = int(cycles.get("n_cycles", 0))
@@ -214,16 +323,28 @@ jobs:
 
           # MAE Champion (reference) per horizon, dirata-ratakan dari metrik siklus.
           champ_ref = {}
+          # Hitung langsung dari horizon_metrics berapa siklus di mana
+          # challenger lebih baik dari Champion reference. Baseline naive
+          # TIDAK bisa dipakai untuk memutuskan: naive itu pembanding
+          # paling lemah (harga pasif), jadi challenger yang hanya menang
+          # atas naive belum tentu lebih baik dari Champion yang aktif.
+          beat_champion = {}
           for row in rows_metrics:
               key = str(int(row["horizon"]))
               value = row.get("champion_reference_mae")
               if isinstance(value, (int, float)):
                   champ_ref.setdefault(key, []).append(float(value))
+                  ch_mae = row.get("challenger_mae")
+                  if isinstance(ch_mae, (int, float)):
+                      beat_champion.setdefault(key, []).append(
+                          1 if float(ch_mae) < float(value) else 0
+                      )
 
           per_horizon = []
           for h in sorted(by_horizon, key=lambda x: int(x)):
               agg = by_horizon[h]
               refs = champ_ref.get(h, [])
+              wins = beat_champion.get(h, [])
               per_horizon.append({
                   "horizon": int(h),
                   "n_cycles": int(agg.get("n_cycles", 0)),
@@ -231,18 +352,20 @@ jobs:
                   "mean_naive_mae": agg.get("mean_naive_mae"),
                   "mean_champion_ref_mae": (sum(refs) / len(refs)) if refs else None,
                   "n_cycles_beating_naive": int(agg.get("n_cycles_beating_naive", 0)),
+                  "n_cycles_beating_champion": sum(wins),
               })
 
           # Aturan "perlu tinjauan":
-          # (a) ada horizon di mana challenger menang atas naive pada >= 4 siklus, atau
+          # (a) ada horizon di mana challenger menang atas CHAMPION pada
+          #     >= 4 siklus (bukan atas naive), atau
           # (b) rekomendasi siklus tunggal bukan keep_champion_no_new_vintage.
           reasons = []
-          strong = [r for r in per_horizon if r["n_cycles_beating_naive"] >= 4]
+          strong = [r for r in per_horizon if r["n_cycles_beating_champion"] >= 4]
           if strong:
               reasons.append(
-                  "Ada horizon yang challenger menang atas naive pada >= 4 siklus: "
+                  "Ada horizon yang challenger menang atas Champion pada >= 4 siklus: "
                   + ", ".join(
-                      f"h={r['horizon']} ({r['n_cycles_beating_naive']}/{r['n_cycles']})"
+                      f"h={r['horizon']} ({r['n_cycles_beating_champion']}/{r['n_cycles']})"
                       for r in strong
                   )
               )
@@ -252,6 +375,21 @@ jobs:
               reasons.append(
                   f"Rekomendasi siklus tunggal: `{recommendation}` "
                   "(bukan keep_champion_no_new_vintage)"
+              )
+
+          # Drift fitur = pemicu retraining berbasis data (CPMK 14:
+          # "strategi retraining terjadwal vs dipicu data drift"). Status
+          # drift ikut jadi alasan tinjauan karena distribusi data sudah
+          # bergeser dari baseline pelatihan Champion.
+          drift_features_drifted = sorted(
+              name for name, item in drift_features.items()
+              if item.get("status") == "drift_detected"
+          )
+          if drift_overall == "drift_detected":
+              reasons.append(
+                  "Drift fitur terdeteksi pada "
+                  + ", ".join(drift_features_drifted or ["(fitur tidak dirinci)"])
+                  + " - distribusi data bergeser dari baseline pelatihan Champion"
               )
 
           review_needed = bool(reasons)
@@ -268,19 +406,21 @@ jobs:
               f"**Champion disentuh:** `{cycles.get('champion_untouched')}`",
               f"- **Rekomendasi siklus tunggal:** `{recommendation}`",
               f"- **Kandidat siklus tunggal:** `{report.get('candidate_id', '-')}`",
+              f"- **Status drift fitur:** `{drift_overall}`",
               f"- **Perlu tinjauan model:** `{'YA' if review_needed else 'TIDAK'}`",
               "",
               "## Metrik rata-rata per horizon",
               "",
               "| Horizon | Siklus | MAE Kandidat (mean) | MAE Naive (mean) | "
-              "MAE Champion ref (mean) | Siklus menang atas Naive |",
-              "|---|---|---|---|---|---|",
+              "MAE Champion ref (mean) | Menang atas Naive | Menang atas Champion |",
+              "|---|---|---|---|---|---|---|",
           ]
           for r in per_horizon:
               lines.append(
                   f"| h={r['horizon']} | {r['n_cycles']} | {fmt(r['mean_challenger_mae'])} | "
                   f"{fmt(r['mean_naive_mae'])} | {fmt(r['mean_champion_ref_mae'])} | "
-                  f"{r['n_cycles_beating_naive']}/{r['n_cycles']} |"
+                  f"{r['n_cycles_beating_naive']}/{r['n_cycles']} | "
+                  f"{r['n_cycles_beating_champion']}/{r['n_cycles']} |"
               )
 
           lines += ["", "## Alasan perlu tinjauan", ""]
@@ -305,6 +445,8 @@ jobs:
                       "review_needed": review_needed,
                       "reasons": reasons,
                       "recommendation": recommendation,
+                      "drift_overall": drift_overall,
+                      "drift_features_drifted": drift_features_drifted,
                       "n_cycles": n_cycles,
                       "origins": cycles.get("origins", []),
                       "per_horizon": per_horizon,

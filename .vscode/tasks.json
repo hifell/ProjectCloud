@@ -1,0 +1,88 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Pipeline: Silver (lokal)",
+      "type": "shell",
+      "command": "python3 scripts/run_silver_pipeline.py",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": [],
+      "detail": "Bangun 18 tabel Delta Silver dari data/processed lalu tulis audit ke data/audit/."
+    },
+    {
+      "label": "Pipeline: Gold (lokal)",
+      "type": "shell",
+      "command": "python3 scripts/run_gold_pipeline.py --stages gold validate",
+      "problemMatcher": [],
+      "detail": "Bangun 10 tabel Gold Parquet lalu jalankan validator kontrak Gold."
+    },
+    {
+      "label": "Validator: Silver",
+      "type": "shell",
+      "command": "python3 scripts/validate_silver.py",
+      "problemMatcher": [],
+      "detail": "Cek kualitas Silver: reconciliation, null, duplikat, Delta time travel."
+    },
+    {
+      "label": "Validator: Gold",
+      "type": "shell",
+      "command": "python3 scripts/validate_gold.py",
+      "problemMatcher": [],
+      "detail": "Cek kontrak Gold (aturan T-*), 132 aturan."
+    },
+    {
+      "label": "Stream: Silver Delta (lokal)",
+      "type": "shell",
+      "command": "python3 scripts/stream_silver_delta.py",
+      "problemMatcher": [],
+      "detail": "Jalankan job Structured Streaming: Delta MERGE + OPTIMIZE + time travel."
+    },
+    {
+      "label": "ML: retraining siklus walk-forward",
+      "type": "shell",
+      "command": "python3 -m ml.retraining_cycles --gold-dir data/gold/parquet --registry-path models/ihpr/registry.json --output-dir data/ml/retraining_cycles",
+      "problemMatcher": [],
+      "detail": "Replay 5 siklus walk-forward. Tidak pernah menulis Champion."
+    },
+    {
+      "label": "ML: deteksi drift fitur",
+      "type": "shell",
+      "command": "python3 -m ml.drift_detection --features-path data/ml/features_lag_only.parquet --gold-dir data/gold/parquet --fingerprint-path data/audit/gold/gold_fingerprint.json --registry-path models/ihpr/registry.json --output-path data/ml/drift_report.json",
+      "problemMatcher": [],
+      "detail": "Monitoring drift (PSI + KS) - pemicu retraining berbasis data."
+    },
+    {
+      "label": "API: Gold Data (:8080)",
+      "type": "shell",
+      "command": "python3 scripts/gold_api.py --serve --port 8080",
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "Gold Data API untuk dashboard."
+    },
+    {
+      "label": "API: Prediksi IHPR (:8081)",
+      "type": "shell",
+      "command": "python3 -m prediction_api.app --host 127.0.0.1 --port 8081",
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "Inference API model Champion."
+    },
+    {
+      "label": "Frontend: dashboard dev (:5173)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "detail": "Dashboard React/Vite (Anggota 2)."
+    },
+    {
+      "label": "Test: pytest",
+      "type": "shell",
+      "command": "python3 -m pytest tests/ -q",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": [],
+      "detail": "Test suite lokal (69 test)."
+    }
+  ]
+}

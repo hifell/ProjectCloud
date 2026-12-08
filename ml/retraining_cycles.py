@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,6 +32,7 @@ import pyarrow.orc as pa_orc
 
 from ml.dataset_builder import run_build
 from ml.evaluate import compute_metrics
+from ml.experiment_tracking import log_cycle_run, log_cycles_summary
 from ml.train import (
     CAT_COLS,
     EXPERIMENTS,
@@ -39,6 +41,8 @@ from ml.train import (
     fit_candidate_pipeline,
     get_candidate_specs,
 )
+
+LOGGER = logging.getLogger(__name__)
 
 DEFAULT_ORIGINS = ("2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3")
 
@@ -132,6 +136,7 @@ def run_cycle(
     champion_registry: dict[str, Any],
     experiments: dict[str, list[str]],
     candidate_specs: list[CandidateSpec],
+    tracking_uri: str | None = None,
 ) -> dict[str, Any]:
     """Run one retraining cycle at ``origin`` and write its isolated artifacts."""
     cycle_dir.mkdir(parents=True, exist_ok=True)
@@ -211,6 +216,35 @@ def run_cycle(
             "beats_naive_baseline": bool(ch_m["mae"] <= nv_m["mae"]),
         })
 
+        # Experiment tracking: satu MLflow run per (origin, horizon).
+        # Gagal tracking tidak boleh menggagalkan siklus retraining.
+        try:
+            log_cycle_run(
+                origin=origin,
+                horizon=h,
+                metrics={
+                    "challenger_mae": ch_m["mae"],
+                    "challenger_rmse": ch_m["rmse"],
+                    "challenger_mape_pct": ch_m["mape_pct"],
+                    "naive_mae": nv_m["mae"],
+                    "champion_reference_mae": cp_m["mae"],
+                    "cv_mean_mae": selected["mean_cv_mae"],
+                    "n_train": len(train_df),
+                    "n_eval": len(test_df),
+                },
+                params={
+                    "cycle_origin": origin,
+                    "horizon": h,
+                    "selected_config_id": selected["config_id"],
+                    "selected_experiment": selected["experiment"],
+                    "selected_target_mode": selected["target_mode"],
+                    "n_features": len(feature_cols),
+                },
+                tracking=tracking_uri,
+            )
+        except Exception as exc:  # noqa: BLE001 - tracking opsional
+            LOGGER.warning("MLflow tracking gagal untuk %s h%s: %s", origin, h, exc)
+
     metrics_df = pd.DataFrame(horizon_rows)
     _write_table(metrics_df, cycle_dir / "cycle_metrics.parquet")
     if prediction_frames:
@@ -289,6 +323,7 @@ def run_cycles(
     output_dir: Path,
     origins: tuple[str, ...] = DEFAULT_ORIGINS,
     build_dataset: bool = True,
+    tracking_uri: str | None = None,
 ) -> dict[str, Any]:
     """Run every walk-forward retraining cycle and write parquet/ORC artifacts."""
     gold_dir = Path(gold_dir)
@@ -314,7 +349,7 @@ def run_cycles(
     metric_frames: list[pd.DataFrame] = []
     for origin in origins:
         cycle_dir = output_dir / f"cycle_{origin}"
-        rep = run_cycle(df, origin, cycle_dir, champion_models, champion_registry, experiments, specs)
+        rep = run_cycle(df, origin, cycle_dir, champion_models, champion_registry, experiments, specs, tracking_uri=tracking_uri)
         cycle_reports.append(rep)
         cycle_metrics = pd.read_parquet(cycle_dir / "cycle_metrics.parquet")
         metric_frames.append(cycle_metrics)
@@ -377,6 +412,14 @@ def main(argv: list[str] | None = None) -> int:
         default=list(DEFAULT_ORIGINS),
         help="Origin quarters (feature period) to replay as retraining cycles.",
     )
+    parser.add_argument(
+        "--tracking-uri",
+        default=None,
+        help=(
+            "MLflow tracking URI. Kosong = pakai env MLFLOW_TRACKING_URI, "
+            "kalau tidak ada pakai file store lokal data/ml/mlruns."
+        ),
+    )
     args = parser.parse_args(argv)
 
     summary = run_cycles(
@@ -384,7 +427,12 @@ def main(argv: list[str] | None = None) -> int:
         registry_path=args.registry_path,
         output_dir=args.output_dir,
         origins=tuple(args.origins),
+        tracking_uri=args.tracking_uri,
     )
+    try:
+        log_cycles_summary(summary, tracking=args.tracking_uri)
+    except Exception as exc:  # noqa: BLE001 - tracking opsional
+        LOGGER.warning("MLflow summary tracking gagal: %s", exc)
     print(
         f"[RETRAIN-CYCLES] cycles={summary['n_cycles']} | origins={','.join(summary['origins'])} | "
         f"auto_promoted={summary['auto_promoted']}"

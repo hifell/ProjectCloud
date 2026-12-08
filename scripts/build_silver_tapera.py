@@ -22,9 +22,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _silver_lib import (
     AUDIT,
     SILVER,
+    delta_history,
     json_dump,
     log,
+    merge_table,
     now_utc,
+    optimize_table,
+    read_delta_version,
     spark_df,
     spark_session,
     write_csv,
@@ -37,6 +41,28 @@ STATUS_COLUMNS = [
     "Subsidi-Terjual", "Komersil", "Komersil-Pembangunan", "Komersil-Dibooking",
     "Komersil-Tersedia", "Komersil-Terjual",
 ]
+
+# Kunci upsert per tabel aggregate. Kunci harus sama persis dengan grain
+# groupBy tabel tersebut, supaya baris di sisi source selalu unik - Delta
+# menolak merge kalau satu baris source cocok ke lebih dari satu baris
+# target. Dengan `delete_not_matched=True` hasil merge identik dengan
+# overwrite (idempotent), tapi tabel menyimpan riwayat versi sehingga bisa
+# dibaca ulang (`VERSION AS OF`).
+MERGE_KEYS = {
+    "fact_supply_province_latest_state": [
+        "province_code", "provinsi", "tipe_rumah", "state_year",
+    ],
+    "fact_supply_regency_latest_state": [
+        "regency_code", "kabupaten", "province_code", "tipe_rumah", "state_year",
+    ],
+    "fact_supply_developer_latest_state": [
+        "pengembang", "asosiasi", "provinsi", "tipe_rumah",
+    ],
+    "fact_supply_province_monthly_events": [
+        "province_code", "provinsi", "bulan", "tipe_rumah",
+    ],
+    "fact_supply_type_monthly_events": ["tipe_rumah", "bulan"],
+}
 
 
 def main() -> None:
@@ -67,7 +93,7 @@ def main() -> None:
             .withColumn("source_dataset", F.lit("BP Tapera SUP-001"))
             .withColumn("retrieved_at_utc", F.lit(now_utc()))
         )
-        write_table(prov_latest, TAPERA_SILVER / "fact_supply_province_latest_state")
+        merge_table(spark, prov_latest, TAPERA_SILVER / "fact_supply_province_latest_state", MERGE_KEYS["fact_supply_province_latest_state"], delete_not_matched=True)
 
         # 2) regency x type - latest recorded state
         reg_latest = (
@@ -86,7 +112,7 @@ def main() -> None:
             .withColumn("source_dataset", F.lit("BP Tapera SUP-001"))
             .withColumn("retrieved_at_utc", F.lit(now_utc()))
         )
-        write_table(reg_latest, TAPERA_SILVER / "fact_supply_regency_latest_state")
+        merge_table(spark, reg_latest, TAPERA_SILVER / "fact_supply_regency_latest_state", MERGE_KEYS["fact_supply_regency_latest_state"], delete_not_matched=True)
 
         # 3) developer x type - latest recorded state (developer market view)
         dev_latest = (
@@ -100,7 +126,7 @@ def main() -> None:
             .withColumn("source_dataset", F.lit("BP Tapera SUP-001"))
             .withColumn("retrieved_at_utc", F.lit(now_utc()))
         )
-        write_table(dev_latest, TAPERA_SILVER / "fact_supply_developer_latest_state")
+        merge_table(spark, dev_latest, TAPERA_SILVER / "fact_supply_developer_latest_state", MERGE_KEYS["fact_supply_developer_latest_state"], delete_not_matched=True)
 
         # 4) province x month - event sum (explicitly NOT a stock) + max-per-project bound
         prov_month = (
@@ -115,7 +141,7 @@ def main() -> None:
             .withColumn("source_dataset", F.lit("BP Tapera SUP-001"))
             .withColumn("retrieved_at_utc", F.lit(now_utc()))
         )
-        write_table(prov_month, TAPERA_SILVER / "fact_supply_province_monthly_events")
+        merge_table(spark, prov_month, TAPERA_SILVER / "fact_supply_province_monthly_events", MERGE_KEYS["fact_supply_province_monthly_events"], delete_not_matched=True)
 
         # 5) type x month - same caveat, national level (mirrors SUP-007)
         type_month = (
@@ -129,7 +155,7 @@ def main() -> None:
             .withColumn("source_dataset", F.lit("BP Tapera SUP-001"))
             .withColumn("retrieved_at_utc", F.lit(now_utc()))
         )
-        write_table(type_month, TAPERA_SILVER / "fact_supply_type_monthly_events")
+        merge_table(spark, type_month, TAPERA_SILVER / "fact_supply_type_monthly_events", MERGE_KEYS["fact_supply_type_monthly_events"], delete_not_matched=True)
 
         write_csv(spark_df(spark, prov_latest.toPandas().head(50)),
                   TAPERA_SILVER / "fact_supply_province_latest_state_sample.csv")
@@ -143,6 +169,31 @@ def main() -> None:
             "fact_supply_province_monthly_events": prov_month.count(),
             "fact_supply_type_monthly_events": type_month.count(),
         }
+
+        # OPTIMIZE + bukti time travel per tabel aggregate.
+        delta_ops = {}
+        for table in stats:
+            path = TAPERA_SILVER / table
+            # ZORDER memakai kolom kunci merge - kolom yang paling sering
+            # dipakai untuk filter, jadi file bisa dipangkas (pruning).
+            optimize_table(spark, path, zorder_by=MERGE_KEYS[table][:1])
+            versions = delta_history(spark, path)
+            entry = {
+                "versions": len(versions),
+                "latest_version": versions[-1]["version"] if versions else None,
+                "latest_operation": versions[-1]["operation"] if versions else None,
+                "history": versions[:10],
+            }
+            if len(versions) >= 2:
+                # Time travel: baca versi sebelum operasi terakhir dan
+                # bandingkan jumlah baris - bukti versi lama masih ada.
+                prev = versions[-2]["version"]
+                entry["time_travel"] = {
+                    "version": prev,
+                    "rows_at_version": read_delta_version(spark, path, prev).count(),
+                    "rows_now": spark.read.format("delta").load(str(path)).count(),
+                }
+            delta_ops[table] = entry
     finally:
         spark.stop()
 
@@ -150,10 +201,14 @@ def main() -> None:
         {
             "built_at_utc": now_utc(),
             "row_counts": stats,
+            "delta_operations": delta_ops,
             "notes": [
                 "Tidak ada tabel stok historis; seluruh agregat diberi metric_basis eksplisit.",
                 "fact_supply_*_monthly_events menjumlahkan rekaman event - menjumlahkannya "
                 "lagi per bulan akan menghitung ulang unit.",
+                "Tabel aggregate ditulis dengan Delta MERGE (upsert per kunci + hapus "
+                "baris yang tidak ada di sumber), bukan overwrite - hasil identik, tapi "
+                "riwayat versi tersimpan dan bisa dibaca ulang.",
             ],
         },
         AUDIT / "silver_tapera_validation.json",

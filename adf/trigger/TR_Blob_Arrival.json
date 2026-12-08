@@ -1,0 +1,29 @@
+{
+  "name": "TR_Blob_Arrival",
+  "properties": {
+    "description": "EventTrigger - menjalankan pipeline streaming Silver setiap ada blob baru di folder `landing` container Bronze. Ini yang jadi penjaga near-real-time: ADF tidak polled per 5 menit (boros run Synapse), tapi dipicu oleh file yang benar-benar datang. EventTrigger Azure Blob Storage punya jeda minimum 1 menit antar run.",
+    "type": "BlobEventsTrigger",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "PL_SilverStream",
+          "type": "PipelineReference"
+        },
+        "parameters": {}
+      }
+    ],
+    "typeProperties": {
+      "scope": "/subscriptions/6a6d3716-66d0-4178-a69b-3f8b54e83365/resourceGroups/rg-projectcloud/providers/Microsoft.Storage/storageAccounts/stgprojectcloud",
+      "blobPathPatterns": [
+        "/bronze/landing/*.csv"
+      ]
+    },
+    "annotations": [
+      "streaming",
+      "near-real-time",
+      "event-driven",
+      "blob-arrival",
+      "silver"
+    ]
+  }
+}

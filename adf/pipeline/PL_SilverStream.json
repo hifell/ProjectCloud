@@ -1,0 +1,68 @@
+{
+  "name": "PL_SilverStream",
+  "properties": {
+    "description": "Pipeline streaming Silver (near-real-time). Menjalankan notebook Structured Streaming yang membaca folder `bronze/landing` di ADLS sebagai stream dan meng-upsert setiap micro-batch ke tabel Delta `silver/stream/fact_price_index_delta` dengan DeltaTable.merge (upsert per kunci, tanpa menimpa versi lama). Checkpoint disimpan di ADLS supaya job bisa di-resume. Dipicu oleh TR_Silver_5Min (ScheduleTrigger 5 menit) dan TR_Blob_Arrival (EventTrigger) saat ada blob baru di Bronze. Parameter window dikirim ke notebook dalam bentuk base64 dengan `type: String` - Synapse menolak `type: Expression` pada activity parameter (error 'Processed HTTP request failed'). Kalau window tidak sampai (default 1970-01-01), job menurunkannya sendiri dari processing-time jendela 5 menit terakhir.",
+    "parameters": {
+      "windowStart": {
+        "type": "String",
+        "defaultValue": "1970-01-01T00:00:00Z"
+      },
+      "windowEnd": {
+        "type": "String",
+        "defaultValue": "1970-01-01T00:00:00Z"
+      }
+    },
+    "activities": [
+      {
+        "name": "Stream_Silver_Delta",
+        "type": "SynapseNotebook",
+        "linkedServiceName": {
+          "referenceName": "LS_Synapse_Workspace",
+          "type": "LinkedServiceReference"
+        },
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0:2:00:00",
+          "retry": 1,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebook": {
+            "referenceName": {
+              "value": "nb_silver_stream",
+              "type": "Expression"
+            },
+            "type": "NotebookReference"
+          },
+          "sparkPool": {
+            "referenceName": {
+              "value": "sparkpc",
+              "type": "Expression"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "parameters": {
+            "windowStart": {
+              "value": "@base64(pipeline().parameters.windowStart)",
+              "type": "String"
+            },
+            "windowEnd": {
+              "value": "@base64(pipeline().parameters.windowEnd)",
+              "type": "String"
+            }
+          }
+        }
+      }
+    ],
+    "annotations": [
+      "streaming",
+      "near-real-time",
+      "delta-merge",
+      "time-travel",
+      "silver",
+      "RPS-2.3.4"
+    ]
+  }
+}

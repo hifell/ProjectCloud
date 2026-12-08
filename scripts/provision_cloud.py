@@ -426,8 +426,14 @@ def deploy_adf_artifacts() -> None:
             arm_put(f"{kind}/{name}", body)
             print(f"  {kind}/{name}")
             if kind == "triggers":
-                arm_post(f"triggers/{name}/start")
-                print(f"    started: {name}")
+                # Trigger yang gagal start TIDAK boleh menghentikan deploy
+                # trigger lain - EventTrigger dan TumblingWindow punya
+                # mekanisme start yang berbeda.
+                try:
+                    arm_post(f"triggers/{name}/start")
+                    print(f"    started: {name}")
+                except AzError as exc:
+                    print(f"    GAGAL start: {name} - {str(exc)[:200]}")
 
 
 def main() -> int:

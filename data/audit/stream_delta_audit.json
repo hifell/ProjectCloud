@@ -1,0 +1,80 @@
+{
+  "started_at_utc": "2026-12-08T11:45:39+00:00",
+  "source": "/home/thufail/ProjectCloud/data/landing",
+  "target": "/home/thufail/ProjectCloud/data/silver/stream/fact_price_index_delta",
+  "mode": "availableNow",
+  "max_files_per_trigger": 1,
+  "batches": [
+    {
+      "rows": 1188,
+      "null_key_rows": 0,
+      "duplicate_key_groups": 0,
+      "ok": true,
+      "batch_id": 0,
+      "event_time_watermark": "None",
+      "skipped": false,
+      "merged": true
+    },
+    {
+      "rows": 1492,
+      "null_key_rows": 0,
+      "duplicate_key_groups": 0,
+      "ok": true,
+      "batch_id": 1,
+      "event_time_watermark": "2025-07-01 00:00:00",
+      "skipped": false,
+      "merged": true
+    }
+  ],
+  "delta_history": [
+    {
+      "version": 3,
+      "timestamp": "2026-12-08 18:46:40.627000",
+      "operation": "OPTIMIZE",
+      "operationParameters": {
+        "predicate": "[]",
+        "zOrderBy": "[\"building_type\",\"period\"]"
+      }
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-12-08 18:46:28.599000",
+      "operation": "MERGE",
+      "operationParameters": {
+        "matchedPredicates": "[{\"predicate\":\"(vintage#3738 >= vintage#4009)\",\"actionType\":\"update\"}]",
+        "predicate": "[\"(((period#4006 = period#1262) AND (area#4001 = area#1257)) AND (building_type#4005 = building_type#1261))\"]",
+        "notMatchedBySourcePredicates": "[]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      }
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-12-08 18:46:14.279000",
+      "operation": "MERGE",
+      "operationParameters": {
+        "matchedPredicates": "[{\"predicate\":\"(vintage#1474 >= vintage#1699)\",\"actionType\":\"update\"}]",
+        "predicate": "[\"(((period#1696 = period#1262) AND (area#1691 = area#1257)) AND (building_type#1695 = building_type#1261))\"]",
+        "notMatchedBySourcePredicates": "[]",
+        "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+      }
+    },
+    {
+      "version": 0,
+      "timestamp": "2026-12-08 18:45:56.115000",
+      "operation": "WRITE",
+      "operationParameters": {
+        "mode": "Overwrite",
+        "partitionBy": "[]"
+      }
+    }
+  ],
+  "row_count_after": 1508,
+  "time_travel": {
+    "version_before_last": 1,
+    "rows_at_version_before_last": 1188,
+    "rows_at_latest": 1508
+  },
+  "optimized": true,
+  "finished_at_utc": "2026-12-08T11:46:49+00:00",
+  "status": "OK"
+}

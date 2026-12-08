@@ -1,0 +1,9 @@
+# Dependency opsional: experiment tracking (RPS Aspek 5 - MLflow tracking).
+#
+# Dipasang setelah requirements.txt dan requirements-api.txt, karena
+# requirements.txt meng-pin numpy 2.5.4 sedangkan requirements-api.txt
+# meng-pin numpy 2.4.4 - keduanya tidak bisa dipasang dalam satu perintah
+# pip. Urutan pemasangan: requirements.txt -> requirements-api.txt -> file ini.
+#
+# Tanpa MLflow, siklus retraining tetap jalan normal (tracking jadi no-op).
+mlflow==3.17.2

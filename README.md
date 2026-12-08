@@ -161,6 +161,25 @@ cd frontend; npm run build
 
 ---
 
+## 4.1 Alur Kerja Pengembangan Lokal dengan VS Code
+
+Folder `.vscode/` berisi konfigurasi tim yang bisa langsung dipakai:
+
+| File | Isi |
+|---|---|
+| `.vscode/extensions.json` | Ekstensi yang direkomendasikan: Azure Account, Azure Storage, Azure Functions, Azure Resource Groups, Python + Pylance, Docker, GitHub Actions, Remote Containers |
+| `.vscode/tasks.json` | Task siap pakai untuk pipeline Silver/Gold, validator, stream Delta, retraining, drift, 3 layanan lokal, pytest |
+| `.vscode/settings.json` | Interpreter Python, pytest ter-discovery, Black format-on-save, exclude folder data besar |
+| `.vscode/launch.json` | Debug konfigurasi untuk Gold API, Prediction API, pytest |
+
+Cara pakai:
+1. Buka folder repo ini di VS Code. Ekstensi yang direkomendasikan muncul di banner kanan atas, klik **Install All**.
+2. Masuk lewat **Azure: Sign in** (pakai akun yang punya akses ke subscription `Azure for Students`). Ekstensi Azure Storage/Functions memakainya untuk melihat container ADLS dan Function App tanpa memakai kredensial di dalam repo.
+3. Tekan `Ctrl+Shift+B` untuk task default (**Pipeline: Silver**), atau **Terminal → Run Task** untuk pilihan lain.
+4. `Ctrl+Shift+P` → **Tasks: Run Test Task** untuk menjalankan pytest, atau pakai ikon **Run and Debug** untuk debug API.
+
+Ekstensi Azure dipakai lewat login Azure CLI (`az login`) yang sudah ada di mesin — tidak ada secret yang disimpan di dalam repo.
+
 ## 5. Aturan Wajib Penggunaan Data (Data Governance)
 
 Seluruh analisis, model ML, dan visualisasi di platform ini mematuhi aturan kontrak [docs/anggota_2_data_handoff.md](docs/anggota_2_data_handoff.md):

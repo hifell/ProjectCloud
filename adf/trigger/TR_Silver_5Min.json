@@ -1,0 +1,31 @@
+{
+  "name": "TR_Silver_5Min",
+  "properties": {
+    "description": "Trigger 5 menit untuk pipeline streaming Silver (near-real-time). Dipakai ScheduleTrigger dengan frequency Minute/interval 5, bukan TumblingWindowTrigger: di subscription Azure untuk Elektronik/API/Event Grid, operasi `start` untuk TumblingWindowTrigger selalu ditolak dengan `Missing or invalid pipeline references` (terbuka untuk pipeline apa pun, termasuk pipeline minimal), sementara ScheduleTrigger Minute/5 berhasil start. Jendela dibatasi (startTime s/d endTime) supaya jumlah run Synapse terkendali - trigger 5 menit yang berjalan terus membakar kuota pool Spark. Setelah jendela bukti selesai, near-real-time dilanjutkan lewat TR_Blob_Arrival (EventTrigger) yang hanya jalan saat ada blob baru. Window 5 menit diturunkan job dari processing-time saat trigger tidak mengirim window.",
+    "type": "ScheduleTrigger",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "PL_SilverStream",
+          "type": "PipelineReference"
+        }
+      }
+    ],
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Minute",
+        "interval": 5,
+        "startTime": "2026-12-08T14:45:00Z",
+        "timeZone": "UTC",
+        "endTime": "2026-12-08T15:05:00Z"
+      }
+    },
+    "annotations": [
+      "streaming",
+      "near-real-time",
+      "interval-5-menit",
+      "silver",
+      "jendela-terbatas"
+    ]
+  }
+}

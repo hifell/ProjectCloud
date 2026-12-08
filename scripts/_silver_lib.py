@@ -45,6 +45,23 @@ os.environ.setdefault("SPARK_LOCAL_IP", "127.0.0.1")
 DELTA_JARS = sorted(glob.glob(str(LIBS / "*.jar")))
 
 
+def as_path(path) -> Path:
+    """Path lokal sebagai objek Path, aman untuk URI ADLS.
+
+    `Path("abfss://container@acct.dfs.core.windows.net/x")` Collapse `//` jadi
+    `/`, jadi URI jadi rusak. URI dikembalikan apa adanya sebagai string.
+    """
+    text = str(path)
+    if "://" in text:
+        return text  # type: ignore[return-value]
+    return Path(text)
+
+
+def is_uri(path) -> bool:
+    """True kalau path berupa URI (abfss://, wasbs://, hdfs://, file://)."""
+    return "://" in str(path)
+
+
 def rel(path: Path) -> str:
     """Path relatif untuk log.
 
@@ -52,8 +69,8 @@ def rel(path: Path) -> str:
     `relative_to(ROOT)` akan melempar ValueError - pakai path penuh saja.
     """
     try:
-        return str(path.relative_to(ROOT))
-    except ValueError:
+        return str(Path(path).relative_to(ROOT))
+    except (ValueError, TypeError):
         return str(path)
 
 
@@ -226,6 +243,139 @@ def write_table(df, path: Path, partition_by: list[str] | None = None, mode: str
         writer = writer.partitionBy(*partition_by)
     writer.save(str(path))
     log(f"delta written: {rel(path)} rows={df.count()}")
+
+
+def merge_table(
+    spark,
+    df,
+    path: Path,
+    merge_keys: list[str],
+    delete_not_matched: bool = False,
+    update_guard: str | None = None,
+) -> dict:
+    """Upsert DataFrame ke tabel Delta dengan `DeltaTable.merge`.
+
+    Bedanya dengan `write_table(mode="overwrite")`:
+      * overwrite menulis ulang seluruh tabel dalam satu versi baru - versi
+        lama masih bisa dibaca (`VERSION AS OF`), tapi tabel hanya berisi
+        snapshot penuh, tidak ada operasi upsert;
+      * merge menambah satu versi baru saja: baris dengan kunci yang sama
+        diperbarui, baris baru disisipkan, dan baris yang tidak ada di
+        sumber bisa dihapus eksplisit - jadi tabel bisa dibangun
+        incrementally tanpa kehilangan baris lama yang tidak tersentuh.
+
+    `delete_not_matched=True` membuat baris yang ada di tabel tapi tidak
+    di sumber ikut dihapus. Itu membuat hasil merge sama persis dengan
+    overwrite (idempotent), tapi tabel tetap menyimpan riwayat versi.
+
+    `update_guard` = ekspresi SQL (tanpa `t.`/`s.` di awal) yang harus
+    BENAR agar baris yang sudah ada diperbarui. Dipakai di streaming:
+    file bisa diproses urut tidak, jadi snapshot lama tidak boleh
+    menimpa snapshot baru pada kunci yang sama. Contoh:
+    `"s.vintage > t.vintage"`.
+
+    Tabel yang belum ada dibuat lebih dulu - DeltaTable.merge tidak bisa
+    jalan pada path yang belum pernah ditulis.
+
+    Return: {"action": ..., "rows": n, "inserted": n, "updated": n, "deleted": n}.
+    """
+    from delta.tables import DeltaTable
+
+    path_str = str(path)
+    if not DeltaTable.isDeltaTable(spark, path_str):
+        if not is_uri(path):
+            Path(path_str).parent.mkdir(parents=True, exist_ok=True)
+        df.write.format("delta").mode("overwrite").save(path_str)
+        log(f"delta merge (tabel baru): {rel(path)} rows={df.count()}")
+        return {"action": "insert", "rows": df.count(), "inserted": df.count(),
+                "updated": 0, "deleted": 0}
+
+    target = DeltaTable.forPath(spark, path_str)
+    condition = " AND ".join(f"t.{k} = s.{k}" for k in merge_keys)
+    builder = target.alias("t").merge(df.alias("s"), condition)
+    if update_guard:
+        builder = builder.whenMatchedUpdateAll(update_guard)
+    else:
+        builder = builder.whenMatchedUpdateAll()
+    builder = builder.whenNotMatchedInsertAll()
+    if delete_not_matched:
+        builder = builder.whenNotMatchedBySourceDelete()
+    builder.execute()
+
+    # `history()` mengembalikan Row; `Row.get` tidak tersedia di semua versi
+    # PySpark, jadi ambil lewat asDict().
+    metrics = target.history(1).collect()[0].asDict()
+    op = metrics.get("operationMetrics") or {}
+
+    def _op_int(name: str) -> int:
+        try:
+            return int(op.get(name, 0))
+        except (TypeError, ValueError):
+            return 0
+
+    result = {
+        "action": "insert+update",
+        "rows": df.count(),
+        "inserted": _op_int("numTargetRowsInserted"),
+        "updated": _op_int("numTargetRowsUpdated"),
+        "deleted": _op_int("numTargetRowsDeleted"),
+    }
+    log(
+        f"delta merge: {rel(path)} keys={merge_keys} rows={df.count()} "
+        f"+{result['inserted']} ~{result['updated']} -{result['deleted']}"
+    )
+    return result
+
+
+def optimize_table(spark, path: Path, zorder_by: list[str] | None = None) -> bool:
+    """Kompaksi file Delta kecil dengan OPTIMIZE (+ ZORDER bila diminta).
+
+    Mengembalikan True kalau OPTIMIZE benar-benar jalan. Pada tabel yang
+    belum pernah ditulis, Spark melempar error - itu bukan kegagalan.
+    """
+    if not is_uri(path) and not Path(str(path)).exists():
+        return False
+    stmt = f"OPTIMIZE delta.`{path}`"
+    if zorder_by:
+        stmt += " ZORDER BY (" + ", ".join(zorder_by) + ")"
+    try:
+        spark.sql(stmt)
+        log(f"delta optimize: {rel(path)} zorder={zorder_by}")
+        return True
+    except Exception as exc:  # noqa: BLE001
+        log(f"delta optimize dilewati ({rel(path)}): {str(exc)[:120]}", "WARNING")
+        return False
+
+
+def delta_history(spark, path: Path) -> list[dict]:
+    """Riwayat versi tabel Delta (bukti time travel tersedia).
+
+    `DESCRIBE HISTORY` mengembalikan versi terbaru lebih dulu; fungsi ini
+    membalik urutannya jadi lama-ke-baru supaya `versions[-1]` adalah versi
+    terakhir dan `versions[-2]` versi sebelumnya.
+    """
+    if not is_uri(path) and not Path(str(path)).exists():
+        return []
+    rows = spark.sql(f"DESCRIBE HISTORY delta.`{path}`").collect()
+    out = [
+        {
+            "version": r["version"],
+            "timestamp": str(r["timestamp"]),
+            "operation": r["operation"],
+        }
+        for r in rows
+    ]
+    out.reverse()
+    return out
+
+
+def read_delta_version(spark, path: Path, version: int):
+    """Baca tabel Delta pada versi tertentu (time travel)."""
+    return (
+        spark.read.format("delta")
+        .option("versionAsOf", version)
+        .load(str(path))
+    )
 
 
 def write_csv(df, path: Path) -> None:

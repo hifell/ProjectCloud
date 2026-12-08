@@ -1,0 +1,16 @@
+{
+  "name": "DS_Bronze_Landing",
+  "properties": {
+    "description": "Folder `landing` di container `bronze` ADLS Gen2 - tempat file CSV baru yang akan dibaca sebagai stream oleh pipeline streaming Silver.",
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "LS_ADLS_Bronze",
+      "type": "LinkedServiceReference"
+    },
+    "annotations": [
+      "bronze",
+      "landing",
+      "stream-source"
+    ]
+  }
+}

@@ -79,14 +79,25 @@ def main() -> int:
     ap.add_argument("--account", default="stgprojectcloud")
     ap.add_argument("--container", default="metadata")
     ap.add_argument("--out", default="data/audit/repo_bundle.json")
+    ap.add_argument(
+        "--build-only",
+        action="store_true",
+        help="Bangun bundle tanpa upload ke ADLS (dipakai CI/CD tanpa kredensial).",
+    )
     args = ap.parse_args()
 
     tar_path, digest = build_bundle()
     size_mb = tar_path.stat().st_size / 1024 / 1024
     print(f"bundle: {tar_path.name} ({size_mb:.2f} MB) sha256={digest[:16]}")
 
-    upload(tar_path, args.account, args.container)
-    print(f"uploaded -> https://{args.account}.dfs.core.windows.net/{args.container}/{BLOB_NAME}")
+    if not args.build_only:
+        upload(tar_path, args.account, args.container)
+        print(
+            f"uploaded -> https://{args.account}.dfs.core.windows.net"
+            f"/{args.container}/{BLOB_NAME}"
+        )
+    else:
+        print("build-only: bundle tidak diupload ke ADLS (mode CI).")
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -99,6 +110,7 @@ def main() -> int:
         "blob": BLOB_NAME,
         "sha256": digest,
         "size_bytes": tar_path.stat().st_size,
+        "uploaded": not args.build_only,
     }, indent=2) + "\n")
     print(f"manifest: {out}")
     return 0

@@ -1,7 +1,7 @@
 {
   "name": "PL_EndToEnd",
   "properties": {
-    "description": "Pipeline tunggal end-to-end: Bronze (unduh 33 sumber + gate checksum) -> Silver (18 tabel Delta + validate) -> Gold (10 tabel Parquet + validator). Semua activity SynapseNotebook di Synapse Spark pool, logika identik dengan pipeline lokal. Gate ada di dalam pipeline: Silver hanya jalan kalau checksum Bronze cocok, Gold hanya jalan kalau Silver sukses.",
+    "description": "Pipeline tunggal end-to-end: Bronze (unduh 33 sumber + gate checksum) -> Silver (18 tabel Delta + validate) -> Gold (10 tabel Parquet + validator) -> demo Delta MERGE + time travel -> demo Spark ML + MLflow tracking. Semua activity SynapseNotebook di Synapse Spark pool, logika identik dengan pipeline lokal. Gate ada di dalam pipeline: Silver hanya jalan kalau checksum Bronze cocok, Gold hanya jalan kalau Silver sukses.",
     "activities": [
       {
         "name": "Download_All_Sources",
@@ -155,6 +155,86 @@
           },
           "parameters": {}
         }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Build_Gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "LS_Synapse_Workspace",
+          "type": "LinkedServiceReference"
+        },
+        "name": "Delta_Merge_TimeTravel",
+        "policy": {
+          "retry": 0,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0:1:00:00"
+        },
+        "type": "SynapseNotebook",
+        "typeProperties": {
+          "notebook": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "nb_delta_merge_timetravel"
+            },
+            "type": "NotebookReference"
+          },
+          "parameters": {},
+          "sparkPool": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "sparkpc"
+            },
+            "type": "BigDataPoolReference"
+          }
+        },
+        "userProperties": []
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Delta_Merge_TimeTravel",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "linkedServiceName": {
+          "referenceName": "LS_Synapse_Workspace",
+          "type": "LinkedServiceReference"
+        },
+        "name": "Train_SparkML_MLflow",
+        "policy": {
+          "retry": 0,
+          "secureInput": false,
+          "secureOutput": false,
+          "timeout": "0:2:00:00"
+        },
+        "type": "SynapseNotebook",
+        "typeProperties": {
+          "notebook": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "nb_ml_spark_mlflow"
+            },
+            "type": "NotebookReference"
+          },
+          "parameters": {},
+          "sparkPool": {
+            "referenceName": {
+              "type": "Expression",
+              "value": "sparkpc"
+            },
+            "type": "BigDataPoolReference"
+          }
+        },
+        "userProperties": []
       }
     ],
     "annotations": [

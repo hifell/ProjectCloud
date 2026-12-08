@@ -12,6 +12,7 @@ Pemeriksaan:
   9. numeric value reconciliation (nilai asli tidak berubah saat transformasi)
  10. Delta verification: baca ulang tiap tabel di Spark session BARU (schema, baris, sampel)
  11. raw checksum integrity (data/raw tidak berubah)
+ 12. Delta time travel: riwayat versi tiap tabel + baca ulang versi lama
 
 Output (lokasi final sesuai permintaan):
   data/audit/silver_validation_summary.md
@@ -39,9 +40,11 @@ import pandas as pd
 from _silver_lib import (
     AUDIT,
     SILVER,
+    delta_history,
     json_dump,
     log,
     now_utc,
+    read_delta_version,
     spark_session,
     verify_raw_checksums,
 )
@@ -162,6 +165,7 @@ def main() -> None:
     recon_rows: list[dict] = []
     table_rows: list[dict] = []
     delta_rows: list[dict] = []
+    time_travel_rows: list[dict] = []
 
     def add(table, check, severity, detail, value=None, status=None):
         checks.append(
@@ -615,6 +619,63 @@ def main() -> None:
                                    "format_detected": "-", "rows": 0, "columns": 0, "sample": ""})
                 add(rel, "delta_read_back_new_session", "ERROR", str(exc)[:200], None,
                     "BELUM_DAPAT_DIPAKAI")
+
+        # --------------------------------------- Delta time travel (versi lama)
+        # Dicek di session yang sama dengan read-back: membuka session
+        # Spark ketiga bisa membuat mesin kehabisan RAM.
+        log("Delta time travel - riwayat versi dan baca ulang versi lama")
+        for rel in TABLES:
+            path = SILVER / rel
+            if not path.exists():
+                continue
+            versions = delta_history(spark2, path)
+            entry = {
+                "table": rel,
+                "versions": len(versions),
+                "latest_version": versions[-1]["version"] if versions else None,
+                "latest_operation": versions[-1]["operation"] if versions else None,
+                "operations": sorted({v["operation"] for v in versions}),
+                "version_travel_read": "",
+                "rows_at_old_version": None,
+                "rows_now": None,
+                "status": "GAGAL",
+            }
+            if len(versions) >= 2:
+                old_version = versions[-2]["version"]
+                rows_old = read_delta_version(spark2, path, old_version).count()
+                rows_now = spark2.read.format("delta").load(str(path)).count()
+                entry.update(
+                    {
+                        "version_travel_read": f"versionAsOf={old_version}",
+                        "rows_at_old_version": rows_old,
+                        "rows_now": rows_now,
+                        "status": "OK",
+                    }
+                )
+                add(rel, "delta_time_travel_read", "PASS",
+                    f"versi lama {old_version} terbaca: {rows_old} baris (sekarang {rows_now})",
+                    rows_old, "LOLOS_VALIDASI")
+            else:
+                add(rel, "delta_time_travel_read", "WARNING",
+                    "tabel hanya punya satu versi - belum ada versi lama untuk dibaca ulang",
+                    len(versions), "BELUM_DAPAT_DIPAKAI")
+
+            has_merge = "MERGE" in entry["operations"]
+            has_optimize = "OPTIMIZE" in entry["operations"]
+            add(rel, "delta_history_available", "PASS" if versions else "ERROR",
+                "riwayat versi: " + ", ".join(
+                    f"v{v['version']}={v['operation']}" for v in versions[-6:]
+                ) or "tidak ada riwayat",
+                len(versions), "LOLOS_VALIDASI" if versions else "BELUM_DAPAT_DIPAKAI")
+            add(rel, "delta_merge_used", "PASS" if has_merge else "WARNING",
+                "tabel dibangun dengan Delta MERGE" if has_merge
+                else "tabel belum pernah di-MERGE (hanya WRITE)",
+                has_merge, "LOLOS_VALIDASI" if has_merge else "BELUM_DAPAT_DIPAKAI")
+            add(rel, "delta_optimize_used", "PASS" if has_optimize else "WARNING",
+                "tabel pernah di-OPTIMIZE" if has_optimize
+                else "tabel belum pernah di-OPTIMIZE",
+                has_optimize, "LOLOS_VALIDASI" if has_optimize else "BELUM_DAPAT_DIPAKAI")
+            time_travel_rows.append(entry)
     finally:
         spark2.stop()
 
@@ -818,12 +879,14 @@ def main() -> None:
     recon_df = pd.DataFrame(recon_rows)
     schema_df = pd.DataFrame(schema_rows)
     delta_df = pd.DataFrame(delta_rows)
+    tt_df = pd.DataFrame(time_travel_rows)
 
     with pd.ExcelWriter(AUDIT / "silver_quality_report.xlsx", engine="openpyxl") as xw:
         qdf.to_excel(xw, sheet_name="checks", index=False)
         recon_df.to_excel(xw, sheet_name="reconciliation", index=False)
         schema_df.to_excel(xw, sheet_name="schema", index=False)
         delta_df.to_excel(xw, sheet_name="delta_readback", index=False)
+        tt_df.to_excel(xw, sheet_name="delta_time_travel", index=False)
         pd.DataFrame(table_rows).to_excel(xw, sheet_name="table_inventory", index=False)
         mapping_counts.to_excel(xw, sheet_name="mapping_audit")
 
@@ -862,14 +925,29 @@ def main() -> None:
             f"| {r['table']} | {r.get('format_detected', '-')} | {r['read_back']} | "
             f"{r.get('rows', 0)} | {r.get('columns', 0)} |\n"
         )
-    parts.append("\n## 3. Rekonsiliasi sumber -> Silver\n")
+    parts.append(
+        "\n## 3. Delta time travel (bukti versi lama masih bisa dibaca)\n"
+    )
+    parts.append(
+        "| Tabel | Jumlah versi | Versi terakhir | Operasi | Baca versi lama | "
+        "Baris versi lama | Baris sekarang |\n"
+        "|---|---|---|---|---|---|---|\n"
+    )
+    for r in time_travel_rows:
+        parts.append(
+            f"| {r['table']} | {r['versions']} | {r['latest_version']} | "
+            f"{r['latest_operation']} | {r['version_travel_read'] or '-'} | "
+            f"{r['rows_at_old_version'] if r['rows_at_old_version'] is not None else '-'} | "
+            f"{r['rows_now'] if r['rows_now'] is not None else '-'} |\n"
+        )
+    parts.append("\n## 4. Rekonsiliasi sumber -> Silver\n")
     parts.append("| Dataset | Ukuran | Sumber | Silver | Selisih | Status |\n|---|---|---|---|---|---|\n")
     for r in recon_rows:
         parts.append(
             f"| {r['dataset']} | {r['measure']} | {r['source_value']} | {r['silver_value']} | "
             f"{r['delta']} | {r['status']} |\n"
         )
-    parts.append("\n## 4. Audit pemetaan wilayah\n")
+    parts.append("\n## 5. Audit pemetaan wilayah\n")
     parts.append("| Ukuran | Nilai |\n|---|---|\n")
     parts.append(f"| Baris mapping | {len(mapping)} |\n")
     parts.append(f"| Provinsi terpetakan (kode resmi) | {prov_ok} |\n")
@@ -888,7 +966,7 @@ def main() -> None:
         "`name_matched_no_official_code`. Dimensi wilayah diverifikasi bebas duplikasi kode pada "
         "(geography_level, geography_code) sehingga join ke fact tidak many-to-many.\n"
     )
-    parts.append("\n## 5. Validasi khusus Tapera\n\n")
+    parts.append("\n## 6. Validasi khusus Tapera\n\n")
     parts.append(
         "- Semua tabel agregat punya `metric_basis` (dicek tidak ada NULL) dan "
         "`is_stock_snapshot` = false.\n"
@@ -905,13 +983,13 @@ def main() -> None:
         f"- Angka {sem['units_total_recorded']:,} = jumlah rekaman status (indikator administratif), "
         "bukan stok belum terjual. Stok historis tidak dapat direkonstruksi (tanpa id unit).\n"
     )
-    parts.append("\n## 6. Temuan yang masih terbuka\n\n")
+    parts.append("\n## 7. Temuan yang masih terbuka\n\n")
     for c in qdf[
         (qdf.severity == "WARNING") & (qdf.check != "source_to_silver_reconciliation")
     ].itertuples():
         parts.append(f"- **{c.table}** / {c.check}: {c.detail}\n")
     parts.append(
-        "\n## 7. Checklist pemeriksaan otomatis\n\n"
+        "\n## 8. Checklist pemeriksaan otomatis\n\n"
         "Schema · data type · null · duplicate key · referential integrity · pemetaan geografi · "
         "validasi periode · rekonsiliasi baris sumber->Silver · rekonsiliasi nilai numerik · "
         "Delta read-back di session baru · checksum raw.\n"
@@ -928,6 +1006,7 @@ def main() -> None:
             "checks": checks,
             "reconciliation": recon_rows,
             "delta_readback": delta_rows,
+            "delta_time_travel": time_travel_rows,
             "mapping_audit": {
                 "rows": len(mapping),
                 "province_matched": prov_ok,

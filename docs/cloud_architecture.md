@@ -611,22 +611,64 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   Azure - notebook dan pipeline harus di-publish manual. Git sync sengaja
   tidak diaktifkan karena butuh kredensial GitHub di Azure, dan prinsip
   proyek ini adalah tidak menyimpan secret di sana.
-- **Tidak ada CI/CD yang deploy ke Azure.** `ci.yml` hanya menjalankan test,
-  validasi Gold, dan build frontend. Publish bundle repo, upload Gold ke
-  ADLS, dan deploy Function App semuanya manual
-  (`scripts/publish_repo_bundle.py`, `az storage blob upload`,
-  `scripts/deploy_function_app.py`). Konsekuensinya repo dan cloud bisa
-  berbeda tanpa ada yang memberi sinyal - dan pernah terjadi di dua kasus di
-  atas.
-- **Pipeline ADF tidak bisa dipicu dari CLI pada subscription ini.** Yang sudah
-  dicoba: `POST .../pipelines/{pipeline}/runs` (ARM) balas 404,
-  `az datafactory pipeline run` tidak ada di CLI 2.93, token data-plane
-  `https://datafactory.azure.net` ditolak tenant (`AADSTS500011`), dan
-  `az datafactory trigger start` pada trigger `ScheduleTrigger` tidak memicu
-  pipeline apa pun (metrik ADF `PipelineSucceededRuns` tetap kosong). Cara
-  yang masih works: menjalankan pipeline dari **ADF portal** (klik *Run*),
-  atau lewat ADF "Debug". Trigger `TR_Daily_Refresh` sudah dikembalikan ke
-  kondisi semula (`PL_EndToEnd`, harian 02:00 WIB, `runtimeState: Stopped`).
+- **CI/CD sudah punya job validasi artefak deploy.** `ci.yml` menjalankan test,
+  validasi Gold, build frontend, dan (job `deploy-artifacts`) memvalidasi
+  artifact ADF/Synapse/bundle lewat `scripts/validate_deploy_artifacts.py`:
+  setiap pipeline harus punya activity dan `linkedServiceName`, setiap
+  activity `SynapseNotebook` yang mengirim `parameters` harus cocok dengan
+  sel `parameters` notebook, setiap trigger harus menunjuk pipeline yang ada
+  di repo, dan notebook hasil generator harus identik dengan versi committed.
+  Bundle repo juga dibangun otomatis (`publish_repo_bundle.py --build-only`).
+  Yang masih manual: upload bundle ke ADLS, deploy notebook ke Synapse, dan
+  deploy Function App (`az synapse notebook import`,
+  `scripts/deploy_function_app.py`). Job deploy penuh tidak ditambah karena
+  butuh kredensial Azure di runner dan proyek ini tidak menyimpan secret.
+- **Pipeline ADF bisa dipicu lewat ARM REST, tapi `createRun` mengabaikan
+  override parameter.** `POST .../pipelines/{pipeline}/createRun` bekerja dan
+  pipeline jalan, namun parameter yang dikirim (`parameters` di body `createRun`)
+  selalu ditimpa `defaultValue` (`1970-01-01T00:00:00Z`). Verified dengan run
+  `83dff573-eb23-4b84-a477-9d61a7dabe51`. Konsekuensi: window streaming tidak
+  bisa diinjeksi lewat run manual, jadi job menurunkannya sendiri dari
+  processing-time (lihat `scripts/build_nb_silver_stream.py`).
+- **Activity `SynapseNotebook` dengan `parameters` harus `type: "String"`.**
+  Dengan `type: "Expression"` setiap run gagal dengan
+  `Operation on target <activity> failed: Processed HTTP request failed.`
+  A/B test: `type: "Expression"` selalu gagal, `type: "String"` dengan nilai
+  base64 selalu sukses. Ini bukan masalah firewall - penyebabnya Synapse
+  menolak activity parameter bertipe `Expression`.
+- **`TumblingWindowTrigger` tidak bisa di-start pada subscription ini.**
+  Operasi `start` selalu gagal dengan
+  `Missing or invalid pipeline references for trigger <n>`. Reproduksi di
+  banyak varian: pipeline minimal (activity `Wait` saja), `PL_EndToEnd`,
+  dengan dan tanpa `parameters`, lewat ARM `PUT`, lewat
+  `az datafactory trigger create`, dan dengan `runtimeState: "Started"` saat
+  pembuatan. Yang works: `ScheduleTrigger` dengan
+  `frequency: "Minute", interval: 5`. Catatan: nilai frequency `5Min`,
+  `15Min`, `1Hour` ditolak (`ScheduleTriggerFrequencyNotSupported`) - harus
+  `Minute`/`Hour`/`Day` dengan `interval`.
+- **`BlobEventsTrigger` juga tidak bisa di-start.** `InternalServerError`
+ setelah `Microsoft.EventGrid` didaftarkan (`Registered`) dan membuat
+  event subscription manual ke storage account berhasil. Penyebabnya storage
+  account `stgprojectcloud` adalah ADLS Gen2 (hierarchical namespace aktif),
+  dan Event Grid blob event tidak mendukung HNS. Karena proyek tidak boleh
+  membuat resource Azure baru (batas biaya), jalur event-driven ditutup dan
+  near-real-time ditangani `TR_Silver_5Min` (ScheduleTrigger 5 menit).
+- **Trigger `TR_Silver_5Min` terbukti memicu pipeline.** Run 14:45 UTC ->
+  pipeline run `1bb0d40d-5266-4cf0-812e-3b12e2856d28` `Succeeded`, notebook
+  melaporkan `window_id=20261208T144000Z` dan `status: OK`. Jendela trigger dibatasi
+  (`startTime`/`endTime`) supaya jumlah run Synapse terkendali.
+- **Pipeline ADF bisa dipicu lewat ARM REST, tapi `createRun` mengabaikan
+  override parameter.** `POST .../pipelines/{pipeline}/createRun` bekerja dan
+  pipeline jalan, namun parameter yang dikirim (`parameters` di body `createRun`)
+  selalu ditimpa `defaultValue` (`1970-01-01T00:00:00Z`). Verified dengan run
+  `83dff573-eb23-4b84-a477-9d61a7dabe51`. Konsekuensi: window streaming tidak
+  bisa diinjeksi lewat run manual, jadi job menurunkannya sendiri dari
+  processing-time (lihat `scripts/build_nb_silver_stream.py`).
+  `az datafactory pipeline run` tidak ada di CLI 2.93 dan token data-plane
+  `https://datafactory.azure.net` ditolak tenant (`AADSTS500011`), jadi ARM
+  REST adalah jalur yang dipakai. Trigger `TR_Daily_Refresh` sudah
+  dikembalikan ke kondisi semula (`PL_EndToEnd`, harian 02:00 WIB,
+  `runtimeState: Stopped`).
 - Dashboard + API Gold + API Prediksi sudah live di satu Function App (§8).
   Yang belum: langkah penghasil CSV `processed` (parsing workbook BPS dan
   backlog SP2026) belum otomatis jalan di cloud; sekarang diunggah dari mesin
@@ -651,3 +693,7 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   dengan rule `clientip` saja, lalu setelah rule `wide` (0.0.0.0/0) dibuka
   activity masuk status `InProgress`. Kalau ini jadi temuan audit, opsi
   yang benar adalah private endpoint / managed VNet, bukan firewall IP.
+  Catatan: pesan `Processed HTTP request failed.` juga muncul untuk activity
+  yang punya `parameters` bertipe `Expression` - dua sebab berbeda dengan
+  gejala yang sama, dan yang kedua adalah yang membuat run streaming
+  gagal berulang. Perbaikannya ada di bullet activity parameter di atas.

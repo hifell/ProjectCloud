@@ -86,3 +86,37 @@ jobs:
         run: npm ci
       - name: TypeScript check & production build
         run: npm run build
+
+  deploy-artifacts:
+    name: Artefak deploy (ADF + Synapse + bundle)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validasi artefak deploy
+        # Memeriksa: JSON ADF valid, activity punya linkedService, parameter
+        # activity sinkron dengan sel `parameters` notebook, trigger menunjuk
+        # pipeline yang ada, dan notebook hasil generator identik dengan yang
+        # di-commit.
+        run: python scripts/validate_deploy_artifacts.py
+
+      - name: Build bundle repo (tanpa upload)
+        # Bundle ini yang di-extract node Spark Synapse saat pipeline jalan.
+        # Di CI tidak ada kredensial Azure, jadi hanya dibuild dan diunggah
+        # sebagai artefak workflow; upload ke ADLS tetap manual dari mesin
+        # pengembangan (scripts/publish_repo_bundle.py).
+        run: |
+          python scripts/publish_repo_bundle.py --build-only --out data/audit/repo_bundle_ci.json
+
+      - name: Unggah bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: deploy-bundle
+          path: data/audit/repo_bundle_ci.json
+          if-no-files-found: error

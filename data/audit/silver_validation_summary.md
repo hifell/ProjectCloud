@@ -1,14 +1,15 @@
 # Silver Validation Summary
-Generated: 2026-11-30T05:47:53+00:00 · Pemeriksa: `scripts/validate_silver.py`
+Generated: 2026-12-08T07:05:52+00:00 · Pemeriksa: `scripts/validate_silver.py`
 ## Status per kategori
 | Status | Jumlah Pemeriksaan |
 |---|---|
-| LOLOS_VALIDASI | 189 |
+| LOLOS_VALIDASI | 232 |
+| BELUM_DAPAT_DIPAKAI | 29 |
 | BERHASIL_DIBANGUN | 18 |
 | BERHASIL_DIBACA_KEMBALI | 18 |
 | LOLOS_DENGAN_CATATAN | 13 |
 
-Severity: **PASS 227 · WARNING 11 · ERROR 0**
+Severity: **PASS 270 · WARNING 40 · ERROR 0**
 
 ## 1. Tabel Silver (hasil bangun)
 | Tabel | Baris | Kolom |
@@ -54,7 +55,29 @@ Severity: **PASS 227 · WARNING 11 · ERROR 0**
 | dimensions/dim_period | delta | OK | 35 | 7 |
 | dimensions/dim_property_type | delta | OK | 4 | 6 |
 
-## 3. Rekonsiliasi sumber -> Silver
+## 3. Delta time travel (bukti versi lama masih bisa dibaca)
+| Tabel | Jumlah versi | Versi terakhir | Operasi | Baca versi lama | Baris versi lama | Baris sekarang |
+|---|---|---|---|---|---|---|
+| bank_indonesia/fact_price_index | 4 | 3 | WRITE | versionAsOf=2 | 2680 | 2680 |
+| bank_indonesia/fact_price_growth | 4 | 3 | WRITE | versionAsOf=2 | 4864 | 4864 |
+| bps/fact_housing_backlog | 6 | 5 | WRITE | versionAsOf=4 | 2212 | 2212 |
+| bps/fact_housing_condition | 6 | 5 | WRITE | versionAsOf=4 | 1148 | 1148 |
+| bps/fact_socioeconomic | 6 | 5 | WRITE | versionAsOf=4 | 623 | 623 |
+| bp_tapera/fact_supply_event | 4 | 3 | WRITE | versionAsOf=2 | 274825 | 274825 |
+| bp_tapera/fact_supply_project_latest | 4 | 3 | WRITE | versionAsOf=2 | 34470 | 34470 |
+| bp_tapera/fact_supply_province_latest_state | 8 | 7 | OPTIMIZE | versionAsOf=6 | 287 | 287 |
+| bp_tapera/fact_supply_regency_latest_state | 4 | 3 | MERGE | versionAsOf=2 | 2019 | 2019 |
+| bp_tapera/fact_supply_developer_latest_state | 5 | 4 | OPTIMIZE | versionAsOf=3 | 15096 | 15096 |
+| bp_tapera/fact_supply_province_monthly_events | 4 | 3 | MERGE | versionAsOf=2 | 3238 | 3238 |
+| bp_tapera/fact_supply_type_monthly_events | 3 | 2 | MERGE | versionAsOf=1 | 147 | 147 |
+| dimensions/dim_province | 9 | 8 | WRITE | versionAsOf=7 | 38 | 38 |
+| dimensions/dim_regency | 9 | 8 | WRITE | versionAsOf=7 | 514 | 514 |
+| dimensions/dim_district | 9 | 8 | WRITE | versionAsOf=7 | 2682 | 2682 |
+| dimensions/dim_geography | 9 | 8 | WRITE | versionAsOf=7 | 3235 | 3235 |
+| dimensions/dim_period | 4 | 3 | WRITE | versionAsOf=2 | 35 | 35 |
+| dimensions/dim_property_type | 4 | 3 | WRITE | versionAsOf=2 | 4 | 4 |
+
+## 4. Rekonsiliasi sumber -> Silver
 | Dataset | Ukuran | Sumber | Silver | Selisih | Status |
 |---|---|---|---|---|---|
 | bank_indonesia/fact_price_index | jumlah baris sumber vs Silver | 2680 | 2680 | 0 | LOLOS_VALIDASI |
@@ -71,7 +94,7 @@ Severity: **PASS 227 · WARNING 11 · ERROR 0**
 | bps/fact_housing_backlog | baris karantina (label sumber terpotong, tanpa kode wilayah) | 28 | 28 | 0 | LOLOS_DENGAN_CATATAN |
 | bps/fact_housing_backlog | baris dengan label sumber diperbaiki ('NA NA'), teks mentah disimpan | 0 | 0 | 0 | LOLOS_VALIDASI |
 
-## 4. Audit pemetaan wilayah
+## 5. Audit pemetaan wilayah
 | Ukuran | Nilai |
 |---|---|
 | Baris mapping | 4149 |
@@ -100,14 +123,14 @@ Rincian per sumber:
 
 **Tidak ada kode kecamatan yang dikarang.** Sumber resmi (Kemendagri/BPS) tidak dapat diakses dari lingkungan ini, jadi `dim_district.geography_code` NULL dengan status `name_matched_no_official_code`. Dimensi wilayah diverifikasi bebas duplikasi kode pada (geography_level, geography_code) sehingga join ke fact tidak many-to-many.
 
-## 5. Validasi khusus Tapera
+## 6. Validasi khusus Tapera
 
 - Semua tabel agregat punya `metric_basis` (dicek tidak ada NULL) dan `is_stock_snapshot` = false.
 - Tabel bulanan berlabel `event_sum_not_stock`; menjumlahkan lintas bulan menghitung ulang unit (faktor 1.735x) - tidak boleh dibaca sebagai stok.
 - `latest_recorded_state` = state terakhir yang tercatat per proyek, bukan stok aktual.
 - Angka 3,390,013 = jumlah rekaman status (indikator administratif), bukan stok belum terjual. Stok historis tidak dapat direkonstruksi (tanpa id unit).
 
-## 6. Temuan yang masih terbuka
+## 7. Temuan yang masih terbuka
 
 - **bank_indonesia/fact_price_index** / null_values: null pada kolom: {'geography_code': '256 (wilayah tidak terpetakan, sesuai status mapping)', 'area_label_variant': 2680}
 - **bank_indonesia/fact_price_growth** / null_values: null pada kolom: {'geography_code': '512 (wilayah tidak terpetakan, sesuai status mapping)', 'area_label_variant': 4608}
@@ -117,7 +140,36 @@ Rincian per sumber:
 - **bp_tapera/fact_supply_event** / null_values: null pada kolom: {'regency_code': 62}
 - **dimensions/dim_district** / null_values: null pada kolom: {'regency_code': 4}
 - **dimensions/dim_geography** / null_values: null pada kolom: {'geography_code': 2682}
+- **bank_indonesia/fact_price_index** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **bank_indonesia/fact_price_index** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bank_indonesia/fact_price_growth** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **bank_indonesia/fact_price_growth** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bps/fact_housing_backlog** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **bps/fact_housing_backlog** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bps/fact_housing_condition** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **bps/fact_housing_condition** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bps/fact_socioeconomic** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **bps/fact_socioeconomic** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bp_tapera/fact_supply_event** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **bp_tapera/fact_supply_event** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bp_tapera/fact_supply_project_latest** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **bp_tapera/fact_supply_project_latest** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bp_tapera/fact_supply_regency_latest_state** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bp_tapera/fact_supply_province_monthly_events** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **bp_tapera/fact_supply_type_monthly_events** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **dimensions/dim_province** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **dimensions/dim_province** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **dimensions/dim_regency** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **dimensions/dim_regency** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **dimensions/dim_district** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **dimensions/dim_district** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **dimensions/dim_geography** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **dimensions/dim_geography** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **dimensions/dim_period** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **dimensions/dim_period** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
+- **dimensions/dim_property_type** / delta_merge_used: tabel belum pernah di-MERGE (hanya WRITE)
+- **dimensions/dim_property_type** / delta_optimize_used: tabel belum pernah di-OPTIMIZE
 
-## 7. Checklist pemeriksaan otomatis
+## 8. Checklist pemeriksaan otomatis
 
 Schema · data type · null · duplicate key · referential integrity · pemetaan geografi · validasi periode · rekonsiliasi baris sumber->Silver · rekonsiliasi nilai numerik · Delta read-back di session baru · checksum raw.

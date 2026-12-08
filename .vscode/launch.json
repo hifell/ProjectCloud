@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Gold Data API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "scripts.gold_api",
+      "args": ["--serve", "--port", "8080"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Prediksi IHPR API",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "prediction_api.app",
+      "args": ["--host", "127.0.0.1", "--port", "8081"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Pytest",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": ["tests/", "-q"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

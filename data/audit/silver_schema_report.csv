@@ -191,7 +191,7 @@ bp_tapera/fact_supply_province_latest_state,metric_basis,string,True,0,0.0,lates
 bp_tapera/fact_supply_province_latest_state,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_province_latest_state,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_province_latest_state,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_province_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:06:41+00:00 | 2026-11-30T05:06:41+00:00 | 2026-11-30T05:06:41+00:00,False
+bp_tapera/fact_supply_province_latest_state,retrieved_at_utc,string,True,0,0.0,2026-12-08T06:38:47+00:00 | 2026-12-08T06:38:47+00:00 | 2026-12-08T06:38:47+00:00,False
 bp_tapera/fact_supply_regency_latest_state,regency_code,string,True,0,0.0,1102 | 1102 | 1103,True
 bp_tapera/fact_supply_regency_latest_state,kabupaten,string,True,0,0.0,KAB ACEH SINGKIL | KAB ACEH SINGKIL | KAB ACEH SELATAN,False
 bp_tapera/fact_supply_regency_latest_state,province_code,string,True,0,0.0,11 | 11 | 11,True
@@ -213,68 +213,68 @@ bp_tapera/fact_supply_regency_latest_state,metric_basis,string,True,0,0.0,latest
 bp_tapera/fact_supply_regency_latest_state,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_regency_latest_state,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_regency_latest_state,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_regency_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:09:50+00:00 | 2026-11-30T05:09:50+00:00 | 2026-11-30T05:09:50+00:00,False
-bp_tapera/fact_supply_developer_latest_state,pengembang,string,True,0,0.0,238 MANDIRI GROUP | AAJ MULIANA MAKMUR | ABADI JAYA OPTIMAL NURIFKY,False
-bp_tapera/fact_supply_developer_latest_state,asosiasi,string,True,312,2.07,REI | APERSI | REI,False
-bp_tapera/fact_supply_developer_latest_state,provinsi,string,True,0,0.0,KEPULAUAN BANGKA BELITUNG | JAWA BARAT | KALIMANTAN SELATAN,False
+bp_tapera/fact_supply_regency_latest_state,retrieved_at_utc,string,True,0,0.0,2026-12-08T06:39:17+00:00 | 2026-12-08T06:39:17+00:00 | 2026-12-08T06:39:17+00:00,False
+bp_tapera/fact_supply_developer_latest_state,pengembang,string,True,0,0.0,238 MANDIRI GROUP | AAJ MULIANA MAKMUR | ABADI PRIMA INTI KARYA,False
+bp_tapera/fact_supply_developer_latest_state,asosiasi,string,True,312,2.07,REI | APERSI | APERSI,False
+bp_tapera/fact_supply_developer_latest_state,provinsi,string,True,0,0.0,KEPULAUAN BANGKA BELITUNG | JAWA BARAT | JAWA BARAT,False
 bp_tapera/fact_supply_developer_latest_state,tipe_rumah,string,True,0,0.0,tapak | tapak | tapak,False
 bp_tapera/fact_supply_developer_latest_state,Subsidi-Kavling,double,True,0,0.0,6.0 | 0.0 | 0.0,False
 bp_tapera/fact_supply_developer_latest_state,Subsidi-Pembangunan,double,True,0,0.0,0.0 | 0.0 | 0.0,False
 bp_tapera/fact_supply_developer_latest_state,Subsidi-Dibooking,double,True,0,0.0,1.0 | 0.0 | 0.0,False
-bp_tapera/fact_supply_developer_latest_state,Subsidi-Ready,double,True,0,0.0,0.0 | 0.0 | 1.0,False
-bp_tapera/fact_supply_developer_latest_state,Subsidi-Terjual,double,True,0,0.0,87.0 | 0.0 | 1.0,False
-bp_tapera/fact_supply_developer_latest_state,Komersil,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_developer_latest_state,Subsidi-Ready,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_developer_latest_state,Subsidi-Terjual,double,True,0,0.0,87.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_developer_latest_state,Komersil,double,True,0,0.0,0.0 | 0.0 | 8.0,False
 bp_tapera/fact_supply_developer_latest_state,Komersil-Pembangunan,double,True,0,0.0,0.0 | 0.0 | 0.0,False
 bp_tapera/fact_supply_developer_latest_state,Komersil-Dibooking,double,True,0,0.0,0.0 | 0.0 | 0.0,False
 bp_tapera/fact_supply_developer_latest_state,Komersil-Tersedia,double,True,0,0.0,0.0 | 0.0 | 0.0,False
-bp_tapera/fact_supply_developer_latest_state,Komersil-Terjual,double,True,0,0.0,15.0 | 4.0 | 0.0,False
+bp_tapera/fact_supply_developer_latest_state,Komersil-Terjual,double,True,0,0.0,15.0 | 4.0 | 2.0,False
 bp_tapera/fact_supply_developer_latest_state,projects,bigint,True,0,0.0,2 | 1 | 1,False
-bp_tapera/fact_supply_developer_latest_state,state_as_of,string,True,0,0.0,2024-11 | 2024-07 | 2025-05,False
+bp_tapera/fact_supply_developer_latest_state,state_as_of,string,True,0,0.0,2024-11 | 2024-07 | 2025-12,False
 bp_tapera/fact_supply_developer_latest_state,metric_basis,string,True,0,0.0,latest_recorded_state | latest_recorded_state | latest_recorded_state,False
 bp_tapera/fact_supply_developer_latest_state,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_developer_latest_state,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_developer_latest_state,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_developer_latest_state,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:11:20+00:00 | 2026-11-30T05:11:20+00:00 | 2026-11-30T05:11:20+00:00,False
-bp_tapera/fact_supply_province_monthly_events,province_code,string,True,0,0.0,32 | 32 | 32,True
-bp_tapera/fact_supply_province_monthly_events,provinsi,string,True,0,0.0,JAWA BARAT | JAWA BARAT | JAWA BARAT,False
-bp_tapera/fact_supply_province_monthly_events,bulan,string,True,0,0.0,2025-06 | 2026-10 | 2022-09,False
+bp_tapera/fact_supply_developer_latest_state,retrieved_at_utc,string,True,0,0.0,2026-12-08T06:39:31+00:00 | 2026-12-08T06:39:31+00:00 | 2026-12-08T06:39:31+00:00,False
+bp_tapera/fact_supply_province_monthly_events,province_code,string,True,0,0.0,11 | 11 | 11,True
+bp_tapera/fact_supply_province_monthly_events,provinsi,string,True,0,0.0,ACEH | ACEH | ACEH,False
+bp_tapera/fact_supply_province_monthly_events,bulan,string,True,0,0.0,2020-06 | 2020-07 | 2020-08,False
 bp_tapera/fact_supply_province_monthly_events,tipe_rumah,string,True,0,0.0,tapak | tapak | tapak,False
-bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Kavling,double,True,0,0.0,2252.0 | 5744.0 | 945.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Pembangunan,double,True,0,0.0,14.0 | 185.0 | 3.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Dibooking,double,True,0,0.0,12.0 | 662.0 | 18.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Ready,double,True,0,0.0,100.0 | 485.0 | 0.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Terjual,double,True,0,0.0,4981.0 | 7602.0 | 408.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Komersil,double,True,0,0.0,770.0 | 2510.0 | 279.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Komersil-Pembangunan,double,True,0,0.0,14.0 | 21.0 | 5.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Komersil-Dibooking,double,True,0,0.0,48.0 | 669.0 | 152.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Komersil-Tersedia,double,True,0,0.0,2.0 | 58.0 | 555.0,False
-bp_tapera/fact_supply_province_monthly_events,event_Komersil-Terjual,double,True,0,0.0,2243.0 | 2019.0 | 1454.0,False
-bp_tapera/fact_supply_province_monthly_events,event_records,bigint,True,0,0.0,1252 | 1455 | 325,False
-bp_tapera/fact_supply_province_monthly_events,projects,bigint,True,0,0.0,1252 | 1453 | 325,False
+bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Kavling,double,True,0,0.0,85.0 | 69.0 | 270.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Pembangunan,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Dibooking,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Ready,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Subsidi-Terjual,double,True,0,0.0,133.0 | 139.0 | 498.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Komersil,double,True,0,0.0,17.0 | 22.0 | 41.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Komersil-Pembangunan,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Komersil-Dibooking,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Komersil-Tersedia,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_province_monthly_events,event_Komersil-Terjual,double,True,0,0.0,7.0 | 7.0 | 42.0,False
+bp_tapera/fact_supply_province_monthly_events,event_records,bigint,True,0,0.0,5 | 5 | 22,False
+bp_tapera/fact_supply_province_monthly_events,projects,bigint,True,0,0.0,5 | 5 | 22,False
 bp_tapera/fact_supply_province_monthly_events,metric_basis,string,True,0,0.0,event_sum_not_stock | event_sum_not_stock | event_sum_not_stock,False
 bp_tapera/fact_supply_province_monthly_events,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_province_monthly_events,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_province_monthly_events,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_province_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:12:47+00:00 | 2026-11-30T05:12:47+00:00 | 2026-11-30T05:12:47+00:00,False
-bp_tapera/fact_supply_type_monthly_events,tipe_rumah,string,True,0,0.0,tapak | tapak | tapak,False
-bp_tapera/fact_supply_type_monthly_events,bulan,string,True,0,0.0,2025-05 | 2020-09 | 2022-03,False
-bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Kavling,double,True,0,0.0,9441.0 | 6082.0 | 7020.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Pembangunan,double,True,0,0.0,83.0 | 1.0 | 12.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Dibooking,double,True,0,0.0,87.0 | 0.0 | 77.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Ready,double,True,0,0.0,781.0 | 0.0 | 0.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Terjual,double,True,0,0.0,15520.0 | 18252.0 | 2551.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Komersil,double,True,0,0.0,3593.0 | 962.0 | 15674.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Komersil-Pembangunan,double,True,0,0.0,31.0 | 0.0 | 177.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Komersil-Dibooking,double,True,0,0.0,83.0 | 3.0 | 328.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Komersil-Tersedia,double,True,0,0.0,7.0 | 0.0 | 75.0,False
-bp_tapera/fact_supply_type_monthly_events,event_Komersil-Terjual,double,True,0,0.0,2203.0 | 907.0 | 14528.0,False
-bp_tapera/fact_supply_type_monthly_events,event_records,bigint,True,0,0.0,5233 | 742 | 1969,False
-bp_tapera/fact_supply_type_monthly_events,projects,bigint,True,0,0.0,5217 | 740 | 1966,False
+bp_tapera/fact_supply_province_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-12-08T06:39:43+00:00 | 2026-12-08T06:39:43+00:00 | 2026-12-08T06:39:43+00:00,False
+bp_tapera/fact_supply_type_monthly_events,tipe_rumah,string,True,0,0.0,susun | susun | susun,False
+bp_tapera/fact_supply_type_monthly_events,bulan,string,True,0,0.0,2020-06 | 2020-08 | 2020-11,False
+bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Kavling,double,True,0,0.0,313.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Pembangunan,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Dibooking,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Ready,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Subsidi-Terjual,double,True,0,0.0,68.0 | 255.0 | 6.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Komersil,double,True,0,0.0,446.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Komersil-Pembangunan,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Komersil-Dibooking,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Komersil-Tersedia,double,True,0,0.0,0.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_Komersil-Terjual,double,True,0,0.0,62.0 | 0.0 | 0.0,False
+bp_tapera/fact_supply_type_monthly_events,event_records,bigint,True,0,0.0,3 | 1 | 2,False
+bp_tapera/fact_supply_type_monthly_events,projects,bigint,True,0,0.0,3 | 1 | 2,False
 bp_tapera/fact_supply_type_monthly_events,metric_basis,string,True,0,0.0,event_sum_not_stock | event_sum_not_stock | event_sum_not_stock,False
 bp_tapera/fact_supply_type_monthly_events,metric_class,string,True,0,0.0,administrative_status_record | administrative_status_record | administrative_status_record,False
 bp_tapera/fact_supply_type_monthly_events,is_stock_snapshot,boolean,True,0,0.0,False | False | False,False
 bp_tapera/fact_supply_type_monthly_events,source_dataset,string,True,0,0.0,BP Tapera SUP-001 | BP Tapera SUP-001 | BP Tapera SUP-001,False
-bp_tapera/fact_supply_type_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-11-30T05:11:11+00:00 | 2026-11-30T05:11:11+00:00 | 2026-11-30T05:11:11+00:00,False
+bp_tapera/fact_supply_type_monthly_events,retrieved_at_utc,string,True,0,0.0,2026-12-08T06:39:56+00:00 | 2026-12-08T06:39:56+00:00 | 2026-12-08T06:39:56+00:00,False
 dimensions/dim_province,province_code,string,True,0,0.0,74 | 75 | 76,True
 dimensions/dim_province,province_name,string,True,0,0.0,SULAWESI TENGGARA | GORONTALO | SULAWESI BARAT,False
 dimensions/dim_province,geography_level,string,True,0,0.0,province | province | province,False

@@ -1,10 +1,11 @@
 {
-  "generated_at_utc": "2026-11-30T05:47:53+00:00",
-  "pass": 227,
-  "warning": 11,
+  "generated_at_utc": "2026-12-08T07:05:52+00:00",
+  "pass": 270,
+  "warning": 40,
   "error": 0,
   "by_status": {
-    "LOLOS_VALIDASI": 189,
+    "LOLOS_VALIDASI": 232,
+    "BELUM_DAPAT_DIPAKAI": 29,
     "BERHASIL_DIBANGUN": 18,
     "BERHASIL_DIBACA_KEMBALI": 18,
     "LOLOS_DENGAN_CATATAN": 13
@@ -1780,6 +1781,582 @@
     },
     {
       "table": "bank_indonesia/fact_price_index",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 2680 baris (sekarang 2680)",
+      "value": 2680
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE",
+      "value": 4
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 4864 baris (sekarang 4864)",
+      "value": 4864
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE",
+      "value": 4
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 4 terbaca: 2212 baris (sekarang 2212)",
+      "value": 2212
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE, v4=WRITE, v5=WRITE",
+      "value": 6
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 4 terbaca: 1148 baris (sekarang 1148)",
+      "value": 1148
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE, v4=WRITE, v5=WRITE",
+      "value": 6
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 4 terbaca: 623 baris (sekarang 623)",
+      "value": 623
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE, v4=WRITE, v5=WRITE",
+      "value": 6
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 274825 baris (sekarang 274825)",
+      "value": 274825
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE",
+      "value": 4
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 34470 baris (sekarang 34470)",
+      "value": 34470
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE",
+      "value": 4
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 6 terbaca: 287 baris (sekarang 287)",
+      "value": 287
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v2=WRITE, v3=MERGE, v4=MERGE, v5=MERGE, v6=MERGE, v7=OPTIMIZE",
+      "value": 8
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "delta_merge_used",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel dibangun dengan Delta MERGE",
+      "value": true
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "check": "delta_optimize_used",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel pernah di-OPTIMIZE",
+      "value": true
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 2019 baris (sekarang 2019)",
+      "value": 2019
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=MERGE",
+      "value": 4
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "delta_merge_used",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel dibangun dengan Delta MERGE",
+      "value": true
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 3 terbaca: 15096 baris (sekarang 15096)",
+      "value": 15096
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=MERGE, v4=OPTIMIZE",
+      "value": 5
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "delta_merge_used",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel dibangun dengan Delta MERGE",
+      "value": true
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "check": "delta_optimize_used",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel pernah di-OPTIMIZE",
+      "value": true
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 3238 baris (sekarang 3238)",
+      "value": 3238
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=MERGE",
+      "value": 4
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "delta_merge_used",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel dibangun dengan Delta MERGE",
+      "value": true
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 1 terbaca: 147 baris (sekarang 147)",
+      "value": 147
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=MERGE",
+      "value": 3
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "delta_merge_used",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "tabel dibangun dengan Delta MERGE",
+      "value": true
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 7 terbaca: 38 baris (sekarang 38)",
+      "value": 38
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v3=WRITE, v4=WRITE, v5=WRITE, v6=WRITE, v7=WRITE, v8=WRITE",
+      "value": 9
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_province",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 7 terbaca: 514 baris (sekarang 514)",
+      "value": 514
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v3=WRITE, v4=WRITE, v5=WRITE, v6=WRITE, v7=WRITE, v8=WRITE",
+      "value": 9
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 7 terbaca: 2682 baris (sekarang 2682)",
+      "value": 2682
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v3=WRITE, v4=WRITE, v5=WRITE, v6=WRITE, v7=WRITE, v8=WRITE",
+      "value": 9
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_district",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 7 terbaca: 3235 baris (sekarang 3235)",
+      "value": 3235
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v3=WRITE, v4=WRITE, v5=WRITE, v6=WRITE, v7=WRITE, v8=WRITE",
+      "value": 9
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 35 baris (sekarang 35)",
+      "value": 35
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE",
+      "value": 4
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_period",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "delta_time_travel_read",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "versi lama 2 terbaca: 4 baris (sekarang 4)",
+      "value": 4
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "delta_history_available",
+      "severity": "PASS",
+      "status": "LOLOS_VALIDASI",
+      "detail": "riwayat versi: v0=WRITE, v1=WRITE, v2=WRITE, v3=WRITE",
+      "value": 4
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "delta_merge_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-MERGE (hanya WRITE)",
+      "value": false
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "check": "delta_optimize_used",
+      "severity": "WARNING",
+      "status": "BELUM_DAPAT_DIPAKAI",
+      "detail": "tabel belum pernah di-OPTIMIZE",
+      "value": false
+    },
+    {
+      "table": "bank_indonesia/fact_price_index",
       "check": "source_to_silver_reconciliation",
       "severity": "PASS",
       "status": "LOLOS_VALIDASI",
@@ -2119,7 +2696,7 @@
       "rows": 3238,
       "columns": 21,
       "schema": "province_code, provinsi, bulan, tipe_rumah, event_Subsidi-Kavling, event_Subsidi-Pembangunan, event_Subsidi-Dibooking, event_Subsidi-Ready, event_Subsidi-Terjual, event_Komersil, event_Komersil-Pembangunan, event_Komersil-Dibooking, event_Komersil-Tersedia, event_Komersil-Terjual, event_records, pro",
-      "sample": "[{\"province_code\": \"32\", \"provinsi\": \"JAWA BARAT\", \"bulan\": \"2025-06\", \"tipe_rumah\": \"tapak\", \"event_Subsidi-Kavling\": 2252.0, \"event_Subsidi-Pembangunan\": 14.0, \"event_Subsidi-Dibooking\": 12.0, \"event_Subsidi-Ready\": 100.0, \"event_Subsidi-Terjual\": 4981.0, \"event_Komersil\": 770.0, \"event_Komersil-P"
+      "sample": "[{\"province_code\": \"11\", \"provinsi\": \"ACEH\", \"bulan\": \"2020-06\", \"tipe_rumah\": \"tapak\", \"event_Subsidi-Kavling\": 85.0, \"event_Subsidi-Pembangunan\": 0.0, \"event_Subsidi-Dibooking\": 0.0, \"event_Subsidi-Ready\": 0.0, \"event_Subsidi-Terjual\": 133.0, \"event_Komersil\": 17.0, \"event_Komersil-Pembangunan\": 0"
     },
     {
       "table": "bp_tapera/fact_supply_type_monthly_events",
@@ -2128,7 +2705,7 @@
       "rows": 147,
       "columns": 19,
       "schema": "tipe_rumah, bulan, event_Subsidi-Kavling, event_Subsidi-Pembangunan, event_Subsidi-Dibooking, event_Subsidi-Ready, event_Subsidi-Terjual, event_Komersil, event_Komersil-Pembangunan, event_Komersil-Dibooking, event_Komersil-Tersedia, event_Komersil-Terjual, event_records, projects, metric_basis, metr",
-      "sample": "[{\"tipe_rumah\": \"tapak\", \"bulan\": \"2025-05\", \"event_Subsidi-Kavling\": 9441.0, \"event_Subsidi-Pembangunan\": 83.0, \"event_Subsidi-Dibooking\": 87.0, \"event_Subsidi-Ready\": 781.0, \"event_Subsidi-Terjual\": 15520.0, \"event_Komersil\": 3593.0, \"event_Komersil-Pembangunan\": 31.0, \"event_Komersil-Dibooking\": "
+      "sample": "[{\"tipe_rumah\": \"susun\", \"bulan\": \"2020-06\", \"event_Subsidi-Kavling\": 313.0, \"event_Subsidi-Pembangunan\": 0.0, \"event_Subsidi-Dibooking\": 0.0, \"event_Subsidi-Ready\": 0.0, \"event_Subsidi-Terjual\": 68.0, \"event_Komersil\": 446.0, \"event_Komersil-Pembangunan\": 0.0, \"event_Komersil-Dibooking\": 0.0, \"even"
     },
     {
       "table": "dimensions/dim_province",
@@ -2183,6 +2760,249 @@
       "columns": 6,
       "schema": "building_type, building_type_label, min_building_area_sqm, max_building_area_sqm, definition_source, source_institution",
       "sample": "[{\"building_type\": \"TOTAL\", \"building_type_label\": \"Gabungan semua tipe bangunan\", \"min_building_area_sqm\": NaN, \"max_building_area_sqm\": NaN, \"definition_source\": \"Metadata SHPR BPS/BI \\u00a72.2 (luas bangunan)\", \"source_institution\": \"Bank Indonesia\"}, {\"building_type\": \"BESAR\", \"building_type_lab"
+    }
+  ],
+  "delta_time_travel": [
+    {
+      "table": "bank_indonesia/fact_price_index",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 2680,
+      "rows_now": 2680,
+      "status": "OK"
+    },
+    {
+      "table": "bank_indonesia/fact_price_growth",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 4864,
+      "rows_now": 4864,
+      "status": "OK"
+    },
+    {
+      "table": "bps/fact_housing_backlog",
+      "versions": 6,
+      "latest_version": 5,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=4",
+      "rows_at_old_version": 2212,
+      "rows_now": 2212,
+      "status": "OK"
+    },
+    {
+      "table": "bps/fact_housing_condition",
+      "versions": 6,
+      "latest_version": 5,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=4",
+      "rows_at_old_version": 1148,
+      "rows_now": 1148,
+      "status": "OK"
+    },
+    {
+      "table": "bps/fact_socioeconomic",
+      "versions": 6,
+      "latest_version": 5,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=4",
+      "rows_at_old_version": 623,
+      "rows_now": 623,
+      "status": "OK"
+    },
+    {
+      "table": "bp_tapera/fact_supply_event",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 274825,
+      "rows_now": 274825,
+      "status": "OK"
+    },
+    {
+      "table": "bp_tapera/fact_supply_project_latest",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 34470,
+      "rows_now": 34470,
+      "status": "OK"
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_latest_state",
+      "versions": 8,
+      "latest_version": 7,
+      "latest_operation": "OPTIMIZE",
+      "operations": [
+        "MERGE",
+        "OPTIMIZE",
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=6",
+      "rows_at_old_version": 287,
+      "rows_now": 287,
+      "status": "OK"
+    },
+    {
+      "table": "bp_tapera/fact_supply_regency_latest_state",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "MERGE",
+      "operations": [
+        "MERGE",
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 2019,
+      "rows_now": 2019,
+      "status": "OK"
+    },
+    {
+      "table": "bp_tapera/fact_supply_developer_latest_state",
+      "versions": 5,
+      "latest_version": 4,
+      "latest_operation": "OPTIMIZE",
+      "operations": [
+        "MERGE",
+        "OPTIMIZE",
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=3",
+      "rows_at_old_version": 15096,
+      "rows_now": 15096,
+      "status": "OK"
+    },
+    {
+      "table": "bp_tapera/fact_supply_province_monthly_events",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "MERGE",
+      "operations": [
+        "MERGE",
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 3238,
+      "rows_now": 3238,
+      "status": "OK"
+    },
+    {
+      "table": "bp_tapera/fact_supply_type_monthly_events",
+      "versions": 3,
+      "latest_version": 2,
+      "latest_operation": "MERGE",
+      "operations": [
+        "MERGE",
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=1",
+      "rows_at_old_version": 147,
+      "rows_now": 147,
+      "status": "OK"
+    },
+    {
+      "table": "dimensions/dim_province",
+      "versions": 9,
+      "latest_version": 8,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=7",
+      "rows_at_old_version": 38,
+      "rows_now": 38,
+      "status": "OK"
+    },
+    {
+      "table": "dimensions/dim_regency",
+      "versions": 9,
+      "latest_version": 8,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=7",
+      "rows_at_old_version": 514,
+      "rows_now": 514,
+      "status": "OK"
+    },
+    {
+      "table": "dimensions/dim_district",
+      "versions": 9,
+      "latest_version": 8,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=7",
+      "rows_at_old_version": 2682,
+      "rows_now": 2682,
+      "status": "OK"
+    },
+    {
+      "table": "dimensions/dim_geography",
+      "versions": 9,
+      "latest_version": 8,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=7",
+      "rows_at_old_version": 3235,
+      "rows_now": 3235,
+      "status": "OK"
+    },
+    {
+      "table": "dimensions/dim_period",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 35,
+      "rows_now": 35,
+      "status": "OK"
+    },
+    {
+      "table": "dimensions/dim_property_type",
+      "versions": 4,
+      "latest_version": 3,
+      "latest_operation": "WRITE",
+      "operations": [
+        "WRITE"
+      ],
+      "version_travel_read": "versionAsOf=2",
+      "rows_at_old_version": 4,
+      "rows_now": 4,
+      "status": "OK"
     }
   ],
   "mapping_audit": {

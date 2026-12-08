@@ -1,0 +1,18 @@
+{
+  "database": "ihmi_sql",
+  "data_source": "ds_projectcloud",
+  "file_format": "ff_parquet",
+  "account": "stgprojectcloud",
+  "container": "gold",
+  "prefix": "parquet",
+  "tables": [
+    "gold_price_index",
+    "gold_price_growth",
+    "dim_period",
+    "dim_geo",
+    "gold_supply_project_latest",
+    "gold_housing_backlog",
+    "gold_housing_condition",
+    "gold_socioeconomic"
+  ]
+}
