@@ -653,6 +653,13 @@ valid. Yang valid: skema, jumlah baris, dan isi tabel Gold.
   dan Event Grid blob event tidak mendukung HNS. Karena proyek tidak boleh
   membuat resource Azure baru (batas biaya), jalur event-driven ditutup dan
   near-real-time ditangani `TR_Silver_5Min` (ScheduleTrigger 5 menit).
+- **Trigger `TR_Silver_5Min` punya jendela berbatas dan dinyalakan lewat skrip.**
+  Jadwal 5 menit tanpa henti akan membakar kuota pool Spark, jadi trigger
+  selalu punya `endTime`. Karena `startTime`/`endTime` immutable di ADF,
+  jendela baru dibuat dengan `scripts/arm_stream_trigger.py --minutes N`
+  (skrip stop, delete, buat ulang, lalu start). Contoh aktivasi 90 menit
+  pada 8 Desember 2026 menghasilkan trigger run `Succeeded` pada 15:46 dan
+  15:51 UTC dengan audit `window_id` `20261208T154000Z` dan `status: OK`.
 - **Trigger `TR_Silver_5Min` terbukti memicu pipeline.** Run 14:45 UTC ->
   pipeline run `1bb0d40d-5266-4cf0-812e-3b12e2856d28` `Succeeded`, notebook
   melaporkan `window_id=20261208T144000Z` dan `status: OK`. Jendela trigger dibatasi

@@ -1,9 +1,9 @@
 {
-  "built_at_utc": "2026-12-08T14:35:32Z",
+  "built_at_utc": "2026-12-08T15:29:08Z",
   "storage_account": "stgprojectcloud",
   "container": "metadata",
   "blob": "repo/projectcloud.tar.gz",
-  "sha256": "dd4eb2550bf600338d2cd582dc4ca97fb5f3c1428ee621eede07d939ddc9fc82",
-  "size_bytes": 4321535,
+  "sha256": "7cacfc15327ebdace48b76d806805aa15f3aa5b6de7831f6660da9c214e34a2e",
+  "size_bytes": 4307737,
   "uploaded": true
 }
