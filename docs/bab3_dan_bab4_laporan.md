@@ -45,7 +45,10 @@ Untuk menangani pembaruan data secara *near real-time*:
 2. **Azure Stream Analytics (`asa-ihmi-stream`):** membaca stream dengan semantik **event-time** (`TIMESTAMP BY event_time`), kebijakan *late-arrival / out-of-order* 60 detik (`Adjust`), dan agregasi per 1 menit (`TumblingWindow(minute, 1)`), lalu menulis hasilnya ke `stgprojectcloud/bronze/stream_agg/{date}/{time}`.
 
 > **[SCREENSHOT 2 — Pipeline ADF `PL_EndToEnd` & ADLS `stgprojectcloud`]:**  
-> 1. Azure Data Factory Studio (`adf-projectcloud`) → **Author → Pipelines → `PL_EndToEnd`** (kanvas 6 activity tersambung).  
+> 1. Azure Data Factory Studio (`adf-projectcloud`) → **Author → Pipelines → `PL_EndToEnd`** (6 activity tersambung & hijau semua):
+>
+> ![Bukti Pipeline End-to-End ADF Succeeded](assets/pipeline_endtoend_azure.png)
+>
 > 2. Azure Portal → **`stgprojectcloud` → Containers** (menunjukkan 7 container: `bronze`, `silver`, `gold`, `metadata`, `processed`, `audit`, `synapse`).
 
 ---
