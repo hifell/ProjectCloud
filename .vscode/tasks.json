@@ -82,7 +82,7 @@
       "command": "python3 -m pytest tests/ -q",
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": [],
-      "detail": "Test suite lokal (69 test)."
+      "detail": "Test suite lokal (72 test)."
     }
   ]
 }

@@ -30,7 +30,7 @@ Memindahkan dan melengkapi kapabilitas ML/MLOps ke layanan *native* Azure agar m
 * **Alur di dalam notebook:**
   1. **Feature Table (Delta):** Membaca `gold_price_index.parquet`, membuat fitur lag & rolling (`lag_1_index`, `lag_2_index`, `lag_4_index`, `rolling_mean_4q`, `qoq_diff_1`, `target_h1`), lalu menyimpannya sebagai tabel Delta ke `abfss://gold@stgprojectcloud.dfs.core.windows.net/feature_store/ihpr_features`.
   2. **Spark ML Pipeline (`pyspark.ml`):** Melakukan *temporal split* (`year < 2025` vs `year >= 2025`), `VectorAssembler`, `StandardScaler`, dan melatih `LinearRegression` (Ridge L2, `elasticNetParam=0.0`, `regParam=1.0` & `10.0`).
-  3. **MLflow Experiment Tracking & Registry:** Mencatat parameter, metrik (`MAE`, `RMSE`, `R2`), artefak model `mlflow.spark.log_model`, dan mendaftarkan model terbaik sebagai `ihpr-sparkml-ridge-h1`, serta menulis bukti ke `audit/ml_spark_mlflow_evidence.json`.
+  3. **MLflow Experiment Tracking:** Mencatat parameter, metrik (`MAE`, `RMSE`, `R2`), artefak model `mlflow.spark.log_model`, model Spark terbaik disimpan ke `gold/ml_models/spark_ridge_h1`, dan bukti + metrik run ditulis ke `audit/ml_spark_mlflow_evidence.json`. Model Champion produksi (`scikit-learn`) terdaftar di Azure ML Model Registry `aml-projectcloud` sebagai `ihpr-champion-h1`, `ihpr-champion-h2`, `ihpr-champion-h4` — Synapse Spark tidak punya MLflow tracking server, jadi registrasi model dilakukan di AML, bukan MLflow Registry.
 
 ---
 

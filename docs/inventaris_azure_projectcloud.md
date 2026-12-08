@@ -81,7 +81,7 @@ Didefinisikan di [adf/pipeline/PL_EndToEnd.json](file:///d:/Semester%205/TCBA/Pr
 ### A. Notebooks (`Develop → Notebooks`)
 * `nb_bronze_ingest`, `nb_bronze_verify`, `nb_silver_build`, `nb_gold_build`: 4 notebook pipeline Medallion utama.
 * `nb_delta_merge_timetravel`: demo Delta Lake ACID `MERGE INTO`, `DESCRIBE HISTORY`, dan *Time Travel*.
-* `nb_ml_spark_mlflow`: pembuatan Feature Table Delta + training Spark ML (`LinearRegression` Ridge `alpha=1.0` & `10.0`, hasil terbaik `MAE=0.5804`, `R2=0.9823`) + registrasi model `ihpr-sparkml-ridge-h1`.
+* `nb_ml_spark_mlflow`: pembuatan Feature Table Delta + training Spark ML (`LinearRegression` Ridge `alpha=1.0` & `10.0`, hasil terbaik `MAE=0.5804`, `R2=0.9823`) + model Spark terbaik disimpan ke `gold/ml_models/spark_ridge_h1` + metrik run MLflow ditulis ke `audit/ml_spark_mlflow_evidence.json`. Model Champion produksi terdaftar di **Azure ML Model Registry** `aml-projectcloud` (`ihpr-champion-h1`, `ihpr-champion-h2`, `ihpr-champion-h4`, versi 1).
 
 ### B. Serverless SQL Pool (`Built-in`) — Script `sql_serverless_lakehouse`
 * **Endpoint:** `ws-projectcloud-ondemand.sql.azuresynapse.net`

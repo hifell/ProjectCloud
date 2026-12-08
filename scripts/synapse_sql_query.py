@@ -12,7 +12,7 @@ Kenapa bukan pyodbc/pymssql:
 
 Env:
   PROJECTCLOUD_SYNAPSE_SQL_HOST   default ws-projectcloud-ondemand.sql.azuresynapse.net
-  PROJECTCLOUD_SYNAPSE_SQL_DB     default master
+  PROJECTCLOUD_SYNAPSE_SQL_DB     default ihmi_gold_db
   PROJECTCLOUD_SYNAPSE_SQL_JAR    default /tmp/pc/mssql-jdbc-12.4.2.jre11.jar
 
 Usage:
@@ -31,10 +31,10 @@ import sys
 from pathlib import Path
 
 DEFAULT_HOST = "ws-projectcloud-ondemand.sql.azuresynapse.net"
-# External table Gold dibuat di database `ihmi_sql`. `master` tidak punya
-# objek `dbo.gold_price_index`, jadi default `master` bikin query demo
+# External table Gold dibuat di database `ihmi_gold_db` dengan prefix `ext_`.
+# `master` tidak punya objek itu, jadi default `master` bikin query demo
 # gagal dengan "Invalid object name".
-DEFAULT_DB = "ihmi_sql"
+DEFAULT_DB = "ihmi_gold_db"
 DEFAULT_JAR = "/tmp/pc/mssql-jdbc-12.4.2.jre11.jar"
 DRIVER_CLASS = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
 

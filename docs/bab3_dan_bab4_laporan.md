@@ -127,8 +127,9 @@ Pipeline Medallion di `stgprojectcloud` berhasil menghasilkan **18 tabel Delta d
 1. **Spark ML + MLflow (`nb_ml_spark_mlflow` di Synapse Spark):**
    * Dataset fitur di `gold/feature_store/ihpr_features` terbagi menjadi **572 baris latih** dan **432 baris uji**.
    * Hasil evaluasi:
-     * `regParam = 1.0`: **`MAE = 0.5804`**, **`RMSE = 0.8101`**, **`R² = 0.9823`** *(terdaftar di MLflow Model Registry sebagai `ihpr-sparkml-ridge-h1`)*.
+     * `regParam = 1.0`: **`MAE = 0.5804`**, **`RMSE = 0.8101`**, **`R² = 0.9823`** *(bukti lengkap di `audit/ml_spark_mlflow_evidence.json`; model Spark terbaik disimpan ke `gold/ml_models/spark_ridge_h1`)*.
      * `regParam = 10.0`: `MAE = 1.3140`, `RMSE = 1.8700`, `R² = 0.9056`.
+   * **Catatan:** Synapse Spark tidak punya MLflow tracking server, jadi model Spark ini **tidak** didaftarkan ke MLflow Model Registry. Model Champion produksi didaftarkan ke **Azure ML Model Registry** `aml-projectcloud` sebagai `ihpr-champion-h1`, `ihpr-champion-h2`, dan `ihpr-champion-h4` (versi 1).
 2. **Model Champion Production (`func-ihmi` — `scikit-learn` Ridge untuk 17 Kota BI):**
 
 | Horizon | Model Champion | `n_eval` | MAE Uji | RMSE Uji | MAPE (%) | Perbandingan vs Naive Persistence |
@@ -138,8 +139,8 @@ Pipeline Medallion di `stgprojectcloud` berhasil menghasilkan **18 tabel Delta d
 | `h=4` (12 bln) | `Ridge_a10` | 116 | 0,9829 | 1,3581 | 0,86% | Unggul pada MAE, RMSE, dan MAPE |
 
 > **[SCREENSHOT 5 — Bukti ML (Synapse Spark ML + Azure ML Studio)]:**  
-> 1. Synapse Studio → **Develop → Notebooks → `nb_ml_spark_mlflow`** (output metrik `MAE=0.5804`, `R2=0.9823`, dan registrasi model `ihpr-sparkml-ridge-h1`).  
-> 2. Azure ML Studio (**`aml-projectcloud`**) → **Jobs / Models** (menunjukkan eksperimen & model terdaftar).
+> 1. Synapse Studio → **Develop → Notebooks → `nb_ml_spark_mlflow`** (output metrik `MAE=0.5804`, `R2=0.9823`).  
+> 2. Azure ML Studio (**`aml-projectcloud`**) → **Models** (model Champion terdaftar: `ihpr-champion-h1`, `ihpr-champion-h2`, `ihpr-champion-h4`).
 
 ---
 
