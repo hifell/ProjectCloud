@@ -139,6 +139,85 @@ ul.clean li.bad::before{background:var(--bad)}
 .speaker .who.a2{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
 .speaker .who.a3{color:var(--violet);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.1)}
 .speaker .tm{font:500 11px/1 var(--mono);color:var(--tx-mute)}
+/* ===== diagram arsitektur end-to-end (slide 4) ===== */
+.arch{display:grid;grid-template-columns:1fr 336px;gap:14px;flex:1;min-height:0;margin-top:10px}
+/* -- kolom kiri: aliran data medallion -- */
+.flow{display:flex;flex-direction:column;min-height:0}
+.fhead{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.fhead .fl{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx-mute)}
+.fhead .fd{flex:1;height:1px;background:var(--line)}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.archsrc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.archsrc b{display:block;font:700 12.5px/1.2 var(--sans);color:var(--tx)}
+.archsrc span{display:block;font:500 10px/1.35 var(--mono);color:var(--tx-mute);margin-top:4px}
+.arr{position:relative;min-height:21px;display:flex;align-items:center;justify-content:center;flex:1 1 auto}
+.arr::before{content:'';position:absolute;left:50%;top:0;bottom:9px;width:2px;
+  background:linear-gradient(var(--line),var(--accent));transform:translateX(-50%)}
+.arr::after{content:'';position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--accent)}
+.arr .lbl{position:relative;z-index:1;background:var(--bg);padding:0 9px;text-align:center;
+  font:600 10px/1 var(--mono);letter-spacing:.03em;color:var(--tx-dim)}
+.arr.v::before{background:linear-gradient(var(--line),var(--violet))}
+.arr.v::after{border-top-color:var(--violet)}
+.arr.v .lbl{color:var(--violet)}
+.arr.o::before{background:linear-gradient(var(--line),var(--ok))}
+.arr.o::after{border-top-color:var(--ok)}
+.stage{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 13px;
+  display:flex;align-items:center;gap:13px}
+.stage .sc{flex:1;min-width:0}
+.stage .sn{display:flex;align-items:baseline;gap:9px}
+.stage .sn b{font:700 14px/1.15 var(--sans);letter-spacing:-.01em}
+.stage .sn em{font-style:normal;font:500 10.5px/1 var(--mono);color:var(--tx-mute)}
+.stage .sd{font:500 10px/1.35 var(--mono);color:var(--tx-dim);margin-top:4px}
+.stage .sm{text-align:right;flex:0 0 auto}
+.stage .sm b{display:block;font:700 15px/1 var(--sans);letter-spacing:-.01em}
+.stage .sm span{display:block;font:500 9px/1.3 var(--mono);color:var(--tx-mute);margin-top:4px;
+  letter-spacing:.05em;text-transform:uppercase}
+.stage.bronze{border-left:3px solid var(--amber)}
+.stage.bronze .sn b{color:var(--amber)} .stage.bronze .sm b{color:var(--amber)}
+.stage.silver{border-left:3px solid var(--accent)}
+.stage.silver .sn b{color:var(--accent)} .stage.silver .sm b{color:var(--accent)}
+.stage.gold{border-left:3px solid var(--violet)}
+.stage.gold .sn b{color:var(--violet)} .stage.gold .sm b{color:var(--violet)}
+.cons{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px}
+.cons .ct{display:flex;align-items:baseline;gap:9px;margin-bottom:7px}
+.cons .ct b{font:700 13px/1.15 var(--sans);color:var(--ok)}
+.cons .ct em{font-style:normal;font:500 10px/1 var(--mono);color:var(--tx-mute)}
+.consgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.consgrid .c{background:var(--bg-soft);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.consgrid .c b{display:block;font:700 11.5px/1.25 var(--sans);color:var(--tx)}
+.consgrid .c span{display:block;font:500 9.5px/1.35 var(--mono);color:var(--tx-mute);margin-top:4px}
+/* -- kolom kanan: runtime Azure -- */
+.rail{display:flex;flex-direction:column;gap:9px;min-height:0;justify-content:space-between}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 11px;
+  display:flex;flex-direction:column}
+.rcard .rh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.rcard .rh b{font:700 12px/1.15 var(--sans)}
+.rcard .rh .pill{margin-left:auto;padding:5px 9px;font-size:10px;white-space:nowrap}
+.rrow{display:flex;align-items:baseline;gap:7px;padding:2px 0;border-top:1px solid rgba(37,58,92,.5)}
+.rrow:first-of-type{border-top:none}
+.rrow .rk{flex:0 0 auto;font:600 9.5px/1.35 var(--mono);color:var(--tx);width:74px}
+.rrow .rv{flex:1;font:500 9.5px/1.3 var(--mono);color:var(--tx-dim)}
+.rrow .rv i{font-style:normal;color:var(--tx)}
+.rcard.az{border-left:3px solid var(--accent-2)}
+.rcard.az .rh b{color:var(--accent-2)}
+.rcard.st{border-left:3px solid var(--violet)}
+.rcard.st .rh b{color:var(--violet)}
+.rcard.ml{border-left:3px solid var(--ok)}
+.rcard.ml .rh b{color:var(--ok)}
+.flowmini{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.flowmini .n{border:1px solid var(--line);border-radius:5px;background:var(--bg-soft);
+  padding:4px 7px;font:600 9.5px/1.2 var(--mono);color:var(--tx-dim)}
+.flowmini .n b{color:var(--tx);font-weight:700}
+.flowmini .a{color:var(--tx-mute);font-size:11px}
+/* -- strip bawah -- */
+.astrip{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:11px;flex:0 0 auto}
+.astrip .as{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px;
+  display:flex;align-items:baseline;gap:9px}
+.astrip .as b{font:700 12px/1.2 var(--sans);letter-spacing:-.01em;flex:0 0 auto}
+.astrip .as span{font:500 10px/1.3 var(--mono);color:var(--tx-dim)}
+.as.accent b{color:var(--accent)} .as.ok b{color:var(--ok)}
+.as.violet b{color:var(--violet)} .as.amber b{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -239,32 +318,84 @@ ul.clean li.bad::before{background:var(--bad)}
     <div class="speaker"><span class="who a1">Anggota 1</span><span class="tm">1 menit 15 detik</span></div>
     <div class="eyebrow">Arsitektur</div>
     <h2>Satu arah: data mengalir turun, tidak pernah ditulis ulang di hulu</h2>
-    <div class="chartbox" style="margin-top:18px;flex:0 0 auto">
-      <pre style="font:500 12px/1.62 var(--mono);color:var(--tx-dim);white-space:pre;overflow:hidden">SUMBER RESMI            Bank Indonesia (SHPR→IHPR, 5 file)   BPS (4 PDF + 10 tabel)   BP Tapera (14 file)
-        │                                             │                            │
-        └────────────────────────── unduh + checksum sha256 ────────────────────────┘
-                                     ▼
-BRONZE    33 file · 167 MB · tidak pernah diubah        data/raw/  +  data/metadata/checksums.csv
-                                     ▼  8 langkah transformasi (PySpark + Delta Lake)
-SILVER    18 tabel Delta · 348.117 baris · 42 MB         12 fact + 6 dim
-                                     ▼  build + backup otomatis
-GOLD      10 tabel Parquet · 49.394 baris · 4,9 MB        dim_geo 3.235 · price_index 2.680 · supply 34.470
-        ┌────────────────────────────┴────────────────────────────┐
-        ▼                            ▼                             ▼
-KONSUMSI                    AUDIT                         ORKESTRASI
-Gold API (13 rute)    gold_pipeline_runs.csv            Lokal: run_gold_pipeline.py
-Prediction API (4)    gold_validation.json             Cloud: ADF trigger 02:00 WIB
-Dashboard web (5)     gold_fingerprint.json                     ▼
-ML Ridge h=1,2,4      silver_digest.json                Synapse Spark pool</pre>
+    <div class="arch">
+      <!-- ============ ALIRAN DATA ============ -->
+      <div class="flow">
+        <div class="fhead"><span class="fl">Aliran data - lokal &amp; cloud memakai script yang sama</span><span class="fd"></span></div>
+        <div class="srcs">
+          <div class="archsrc"><b>Bank Indonesia</b><span>SHPR &rarr; IHPR · 5 file</span></div>
+          <div class="archsrc"><b>BPS</b><span>4 PDF + 10 tabel · 14 file</span></div>
+          <div class="archsrc"><b>BP Tapera</b><span>Pasokan &amp; backlog · 14 file</span></div>
+        </div>
+        <div class="arr"><span class="lbl">unduh + gate checksum sha256</span></div>
+        <div class="stage bronze">
+          <div class="sc">
+            <div class="sn"><b>BRONZE</b><em>raw/ - immutable</em></div>
+            <div class="sd">33 file · 167 MB · tidak pernah diubah · + data/metadata/checksums.csv</div>
+          </div>
+          <div class="sm"><b>167 MB</b><span>ukuran</span></div>
+        </div>
+        <div class="arr"><span class="lbl">8 langkah transformasi · PySpark + Delta Lake</span></div>
+        <div class="stage silver">
+          <div class="sc">
+            <div class="sn"><b>SILVER</b><em>silver/ - Delta</em></div>
+            <div class="sd">18 tabel · 12 fact + 6 dim · fact_supply_event 274.825 baris · +1 tabel streaming</div>
+          </div>
+          <div class="sm"><b>348.117</b><span>baris</span></div>
+        </div>
+        <div class="arr v"><span class="lbl">build + backup otomatis + validator 132 uji</span></div>
+        <div class="stage gold">
+          <div class="sc">
+            <div class="sn"><b>GOLD</b><em>gold/ - Parquet</em></div>
+            <div class="sd">10 tabel · dim_geo 3.235 · price_index 2.680 · supply 34.470</div>
+          </div>
+          <div class="sm"><b>49.394</b><span>baris</span></div>
+        </div>
+        <div class="arr o"><span class="lbl">dibaca 4 konsumen</span></div>
+        <div class="cons">
+          <div class="ct"><b>KONSUMSI</b><em>satu origin · func-ihmi.azurewebsites.net</em></div>
+          <div class="consgrid">
+            <div class="c"><b>Gold API</b><span>13 rute · parity lokal</span></div>
+            <div class="c"><b>Prediction API</b><span>4 rute · forecast</span></div>
+            <div class="c"><b>Dashboard web</b><span>5 tab · React + Vite</span></div>
+            <div class="c"><b>Power BI</b><span>semantic model</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- ============ RUNTIME AZURE ============ -->
+      <div class="rail">
+        <div class="rcard az">
+          <div class="rh"><b>Batch - ADF + Synapse Spark</b><span class="pill ok">terbukti</span></div>
+          <div class="rrow"><span class="rk">Trigger</span><span class="rv"><i>TR_Daily_Refresh</i> 02:00 · <i>TR_Blob_Arrival</i></span></div>
+          <div class="rrow"><span class="rk">Pipeline</span><span class="rv"><i>PL_EndToEnd</i> 6 activity notebook</span></div>
+          <div class="rrow"><span class="rk">Runtime</span><span class="rv">Synapse <i>sparkpc</i> · Spark 3.4 + Delta</span></div>
+          <div class="rrow"><span class="rk">Storage</span><span class="rv">ADLS Gen2 <i>stgprojectcloud</i> · 7 kont.</span></div>
+          <div class="rrow"><span class="rk">Cara kerja</span><span class="rv">port script lokal — folder data berubah</span></div>
+        </div>
+        <div class="rcard st">
+          <div class="rh"><b>Streaming - Event Hubs + ASA</b><span class="pill info">near real-time</span></div>
+          <div class="rrow"><span class="rk">Alur</span><span class="rv">producer &rarr; Event Hubs &rarr; ASA</span></div>
+          <div class="rrow"><span class="rk">Jendela</span><span class="rv">tumbling 1 menit · event-time</span></div>
+          <div class="rrow"><span class="rk">Hasil</span><span class="rv">Delta upsert <i>fact_price_index_delta</i></span></div>
+          <div class="rrow"><span class="rk">Pemicu</span><span class="rv"><i>TR_Silver_5Min</i> tiap 5 menit</span></div>
+        </div>
+        <div class="rcard ml">
+          <div class="rh"><b>Model &amp; kendali</b><span class="pill violet">human-gated</span></div>
+          <div class="rrow"><span class="rk">Model</span><span class="rv">Ridge h=1/2/4 · beat-naive 4/5</span></div>
+          <div class="rrow"><span class="rk">Registry</span><span class="rv">Azure ML Model Registry + MLflow</span></div>
+          <div class="rrow"><span class="rk">CI</span><span class="rv">GitHub Actions: pytest + validator</span></div>
+          <div class="rrow"><span class="rk">Audit</span><span class="rv">fingerprint + log tiap run</span></div>
+        </div>
+      </div>
     </div>
-    <div class="metrics m4" style="margin-top:14px;flex:0 0 auto">
-      <div class="card g-accent"><div class="num" style="font-size:25px">Immutable</div><div class="lbl">Koreksi selalu tulis versi baru di lapis bawah — bukan ubah data yang sudah jadi</div></div>
-      <div class="card g-accent"><div class="num" style="font-size:25px">Read-only</div><div class="lbl">Tidak ada skrip Gold yang menulis ke Silver atau raw</div></div>
-      <div class="card g-violet"><div class="num" style="font-size:25px">Port</div><div class="lbl">Cloud bukan tulis ulang — script sama, folder data yang berubah</div></div>
-      <div class="card g-ok"><div class="num" style="font-size:25px">Audit</div><div class="lbl">Bukti tiap proses tersimpan dan bisa dibaca ulang kapan saja</div></div>
+    <div class="astrip">
+      <div class="as amber"><b>Immutable</b><span>Koreksi = tulis versi baru di lapis bawah</span></div>
+      <div class="as accent"><b>Read-only</b><span>Tidak ada skrip Gold yang menulis ke Silver</span></div>
+      <div class="as violet"><b>Port</b><span>Cloud = script sama, folder berbeda</span></div>
+      <div class="as ok"><b>Audit</b><span>Bukti tiap proses tersimpan</span></div>
     </div>
   </div>
-  <div class="footer"><span>Source: Laporan Akhir.md BAB III §3.1.1 · docs/bab3_1_arsitektur_modul.md</span><span>04 / 16</span></div>
+  <div class="footer"><span>Source: Laporan Akhir.md BAB III §3.1.1 · docs/_archive/bab3_1_arsitektur_modul.md · docs/cloud_architecture.md</span><span>04 / 16</span></div>
 </section>
 
 <!-- S5 ALUR 12 TAHAP -->

@@ -85,8 +85,9 @@ tanpa konflik merge — dan itu yang bikin_presentasi ini bisa 15 menit, bukan 4
 **»** "Tiga lapis Medallion. **Bronze** 33 file mentah, 167 MB, dengan checksum sha256 — tidak pernah diubah.
 **Silver** 18 tabel Delta, 348.117 baris, hasil 8 langkah transformasi. **Gold** 10 tabel Parquet, 49.394 baris."
 
-**»** "Di bawahnya ada lapis **Audit** yang menyimpan bukti tiap proses, dan di atasnya lapis **Konsumsi** —
-API Gold, API Prediksi, dashboard."
+**»** "Di sisi kanan ada **runtime Azure**: jalur batch lewat ADF dan Synapse Spark, jalur
+streaming lewat Event Hubs dan Stream Analytics, plus model dan kendali. Yang penting,
+cloud bukan tulis ulang — script Python yang sama, folder data yang berubah."
 
 **»** "Empat sifat yang bikin ini bisa diaudit: **immutable** di lapis data, **read-only** Silver bagi Gold,
 **port** — cloud bukan tulis ulang — dan ada **audit** di setiap proses."

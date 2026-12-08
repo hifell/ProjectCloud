@@ -5,7 +5,10 @@
       "label": "Pipeline: Silver (lokal)",
       "type": "shell",
       "command": "python3 scripts/run_silver_pipeline.py",
-      "group": { "kind": "build", "isDefault": true },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "problemMatcher": [],
       "detail": "Bangun 18 tabel Delta Silver dari data/processed lalu tulis audit ke data/audit/."
     },
@@ -71,7 +74,9 @@
       "label": "Frontend: dashboard dev (:5173)",
       "type": "shell",
       "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/deployment" },
+      "options": {
+        "cwd": "${workspaceFolder}/deployment"
+      },
       "isBackground": true,
       "problemMatcher": [],
       "detail": "Dashboard React/Vite (Anggota 2)."
@@ -80,9 +85,26 @@
       "label": "Test: pytest",
       "type": "shell",
       "command": "python3 -m pytest tests/ -q",
-      "group": { "kind": "test", "isDefault": true },
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
       "problemMatcher": [],
       "detail": "Test suite lokal (72 test)."
+    },
+    {
+      "label": "RPS: verifikasi 9 poin penilaian",
+      "type": "shell",
+      "command": "python3 scripts/verify_rps_points.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      }
     }
   ]
 }

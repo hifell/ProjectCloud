@@ -26,8 +26,11 @@ Deck ditulis untuk **dibaca dari jauh**, bukan untuk dibaca. Aturan yang dipakai
 - **Tiga hal yang jujur ditampilkan terbuka** (slide 10, 14, 16) — lebih baik disebut sendiri
   daripada ketahuan pas ditanya.
 
-Slide 4 (arsitektur) satu-satunya yang pakai diagram ASCII — itu bagian yang paling perlu
-dilihat utuh, jadi dikode sebagai gambar, bukan tabel.
+Slide 4 (arsitektur) memakai diagram box-and-arrow HTML/CSS — kolom kiri aliran data
+Medallion (sumber → Bronze → Silver → Gold → konsumen), kolom kanan runtime Azure
+(batch ADF+Synapse, streaming Event Hubs+ASA, model & kendali). Diagram dikode sebagai
+HTML/CSS di `deck.html`, bukan gambar eksternal, supaya warnanya konsisten dengan slide
+lain dan bisa diregenerasi.
 
 
 | # | Slide | Pembicara | Menit |

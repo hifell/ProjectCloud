@@ -87,9 +87,16 @@ python -m pytest tests/ -q
 # Selftest Gold API
 python scripts/gold_api.py --selftest
 
+# Verifikasi 9 poin penilaian RPS terhadap state Azure live (read-only)
+python scripts/verify_rps_points.py
+
 # Build produksi Web Dashboard
 cd deployment; npm run build
 ```
+
+Panduan tampil per poin penilaian (buka apa di portal Azure, angka yang harus
+muncul, dan klaim yang tidak boleh ditulis):
+[docs/penyajian_tim/PANDUAN_TAMPIL_PER_POIN.md](docs/penyajian_tim/PANDUAN_TAMPIL_PER_POIN.md)
 
 ---
 
@@ -100,7 +107,7 @@ Folder `.vscode/` berisi konfigurasi tim yang bisa langsung dipakai:
 | File | Isi |
 |---|---|
 | `.vscode/extensions.json` | Ekstensi yang direkomendasikan: Azure Account, Azure Storage, Azure Functions, Azure Resource Groups, Python + Pylance, Docker, GitHub Actions, Remote Containers |
-| `.vscode/tasks.json` | Task siap pakai untuk pipeline Silver/Gold, validator, stream Delta, retraining, drift, 3 layanan lokal, pytest |
+| `.vscode/tasks.json` | Task siap pakai untuk pipeline Silver/Gold, validator, stream Delta, retraining, drift, 3 layanan lokal, pytest, verifikasi 9 poin RPS |
 | `.vscode/settings.json` | Interpreter Python, pytest ter-discovery, Black format-on-save, exclude folder data besar |
 | `.vscode/launch.json` | Debug konfigurasi untuk Gold API, Prediction API, pytest |
 
