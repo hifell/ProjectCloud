@@ -129,7 +129,7 @@ def deploy(zip_path: Path, app_name: str) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--app", default="func-ihmi")
-    ap.add_argument("--dist", default="frontend-public/dist")
+    ap.add_argument("--dist", default="deployment/dist")
     ap.add_argument("--build", action="store_true", help="deploy juga (tidak hanya paket)")
     args = ap.parse_args()
 
