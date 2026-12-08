@@ -1,4 +1,4 @@
-"""Buat synapse/notebooks/nb_silver_stream.ipynb.
+"""Buat azure/synapse/notebooks/nb_silver_stream.ipynb.
 
 Notebook ini menjalankan Structured Streaming (near-real-time) langsung di
 atas ADLS: folder `bronze/landing` dibaca sebagai stream, setiap
@@ -13,7 +13,7 @@ bukti (snapshot jumlah file), bukan untuk diproses.
 import json
 from pathlib import Path
 
-NB_PATH = Path("synapse/notebooks/nb_silver_stream.ipynb")
+NB_PATH = Path("azure/synapse/notebooks/nb_silver_stream.ipynb")
 
 CELLS = [
     {

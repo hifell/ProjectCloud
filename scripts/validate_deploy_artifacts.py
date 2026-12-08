@@ -7,14 +7,14 @@ cocok dengan sel parameter notebook, trigger yang menunjuk pipeline yang
 tidak ada, atau notebook yang di-commit berbeda dari hasil generator.
 
 Pemeriksaan yang dilakukan:
-  1. Semua JSON di `adf/` bisa di-parse.
+  1. Semua JSON di `azure/adf/` bisa di-parse.
   2. Setiap pipeline punya activity dan linkedServiceName yang terisi.
   3. Setiap activity `SynapseNotebook` yang mengirim `parameters` punya
      kunci parameter yang sama dengan sel bertag `parameters` di notebook
      yang ditunjuk.
   4. Setiap trigger menunjuk pipeline yang ada di repo.
   5. Notebook hasil generator (`scripts/build_nb_*.py`) identik dengan
-     file yang di-commit di `synapse/notebooks/`.
+     file yang di-commit di `azure/synapse/notebooks/`.
 
 Exit code != 0 kalau ada pemeriksaan yang gagal.
 """
@@ -27,8 +27,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ADF_DIR = ROOT / "adf"
-NOTEBOOK_DIR = ROOT / "synapse" / "notebooks"
+ADF_DIR = ROOT / "azure" / "adf"
+NOTEBOOK_DIR = ROOT / "azure" / "synapse" / "notebooks"
 NOTEBOOK_BUILDERS = {
     "nb_silver_stream": ROOT / "scripts" / "build_nb_silver_stream.py",
     "nb_ml_spark_mlflow": ROOT / "scripts" / "build_nb_silver_stream.py",

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "jobName": {
+      "type": "string",
+      "defaultValue": "asa-ihmi-stream"
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "francecentral"
+    },
+    "eventHubNamespace": {
+      "type": "string",
+      "defaultValue": "ehns-ihmi-projectcloud"
+    },
+    "eventHubName": {
+      "type": "string",
+      "defaultValue": "eh-housing-events"
+    },
+    "eventHubKey": {
+      "type": "securestring"
+    },
+    "storageAccountName": {
+      "type": "string",
+      "defaultValue": "stgprojectcloud"
+    },
+    "storageAccountKey": {
+      "type": "securestring"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.StreamAnalytics/streamingjobs",
+      "apiVersion": "2020-03-01",
+      "name": "[parameters('jobName')]",
+      "location": "[parameters('location')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "properties": {
+        "sku": {
+          "name": "Standard"
+        },
+        "outputErrorPolicy": "Stop",
+        "eventsOutOfOrderPolicy": "Adjust",
+        "eventsOutOfOrderMaxDelayInSeconds": 60,
+        "eventsLateArrivalMaxDelayInSeconds": 60,
+        "dataLocale": "en-US",
+        "compatibilityLevel": "1.2",
+        "inputs": [
+          {
+            "name": "eh-housing-events",
+            "properties": {
+              "type": "Stream",
+              "datasource": {
+                "type": "Microsoft.ServiceBus/EventHub",
+                "properties": {
+                  "serviceBusNamespace": "[parameters('eventHubNamespace')]",
+                  "sharedAccessPolicyName": "RootManageSharedAccessKey",
+                  "sharedAccessPolicyKey": "[parameters('eventHubKey')]",
+                  "eventHubName": "[parameters('eventHubName')]",
+                  "consumerGroupName": "$Default"
+                }
+              },
+              "serialization": {
+                "type": "Json",
+                "properties": {
+                  "encoding": "UTF8"
+                }
+              }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "name": "adls-bronze-stream",
+            "properties": {
+              "datasource": {
+                "type": "Microsoft.Storage/Blob",
+                "properties": {
+                  "storageAccounts": [
+                    {
+                      "accountName": "[parameters('storageAccountName')]",
+                      "accountKey": "[parameters('storageAccountKey')]"
+                    }
+                  ],
+                  "container": "bronze",
+                  "pathPattern": "stream_agg/{date}/{time}",
+                  "dateFormat": "yyyy/MM/dd",
+                  "timeFormat": "HH"
+                }
+              },
+              "serialization": {
+                "type": "Json",
+                "properties": {
+                  "encoding": "UTF8",
+                  "format": "LineSeparated"
+                }
+              }
+            }
+          }
+        ],
+        "transformation": {
+          "name": "ihmi-event-time-agg",
+          "properties": {
+            "streamingUnits": 1,
+            "query": "SELECT\n    System.Timestamp() AS window_end_event_time,\n    province_code,\n    province_name,\n    building_type,\n    COUNT(*) AS event_count,\n    AVG(CAST(price_index_est AS float)) AS avg_price_index,\n    SUM(CAST(units_sold AS bigint)) AS total_units_sold,\n    MIN(CAST(event_time AS nvarchar(max))) AS earliest_event_time,\n    MAX(CAST(event_time AS nvarchar(max))) AS latest_event_time\nINTO\n    [adls-bronze-stream]\nFROM\n    [eh-housing-events] TIMESTAMP BY event_time\nGROUP BY\n    province_code,\n    province_name,\n    building_type,\n    TumblingWindow(minute, 1);"
+          }
+        }
+      }
+    }
+  ],
+  "outputs": {
+    "principalId": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.StreamAnalytics/streamingjobs', parameters('jobName')), '2020-03-01', 'Full').identity.principalId]"
+    }
+  }
+}

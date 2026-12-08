@@ -51,38 +51,20 @@ jobs:
         # manusia (2026-12-07), validator berjalan 132 aturan: 132 PASS, 0 WARNING.
         run: python scripts/run_gold_pipeline.py --stages validate
 
-  frontend-build:
-    name: Frontend TypeCheck & Build (Vite)
+  deployment-build:
+    name: Deployment Frontend TypeCheck & Build (Vite)
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend
+        working-directory: deployment
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: frontend/package-lock.json
-      - name: Install frontend dependencies
-        run: npm ci
-      - name: TypeScript check & production build
-        run: npm run build
-
-  frontend-public-build:
-    name: Frontend Public TypeCheck & Build (Vite)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend-public
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: "npm"
-          cache-dependency-path: frontend-public/package-lock.json
-      - name: Install frontend-public dependencies
+          cache-dependency-path: deployment/package-lock.json
+      - name: Install deployment dependencies
         run: npm ci
       - name: TypeScript check & production build
         run: npm run build

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "lawName": {
+      "type": "string",
+      "defaultValue": "law-projectcloud"
+    },
+    "alertEmail": {
+      "type": "string",
+      "defaultValue": "killian.schallmeiner@etu.univ-amu.fr"
+    },
+    "budgetAmount": {
+      "type": "int",
+      "defaultValue": 50
+    },
+    "budgetStartDate": {
+      "type": "string",
+      "defaultValue": "2026-12-01"
+    },
+    "budgetEndDate": {
+      "type": "string",
+      "defaultValue": "2027-12-01"
+    }
+  },
+  "variables": {
+    "lawId": "[resourceId('Microsoft.OperationalInsights/workspaces', parameters('lawName'))]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.DataFactory/factories/providers/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "name": "adf-projectcloud/microsoft.insights/diag-adf-to-law",
+      "properties": {
+        "workspaceId": "[variables('lawId')]",
+        "logs": [
+          { "category": "ActivityRuns", "enabled": true },
+          { "category": "PipelineRuns", "enabled": true },
+          { "category": "TriggerRuns", "enabled": true }
+        ],
+        "metrics": [
+          { "category": "AllMetrics", "enabled": true }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces/providers/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "name": "ws-projectcloud/microsoft.insights/diag-synapse-to-law",
+      "properties": {
+        "workspaceId": "[variables('lawId')]",
+        "logs": [
+          { "category": "SynapseRbacOperations", "enabled": true },
+          { "category": "GatewayApiRequests", "enabled": true },
+          { "category": "BuiltinSqlReqsEnded", "enabled": true }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.StreamAnalytics/streamingjobs/providers/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "name": "asa-ihmi-stream/microsoft.insights/diag-asa-to-law",
+      "properties": {
+        "workspaceId": "[variables('lawId')]",
+        "logs": [
+          { "category": "Execution", "enabled": true },
+          { "category": "Authoring", "enabled": true }
+        ],
+        "metrics": [
+          { "category": "AllMetrics", "enabled": true }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.KeyVault/vaults/providers/diagnosticSettings",
+      "apiVersion": "2021-05-01-preview",
+      "name": "kv-projectcloud/microsoft.insights/diag-kv-to-law",
+      "properties": {
+        "workspaceId": "[variables('lawId')]",
+        "logs": [
+          { "category": "AuditEvent", "enabled": true }
+        ],
+        "metrics": [
+          { "category": "AllMetrics", "enabled": true }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Consumption/budgets",
+      "apiVersion": "2023-05-01",
+      "name": "budget-rg-projectcloud",
+      "properties": {
+        "category": "Cost",
+        "amount": "[parameters('budgetAmount')]",
+        "timeGrain": "Monthly",
+        "timePeriod": {
+          "startDate": "[parameters('budgetStartDate')]",
+          "endDate": "[parameters('budgetEndDate')]"
+        },
+        "notifications": {
+          "Actual_50": {
+            "enabled": true,
+            "operator": "GreaterThan",
+            "threshold": 50,
+            "contactEmails": [ "[parameters('alertEmail')]" ],
+            "thresholdType": "Actual"
+          },
+          "Actual_80": {
+            "enabled": true,
+            "operator": "GreaterThan",
+            "threshold": 80,
+            "contactEmails": [ "[parameters('alertEmail')]" ],
+            "thresholdType": "Actual"
+          },
+          "Forecasted_100": {
+            "enabled": true,
+            "operator": "GreaterThan",
+            "threshold": 100,
+            "contactEmails": [ "[parameters('alertEmail')]" ],
+            "thresholdType": "Forecasted"
+          }
+        }
+      }
+    }
+  ]
+}

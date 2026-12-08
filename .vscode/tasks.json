@@ -71,7 +71,7 @@
       "label": "Frontend: dashboard dev (:5173)",
       "type": "shell",
       "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "options": { "cwd": "${workspaceFolder}/deployment" },
       "isBackground": true,
       "problemMatcher": [],
       "detail": "Dashboard React/Vite (Anggota 2)."

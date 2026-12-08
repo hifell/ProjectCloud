@@ -1,4 +1,4 @@
-"""Deploy notebook Synapse dari folder `synapse/notebooks/` ke workspace.
+"""Deploy notebook Synapse dari folder `azure/synapse/notebooks/` ke workspace.
 
 Notebook yang dipakai pipeline ADF harus ada di repo, kalau tidak verifikasi
 dosen tidak bisa mereplikasinya. Script ini meng-import setiap file `.ipynb`
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTEBOOK_DIR = ROOT / "synapse" / "notebooks"
+NOTEBOOK_DIR = ROOT / "azure" / "synapse" / "notebooks"
 DEFAULT_WORKSPACE = "ws-projectcloud"
 DEFAULT_POOL = "sparkpc"
 

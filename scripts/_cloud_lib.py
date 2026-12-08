@@ -1,6 +1,6 @@
 """Helper runtime cloud (Synapse Spark).
 
-Dipakai oleh notebook di synapse/notebooks/. Tidak berisi logika bisnis -
+Dipakai oleh notebook di azure/synapse/notebooks/. Tidak berisi logika bisnis -
 hanya pengaturan lingkungan: mount container ADLS, environment variable, dan
 pen locating folder repo.
 

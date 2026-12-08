@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["ext_dim_period","ext_dim_geo","ext_dim_wilayah_successor","ext_gold_price_index","ext_gold_price_growth","ext_gold_housing_backlog","ext_gold_supply_project_latest","ext_gold_housing_condition","ext_gold_socioeconomic"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table ext_dim_period
+ref table ext_dim_geo
+ref table ext_dim_wilayah_successor
+ref table ext_gold_price_index
+ref table ext_gold_price_growth
+ref table ext_gold_housing_backlog
+ref table ext_gold_supply_project_latest
+ref table ext_gold_housing_condition
+ref table ext_gold_socioeconomic
+
+ref cultureInfo en-US
+

@@ -402,7 +402,7 @@ def grant_adf_roles() -> None:
 
 
 def deploy_adf_artifacts() -> None:
-    """Deploy isi folder `adf/` ke factory ADF lewat ARM.
+    """Deploy isi folder `azure/adf/` ke factory ADF lewat ARM.
 
     Urutan penting: linked service dulu (pipeline mereferensikannya),
     lalu dataset, baru pipeline, terakhir trigger.
@@ -411,7 +411,7 @@ def deploy_adf_artifacts() -> None:
     membuat definisi, `runtimeState` tetap "Stopped" sampai operasi
     `start` dijalankan. Tanpa itu pipeline tidak pernah terpicu.
     """
-    root = Path(__file__).resolve().parent.parent / "adf"
+    root = Path(__file__).resolve().parent.parent / "azure" / "adf"
     plan = [
         ("linkedServices", sorted((root / "linkedService").glob("*.json"))),
         ("datasets", sorted((root / "dataset").glob("*.json"))),

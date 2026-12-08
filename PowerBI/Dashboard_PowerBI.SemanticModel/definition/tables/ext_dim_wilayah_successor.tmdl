@@ -1,0 +1,142 @@
+table ext_dim_wilayah_successor
+	lineageTag: f99488b3-2195-4d80-868a-6830148f7cb0
+
+	column successor_key
+		dataType: string
+		lineageTag: 3d17fd7b-de36-4458-9afb-2dff58e79238
+		summarizeBy: none
+		sourceColumn: successor_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column nama_baru
+		dataType: string
+		lineageTag: cc705460-2211-487c-b909-6df71fa35c39
+		summarizeBy: none
+		sourceColumn: nama_baru
+
+		annotation SummarizationSetBy = Automatic
+
+	column nama_lama
+		dataType: string
+		lineageTag: 3a34a1e9-0b5a-4357-a711-582f8df7c778
+		summarizeBy: none
+		sourceColumn: nama_lama
+
+		annotation SummarizationSetBy = Automatic
+
+	column kode_lama
+		dataType: string
+		lineageTag: 800ca27b-36d5-4f66-a7ad-5e73f3dd9c00
+		summarizeBy: none
+		sourceColumn: kode_lama
+
+		annotation SummarizationSetBy = Automatic
+
+	column nama_lama_canonical
+		dataType: string
+		lineageTag: 7bebbf7a-afa2-4191-9f85-2215b6312a0e
+		summarizeBy: none
+		sourceColumn: nama_lama_canonical
+
+		annotation SummarizationSetBy = Automatic
+
+	column provinsi_kode_lama
+		dataType: string
+		lineageTag: 2649123a-996a-4eec-bcf3-dec58d4086cd
+		summarizeBy: none
+		sourceColumn: provinsi_kode_lama
+
+		annotation SummarizationSetBy = Automatic
+
+	column bukti_sumber
+		dataType: string
+		lineageTag: 1eb25399-6ac8-4f08-97bc-bed4dab3ab7e
+		summarizeBy: none
+		sourceColumn: bukti_sumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column cakupan_tidak_terdefinisi
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5f0c8cf0-8340-419f-975a-c7feefa09de7
+		summarizeBy: none
+		sourceColumn: cakupan_tidak_terdefinisi
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_terpetakan
+		dataType: string
+		lineageTag: 9f9c56cd-54d4-42df-b108-263372e594c3
+		summarizeBy: none
+		sourceColumn: status_terpetakan
+
+		annotation SummarizationSetBy = Automatic
+
+	column master_vintage
+		dataType: string
+		lineageTag: d597e9f9-a08f-4a6f-9af8-d44278465910
+		summarizeBy: none
+		sourceColumn: master_vintage
+
+		annotation SummarizationSetBy = Automatic
+
+	column jenis_perubahan
+		dataType: string
+		lineageTag: 55b34bab-4c20-44ac-96d3-56de40b7e612
+		summarizeBy: none
+		sourceColumn: jenis_perubahan
+
+		annotation SummarizationSetBy = Automatic
+
+	column confidence
+		dataType: string
+		lineageTag: ec4476c7-e87b-40dd-bdc3-4b7d184c5f81
+		summarizeBy: none
+		sourceColumn: confidence
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6dd4cf37-7a1c-4360-be63-53b5007a1232
+		summarizeBy: none
+		sourceColumn: join_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column dampak_join
+		dataType: string
+		lineageTag: 99c82e3a-322d-4d65-bc4d-202ff8a3038b
+		summarizeBy: none
+		sourceColumn: dampak_join
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: 1475d608-6e30-4d73-88f1-57d15ff62b53
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_status
+		dataType: string
+		lineageTag: a263b288-9880-43fd-9de0-5532069c6ec7
+		summarizeBy: none
+		sourceColumn: decision_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ext_dim_wilayah_successor = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ws-projectcloud-ondemand.sql.azuresynapse.net", "ihmi_gold_db"),
+				    dbo_ext_dim_wilayah_successor = Source{[Schema="dbo",Item="ext_dim_wilayah_successor"]}[Data]
+				in
+				    dbo_ext_dim_wilayah_successor
+

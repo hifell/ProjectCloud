@@ -1,0 +1,378 @@
+table ext_gold_housing_backlog
+	lineageTag: 863d1650-45d4-4cb8-af3e-a7f7693f1efe
+
+	column backlog_key
+		dataType: string
+		lineageTag: d55b2856-3d17-4fb9-867d-2f5d83e9313e
+		summarizeBy: none
+		sourceColumn: backlog_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row_key
+		dataType: string
+		lineageTag: dfd51fd9-17bd-40c6-b916-933d3de78484
+		summarizeBy: none
+		sourceColumn: source_row_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_level
+		dataType: string
+		lineageTag: df39fb4c-c6ea-400b-a635-20a3cdac0192
+		summarizeBy: none
+		sourceColumn: geography_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_code
+		dataType: string
+		lineageTag: cfc62c45-79ca-4f41-9f16-75324237e011
+		summarizeBy: none
+		sourceColumn: geography_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name
+		dataType: string
+		lineageTag: 624a03ba-bc22-47fe-a2bb-3a526310823b
+		summarizeBy: none
+		sourceColumn: geography_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name_source
+		dataType: string
+		lineageTag: 772bae7f-a60d-4e83-a9a6-4d10072b80a4
+		summarizeBy: none
+		sourceColumn: geography_name_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name_occurrence
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d6f96a0-c3bb-44ce-9e3c-ceb88301f122
+		summarizeBy: sum
+		sourceColumn: geography_name_occurrence
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name_canonical
+		dataType: string
+		lineageTag: 517f4258-4b2d-4762-9707-904d7b5bf2b5
+		summarizeBy: none
+		sourceColumn: geography_name_canonical
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_match_status
+		dataType: string
+		lineageTag: 3ab0260d-4585-4fd2-86f5-4c3a608f7325
+		summarizeBy: none
+		sourceColumn: geography_match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_status
+		dataType: string
+		lineageTag: 24850585-3309-458a-88a5-6c39893106c5
+		summarizeBy: none
+		sourceColumn: geography_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column candidate_codes
+		dataType: string
+		lineageTag: c2af2033-d52a-4fb7-9d95-990bcd2189f8
+		summarizeBy: none
+		sourceColumn: candidate_codes
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_match_method
+		dataType: string
+		lineageTag: 399db3e5-8270-4fb6-97da-aaeca634e070
+		summarizeBy: none
+		sourceColumn: name_match_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_official_code
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9d1e26d0-ada1-4e0f-948d-f3d7cb095582
+		summarizeBy: none
+		sourceColumn: is_official_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ee0d67af-be18-4ba9-9285-83dd0b376b14
+		summarizeBy: none
+		sourceColumn: join_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column backlog_type
+		dataType: string
+		lineageTag: 0b2e7856-efb9-470e-b3a8-2fcd1e73998c
+		summarizeBy: none
+		sourceColumn: backlog_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column backlog_type_label
+		dataType: string
+		lineageTag: 8f0a4186-cdf6-46b9-bf3f-a44f6c333091
+		summarizeBy: none
+		sourceColumn: backlog_type_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 96316380-d843-4ec9-a720-e4e497ef456e
+		summarizeBy: sum
+		sourceColumn: observation_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_period_type
+		dataType: string
+		lineageTag: 59d5fa78-a7da-465e-848b-eb72fb451e96
+		summarizeBy: none
+		sourceColumn: observation_period_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: string
+		lineageTag: 615bdb8a-4e27-4e85-a438-afb91c7e7c26
+		summarizeBy: none
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column backlog_pct
+		dataType: double
+		lineageTag: 29b1c3b9-9fc5-4b80-9997-3439617ef7c3
+		summarizeBy: sum
+		sourceColumn: backlog_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column backlog_households_thousand
+		dataType: double
+		lineageTag: c6f3b01b-a876-449c-8b90-61c0a4b119ce
+		summarizeBy: sum
+		sourceColumn: backlog_households_thousand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column value_pct_status
+		dataType: string
+		lineageTag: bc975e7e-252d-47c6-8df2-2c35bbc99c29
+		summarizeBy: none
+		sourceColumn: value_pct_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column households_thousand_status
+		dataType: string
+		lineageTag: 328adb11-e56b-4182-b4d6-0c9c166683ef
+		summarizeBy: none
+		sourceColumn: households_thousand_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_source_value_missing
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 404630ea-b196-48d6-8b48-ce4c594b9b13
+		summarizeBy: none
+		sourceColumn: is_source_value_missing
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_pct
+		dataType: string
+		lineageTag: 4663d45f-f821-4ce4-a28c-b2f6804bd90c
+		summarizeBy: none
+		sourceColumn: unit_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_households
+		dataType: string
+		lineageTag: 308aad4d-d261-4a8b-84a5-3df47329246f
+		summarizeBy: none
+		sourceColumn: unit_households
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_definition
+		dataType: string
+		lineageTag: 3f6bfd45-9786-44f4-aa33-603e3d9327cf
+		summarizeBy: none
+		sourceColumn: indicator_definition
+
+		annotation SummarizationSetBy = Automatic
+
+	column coverage_denominator
+		dataType: int64
+		formatString: 0
+		lineageTag: 5086ba32-eee6-471d-99bc-598d452a2237
+		summarizeBy: sum
+		sourceColumn: coverage_denominator
+
+		annotation SummarizationSetBy = Automatic
+
+	column coverage_note
+		dataType: string
+		lineageTag: e1d33d45-4921-40cb-bae3-1400dcde328c
+		summarizeBy: none
+		sourceColumn: coverage_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_national_aggregate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a460d4de-ade5-4ce2-a441-04555cdb6df9
+		summarizeBy: none
+		sourceColumn: is_national_aggregate
+
+		annotation SummarizationSetBy = Automatic
+
+	column qc_flag
+		dataType: string
+		lineageTag: 79c682af-1a1d-4419-8c14-746763a373e1
+		summarizeBy: none
+		sourceColumn: qc_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column extraction_status
+		dataType: string
+		lineageTag: fad1810a-6302-400e-b505-c58f7b5d0c7c
+		summarizeBy: none
+		sourceColumn: extraction_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_page
+		dataType: int64
+		formatString: 0
+		lineageTag: 52679d0a-f3d1-4876-baef-5dd3b674cf25
+		summarizeBy: sum
+		sourceColumn: source_page
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_line
+		dataType: int64
+		formatString: 0
+		lineageTag: 23a7094d-adcd-4ebd-8a7e-f4c23edbecfc
+		summarizeBy: sum
+		sourceColumn: source_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_text
+		dataType: string
+		lineageTag: 30dbe861-b7f0-43ae-8ab2-3f1781fa08a5
+		summarizeBy: none
+		sourceColumn: source_text
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_table
+		dataType: string
+		lineageTag: bc2def79-238e-4302-a5a5-346909930940
+		summarizeBy: none
+		sourceColumn: source_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: 1e49e738-8e74-473e-9089-999852687513
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_institution
+		dataType: string
+		lineageTag: e749f1c2-8a16-48f1-99b5-31d3e5bf399c
+		summarizeBy: none
+		sourceColumn: source_institution
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_publication
+		dataType: string
+		lineageTag: 0c31c0e8-48a4-45f1-82ca-35f0ed786976
+		summarizeBy: none
+		sourceColumn: source_publication
+
+		annotation SummarizationSetBy = Automatic
+
+	column retrieved_at_utc
+		dataType: string
+		lineageTag: 30870b65-200d-4f10-8573-29b2647e9327
+		summarizeBy: none
+		sourceColumn: retrieved_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_class
+		dataType: string
+		lineageTag: ed59dcf6-7ce5-460e-b86c-a260a400858f
+		summarizeBy: none
+		sourceColumn: metric_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_basis
+		dataType: string
+		lineageTag: bbfba017-38ac-4f9f-bb10-28e509eb8f35
+		summarizeBy: none
+		sourceColumn: metric_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_stock_snapshot
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ad7abf96-133e-4248-bf20-1f80f9a24089
+		summarizeBy: none
+		sourceColumn: is_stock_snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_status
+		dataType: string
+		lineageTag: 91e4d841-525f-4dba-b671-c68070247e6f
+		summarizeBy: none
+		sourceColumn: decision_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ext_gold_housing_backlog = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ws-projectcloud-ondemand.sql.azuresynapse.net", "ihmi_gold_db"),
+				    dbo_ext_gold_housing_backlog = Source{[Schema="dbo",Item="ext_gold_housing_backlog"]}[Data]
+				in
+				    dbo_ext_gold_housing_backlog
+

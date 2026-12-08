@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "workspaceName": {
+      "type": "string",
+      "defaultValue": "aml-projectcloud"
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "francecentral"
+    },
+    "storageAccountId": {
+      "type": "string",
+      "defaultValue": "[resourceId('Microsoft.Storage/storageAccounts', 'stgfuncsihmi')]"
+    },
+    "keyVaultId": {
+      "type": "string",
+      "defaultValue": "[resourceId('Microsoft.KeyVault/vaults', 'kv-projectcloud')]"
+    },
+    "applicationInsightsId": {
+      "type": "string",
+      "defaultValue": "[resourceId('Microsoft.Insights/components', 'func-ihmi')]"
+    }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.MachineLearningServices/workspaces",
+      "apiVersion": "2024-04-01",
+      "name": "[parameters('workspaceName')]",
+      "location": "[parameters('location')]",
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "sku": {
+        "name": "Basic",
+        "tier": "Basic"
+      },
+      "properties": {
+        "friendlyName": "IHMI ProjectCloud ML Workspace",
+        "description": "Azure ML Workspace untuk experiment tracking (MLflow), feature store, dan model registry IHPR.",
+        "storageAccount": "[parameters('storageAccountId')]",
+        "keyVault": "[parameters('keyVaultId')]",
+        "applicationInsights": "[parameters('applicationInsightsId')]",
+        "hbiWorkspace": false,
+        "publicNetworkAccess": "Enabled"
+      }
+    }
+  ],
+  "outputs": {
+    "mlflowTrackingUri": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaceName')), '2024-04-01').mlFlowTrackingUri]"
+    },
+    "principalId": {
+      "type": "string",
+      "value": "[reference(resourceId('Microsoft.MachineLearningServices/workspaces', parameters('workspaceName')), '2024-04-01', 'Full').identity.principalId]"
+    }
+  }
+}

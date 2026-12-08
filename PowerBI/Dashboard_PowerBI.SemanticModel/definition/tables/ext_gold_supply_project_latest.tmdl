@@ -1,0 +1,404 @@
+table ext_gold_supply_project_latest
+	lineageTag: d2f72c1b-913b-454a-a379-27e84a9e269c
+
+	column supply_project_latest_key
+		dataType: string
+		lineageTag: 701d5284-b56f-438e-80c4-fc842b6c701c
+		summarizeBy: none
+		sourceColumn: supply_project_latest_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row_key
+		dataType: string
+		lineageTag: 74beefba-07e6-4d31-8cae-477302d67816
+		summarizeBy: none
+		sourceColumn: source_row_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_source_row_id
+		dataType: string
+		lineageTag: 31b43ad1-39c8-426c-bf2e-aeadd197eeba
+		summarizeBy: none
+		sourceColumn: state_source_row_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column perumahan
+		dataType: string
+		lineageTag: c6ee5d83-b20e-44e0-a3b4-76b57e7300ce
+		summarizeBy: none
+		sourceColumn: perumahan
+
+		annotation SummarizationSetBy = Automatic
+
+	column pengembang
+		dataType: string
+		lineageTag: 8d1bda22-4c72-4d54-8812-f1e5648a0b0f
+		summarizeBy: none
+		sourceColumn: pengembang
+
+		annotation SummarizationSetBy = Automatic
+
+	column asosiasi
+		dataType: string
+		lineageTag: edce8202-96d3-4839-9f6f-d9be02f7d2e3
+		summarizeBy: none
+		sourceColumn: asosiasi
+
+		annotation SummarizationSetBy = Automatic
+
+	column provinsi
+		dataType: string
+		lineageTag: c64d2955-4155-4161-ab77-a11025866542
+		summarizeBy: none
+		sourceColumn: provinsi
+
+		annotation SummarizationSetBy = Automatic
+
+	column province_code
+		dataType: string
+		lineageTag: 90238510-1381-40fa-838a-9e0c98d1c91f
+		summarizeBy: none
+		sourceColumn: province_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column kabupaten
+		dataType: string
+		lineageTag: e8a6755f-4698-45a7-9690-edbdd1a06f51
+		summarizeBy: none
+		sourceColumn: kabupaten
+
+		annotation SummarizationSetBy = Automatic
+
+	column regency_code
+		dataType: string
+		lineageTag: 4b44b19b-d659-4cec-8e3b-cd6f7e859591
+		summarizeBy: none
+		sourceColumn: regency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column regency_code_source
+		dataType: string
+		lineageTag: b39763ac-8f0f-44aa-93a2-e2ea1db6df1d
+		summarizeBy: none
+		sourceColumn: regency_code_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column kecamatan
+		dataType: string
+		lineageTag: 608fa0d5-c292-4ca0-9dbe-9a01da5a84cd
+		summarizeBy: none
+		sourceColumn: kecamatan
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_mapping_status
+		dataType: string
+		lineageTag: 81bc4122-c631-4e2c-bcdb-1536f053980c
+		summarizeBy: none
+		sourceColumn: geography_mapping_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_official_code
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1d81246b-cd76-44d2-b389-892adf1d89d2
+		summarizeBy: none
+		sourceColumn: is_official_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7c9b00a2-81e2-4d18-9311-d17766ed21cf
+		summarizeBy: none
+		sourceColumn: join_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipe_rumah
+		dataType: string
+		lineageTag: 569d7327-38ae-4693-ab62-dac5b5ad2ea1
+		summarizeBy: none
+		sourceColumn: tipe_rumah
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_as_of
+		dataType: string
+		lineageTag: 5c7af2ea-54a7-4542-8981-042547bbc0ee
+		summarizeBy: none
+		sourceColumn: state_as_of
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_as_of_month
+		dataType: string
+		lineageTag: b148836a-7002-4a1b-8851-56d5d214b6be
+		summarizeBy: none
+		sourceColumn: state_as_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d1739ed-53b3-4699-ba09-d88ceea5fe8e
+		summarizeBy: sum
+		sourceColumn: state_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_months
+		dataType: int64
+		formatString: 0
+		lineageTag: d311f089-7ee0-4bd8-8c44-91443d8c2e6a
+		summarizeBy: sum
+		sourceColumn: age_months
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_stale
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e37dfcbd-796f-4ee7-9372-a250e43d5888
+		summarizeBy: none
+		sourceColumn: is_stale
+
+		annotation SummarizationSetBy = Automatic
+
+	column subsidi_kavling
+		dataType: double
+		lineageTag: 6b9c4cbd-7e77-4b36-85f9-20c53df5eee8
+		summarizeBy: sum
+		sourceColumn: subsidi_kavling
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column subsidi_pembangunan
+		dataType: double
+		lineageTag: 5db5b744-6d54-4cc2-b8cf-e38913a3aef3
+		summarizeBy: sum
+		sourceColumn: subsidi_pembangunan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column subsidi_dibooking
+		dataType: double
+		lineageTag: c93df804-5390-49f5-99cf-4dea9355777b
+		summarizeBy: sum
+		sourceColumn: subsidi_dibooking
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column subsidi_ready
+		dataType: double
+		lineageTag: 26f3d679-5d65-4f32-bd06-257c7166a3d3
+		summarizeBy: sum
+		sourceColumn: subsidi_ready
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column subsidi_terjual
+		dataType: double
+		lineageTag: 3eadc56e-fc2d-4df0-a264-6e7e5e8a5b47
+		summarizeBy: sum
+		sourceColumn: subsidi_terjual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column komersil
+		dataType: double
+		lineageTag: 56d6ea1d-2b3f-4246-aeed-8e5586a1a1ac
+		summarizeBy: sum
+		sourceColumn: komersil
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column komersil_pembangunan
+		dataType: double
+		lineageTag: 424af848-4cff-4fdf-93fe-4382dde752aa
+		summarizeBy: sum
+		sourceColumn: komersil_pembangunan
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column komersil_dibooking
+		dataType: double
+		lineageTag: 01c00a8d-8ecd-4310-a391-d9d671df563e
+		summarizeBy: sum
+		sourceColumn: komersil_dibooking
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column komersil_tersedia
+		dataType: double
+		lineageTag: 925372a6-b777-4421-a26f-7c3d24195a4a
+		summarizeBy: sum
+		sourceColumn: komersil_tersedia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column komersil_terjual
+		dataType: double
+		lineageTag: d4a59f69-5acf-4938-9f5e-0e7fd72bbed6
+		summarizeBy: sum
+		sourceColumn: komersil_terjual
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_units_recorded
+		dataType: double
+		lineageTag: 095f7159-eacd-4e00-a293-85d2b83c8d4f
+		summarizeBy: sum
+		sourceColumn: total_units_recorded
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_duplicate_grain
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 74252ff8-5252-4a88-95f3-d5a85609eb1f
+		summarizeBy: none
+		sourceColumn: is_duplicate_grain
+
+		annotation SummarizationSetBy = Automatic
+
+	column duplicate_group_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a94323d-d022-4c3e-bd6d-50b62accf927
+		summarizeBy: sum
+		sourceColumn: duplicate_group_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_nature
+		dataType: string
+		lineageTag: 8ff2556c-628a-44e4-9325-267acc90c4b6
+		summarizeBy: none
+		sourceColumn: data_nature
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_class
+		dataType: string
+		lineageTag: 3dfb329e-9bc7-42a5-94d6-ed8ec1268d2e
+		summarizeBy: none
+		sourceColumn: metric_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_class_note
+		dataType: string
+		lineageTag: 108d5e47-7f44-4f52-8e8f-6e828a48a805
+		summarizeBy: none
+		sourceColumn: metric_class_note
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_basis
+		dataType: string
+		lineageTag: e0ca113c-e351-4281-9327-f199bff62640
+		summarizeBy: none
+		sourceColumn: metric_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_stock_snapshot
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dc391b2b-cdd9-47b0-9071-b2d5bb182b28
+		summarizeBy: none
+		sourceColumn: is_stock_snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column note
+		dataType: string
+		lineageTag: 19fc84e1-ad9c-4d88-b463-bd3b854b0dc0
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_table
+		dataType: string
+		lineageTag: c7276c04-ffd2-4bbe-b7e6-6d4c344210d9
+		summarizeBy: none
+		sourceColumn: source_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: c2737c8c-3ab5-49d3-8c67-d44da7385fd5
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_dataset
+		dataType: string
+		lineageTag: ec09c326-229c-410c-84b5-c897ad565bc2
+		summarizeBy: none
+		sourceColumn: source_dataset
+
+		annotation SummarizationSetBy = Automatic
+
+	column retrieved_at_utc
+		dataType: string
+		lineageTag: 45cebb66-21a9-42f6-be0d-680809fca0d0
+		summarizeBy: none
+		sourceColumn: retrieved_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_status
+		dataType: string
+		lineageTag: 1aaec3e1-a166-43cf-8545-c5f9216a4c80
+		summarizeBy: none
+		sourceColumn: decision_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ext_gold_supply_project_latest = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ws-projectcloud-ondemand.sql.azuresynapse.net", "ihmi_gold_db"),
+				    dbo_ext_gold_supply_project_latest = Source{[Schema="dbo",Item="ext_gold_supply_project_latest"]}[Data]
+				in
+				    dbo_ext_gold_supply_project_latest
+
+	annotation PBI_ResultType = Table
+

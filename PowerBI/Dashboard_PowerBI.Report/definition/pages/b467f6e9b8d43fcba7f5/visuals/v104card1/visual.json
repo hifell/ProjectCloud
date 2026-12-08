@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "v104card1",
+  "position": {
+    "x": 820,
+    "y": 100,
+    "z": 4000,
+    "height": 120,
+    "width": 520,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ext_gold_supply_project_latest"
+                        }
+                      },
+                      "Property": "total_units_recorded"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ext_gold_supply_project_latest.total_units_recorded)",
+              "nativeQueryRef": "Total Unit Tercatat",
+              "displayName": "Total Unit Tercatat"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Unit Supply'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
