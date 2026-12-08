@@ -1,0 +1,103 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v007line",
+  "position": {
+    "x": 30,
+    "y": 240,
+    "z": 7000,
+    "height": 800,
+    "width": 1120,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ext_gold_price_index"
+                    }
+                  },
+                  "Property": "period"
+                }
+              },
+              "queryRef": "ext_gold_price_index.period",
+              "nativeQueryRef": "period",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ext_gold_price_index"
+                    }
+                  },
+                  "Property": "building_type_label"
+                }
+              },
+              "queryRef": "ext_gold_price_index.building_type_label",
+              "nativeQueryRef": "building_type_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ext_gold_price_index"
+                        }
+                      },
+                      "Property": "index_value"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ext_gold_price_index.index_value)",
+              "nativeQueryRef": "Avg Index",
+              "displayName": "Avg Index"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tren Indeks Harga Properti (IHPR) per Periode'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

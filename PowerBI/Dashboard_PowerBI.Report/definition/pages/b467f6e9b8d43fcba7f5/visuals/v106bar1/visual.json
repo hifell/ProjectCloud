@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "v106bar1",
+  "position": {
+    "x": 30,
+    "y": 240,
+    "z": 6000,
+    "height": 420,
+    "width": 920,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ext_gold_supply_project_latest"
+                    }
+                  },
+                  "Property": "provinsi"
+                }
+              },
+              "queryRef": "ext_gold_supply_project_latest.provinsi",
+              "nativeQueryRef": "provinsi",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ext_gold_supply_project_latest"
+                        }
+                      },
+                      "Property": "subsidi_terjual"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ext_gold_supply_project_latest.subsidi_terjual)",
+              "nativeQueryRef": "Subsidi Terjual",
+              "displayName": "Subsidi Terjual"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ext_gold_supply_project_latest"
+                        }
+                      },
+                      "Property": "komersil_terjual"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ext_gold_supply_project_latest.komersil_terjual)",
+              "nativeQueryRef": "Komersil Terjual",
+              "displayName": "Komersil Terjual"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Supply Unit Terjual per Provinsi (Subsidi vs Komersil)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

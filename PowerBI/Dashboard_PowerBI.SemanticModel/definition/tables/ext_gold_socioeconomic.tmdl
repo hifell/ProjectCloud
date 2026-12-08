@@ -1,0 +1,285 @@
+table ext_gold_socioeconomic
+	lineageTag: cb849751-390a-4255-9eb4-84373866c81d
+
+	column socioeconomic_key
+		dataType: string
+		lineageTag: 534d4aa3-e951-47d8-98cb-4a8fc53bc8ec
+		summarizeBy: none
+		sourceColumn: socioeconomic_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row_key
+		dataType: string
+		lineageTag: da15a7e0-ff30-4cdf-8d11-102e36756170
+		summarizeBy: none
+		sourceColumn: source_row_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_level
+		dataType: string
+		lineageTag: b2cd8cd5-1713-45c9-92a0-0398ce390d4c
+		summarizeBy: none
+		sourceColumn: geography_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_code
+		dataType: string
+		lineageTag: c65448a7-1ef0-4494-b99c-112a8e75589d
+		summarizeBy: none
+		sourceColumn: geography_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name
+		dataType: string
+		lineageTag: ca24a276-a39a-4950-91f2-7651463513ba
+		summarizeBy: none
+		sourceColumn: geography_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name_canonical
+		dataType: string
+		lineageTag: 40a8ca1e-2148-42c3-a739-299b3c7d58e4
+		summarizeBy: none
+		sourceColumn: geography_name_canonical
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_match_status
+		dataType: string
+		lineageTag: c1f9ba97-68ce-47df-b2ff-55cb9d6b9fab
+		summarizeBy: none
+		sourceColumn: geography_match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_official_code
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 41d00369-7fb3-4c25-b8d8-d8dee8099783
+		summarizeBy: none
+		sourceColumn: is_official_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7bc57b5f-f43b-4021-9eb1-8b83d95e9533
+		summarizeBy: none
+		sourceColumn: join_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column name_match_method
+		dataType: string
+		lineageTag: 20394ae0-a865-40ea-bc1f-cc4c05568835
+		summarizeBy: none
+		sourceColumn: name_match_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_type
+		dataType: string
+		lineageTag: e6e0eb87-145c-46ad-be0d-61f6352cbf4d
+		summarizeBy: none
+		sourceColumn: entity_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column entity_type_source
+		dataType: string
+		lineageTag: 6f5dfbd4-c7af-4d1c-bf46-696ab7a18f73
+		summarizeBy: none
+		sourceColumn: entity_type_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_code
+		dataType: string
+		lineageTag: 9283781f-3b90-4299-a8c1-865f80c85b3b
+		summarizeBy: none
+		sourceColumn: indicator_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_subcategory
+		dataType: string
+		lineageTag: 6ea18110-cb6d-44a9-9f2a-3bdb617ff966
+		summarizeBy: none
+		sourceColumn: indicator_subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory_source
+		dataType: string
+		lineageTag: f7ecf13e-1b24-4739-bf50-4e57a0eb9c3a
+		summarizeBy: none
+		sourceColumn: subcategory_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column indicator_definition
+		dataType: string
+		lineageTag: 23ab4a6e-894b-4972-b26e-397de785766a
+		summarizeBy: none
+		sourceColumn: indicator_definition
+
+		annotation SummarizationSetBy = Automatic
+
+	column panel_id
+		dataType: string
+		lineageTag: ce0d0837-5a55-4e0e-8c8a-044929b95f20
+		summarizeBy: none
+		sourceColumn: panel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_year
+		dataType: int64
+		formatString: 0
+		lineageTag: c59416f0-884b-4c28-9969-09808ff70cc1
+		summarizeBy: sum
+		sourceColumn: observation_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_period_type
+		dataType: string
+		lineageTag: 89b96bff-4ff4-4cce-b10f-1b04ff30cc0b
+		summarizeBy: none
+		sourceColumn: observation_period_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: string
+		lineageTag: 60ac47d9-e7da-456d-953c-305c66262379
+		summarizeBy: none
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: 82b18c15-0d08-46da-b915-7dc4d386f98c
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit
+		dataType: string
+		lineageTag: 88330abe-5728-4cb5-bbd2-61fba72421e5
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_national_aggregate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b5a02c91-3f7d-40ab-8489-c6ffeb40a949
+		summarizeBy: none
+		sourceColumn: is_national_aggregate
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_geography_key
+		dataType: string
+		lineageTag: d121c9c1-8669-4801-b2b9-59fafc052e12
+		summarizeBy: none
+		sourceColumn: source_geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_table
+		dataType: string
+		lineageTag: 210105c2-d696-43b4-b3bd-28419f5a12f6
+		summarizeBy: none
+		sourceColumn: source_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: a6168e68-5b89-4185-ace3-c97f13d145f3
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_publication
+		dataType: string
+		lineageTag: 018b6e3a-1684-4740-b1f2-ef55e01748ee
+		summarizeBy: none
+		sourceColumn: source_publication
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_institution
+		dataType: string
+		lineageTag: 2041be41-b1e9-4f1d-9d12-907340e7a279
+		summarizeBy: none
+		sourceColumn: source_institution
+
+		annotation SummarizationSetBy = Automatic
+
+	column retrieved_at_utc
+		dataType: string
+		lineageTag: d67553dd-ad23-443d-b9fb-20618c13d13e
+		summarizeBy: none
+		sourceColumn: retrieved_at_utc
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_class
+		dataType: string
+		lineageTag: 6f5e3fbf-8349-4d6e-b5a6-15007c1fe37a
+		summarizeBy: none
+		sourceColumn: metric_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric_basis
+		dataType: string
+		lineageTag: 27dd1949-78aa-4001-a848-b60ee81db3e6
+		summarizeBy: none
+		sourceColumn: metric_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_stock_snapshot
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 11b4a79a-3e0f-421b-8fc7-3d32620b3da2
+		summarizeBy: none
+		sourceColumn: is_stock_snapshot
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_status
+		dataType: string
+		lineageTag: b3c0d6af-ce91-49f2-a2b0-d4079d0bb773
+		summarizeBy: none
+		sourceColumn: decision_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ext_gold_socioeconomic = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ws-projectcloud-ondemand.sql.azuresynapse.net", "ihmi_gold_db"),
+				    dbo_ext_gold_socioeconomic = Source{[Schema="dbo",Item="ext_gold_socioeconomic"]}[Data]
+				in
+				    dbo_ext_gold_socioeconomic
+
+	annotation PBI_ResultType = Table
+

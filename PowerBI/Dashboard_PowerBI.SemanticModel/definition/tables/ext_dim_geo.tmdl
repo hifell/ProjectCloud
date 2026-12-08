@@ -1,0 +1,184 @@
+table ext_dim_geo
+	lineageTag: 43abfbcf-1b4f-47d9-a124-f5d7a519581c
+
+	column geo_key
+		dataType: string
+		lineageTag: 3dda92de-0ff3-4ab2-ad44-a3da065dca9c
+		summarizeBy: none
+		sourceColumn: geo_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_level
+		dataType: string
+		lineageTag: c77b08ee-b9f7-4b33-ab27-ecc1bf75e9ec
+		summarizeBy: none
+		sourceColumn: geography_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_code
+		dataType: string
+		lineageTag: 6ffadd6e-7c76-4cb5-8c28-5d48d1d7c13d
+		summarizeBy: none
+		sourceColumn: geography_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name
+		dataType: string
+		lineageTag: 9232e7c6-367e-4d5e-9aa8-37b52b8af437
+		summarizeBy: none
+		sourceColumn: geography_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name_norm
+		dataType: string
+		lineageTag: a568cc86-a2ec-43d4-b2d9-1ba2fbae3568
+		summarizeBy: none
+		sourceColumn: geography_name_norm
+
+		annotation SummarizationSetBy = Automatic
+
+	column geography_name_key
+		dataType: string
+		lineageTag: b7e663cb-083b-44c5-887e-23466b5063ad
+		summarizeBy: none
+		sourceColumn: geography_name_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_geography_code
+		dataType: string
+		lineageTag: a62bc182-3b77-44ee-ad2f-7f3ad7f95862
+		summarizeBy: none
+		sourceColumn: parent_geography_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_geography_name
+		dataType: string
+		lineageTag: 32a41601-b9f8-4795-9611-a12004f0151e
+		summarizeBy: none
+		sourceColumn: parent_geography_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column province_code
+		dataType: string
+		lineageTag: 40f4ebd1-f7bf-4aa9-9905-6ff131417b22
+		summarizeBy: none
+		sourceColumn: province_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column province_name
+		dataType: string
+		lineageTag: d9eafb35-41e6-4acd-af22-30fe69757018
+		summarizeBy: none
+		sourceColumn: province_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_from
+		dataType: string
+		lineageTag: 6a00b727-5a1a-49e0-9a47-9e1386f8f3db
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation SummarizationSetBy = Automatic
+
+	column valid_to
+		dataType: string
+		lineageTag: d87626fd-f406-405c-9553-50f06b96369c
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation SummarizationSetBy = Automatic
+
+	column master_vintage
+		dataType: string
+		lineageTag: 5d204fef-8140-4dd2-846c-36d57bd51d4a
+		summarizeBy: none
+		sourceColumn: master_vintage
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: f2ccca89-78e3-4fb8-9e39-5498ca73b08a
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9472e11e-fafc-46f5-babb-0bde5c096344
+		summarizeBy: sum
+		sourceColumn: reference_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column validation_status
+		dataType: string
+		lineageTag: 6d6825ff-e8b3-4ef7-922d-c0dd685fe7ef
+		summarizeBy: none
+		sourceColumn: validation_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_official_code
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6ab6c35c-cc6c-45bc-a618-f3ab1ba8cf40
+		summarizeBy: none
+		sourceColumn: is_official_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fcaad26d-6d3e-456f-856d-9ba707bf14ad
+		summarizeBy: none
+		sourceColumn: join_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_unmapped_renamed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 78beafa8-3459-4eeb-9469-bfef02dc3241
+		summarizeBy: none
+		sourceColumn: is_unmapped_renamed
+
+		annotation SummarizationSetBy = Automatic
+
+	column key_basis
+		dataType: string
+		lineageTag: 18629991-1c9a-4b74-ac6c-8a90097737b6
+		summarizeBy: none
+		sourceColumn: key_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_status
+		dataType: string
+		lineageTag: bc6c5080-a461-4d84-808e-a90ee2599560
+		summarizeBy: none
+		sourceColumn: decision_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ext_dim_geo = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ws-projectcloud-ondemand.sql.azuresynapse.net", "ihmi_gold_db"),
+				    dbo_ext_dim_geo = Source{[Schema="dbo",Item="ext_dim_geo"]}[Data]
+				in
+				    dbo_ext_dim_geo
+

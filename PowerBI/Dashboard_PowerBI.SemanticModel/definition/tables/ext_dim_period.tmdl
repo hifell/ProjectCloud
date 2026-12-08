@@ -1,0 +1,113 @@
+table ext_dim_period
+	lineageTag: 877a21b1-8d62-4f05-92f3-facb98c5ef04
+
+	column period_key_id
+		dataType: string
+		lineageTag: 1e8b3e0e-9804-445f-9010-75ed14607495
+		summarizeBy: none
+		sourceColumn: period_key_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_type
+		dataType: string
+		lineageTag: 4caffa74-b338-42ac-bd8a-58907fa78aa5
+		summarizeBy: none
+		sourceColumn: period_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_key
+		dataType: string
+		lineageTag: 59559702-30f5-4d60-9842-48353d4605c7
+		summarizeBy: none
+		sourceColumn: period_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8903683b-73de-4346-b1af-3e68fc264426
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 178da335-417f-4ace-bd86-8bc4dc35cbeb
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_label
+		dataType: string
+		lineageTag: 72c9081b-6c52-4ff2-9945-f10b8ededd7f
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: a7349be9-4413-4342-b982-282e08e7c0ac
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_label
+		dataType: string
+		lineageTag: d5ffa6e8-a94c-43e4-bac6-3c3ea2500843
+		summarizeBy: none
+		sourceColumn: period_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 69876f4b-7b52-48c6-beac-85139c9b982e
+		summarizeBy: sum
+		sourceColumn: period_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_period_end
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 400ae8de-ffd8-427c-8cb7-633eb5e8fcdf
+		summarizeBy: none
+		sourceColumn: is_period_end
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_institution
+		dataType: string
+		lineageTag: d4a816cc-822a-429e-a082-670b0aaa77b5
+		summarizeBy: none
+		sourceColumn: source_institution
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_status
+		dataType: string
+		lineageTag: f1e03adf-6179-4014-8877-1a7de8ebcbfe
+		summarizeBy: none
+		sourceColumn: decision_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ext_dim_period = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("ws-projectcloud-ondemand.sql.azuresynapse.net", "ihmi_gold_db"),
+				    dbo_ext_dim_period = Source{[Schema="dbo",Item="ext_dim_period"]}[Data]
+				in
+				    dbo_ext_dim_period
+
