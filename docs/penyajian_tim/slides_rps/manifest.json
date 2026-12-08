@@ -1,0 +1,43 @@
+{
+  "generated_by": "scripts/render_deck_rps_png.py",
+  "source_deck": "docs/penyajian_tim/deck_rps_9.html",
+  "viewport": "1280x720 @2x (2560x1440 px)",
+  "slides": [
+    {
+      "file": "slide-01-poin1-arsitektur.png",
+      "bytes": 322912
+    },
+    {
+      "file": "slide-02-poin2-ingestion-storage.png",
+      "bytes": 339203
+    },
+    {
+      "file": "slide-03-poin3-query-delta.png",
+      "bytes": 327803
+    },
+    {
+      "file": "slide-04-poin4-streaming.png",
+      "bytes": 335378
+    },
+    {
+      "file": "slide-05-poin5-machine-learning.png",
+      "bytes": 319289
+    },
+    {
+      "file": "slide-06-poin6-visualisasi.png",
+      "bytes": 303191
+    },
+    {
+      "file": "slide-07-poin7-keamanan.png",
+      "bytes": 357630
+    },
+    {
+      "file": "slide-08-poin8-observabilitas-biaya.png",
+      "bytes": 377699
+    },
+    {
+      "file": "slide-09-poin9-dokumentasi.png",
+      "bytes": 339880
+    }
+  ]
+}

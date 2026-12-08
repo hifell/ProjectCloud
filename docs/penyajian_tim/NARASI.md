@@ -96,6 +96,12 @@ cloud bukan tulis ulang — script Python yang sama, folder data yang berubah."
 ACID & time-travel saat transformasi; Parquet untuk Gold karena consumer-nya dashboard dan API yang cuma baca,
 dan ukurannya jadi 4,9 MB.*
 
+*Catatan: kalau ditanya "bagaimana streaming masuk ke Silver" — Event Hubs menerima event, Stream Analytics
+mengagregasi dengan tumbling window 1 menit berbasis event-time, hasilnya di-upsert ke tabel Delta
+`fact_price_index_delta` dengan `DeltaTable.merge`, checkpoint disimpan di ADLS supaya bisa di-resume.
+Trigger-nya `TR_Silver_5Min` tiap 5 menit (dibuktikan 23× Sukses, sekarang berhenti karena jendelanya habis).
+Catatan: `TR_Blob_Arrival` tidak dipakai — storage HNS tidak mendukung Event Grid, jadi trigger itu tidak bisa jalan.*
+
 ---
 
 ## Slide 5 — Alur 12 tahap · [A1] · 1 menit

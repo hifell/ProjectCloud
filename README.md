@@ -98,6 +98,9 @@ Panduan tampil per poin penilaian (buka apa di portal Azure, angka yang harus
 muncul, dan klaim yang tidak boleh ditulis):
 [docs/penyajian_tim/PANDUAN_TAMPIL_PER_POIN.md](docs/penyajian_tim/PANDUAN_TAMPIL_PER_POIN.md)
 
+Deck 9 slide per poin penilaian RPS (HTML + PNG 2560x1440):
+[docs/penyajian_tim/README_DECK_RPS.md](docs/penyajian_tim/README_DECK_RPS.md)
+
 ---
 
 ## 4.1 Alur Kerja Pengembangan Lokal dengan VS Code

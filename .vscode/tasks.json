@@ -105,6 +105,34 @@
         "kind": "test",
         "isDefault": false
       }
+    },
+    {
+      "label": "Deck RPS: build HTML",
+      "type": "shell",
+      "command": "python3 scripts/build_deck_rps.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
+    },
+    {
+      "label": "Deck RPS: render PNG",
+      "type": "shell",
+      "command": "python3 scripts/render_deck_rps_png.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      }
     }
   ]
 }

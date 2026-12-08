@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penilaian RPS — 9 Poin Arsitektur (Evidence Azure)</title>
+<style>
+:root{
+  --bg:#0B1220; --bg-soft:#111A2E; --panel:#16213A; --panel-2:#1B2942;
+  --line:#253A5C;
+  --tx:#E8EEF7; --tx-dim:#93A4BE; --tx-mute:#64748B;
+  --accent:#38BDF8; --accent-2:#22D3EE; --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+  --violet:#A78BFA; --amber:#F59E0B;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#05090F;color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 16px 64px}
+.slide{
+  position:relative;width:1280px;height:720px;flex:0 0 auto;
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.slide::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2) 45%,var(--violet) 100%);opacity:.85}
+.pad{padding:44px 56px 62px;display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1{font-size:46px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+h2{font-size:35px;line-height:1.14;font-weight:700;letter-spacing:-.015em}
+h3{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.lead{font-size:18px;line-height:1.6;color:var(--tx-dim);max-width:72ch}
+.sub{font-size:13.5px;color:var(--tx-mute);font-family:var(--mono)}
+.footer{position:absolute;left:56px;right:56px;bottom:20px;display:flex;justify-content:space-between;
+  align-items:center;font:500 11px/1 var(--mono);color:var(--tx-mute);border-top:1px solid var(--line);padding-top:12px}
+.pill{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--tx-dim);background:var(--panel)}
+.pill.ok{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.10)}
+.pill.warn{color:var(--warn);border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.10)}
+.pill.bad{color:var(--bad);border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.10)}
+.pill.info{color:var(--accent);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.10)}
+.pill.violet{color:var(--violet);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.10)}
+.pill.amber{color:var(--amber);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10)}
+
+.metrics{display:grid;gap:14px}
+.m4{grid-template-columns:repeat(4,1fr)}
+.m3{grid-template-columns:repeat(3,1fr)}
+.m2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:20px 22px}
+.card .num{font:700 36px/1 var(--sans);letter-spacing:-.02em}
+.card .lbl{font-size:14px;color:var(--tx-dim);margin-top:9px;line-height:1.45}
+.card .src{font:500 11px/1.35 var(--mono);color:var(--tx-mute);margin-top:11px;word-break:break-all}
+.g-accent .num{color:var(--accent)} .g-ok .num{color:var(--ok)}
+.g-warn .num{color:var(--warn)} .g-violet .num{color:var(--violet)}
+.g-amber .num{color:var(--amber)} .g-bad .num{color:var(--bad)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font:600 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--tx-mute);padding:10px 13px;border-bottom:1px solid var(--line)}
+td{padding:10px 13px;border-bottom:1px solid rgba(37,58,92,.55);color:var(--tx-dim);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.k{color:var(--tx);font-family:var(--mono);font-size:12.5px}
+td.num{text-align:right;font-family:var(--mono);font-size:12.5px;color:var(--tx)}
+.tag{font:600 11px/1 var(--mono);letter-spacing:.05em;padding:4px 8px;border-radius:4px;text-transform:uppercase}
+.tag.ok{background:rgba(52,211,153,.13);color:var(--ok)}
+.tag.warn{background:rgba(251,191,36,.13);color:var(--warn)}
+.tag.bad{background:rgba(248,113,113,.13);color:var(--bad)}
+.tag.info{background:rgba(56,189,248,.13);color:var(--accent)}
+.tag.mut{background:rgba(148,163,184,.12);color:var(--tx-mute)}
+.tag.violet{background:rgba(167,139,250,.13);color:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:16px 18px;display:flex;flex-direction:column}
+.chartbox h3{margin-bottom:10px}
+.cwrap{flex:1;position:relative;min-height:0}
+.note{background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.28);border-left:3px solid var(--accent);
+  border-radius:6px;padding:15px 18px;font-size:14.5px;line-height:1.6;color:var(--tx-dim)}
+.note.warn{border-color:rgba(251,191,36,.3);border-left-color:var(--warn);background:rgba(251,191,36,.06)}
+.note.bad{border-color:rgba(248,113,113,.3);border-left-color:var(--bad);background:rgba(248,113,113,.06)}
+.note.ok{border-color:rgba(52,211,153,.3);border-left-color:var(--ok);background:rgba(52,211,153,.06)}
+.note.violet{border-color:rgba(167,139,250,.3);border-left-color:var(--violet);background:rgba(167,139,250,.06)}
+.note b{color:var(--tx)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+.step .n{font:700 11.5px/1 var(--mono);color:var(--accent);margin-bottom:8px}
+.step .t{font-size:13.5px;font-weight:600;line-height:1.35}
+.step .d{font-size:11.5px;color:var(--tx-mute);margin-top:6px;line-height:1.4}
+.title-slide{justify-content:center;padding:0 76px}
+.title-slide h1{font-size:54px;max-width:20ch}
+.title-slide .lead{font-size:18px;max-width:64ch;margin-top:20px}
+.kpi-strip{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.kpi-strip .k{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:10px 14px}
+.kpi-strip .k b{display:block;font:700 19px/1 var(--sans);margin-bottom:5px}
+.kpi-strip .k span{font:500 10.5px/1 var(--mono);color:var(--tx-mute);letter-spacing:.05em;text-transform:uppercase}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;flex:1;min-height:0}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:11px}
+ul.clean li{font-size:15px;line-height:1.5;color:var(--tx-dim);padding-left:22px;position:relative}
+ul.clean li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+ul.clean li b{color:var(--tx)}
+ul.clean li.ok::before{background:var(--ok)}
+ul.clean li.warn::before{background:var(--warn)}
+ul.clean li.bad::before{background:var(--bad)}
+.hl{color:var(--accent);font-weight:600}
+.hlb{color:var(--ok);font-weight:600}
+.hlr{color:var(--warn);font-weight:600}
+.compact .card{padding:14px 16px}
+.compact .card .num{font-size:28px}
+.compact .card .lbl{font-size:11.5px;margin-top:6px}
+.compact .card .src{margin-top:7px}
+.compact .note{padding:10px 13px;font-size:12px;line-height:1.45}
+.compact table{font-size:12px}
+.compact td{padding:6px 10px}
+.compact th{padding:7px 10px}
+.compact h2{font-size:31px}
+/* Slide tetap 1280x720; di layar sempit seluruh deck di-scale down
+   supaya tetap terbaca tanpa scroll horizontal. */
+@media (max-width:1340px){
+  .deck{gap:16px;padding:16px 8px 40px}
+  .slide{transform-origin:top center;transform:scale(calc((100vw - 24px)/1280));margin-bottom:calc(-720px * (1 - (100vw - 24px)/1280))}
+}
+@media (max-width:640px){
+  .slide{transform:scale(calc((100vw - 16px)/1280));margin-bottom:calc(-720px * (1 - (100vw - 16px)/1280))}
+}
+/* screenshot dashboard */
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0F172A;display:block}
+.shotwrap{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel);
+  display:flex;flex-direction:column;min-height:0}
+.shotwrap .cap{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-mute);
+  padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.shotwrap .cap b{color:var(--accent);font-weight:600}
+.shotwrap .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shotwrap .img img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+/* pembicara */
+.speaker{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.speaker .who{font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:5px 10px;border-radius:5px;border:1px solid var(--line);background:var(--panel-2);color:var(--tx-dim)}
+.speaker .who.a1{color:var(--accent);border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.1)}
+.speaker .who.a2{color:var(--ok);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1)}
+.speaker .who.a3{color:var(--violet);border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.1)}
+.speaker .tm{font:500 11px/1 var(--mono);color:var(--tx-mute)}
+/* ===== diagram arsitektur end-to-end (slide 4) ===== */
+.arch{display:grid;grid-template-columns:1fr 336px;gap:14px;flex:1;min-height:0;margin-top:10px}
+/* -- kolom kiri: aliran data medallion -- */
+.flow{display:flex;flex-direction:column;min-height:0}
+.fhead{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.fhead .fl{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tx-mute)}
+.fhead .fd{flex:1;height:1px;background:var(--line)}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.archsrc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.archsrc b{display:block;font:700 12.5px/1.2 var(--sans);color:var(--tx)}
+.archsrc span{display:block;font:500 10px/1.35 var(--mono);color:var(--tx-mute);margin-top:4px}
+.arr{position:relative;min-height:21px;display:flex;align-items:center;justify-content:center;flex:1 1 auto}
+.arr::before{content:'';position:absolute;left:50%;top:0;bottom:9px;width:2px;
+  background:linear-gradient(var(--line),var(--accent));transform:translateX(-50%)}
+.arr::after{content:'';position:absolute;left:50%;bottom:3px;transform:translateX(-50%);
+  border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--accent)}
+.arr .lbl{position:relative;z-index:1;background:var(--bg);padding:0 9px;text-align:center;
+  font:600 10px/1 var(--mono);letter-spacing:.03em;color:var(--tx-dim)}
+.arr.v::before{background:linear-gradient(var(--line),var(--violet))}
+.arr.v::after{border-top-color:var(--violet)}
+.arr.v .lbl{color:var(--violet)}
+.arr.o::before{background:linear-gradient(var(--line),var(--ok))}
+.arr.o::after{border-top-color:var(--ok)}
+.stage{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 13px;
+  display:flex;align-items:center;gap:13px}
+.stage .sc{flex:1;min-width:0}
+.stage .sn{display:flex;align-items:baseline;gap:9px}
+.stage .sn b{font:700 14px/1.15 var(--sans);letter-spacing:-.01em}
+.stage .sn em{font-style:normal;font:500 10.5px/1 var(--mono);color:var(--tx-mute)}
+.stage .sd{font:500 10px/1.35 var(--mono);color:var(--tx-dim);margin-top:4px}
+.stage .sm{text-align:right;flex:0 0 auto}
+.stage .sm b{display:block;font:700 15px/1 var(--sans);letter-spacing:-.01em}
+.stage .sm span{display:block;font:500 9px/1.3 var(--mono);color:var(--tx-mute);margin-top:4px;
+  letter-spacing:.05em;text-transform:uppercase}
+.stage.bronze{border-left:3px solid var(--amber)}
+.stage.bronze .sn b{color:var(--amber)} .stage.bronze .sm b{color:var(--amber)}
+.stage.silver{border-left:3px solid var(--accent)}
+.stage.silver .sn b{color:var(--accent)} .stage.silver .sm b{color:var(--accent)}
+.stage.gold{border-left:3px solid var(--violet)}
+.stage.gold .sn b{color:var(--violet)} .stage.gold .sm b{color:var(--violet)}
+.cons{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px}
+.cons .ct{display:flex;align-items:baseline;gap:9px;margin-bottom:7px}
+.cons .ct b{font:700 13px/1.15 var(--sans);color:var(--ok)}
+.cons .ct em{font-style:normal;font:500 10px/1 var(--mono);color:var(--tx-mute)}
+.consgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.consgrid .c{background:var(--bg-soft);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+.consgrid .c b{display:block;font:700 11.5px/1.25 var(--sans);color:var(--tx)}
+.consgrid .c span{display:block;font:500 9.5px/1.35 var(--mono);color:var(--tx-mute);margin-top:4px}
+/* -- kolom kanan: runtime Azure -- */
+.rail{display:flex;flex-direction:column;gap:9px;min-height:0;justify-content:space-between}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 11px;
+  display:flex;flex-direction:column}
+.rcard .rh{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.rcard .rh b{font:700 12px/1.15 var(--sans)}
+.rcard .rh .pill{margin-left:auto;padding:5px 9px;font-size:10px;white-space:nowrap}
+.rrow{display:flex;align-items:baseline;gap:7px;padding:2px 0;border-top:1px solid rgba(37,58,92,.5)}
+.rrow:first-of-type{border-top:none}
+.rrow .rk{flex:0 0 auto;font:600 9.5px/1.35 var(--mono);color:var(--tx);width:74px}
+.rrow .rv{flex:1;font:500 9.5px/1.3 var(--mono);color:var(--tx-dim)}
+.rrow .rv i{font-style:normal;color:var(--tx)}
+.rcard.az{border-left:3px solid var(--accent-2)}
+.rcard.az .rh b{color:var(--accent-2)}
+.rcard.st{border-left:3px solid var(--violet)}
+.rcard.st .rh b{color:var(--violet)}
+.rcard.ml{border-left:3px solid var(--ok)}
+.rcard.ml .rh b{color:var(--ok)}
+.flowmini{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.flowmini .n{border:1px solid var(--line);border-radius:5px;background:var(--bg-soft);
+  padding:4px 7px;font:600 9.5px/1.2 var(--mono);color:var(--tx-dim)}
+.flowmini .n b{color:var(--tx);font-weight:700}
+.flowmini .a{color:var(--tx-mute);font-size:11px}
+/* -- strip bawah -- */
+.astrip{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:11px;flex:0 0 auto}
+.astrip .as{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px;
+  display:flex;align-items:baseline;gap:9px}
+.astrip .as b{font:700 12px/1.2 var(--sans);letter-spacing:-.01em;flex:0 0 auto}
+.astrip .as span{font:500 10px/1.3 var(--mono);color:var(--tx-dim)}
+.as.accent b{color:var(--accent)} .as.ok b{color:var(--ok)}
+.as.violet b{color:var(--violet)} .as.amber b{color:var(--amber)}
+
+/* ===== deck 9 poin RPS ===== */
+.phead{display:flex;align-items:flex-start;gap:16px;margin-bottom:6px}
+.phead .pt{flex:0 0 auto;background:linear-gradient(135deg,var(--accent),var(--violet));
+  border-radius:9px;padding:11px 15px;text-align:center;min-width:104px}
+.phead .pt b{display:block;font:700 15px/1 var(--sans);color:#0B1220;letter-spacing:-.01em}
+.phead .pt span{display:block;font:600 10px/1 var(--mono);letter-spacing:.1em;
+  text-transform:uppercase;color:#0B1220;opacity:.72;margin-top:5px}
+.phead .ht{flex:1;min-width:0}
+.phead .ht h2{font-size:30px}
+.phead .ht p{font-size:13.5px;line-height:1.5;color:var(--tx-dim);margin-top:7px;max-width:88ch}
+.rpsbody{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;flex:1;min-height:0;margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px;
+  display:flex;flex-direction:column;min-height:0}
+.panel.left{overflow:hidden}
+.panel.left .steps{justify-content:space-between;gap:6px}
+.panel > h3{font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--tx-mute);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.panel > h3 .res{margin-left:auto;color:var(--accent);text-transform:none;letter-spacing:.02em}
+.steps{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow:hidden}
+.step{display:flex;gap:8px;align-items:flex-start;background:var(--bg-soft);
+  border:1px solid rgba(37,58,92,.8);border-radius:6px;padding:5px 9px;flex:0 0 auto}
+.step .sn{flex:0 0 auto;width:17px;height:17px;border-radius:5px;background:var(--panel-2);
+  border:1px solid var(--line);color:var(--accent);font:700 9.5px/15px var(--mono);text-align:center}
+.step .sc{flex:1;min-width:0}
+.step .sc b{font-size:11.5px;font-weight:600;line-height:1.3;color:var(--tx)}
+.step .sc em{font-style:normal;display:block;font:500 9.5px/1.28 var(--mono);color:var(--tx-mute);margin-top:2px}
+.kpigrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:11px}
+.kpigrid .k{background:var(--bg-soft);border:1px solid var(--line);border-radius:7px;padding:8px 6px;text-align:center}
+.kpigrid .k b{display:block;font:700 17px/1 var(--sans);letter-spacing:-.02em;color:var(--accent)}
+.kpigrid .k span{display:block;font:500 9px/1.25 var(--mono);color:var(--tx-mute);
+  margin-top:5px;letter-spacing:.04em;text-transform:uppercase}
+.finds{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow:hidden}
+.find{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.42;color:var(--tx-dim)}
+.find::before{content:'';flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+  background:var(--ok);margin-top:6px}
+.find b{color:var(--tx)}
+.cmdbox{margin-top:8px;background:#080D18;border:1px solid var(--line);border-radius:7px;padding:8px 11px}
+.cmdbox .cl{font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--tx-mute);margin-bottom:6px}
+.cmdbox pre{font:500 9.5px/1.4 var(--mono);color:var(--accent-2);white-space:pre-wrap;word-break:break-all}
+.warnbox{margin-top:7px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.32);
+  border-left:3px solid var(--warn);border-radius:7px;padding:7px 11px;
+  font-size:11px;line-height:1.4;color:var(--tx-dim)}
+.warnbox b{color:var(--warn)}
+.verdict{display:flex;align-items:center;gap:9px;background:rgba(52,211,153,.08);
+  border:1px solid rgba(52,211,153,.32);border-radius:7px;padding:7px 12px;margin-top:8px}
+.verdict .v{flex:0 0 auto;background:var(--ok);color:#06281C;border-radius:5px;padding:4px 9px;
+  font:700 10px/1 var(--mono);letter-spacing:.06em}
+.verdict .vt{font-size:11.5px;line-height:1.4;color:var(--tx-dim)}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- POIN 1 — DESAIN ARSITEKTUR (E2E) -->
+<section class="slide" id="p1">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 1</b><span>bobot 20%</span></div>
+      <div class="ht">
+        <h2>Desain Arsitektur (E2E)</h2>
+        <p>Bronze → Silver → Gold → BI, plus runtime Azure yang menjalankan semuanya. Semua komponen relevan dan saling terhubung, bukan tempelan.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">adf-projectcloud</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Cari <b>adf-projectcloud</b> di portal.azure.com, klik <b>Open</b></b><em>Factory utama orkestrasi</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Menu <b>Author → Pipelines</b></b><em>3 pipeline: PL_EndToEnd, PL_GoldOnly, PL_SilverStream</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Klik <b>PL_EndToEnd</b> → tab <b>Monitoring</b></b><em>Run terakhir Succeeded, 6 activity hijau</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Menu <b>Author → Triggers</b></b><em>TR_Daily_Refresh Started, TR_Silver_5Min & TR_Blob_Arrival Stopped</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Buka <b>ws-projectcloud</b> → menu <b>Notebooks</b></b><em>7 notebook Spark (Bronze/Silver/Gold/Stream/ML)</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>3</b><span>pipeline ADF</span></div><div class="k"><b>3</b><span>trigger ADF</span></div><div class="k"><b>7</b><span>notebook Synapse</span></div><div class="k"><b>6</b><span>activity per pipeline</span></div><div class="k"><b>23</b><span>run trigger streaming Sukses</span></div></div>
+        <div class="finds"><div class="find">Komponen relevan lengkap: ingest, lakehouse, processing, query, ML, BI, observability</div><div class="find">Pipeline ingestion dua jalur: batch (ADF → Synapse Spark) dan stream (Event Hub → ASA → Delta)</div><div class="find">Integrasi harmonis — ADF memicu notebook yang sama dengan pipeline lokal, bukan tulis ulang</div><div class="find">Biaya &amp; operasi dibahas: auto-pause Spark, consumption plan, budget, dan memicu pipeline terjadwal</div><div class="find">Konsistensi terukur: satu skrip Silver/Gold yang sama dijalankan lokal maupun di Azure</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> 'TR_Blob_Arrival' tidak bisa jalan. Storage HNS tidak didukung Event Grid; jalur streaming yang benar Event Hub → Stream Analytics.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>az datafactory pipeline list --factory-name adf-projectcloud \
+  --resource-group rg-projectcloud --query "[].name" -o tsv</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 1 dari 9 — Arsitektur</span><span>01 / 09</span></div>
+</section>
+
+
+<!-- POIN 2 — IMPLEMENTASI DATA INGESTION & STORAGE -->
+<section class="slide" id="p2">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 2</b><span>bobot 15%</span></div>
+      <div class="ht">
+        <h2>Implementasi Data Ingestion &amp; Storage</h2>
+        <p>Enam container ADLS Gen2 berjenjang: file mentah masuk Bronze, ternormalisasi ke Silver, siap pakai ke Gold. Struktur lakehouse ter stratified, bukan file dump.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">stgprojectcloud</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Cari <b>stgprojectcloud</b> → <b>Open</b> → menu <b>Containers</b></b><em>6 container, 1117 blob total</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Klik container <b>bronze</b></b><em>File asli: shpr_series_2026Q3.xlsx, SHPR_Tw_III_2026.pdf, manifest.json</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Klik container <b>silver</b> → folder <b>bank_indonesia</b></b><em>Tabel Delta parquet + _delta_log</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Klik container <b>gold</b></b><em>feature_store, ml_models, tabel Gold</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Menu <b>Access keys (ADLS Gen2)</b></b><em>Hierarchical namespace = Enabled, blob public access = Disabled</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>1117</b><span>blob total</span></div><div class="k"><b>49</b><span>blob Bronze</span></div><div class="k"><b>966</b><span>blob Silver</span></div><div class="k"><b>53</b><span>blob Gold</span></div><div class="k"><b>6</b><span>container</span></div></div>
+        <div class="finds"><div class="find">Batch ingestion: activity Download_All_Sources di PL_EndToEnd, checksum diverifikasi</div><div class="find">Stream ingestion: output Stream Analytics ke container bronze, path stream_agg/{date}/{time}</div><div class="find">Lakehouse terstruktur: Bronze (raw) → Silver (Delta terstruktur) → Gold (terderivasi &amp; governed)</div><div class="find">Enkripsi transit TLS 1.2, HTTPS-only, blob public access dimatikan, HNS aktif</div><div class="find">Bronze holding file asli: SHPR BI, BPS, dan BP Tapera dengan manifest.json sebagai pembukuan checksum</div><div class="find">Silver sudah Delta: setiap tabel punya folder _delta_log untuk versioning dan time travel</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> Bronze/Silver/Gold bukan 'folder'. Itu lapisan lakehouse dengan kontrak skema dan versioning Delta.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>for c in bronze silver gold audit metadata synapse; do
+  echo -n "$c: "
+  az storage blob list --account-name stgprojectcloud \
+    --container-name $c --auth-mode login --query "length(@)" -o tsv
+done</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 2 dari 9 — Lakehouse</span><span>02 / 09</span></div>
+</section>
+
+
+<!-- POIN 3 — QUERY & TRANSFORMASI (LAKEHOUSE/DELTA) -->
+<section class="slide" id="p3">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 3</b><span>bobot 10%</span></div>
+      <div class="ht">
+        <h2>Query &amp; Transformasi (Lakehouse/Delta)</h2>
+        <p>Schema-on-read lewat external table Synapse, di atas Delta Lake dengan ACID penuh: MERGE, time travel, dan OPTIMIZE ZORDER.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">ws-projectcloud</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Buka <b>ws-projectcloud</b> → menu <b>SQL</b> (Serverless SQL)</b><em>Endpoint on-demand, tanpa cluster khusus</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Tab <b>Data</b> → database <b>ihmi_gold_db</b></b><em>10 external table ext_* (schema-on-read)</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Lihat <b>Views</b></b><em>4 view vw_silver_*_delta — baca Delta langsung via OPENROWSET</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Menu <b>Monitor → SQL requests</b></b><em>Query ext_gold_price_index yang berjalan</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Di ADLS: silver/bank_indonesia/fact_price_growth/_delta_log</b><em>28 versi Delta — bukti time travel</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>10</b><span>external table</span></div><div class="k"><b>4</b><span>view Delta</span></div><div class="k"><b>28</b><span>versi Delta</span></div><div class="k"><b>0</b><span>copy into</span></div><div class="k"><b>1</b><span>db canonical</span></div></div>
+        <div class="finds"><div class="find">Delta ACID terbukti di _delta_log: WRITE → MERGE → OPTIMIZE, 28 versi pada fact_price_growth</div><div class="find">Time travel dipakai di notebook Delta_Merge_TimeTravel (VERSION AS OF)</div><div class="find">MERGE idempotent by key (period + area + building_type) — aman diulang</div><div class="find">Query eksternal &amp; advanced: MERGE, OPTIMIZE ZORDER BY (building_type, period), time travel</div><div class="find">Schema-on-read: tidak ada COPY INTO, Silver dibaca langsung dari Delta via OPENROWSET</div><div class="find">Biaya-aware: query on-demand tanpa cluster SQL khusus, biaya idle nol</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> 'ihmi_sql'. Synapse punya 2 database; yang dipakai semua query dan Power BI adalah ihmi_gold_db.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>python3 scripts/synapse_sql_query.py --file sql/synapse_demo_queries.sql</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 3 dari 9 — Delta Lake</span><span>03 / 09</span></div>
+</section>
+
+
+<!-- POIN 4 — STREAMING / NEAR REAL-TIME -->
+<section class="slide" id="p4">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 4</b><span>bobot 10%</span></div>
+      <div class="ht">
+        <h2>Streaming / Near Real-Time</h2>
+        <p>Event Hub → Stream Analytics dengan event-time windowing → ADLS → Spark Delta merge. Ada checkpoint, ada quality check, ada penanganan event telat.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">asa-ihmi-stream</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Buka <b>asa-ihmi-stream</b> → tab <b>Overview</b></b><em>jobState Stopped setelah uji, lastOutputEventTime 08-12 09:05Z</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Tab <b>Inputs</b></b><em>eh-housing-events, Stream, JSON, namespace ehns-ihmi-projectcloud</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Tab <b>Outputs</b></b><em>adls-bronze-stream → container bronze, path stream_agg/{date}/{time}</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Tab <b>Query</b></b><em>TIMESTAMP BY event_time + TumblingWindow(minute, 1)</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Di <b>adf-projectcloud</b> → pipeline <b>PL_SilverStream</b></b><em>Notebook Silver Delta merge ke silver/stream/</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>23</b><span>run trigger Sukses</span></div><div class="k"><b>1</b><span>menit per window</span></div><div class="k"><b>1508</b><span>baris setelah merge</span></div><div class="k"><b>0</b><span>batch ditolak</span></div><div class="k"><b>60</b><span>detik toleransi event telat</span></div></div>
+        <div class="finds"><div class="find">Event-time semantics: TIMESTAMP BY event_time, bukan processing-time</div><div class="find">Windowing: TumblingWindow(minute, 1), eventsOutOfOrderPolicy=Adjust, late arrival 60 detik</div><div class="find">Checkpoint: silver/stream/_checkpoint (commits, offsets, sources) — exactly-once Event Hubs</div><div class="find">Quality check: silver/stream/stream_delta_audit.json status OK, batches_rejected 0, window_gaps kosong</div><div class="find">Delta history: WRITE → MERGE → OPTIMIZE pada silver/stream/fact_price_index_delta</div><div class="find">Jalur streaming lengkap: Event Hub → Stream Analytics → bronze → Silver Delta → Gold</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> 'exactly-once streaming'. Yang tepat: exactly-once Event Hubs + Delta merge idempotent by key + checkpoint + quality check.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>az storage blob list --account-name stgprojectcloud \
+  --container-name silver --auth-mode login \
+  --prefix "stream/stream_delta_audit.json/part-" --query "[0].name"</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 4 dari 9 — Streaming</span><span>04 / 09</span></div>
+</section>
+
+
+<!-- POIN 5 — MACHINE LEARNING & ANALITIK -->
+<section class="slide" id="p5">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 5</b><span>bobot 10%</span></div>
+      <div class="ht">
+        <h2>Machine Learning &amp; Analitik</h2>
+        <p>Feature store di Delta, model Champion terdaftar di Azure ML Model Registry, notebook Spark ML tercatat lengkap metriknya, retraining 5 siklus dengan persetujuan manusia.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">aml-projectcloud</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Buka <b>aml-projectcloud</b> → menu <b>Models</b></b><em>3 Champion: ihpr-champion-h1, -h2, -h4 (versi 1)</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Menu <b>Compute → Spark</b></b><em>Pool sparkpc, 3 node Small, auto-pause 5 menit</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Buka <b>ws-projectcloud</b> → <b>Notebooks</b> → <b>nb_ml_spark_mlflow</b></b><em>Pipeline ML lengkap dengan feature store</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Di ADLS container <b>gold</b></b><em>feature_store/ihpr_features (Delta) + ml_models/spark_ridge_h1</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Di GitHub → <b>Issue #2</b></b><em>Ringkasan retraining 5 siklus, checklist persetujuan manusia</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>3</b><span>Champion terdaftar</span></div><div class="k"><b>5</b><span>siklus walk-forward</span></div><div class="k"><b>2</b><span>run MLflow tercatat</span></div><div class="k"><b>17</b><span>kota dilayani model</span></div><div class="k"><b>0</b><span>auto-promosi</span></div></div>
+        <div class="finds"><div class="find">Feature store: gold/feature_store/ihpr_features Delta table + _delta_log, dipakai notebook ML</div><div class="find">Model terlatih + tracking: 2 run MLflow dengan params &amp; metrics (mae 0.5804 r2 0.9823 untuk alpha 1.0)</div><div class="find">Pipeline ML E2E: features → training (572 baris) → test (432 baris) → simpan model → tulis bukti JSON</div><div class="find">Retraining 5 siklus: h1 4/5, h2 2/5, h4 4/5 menang atas naive; drift 4 fitur terdeteksi</div><div class="find">Manusia yang memutuskan: auto_promoted=False, Champion tidak disentuh, issue #2 terbuka</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> MLflow Model Registry. Synapse Spark tidak punya MLflow tracking server (mlflowTrackingUri: null). Model terdaftar di Azure ML Model Registry.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>gh issue view 2 --repo hifell/ProjectCloud</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 5 dari 9 — ML</span><span>05 / 09</span></div>
+</section>
+
+
+<!-- POIN 6 — VISUALISASI & BI -->
+<section class="slide" id="p6">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 6</b><span>bobot 5%</span></div>
+      <div class="ht">
+        <h2>Visualisasi &amp; BI</h2>
+        <p>Dashboard interaktif di Function App yang sama dengan API-nya — data langsung dari lakehouse, bukan file statis, bukan CSV yang di-hardcode.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">func-ihmi</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Buka <b>func-ihmi</b> → <b>Overview</b> → klik <b>URL</b></b><em>https://func-ihmi.azurewebsites.net/</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Filter per <b>kota</b> dan <b>horizon</b> (h1/h2/h4)</b><em>Kartu KPI harga, backlog, backlog spark</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Tab <b>api-predict/health</b> di browser</b><em>3 model termuat, 17 kota valid, errors kosong</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Tab <b>api-gold/health</b></b><em>10 tabel Gold terdaftar, service ok</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Menu <b>Azure App Service Plan</b></b><em>SKU Y1 / Dynamic — bayar per eksekusi</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>10</b><span>tabel Gold di API</span></div><div class="k"><b>3</b><span>model aktif</span></div><div class="k"><b>17</b><span>kota</span></div><div class="k"><b>2</b><span>API health 200</span></div><div class="k"><b>Y1</b><span>consumption plan</span></div></div>
+        <div class="finds"><div class="find">Dashboard lengkap: interaktif, filter per kota &amp; horizon, layer semantik Gold di belakang</div><div class="find">Koneksi langsung ke lakehouse: API Gold baca 10 tabel Parquet Gold, bukan data statis</div><div class="find">Semua endpoint hidup: /api-predict/health dan /api-gold/health balas HTTP 200</div><div class="find">Deploy lewat Kudu zipdeploy dengan token AAD — tidak ada credential di repo</div><div class="find">Layer semantik Gold dipakai bersama: dashboard, API Gold, dan API prediksi baca tabel yang sama</div><div class="find">Monitoring prediksi tersedia: endpoint /api-predict/forecast/monitoring melaporkan drift fitur live</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> Chart.js yang kosong = data belum termuat, bukan bug. Pastikan load Chart.js dari CDN tercapai sebelum capture screenshot.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>curl -s https://func-ihmi.azurewebsites.net/api-predict/health</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 6 dari 9 — Dashboard</span><span>06 / 09</span></div>
+</section>
+
+
+<!-- POIN 7 — KEAMANAN & GOVERNANCE -->
+<section class="slide" id="p7">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 7</b><span>bobot 10%</span></div>
+      <div class="ht">
+        <h2>Keamanan &amp; Governance</h2>
+        <p>Managed identity untuk semua akses data, RBAC per container, enkripsi transit dan at-rest, audit trail di Log Analytics. Tidak ada password di repo.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">kv-projectcloud</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Buka <b>kv-projectcloud</b> → menu <b>Roles</b></b><em>RBAC aktif, 3 secret tersimpan</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Buka <b>stgprojectcloud</b> → <b>Access control (IAM)</b></b><em>Filter scope ke container bronze/silver/gold</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Buka <b>ws-projectcloud</b> → <b>Access control (IAM)</b></b><em>Synapse MSI punya role storage</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Buka <b>adf-projectcloud</b> → <b>Manage identities</b></b><em>System-assigned MSI aktif</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Buka <b>law-projectcloud</b> → <b>Logs</b> → <b>AuditEvent</b></b><em>Jejak audit Key Vault</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>3</b><span>managed identity</span></div><div class="k"><b>6</b><span>container dengan RBAC</span></div><div class="k"><b>0</b><span>secret di repo</span></div><div class="k"><b>TLS1_2</b><span>minimum TLS</span></div><div class="k"><b>False</b><span>blob public access</span></div></div>
+        <div class="finds"><div class="find">IAM/RBAC + Managed Identity: ADF, Synapse, ASA semuanya System-assigned MSI</div><div class="find">Least-privilege: Storage Blob Data Contributor dibatasi per container (bronze, silver, gold)</div><div class="find">ADF linked service pakai authenticationType ManagedIdentity / MSI — nol connection string</div><div class="find">Enkripsi: TLS 1.2, HTTPS-only, blob public access off, Key Vault RBAC + soft delete</div><div class="find">Audit trail: KeyVault AuditEvent, SynapseRbacOperations, source_row_key &amp; retrieved_at_utc di tabel Gold</div><div class="find">Kebijakan data: Bank Indonesia tanpa lisensi redistribusi, github.com tidak pernah memuat data mentah</div><div class="find">Soft delete KeyVault dan diagnostic settings IaC = kebijakan least-privilege dapat diaudit</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> 'Zero Trust penuh'. Klaim aman: managed identity, RBAC per container, enkripsi, audit trail.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>az role assignment list --scope \
+  "/subscriptions/$SUB/.../storageAccounts/stgprojectcloud/\
+blobServices/default/containers/gold" \
+  --query "[].roleDefinitionName" -o tsv</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 7 dari 9 — Zero Trust</span><span>07 / 09</span></div>
+</section>
+
+
+<!-- POIN 8 — OBSERVABILITAS & BIAYA -->
+<section class="slide" id="p8">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 8</b><span>bobot 10%</span></div>
+      <div class="ht">
+        <h2>Observabilitas &amp; Biaya</h2>
+        <p>Semua logservice inti terkumpul di satu Log Analytics workspace. Budget dengan 3 level alert, auto-pause dan consumption plan menekan biaya idle.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">law-projectcloud</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Buka <b>law-projectcloud</b> → menu <b>Logs</b></b><em>Jalankan query summarize by Category</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Query <b>AzureDiagnostics</b></b><em>ActivityRuns 204, PipelineRuns 115, TriggerRuns 21, AuditEvent 5</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Tiap resource → menu <b>Diagnostic settings</b></b><em>7 setting: ADF, Synapse, ASA, Key Vault, Storage, 2 Function</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Cost Management + Billing → <b>Budgets</b></b><em>budget-rg-projectcloud, 50 EUR, spend 19,04 EUR</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Buka <b>ws-projectcloud</b> → <b>Spark</b> → sparkpc</b><em>Auto-pause 5 menit</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>345</b><span>baris log terkumpul</span></div><div class="k"><b>7</b><span>diagnostic setting</span></div><div class="k"><b>50</b><span>EUR budget</span></div><div class="k"><b>3</b><span>level alert budget</span></div><div class="k"><b>5</b><span>menit auto-pause</span></div></div>
+        <div class="finds"><div class="find">Logging terpusat: 345 baris (ActivityRuns 204, PipelineRuns 115, TriggerRuns 21, KeyVault AuditEvent 5)</div><div class="find">Lineage/provenance: source_row_key, source_file, retrieved_at_utc di 10 tabel Gold + SHA-256 fingerprint</div><div class="find">Budget alert aktif: 50% Actual, 80% Actual, 100% Forecasted ke email tim</div><div class="find">Cost optimization: Spark auto-pause 5 menit, function consumption plan Y1, trigger stream dihentikan setelah jendela</div><div class="find">Log service inti: ADF, Synapse, ASA, Key Vault, Storage, dan 2 Function App semuanya kirim ke law-projectcloud</div><div class="find">Alert aktif: budget 50/80/100% + Smart Detector Failure Anomalies bawaan Azure pada kedua Function App</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> 'biaya di bawah budget'. Forecast 62,64 EUR melewati budget 50 EUR. Azure Monitor metric alert ditolak policy region Azure for Students.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>az rest --method get --url \
+"https://management.azure.com/subscriptions/$SUB/providers/\
+Microsoft.Consumption/budgets/budget-rg-projectcloud?api-version=2023-05-01" \
+  --query "{spend:currentSpend.amount,alerts:notifications}"</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 8 dari 9 — Monitoring</span><span>08 / 09</span></div>
+</section>
+
+
+<!-- POIN 9 — DOKUMENTASI & PRESENTASI -->
+<section class="slide" id="p9">
+  <div class="pad">
+    <div class="phead">
+      <div class="pt"><b>Poin 9</b><span>bobot 5%</span></div>
+      <div class="ht">
+        <h2>Dokumentasi &amp; Presentasi</h2>
+        <p>README, diagram arsitektur, 6 dokumen inti, deck 16 slide plus panduan tampil per poin. Tim lain bisa reproduksi tanpa bantuan.</p>
+      </div>
+    </div>
+    <div class="rpsbody">
+      <div class="panel left">
+        <h3>Buka di Azure Portal <span class="res">hifell/ProjectCloud</span></h3>
+        <div class="steps"><div class="step"><div class="sn">1</div><div class="sc"><b>Buka repo <b>hifell/ProjectCloud</b> branch <b>main</b></b><em>Private repo, sumber kebenaran isi artifact</em></div></div><div class="step"><div class="sn">2</div><div class="sc"><b>Folder <b>docs/</b></b><em>bab3_dan_bab4_laporan, cloud_architecture, inventaris_azure_projectcloud</em></div></div><div class="step"><div class="sn">3</div><div class="sc"><b>Folder <b>docs/penyajian_tim/</b></b><em>deck 16 slide + NARASI + 30 Tanya Jawab + BUKTI + panduan 9 poin</em></div></div><div class="step"><div class="sn">4</div><div class="sc"><b>Buka <b>README.md</b> bagian Pengujian</b><em>Perintah setup & verifikasi siap salin</em></div></div><div class="step"><div class="sn">5</div><div class="sc"><b>Buka <b>.vscode/tasks.json</b></b><em>12 task siap pakai termasuk verifikasi 9 poin RPS</em></div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Yang terbukti di Azure</h3>
+        <div class="kpigrid"><div class="k"><b>72</b><span>test pytest passed</span></div><div class="k"><b>23/23</b><span>checks kontrak Gold</span></div><div class="k"><b>132</b><span>checks validasi Gold</span></div><div class="k"><b>12</b><span>task VS Code</span></div><div class="k"><b>10</b><span>dokumen inti</span></div></div>
+        <div class="finds"><div class="find">Dokumentasi teknis: README, cloud_architecture, inventaris Azure, kontrak &amp; quality rules Gold</div><div class="find">Diagram arsitektur: alur medallion 12 tahap + runtime Azure, plus diagram streaming</div><div class="find">Presentasi hasil: deck 16 slide + NARASI + 30 Tanya Jawab + BUKTI per angka</div><div class="find">Reproducibility: requirements.txt, langkah setup, 4 perintah verifikasi, semua read-only</div><div class="find">Kebijakan data: kebijakan distribusi data (Bank Indonesia tanpa lisensi redistribusi) dan dokumen governance</div><div class="find">Panduan penilaian: PANDUAN_TAMPIL_PER_POIN.md memetakan tiap poin ke resource Azure + klaim yang dilarang</div></div>
+      </div>
+    </div>
+    <div class="warnbox"><b>Jangan klaim</b> jumlah test 45 atau 69. Angka yang benar 72 — sisanya dari revisi lama.</div>
+    <div class="cmdbox">
+      <div class="cl">Verifikasi ulang (read-only)</div>
+      <pre>PYTHONPATH=. python3 -m pytest -q
+python3 scripts/validate_deploy_artifacts.py
+python3 scripts/gold_contract_consistency_check.py
+python3 scripts/verify_rps_points.py</pre>
+    </div>
+    <div class="verdict">
+      <span class="v">17/17 PASS</span>
+      <span class="vt">scripts/verify_rps_points.py — dicek otomatis terhadap state Azure live, 9 Desember 2026</span>
+    </div>
+  </div>
+  <div class="footer"><span>Penilaian RPS · Poin 9 dari 9 — Reproducibility</span><span>09 / 09</span></div>
+</section>
+
+</div>
+</body>
+</html>
