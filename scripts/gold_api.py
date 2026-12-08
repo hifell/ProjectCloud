@@ -149,15 +149,20 @@ def _dispatch(method: str, path: str, params: dict | None = None) -> tuple[int, 
         # histori indeks + pertumbuhan satu area
         area = params.get("area")
         bt = params.get("building_type", "TOTAL")
+        vintage = params.get("vintage")
         if not area:
             return 400, {"error": "parameter area wajib"}
-        idx = load("gold_price_index")
-        idx = _filter(idx, {"area": area, "building_type": bt}, ["area", "building_type"])
-        gro = load("gold_price_growth")
-        gro = _filter(gro, {"area": area, "building_type": bt}, ["area", "building_type"])
+        filter_params = {"area": area, "building_type": bt}
+        filter_cols = ["area", "building_type"]
+        if vintage:
+            filter_params["vintage"] = vintage
+            filter_cols.append("vintage")
+        idx = _filter(load("gold_price_index"), filter_params, filter_cols)
+        gro = _filter(load("gold_price_growth"), filter_params, filter_cols)
         return 200, {
             "area": area,
             "building_type": bt,
+            "vintage": vintage,
             "index": _records(idx, _limit(params)),
             "growth": _records(gro, _limit(params)),
         }
