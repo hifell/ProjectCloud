@@ -37,6 +37,40 @@
         }
       },
       {
+        "name": "Ingest_Bronze_BI",
+        "type": "SynapseNotebook",
+        "linkedServiceName": {
+          "referenceName": "LS_Synapse_Workspace",
+          "type": "LinkedServiceReference"
+        },
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0:2:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebook": {
+            "referenceName": {
+              "value": "nb_bronze_bi_ingest",
+              "type": "Expression"
+            },
+            "type": "NotebookReference"
+          },
+          "sparkPool": {
+            "referenceName": {
+              "value": "sparkpc",
+              "type": "Expression"
+            },
+            "type": "BigDataPoolReference"
+          },
+          "parameters": {}
+        }
+      },
+      {
         "name": "Verify_Checksum",
         "type": "SynapseNotebook",
         "linkedServiceName": {
@@ -46,6 +80,12 @@
         "dependsOn": [
           {
             "activity": "Download_All_Sources",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Ingest_Bronze_BI",
             "dependencyConditions": [
               "Succeeded"
             ]
